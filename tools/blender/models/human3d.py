@@ -218,6 +218,10 @@ def _cloth_wrinkles(m):
         nt.links.new(nmap.outputs["Normal"], big.inputs["Normal"])
         nt.nodes.remove(fine)
         nt.links.new(big.outputs["Normal"], bsdf.inputs["Normal"])
+    if not bsdf.inputs["Roughness"].is_linked:
+        bsdf.inputs["Roughness"].default_value = max(0.75, bsdf.inputs["Roughness"].default_value)
+    if "Sheen Weight" in bsdf.inputs:
+        bsdf.inputs["Sheen Weight"].default_value = 0.35     # cotton and wool catch a soft sheen at grazing light
 
 
 FABRICS = [(("coat",), "caban"), (("suit", "pants", "trousers", "jacket"), "poly_wool_herringbone"),
@@ -236,10 +240,6 @@ def _fabric_normal(material_name):
             files = assets.texture_files(tex)
             return files["nor"] if files and files.get("nor") else None
     return None
-    if not bsdf.inputs["Roughness"].is_linked:
-        bsdf.inputs["Roughness"].default_value = max(0.75, bsdf.inputs["Roughness"].default_value)
-    if "Sheen Weight" in bsdf.inputs:
-        bsdf.inputs["Sheen Weight"].default_value = 0.35     # cotton and wool catch a soft sheen at grazing light
 
 
 def _hair_look(m):
