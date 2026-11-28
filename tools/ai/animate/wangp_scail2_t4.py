@@ -22,6 +22,7 @@ ap.add_argument("--steps", type=int, default=4)
 ap.add_argument("--frames", default="10s")
 ap.add_argument("--model", default="scail2_14B")
 ap.add_argument("--out", default="/kaggle/working/scail2_out" if os.path.isdir("/kaggle") else "/content/scail2_out")
+ap.add_argument("--keyword", default="person", help="SAM3 keyword that finds the person in each reference image")
 ap.add_argument("--profile", default="4", help="WanGP memory profile; 5 for little RAM (Colab free)")
 ap.add_argument("--guide", default="control_plate.mp4", help="control video name; falls back to the raw clip")
 ap.add_argument("--mask", default="mask_colors_420.mp4", help="colour mask video (4:2:0 H.264: some readers return no frames for 4:4:4)")
@@ -94,7 +95,7 @@ settings = {
     "sliding_window_size": 81,
     "sliding_window_overlap": 5,
     "seed": 1846,
-    "custom_settings": {"image_ref_keyword_content": "woman", "scail2_inject_ref_frames_in_video": "No"},
+    "custom_settings": {"image_ref_keyword_content": args.keyword, "scail2_inject_ref_frames_in_video": "No"},
 }
 job = session.submit_task(settings)
 for event in job.events.iter(timeout=1.0):
