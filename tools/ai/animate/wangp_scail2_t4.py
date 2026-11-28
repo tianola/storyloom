@@ -26,6 +26,7 @@ ap.add_argument("--keyword", default="person", help="SAM3 keyword that finds the
 ap.add_argument("--profile", default="4", help="WanGP memory profile; 5 for little RAM (Colab free)")
 ap.add_argument("--guide", default="control_plate.mp4", help="control video name; falls back to the raw clip")
 ap.add_argument("--mask", default="mask_colors_420.mp4", help="colour mask video (4:2:0 H.264: some readers return no frames for 4:4:4)")
+ap.add_argument("--upscale", default="", help='WanGP spatial upsampling after generation, e.g. "flashvsr*2" (empty: none)')
 args = ap.parse_args()
 
 W = Path("/tmp/Wan2GP")          # models go under it: /tmp is larger than /kaggle/working
@@ -100,6 +101,7 @@ settings = {
     "sliding_window_size": 81,
     "sliding_window_overlap": 5,
     "seed": 1846,
+    "spatial_upsampling": args.upscale,
     "custom_settings": {"image_ref_keyword_content": args.keyword, "scail2_inject_ref_frames_in_video": "No"},
 }
 job = session.submit_task(settings)
