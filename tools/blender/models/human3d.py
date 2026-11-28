@@ -847,8 +847,59 @@ def _key_ik(inst, side, value, frame):
         pb.keyframe_insert('["IK_FK"]', frame=frame)
 
 
-def _key_hand(inst, side, arm_point, frame):
-    """Put the IK hand control at an armature-space point (its rest orientation kept) and key it."""
+# The hand bone's local Y runs along the fingers; its local X is the palm normal's axis: the palm faces -X on the
+# right hand and +X on the left (read off the rest pose, where the thumb side is medial and the palm faces the thigh).
+PALM_SIGN = {"R": -1.0, "L": 1.0}
+
+
+def hand_basis(side, fingers, palm):
+    """3x3 rotation (armature space) for a hand whose fingers point along `fingers` and whose palm faces `palm`.
+    The palm is made square to the fingers, so any rough direction will do."""
+    from mathutils import Matrix, Vector
+    y = Vector(fingers).normalized()
+    n = Vector(palm)
+    n = n - y * n.dot(y)
+    if n.length < 1e-4:
+        n = Vector((0.0, 0.0, -1.0)) - y * (-y.z)
+        if n.length < 1e-4:
+            n = Vector((0.0, 1.0, 0.0))
+    x = n.normalized() * PALM_SIGN[side]
+    z = x.cross(y)
+    return Matrix((x, y, z)).transposed()
+
+
+# Which way each landmark's hand faces, (fingers, palm) in armature space for the right hand; the left is mirrored
+# by `aim`. The character faces -y, up is +z, and "medial" (toward the body's midline) is +x on the right hand.
+LANDMARK_AIM = {
+    "chest": ((0.55, -0.10, 0.83), (0.0, 1.0, 0.0)),      # fingers up and across the breastbone, palm on the chest
+    "mouth": ((0.25, -0.15, 0.96), (0.0, 1.0, 0.0)),      # fingers up, the palm toward the lips
+    "clasp": ((0.22, -0.85, 0.47), (1.0, 0.0, 0.1)),      # fingers forward, palms facing each other
+    "explain": ((0.15, -0.95, 0.25), (0.35, 0.0, 0.9)),   # an open hand, palm up and a little inward
+}
+
+
+def aim(side, name):
+    """The (fingers, palm) pair for a landmark, mirrored for the left hand."""
+    from mathutils import Vector
+    f, p = LANDMARK_AIM[name]
+    m = MIRROR[side]
+    return Vector((f[0] * m, f[1], f[2])), Vector((p[0] * m, p[1], p[2]))
+
+
+def aim_flat(inst, side, target):
+    """A hand laid flat on a surface at an armature-space `target`: palm down, fingers away from the shoulder."""
+    from mathutils import Vector
+    shoulder = Vector((-0.19 * MIRROR[side], -0.02, 1.39)) * _scale(inst)
+    d = Vector(target) - shoulder
+    d.z = -0.05 * _scale(inst)
+    if Vector((d.x, d.y, 0.0)).length < 1e-3:
+        d = Vector((0.0, -1.0, -0.05))
+    return d.normalized(), Vector((0.0, 0.0, -1.0))
+
+
+def _key_hand(inst, side, arm_point, frame, hand_aim=None):
+    """Put the IK hand control at an armature-space point and key it. `hand_aim` is (fingers, palm), two
+    armature-space directions; without it the hand keeps its rest orientation."""
     from mathutils import Matrix
     rig = inst["rig"]
     pb = rig.pose.bones.get(f"hand_ik.{side}")
@@ -856,9 +907,13 @@ def _key_hand(inst, side, arm_point, frame):
         return
     import bpy as _bpy
     _bpy.context.scene.frame_set(frame)
-    rest = pb.bone.matrix_local.copy()
+    if hand_aim is None:
+        rest = pb.bone.matrix_local.copy()
+    else:
+        rest = hand_basis(side, *hand_aim).to_4x4()
     rest.translation = arm_point
     # Blender works out the local offset from the armature-space matrix, whatever the parent chain does
+    pb.rotation_mode = "QUATERNION"
     pb.matrix = rest
     _bpy.context.view_layer.update()
     import os as _os
@@ -867,12 +922,20 @@ def _key_hand(inst, side, arm_point, frame):
         print("IK_DEBUG", rig.name, side, frame, "want", tuple(round(v, 2) for v in (rig.matrix_world @ arm_point)),
               "got", tuple(round(v, 2) for v in got), "loc", tuple(round(v, 2) for v in pb.location),
               "parent", pb.parent.name if pb.parent else None, flush=True)
+    # q and -q are the same turn, but the F-curves blend them component by component: keep each key on the same
+    # side as the last one, or the wrist spins the long way round between two keys
+    last = inst.setdefault("_hand_q", {}).get(side)
+    q = pb.rotation_quaternion.copy()
+    if last is not None and q.dot(last) < 0:
+        q.negate()
+        pb.rotation_quaternion = q
+    inst["_hand_q"][side] = q
     pb.keyframe_insert("location", frame=frame)
     pb.keyframe_insert("rotation_quaternion", frame=frame)
 
 
 def reach(inst, side, points, fps, lead=0.3, back=0.45):
-    """Move one hand by IK through [(frame, armature point), ...] and give the arm back to its FK pose
+    """Move one hand by IK through [(frame, armature point[, (fingers, palm)]), ...] and give the arm back to its FK pose
     afterwards. The blend in starts `lead` seconds before the first point (the anticipation: the hand
     gathers before it goes), and the arm settles back over `back` seconds after the last one. Every key is
     eased, so the move has a start, a travel and a settle rather than a constant speed."""
@@ -881,10 +944,10 @@ def reach(inst, side, points, fps, lead=0.3, back=0.45):
     f_first, f_last = points[0][0], points[-1][0]
     f_in = max(2, f_first - round(lead * fps))
     _key_ik(inst, side, 1.0, f_in)
-    _key_hand(inst, side, points[0][1], f_in)
-    for f, p in points:
+    _key_hand(inst, side, points[0][1], f_in, points[0][2] if len(points[0]) > 2 else None)
+    for f, p, *rest in points:
         _key_ik(inst, side, 0.0, f)
-        _key_hand(inst, side, p, f)
+        _key_hand(inst, side, p, f, rest[0] if rest else None)
     _key_ik(inst, side, 1.0, f_last + round(back * fps))
 
 
@@ -898,7 +961,9 @@ def point_at(inst, side, world_target, f0, f1, fps):
     if d.length < 1e-3:
         return
     hand = shoulder + d.normalized() * 0.56 * _scale(inst)
-    reach(inst, side, [(f0, hand), (f1, hand)], fps)
+    # the fingers continue the arm; the palm turns down and a little inward, as a hand does when it points
+    facing = (d.normalized(), Vector((0.45 * MIRROR[side], 0.0, -0.9)))
+    reach(inst, side, [(f0, hand, facing), (f1, hand, facing)], fps)
     rig = inst["rig"]
     # the index straight, the other fingers curled in: a point, not an open hand
     for finger, deg in (("index", -12), ("middle", 70), ("ring", 80), ("pinky", 85)):
@@ -930,19 +995,25 @@ def gesture(inst, kind, f0, f1, fps, seed=0, target=None):
         point_at(inst, "R", target, f0, f1, fps)
     elif kind == "explain":
         base = landmark(inst, "explain", "R")
+        facing = aim("R", "explain")
         pts, f = [], f0
         while f < f1:
-            pts.append((f, base + Vector((rnd.uniform(-0.05, 0.05), rnd.uniform(-0.04, 0.03), rnd.uniform(-0.04, 0.05)))))
+            # the palm turns a little with each beat of the phrase
+            roll = Vector((rnd.uniform(-0.12, 0.12), 0.0, rnd.uniform(-0.1, 0.05)))
+            pts.append((f, base + Vector((rnd.uniform(-0.05, 0.05), rnd.uniform(-0.04, 0.03), rnd.uniform(-0.04, 0.05))),
+                        (facing[0], facing[1] + roll)))
             f += round(rnd.uniform(0.35, 0.6) * fps)
-        pts.append((f1, base))
+        pts.append((f1, base, facing))
         reach(inst, "R", pts, fps)
     elif kind in ("chest", "mouth"):
         p = landmark(inst, kind, "R")
-        reach(inst, "R", [(f0, p), (f1, p + Vector((0, -0.01, -0.01)))], fps, lead=0.25)
+        facing = aim("R", kind)
+        reach(inst, "R", [(f0, p, facing), (f1, p + Vector((0, -0.01, -0.01)), facing)], fps, lead=0.25)
     elif kind == "clasp":
         for side in ("R", "L"):
             p = landmark(inst, "clasp", side)
-            reach(inst, side, [(f0, p), (f1, p)], fps, lead=0.35)
+            facing = aim(side, "clasp")
+            reach(inst, side, [(f0, p, facing), (f1, p, facing)], fps, lead=0.35)
     elif kind == "shake":
         head_turns(inst, f0, f1, fps, [0.16, -0.16, 0.12, -0.08, 0.0])
     elif kind == "nod":

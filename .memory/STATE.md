@@ -1,4 +1,10 @@
 # STATE
+## 2026-11-28: hand orientation, branch `claude/semmelweis-hand-orientation` (draft PR)
+- IK hands now face a direction: `human3d.hand_basis(side, fingers, palm)` builds the wrist rotation (hand bone: local Y along the fingers, palm on local -X for the right hand, +X for the left). `reach` points may carry a `(fingers, palm)` pair; `LANDMARK_AIM` holds them for chest, mouth, clasp, explain; `aim_flat` lays a hand palm down on a surface; `point_at` continues the arm with the fingers.
+- Touch gestures in the storyboard lie flat (wrist 1.5 cm above the surface); `"palm": "side"` turns the hand on its edge.
+- Wrist quaternion keys keep the same sign as the last key (no long-way-round spins).
+- Before/after stills (git-ignored, local): `work/semmelweis-10min/renders/hands/review/{before,after}/beat-03|05|06-*.png`.
+- Not done: foot IK lock; shake and nod are still head-only.
 ## STANDING RULE (owner, 2026-11-27): free only
 Every tool, asset and service must be free: open-source software, CC0/CC-BY assets, open model weights, free tiers with no payment. Never suggest or set up anything paid. Never upload footage or create accounts on the owner's behalf; he runs any cloud step in his own free account.
 
