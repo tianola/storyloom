@@ -51,7 +51,8 @@ os.chdir(W)
 sys.path.insert(0, str(W))
 from shared.api import init  # noqa: E402
 
-session = init(root=W, cli_args=["--attention", "sdpa", "--profile", args.profile, "--fp16", "--output-dir", args.out])
+session = init(root=W, cli_args=["--attention", "sdpa", "--profile", args.profile, "--fp16", "--output-dir", args.out,
+                                 "--verbose", "2"])
 
 settings = {
     "model_type": args.model,
