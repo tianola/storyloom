@@ -24,6 +24,7 @@ ap.add_argument("--model", default="scail2_14B")
 ap.add_argument("--out", default="/kaggle/working/scail2_out" if os.path.isdir("/kaggle") else "/content/scail2_out")
 ap.add_argument("--profile", default="4", help="WanGP memory profile; 5 for little RAM (Colab free)")
 ap.add_argument("--guide", default="control_plate.mp4", help="control video name; falls back to the raw clip")
+ap.add_argument("--mask", default="mask_colors_420.mp4", help="colour mask video (4:2:0 H.264: some readers return no frames for 4:4:4)")
 args = ap.parse_args()
 
 W = Path("/tmp/Wan2GP")          # models go under it: /tmp is larger than /kaggle/working
@@ -64,7 +65,7 @@ settings = {
     "image_prompt_type": "T",              # replacement starts from the text prompt, not a start image
     "video_prompt_type": "IV03A",          # image refs, control video, replace 3 persons, masked area
     "video_guide": find(args.guide, "beat06-mothers-10s.mp4"),
-    "video_mask": find("mask_colors.mp4"),
+    "video_mask": find(args.mask, "mask_colors.mp4"),
     "image_refs": [find("ref_mid.png"), find("ref_right.png"), find("ref_left.png")],
     "resolution": args.res,
     "video_length": args.frames,
