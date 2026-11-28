@@ -831,12 +831,19 @@ def place_human3d(st, scene_set, plan, spec, seconds, words, n, c, bounds):
             import random as _random
             rnd = _random.Random(n * 7 + fa)
             base = human3d.world_to_arm(inst, target)
+            side = g.get("side", "R")
+            # a hand on a surface lies flat, palm down, the wrist a finger's width above it so the palm does
+            # not sink into the table; "palm": "side" turns it on its edge (a hand resting on its little finger)
+            base = base + Vector((0.0, 0.0, 0.015 * human3d._scale(inst)))
+            facing = human3d.aim_flat(inst, side, base)
+            if g.get("palm") == "side":
+                facing = (facing[0], Vector((-human3d.MIRROR[side], 0.0, -0.35)))
             pts, f = [], fa
             wig = float(g.get("wiggle", 0.0))
             while f < fb:
-                pts.append((f, base + Vector((rnd.uniform(-wig, wig), rnd.uniform(-wig, wig) * 0.5, 0.0))))
+                pts.append((f, base + Vector((rnd.uniform(-wig, wig), rnd.uniform(-wig, wig) * 0.5, 0.0)), facing))
                 f += max(3, round(0.18 * FPS)) if wig else (fb - fa)
-            pts.append((fb, base))
+            pts.append((fb, base, facing))
             if g.get("bend"):
                 human3d.bend(inst, float(g["bend"]), max(1, fa - round(0.5 * FPS)), fb + round(0.5 * FPS), FPS)
             human3d.reach(inst, g.get("side", "R"), pts, FPS)
