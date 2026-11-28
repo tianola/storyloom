@@ -1049,30 +1049,37 @@ def gesture(inst, kind, f0, f1, fps, seed=0, target=None):
         head_turns(inst, f0, f1, fps, [0.0], nod_only=True)
 
 
+# Which bones carry a share of a head movement. A head does not shake or nod alone: the neck follows, the
+# chest follows a little (a nod dips the shoulders, a no turns them), and a no also brings the shoulders round.
+SHAKE_SHARE = (("head", 1.0), ("neck", 0.45), ("chest", 0.22), ("shoulder.L", 0.10), ("shoulder.R", 0.10))
+NOD_SHARE = (("head", 1.0), ("neck", 0.4), ("chest", 0.3))
+
+
 def head_turns(inst, f0, f1, fps, yaws, nod_only=False):
-    """Keyed head moves relative to the held pose: a shake (yaw left and right, getting smaller) or a nod."""
+    """Keyed moves relative to the held pose: a shake (yaw left and right, getting smaller) or a nod (a dip
+    and a recovery). The head leads; the neck, chest and shoulders follow with a share of the angle, a few
+    frames late, so the whole upper body answers and not only the head."""
     import math
     rig = inst["rig"]
     act = rig.animation_data.action if rig.animation_data else None
     if act is None:
         return
+    shares, axis = (NOD_SHARE, 1) if nod_only else (SHAKE_SHARE, 2)
     if nod_only:
-        for fc_axis, offsets in ((1, [0.0, 0.07, 0.05, 0.0]),):
-            fc = act.fcurves.find('pose.bones["head"].rotation_quaternion', index=fc_axis)
-            if fc is None:
-                return
-            base = fc.evaluate(f0)
-            for k, o in enumerate(offsets):
-                fc.keyframe_points.insert(f0 + round(k * 0.15 * fps), base + o)
-        return
-    fc = act.fcurves.find('pose.bones["head"].rotation_quaternion', index=2)
-    if fc is None:
-        return
-    base = fc.evaluate(f0)
-    fc.keyframe_points.insert(f0, base)
-    step = max(4, (f1 - f0) // (len(yaws) + 1))
-    for k, y in enumerate(yaws, 1):
-        fc.keyframe_points.insert(f0 + k * step, base + math.sin(y))
+        steps = [(0, 0.0), (round(0.15 * fps), 0.07), (round(0.30 * fps), 0.05), (round(0.45 * fps), 0.0)]
+    else:
+        step = max(4, (f1 - f0) // (len(yaws) + 1))
+        steps = [(0, 0.0)] + [(k * step, math.sin(y)) for k, y in enumerate(yaws, 1)]
+    for bone, share in shares:
+        fc = act.fcurves.find(f'pose.bones["{bone}"].rotation_quaternion', index=axis)
+        if fc is None:
+            continue
+        lag = 0 if bone == "head" else round((0.04 if bone == "neck" else 0.08) * fps)
+        base = fc.evaluate(f0)
+        # shoulders turn the other way round the spine, so the right one mirrors the left
+        sign = -1.0 if bone == "shoulder.R" else 1.0
+        for df, o in steps:
+            fc.keyframe_points.insert(f0 + df + lag, base + sign * share * o)
 
 
 def lean(inst, f0, f1, fps, amount=0.06):
