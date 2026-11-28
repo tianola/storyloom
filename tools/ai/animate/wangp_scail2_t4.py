@@ -51,23 +51,27 @@ def find(name, fallback=None):
 os.makedirs(args.out, exist_ok=True)
 os.chdir(W)
 
-import traceback  # noqa: E402
 import torch  # noqa: E402
+import torch.nn.functional as F  # noqa: E402
 
-_aminmax = torch.aminmax
-
-
-def _aminmax_traced(t, *a, **k):
-    # WanGP reports errors without a traceback: show where an empty tensor reaches aminmax
-    if t.numel() == 0:
-        print("EMPTY aminmax input, shape", tuple(t.shape), flush=True)
-        with open(os.path.join(args.out, "empty_trace.txt"), "a") as fh:
-            fh.write(f"--- shape {tuple(t.shape)}\n" + "".join(traceback.format_stack(limit=14)))
-    return _aminmax(t, *a, **k)
-
-
-torch.aminmax = _aminmax_traced
 sys.path.insert(0, str(W))
+from shared.kernels import scaled_fp16  # noqa: E402
+
+_scaled = scaled_fp16._scaled
+
+
+def _scaled_or_plain(fn, input, weight, bias, stride, padding, dilation, groups, padding_mode, reversed_padding, owner, key):
+    # On Turing (T4) WanGP sends every BF16 convolution through scaled_fp16, which takes torch.aminmax of the input: an empty
+    # input (SAM3's box features when a frame has no box) raises "cannot compute aminmax over an empty dimension". The plain
+    # convolution of an empty input is empty.
+    if input.numel() == 0:
+        if padding_mode != "zeros":
+            input, padding = F.pad(input, reversed_padding, mode=padding_mode), 0
+        return fn(input, weight, bias, stride, padding, dilation, groups)
+    return _scaled(fn, input, weight, bias, stride, padding, dilation, groups, padding_mode, reversed_padding, owner, key)
+
+
+scaled_fp16._scaled = _scaled_or_plain
 from shared.api import init  # noqa: E402
 
 session = init(root=W, cli_args=["--attention", "sdpa", "--profile", args.profile, "--fp16", "--output-dir", args.out,
