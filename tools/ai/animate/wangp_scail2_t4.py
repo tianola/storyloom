@@ -60,6 +60,7 @@ settings = {
                "with pores, soft overcast light, muted colours."),
     "negative_prompt": "cartoon, CGI, 3D render, plastic skin, doll, porcelain, deformed hands, extra fingers, "
                        "blurry, text, watermark, flicker",
+    "image_prompt_type": "T",              # replacement starts from the text prompt, not a start image
     "video_prompt_type": "IV03A",          # image refs, control video, replace 3 persons, masked area
     "video_guide": find(args.guide, "beat06-mothers-10s.mp4"),
     "video_mask": find("mask_colors.mp4"),
