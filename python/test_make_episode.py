@@ -85,6 +85,19 @@ class MakeEpisode(unittest.TestCase):
         for stage in M.STAGES:
             self.assertTrue(M.code_of(stage), stage)
 
+    def test_a_stage_is_declared_in_every_table_that_needs_it(self):
+        """A new stage added to STAGES but not to the input, code, output or command tables only fails mid-run."""
+        self.assertEqual(set(M.CODE), set(M.STAGES))
+        self.assertEqual(len(M.STAGES), len(set(M.STAGES)))
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            ep.mkdir()
+            args = type("A", (), {"replan": False, "ask_cmd": "x", "models": "m", "ask_api": False})()
+            for stage in M.STAGES:
+                self.assertIsInstance(M.inputs_of(stage, ep), list, stage)
+                self.assertIsInstance(M.outputs_exist(stage, ep), bool, stage)
+                self.assertTrue(M.commands(stage, ep, args), stage)
+
     def test_plan_without_a_planner_or_storyboard_is_blocked_with_a_brief(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = Path(tmp) / "ep"
