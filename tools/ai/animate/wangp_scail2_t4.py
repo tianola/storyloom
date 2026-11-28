@@ -49,6 +49,22 @@ def find(name, fallback=None):
 
 os.makedirs(args.out, exist_ok=True)
 os.chdir(W)
+
+import traceback  # noqa: E402
+import torch  # noqa: E402
+
+_aminmax = torch.aminmax
+
+
+def _aminmax_traced(t, *a, **k):
+    # WanGP reports errors without a traceback: show where an empty tensor reaches aminmax
+    if t.numel() == 0:
+        print("EMPTY aminmax input, shape", tuple(t.shape), flush=True)
+        traceback.print_stack(limit=12)
+    return _aminmax(t, *a, **k)
+
+
+torch.aminmax = _aminmax_traced
 sys.path.insert(0, str(W))
 from shared.api import init  # noqa: E402
 
