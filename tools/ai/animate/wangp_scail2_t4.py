@@ -61,7 +61,8 @@ def _aminmax_traced(t, *a, **k):
     # WanGP reports errors without a traceback: show where an empty tensor reaches aminmax
     if t.numel() == 0:
         print("EMPTY aminmax input, shape", tuple(t.shape), flush=True)
-        traceback.print_stack(limit=12)
+        with open(os.path.join(args.out, "empty_trace.txt"), "a") as fh:
+            fh.write(f"--- shape {tuple(t.shape)}\n" + "".join(traceback.format_stack(limit=14)))
     return _aminmax(t, *a, **k)
 
 
