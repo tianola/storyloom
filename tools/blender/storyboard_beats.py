@@ -862,6 +862,31 @@ def place_human3d(st, scene_set, plan, spec, seconds, words, n, c, bounds):
     human3d.show(inst, f0, f1, round(seconds * FPS))
 
 
+def wrist_report(name, seconds):
+    """Per person and hand, the smallest dot product between the wrist rotation of consecutive frames. Near 1
+    is smooth; a value near 0 or below is a flip (the wrist turning the long way round between two keys)."""
+    for p in PLACED:
+        rig = p["inst"]["rig"]
+        act = rig.animation_data.action if rig.animation_data else None
+        if act is None:
+            continue
+        for side in ("R", "L"):
+            path = f'pose.bones["hand_ik.{side}"].rotation_quaternion'
+            fcs = [act.fcurves.find(path, index=i) for i in range(4)]
+            if not all(fcs):
+                continue
+            prev, worst, at = None, 1.0, 0
+            for f in range(1, round(seconds * FPS) + 1):
+                q = [fc.evaluate(f) for fc in fcs]
+                if prev is not None:
+                    n = (sum(v * v for v in q) * sum(v * v for v in prev)) ** 0.5 or 1.0
+                    d = sum(a * b for a, b in zip(q, prev)) / n
+                    if d < worst:
+                        worst, at = d, f
+                prev = q
+            print(f"    WRIST {name} person {p['n']} {side}: min frame-to-frame dot {worst:.4f} at frame {at}")
+
+
 def drop_set_extras(st):
     """Remove the pixel people the scene builder put in its set (guards, queues, walkers, students).
 
@@ -1125,6 +1150,7 @@ def main():
             (out_dir / f"{name}.camera.json").write_text(json.dumps(camera_signature(st)), encoding="utf-8")
             for line in st.problems:
                 print(f"    FRAMING {name}: {line}")
+            wrist_report(name, seconds)
             print(f"  [{idx + 1}/{len(names)}] {name} checked in {time.time() - t0:.1f}s")
             continue
         out_path = out_dir / f"{name}.mp4"
