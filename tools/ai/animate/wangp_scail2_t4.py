@@ -21,7 +21,9 @@ ap.add_argument("--res", default="832x480")
 ap.add_argument("--steps", type=int, default=4)
 ap.add_argument("--frames", default="10s")
 ap.add_argument("--model", default="scail2_14B")
-ap.add_argument("--out", default="/kaggle/working/scail2_out")
+ap.add_argument("--out", default="/kaggle/working/scail2_out" if os.path.isdir("/kaggle") else "/content/scail2_out")
+ap.add_argument("--profile", default="4", help="WanGP memory profile; 5 for little RAM (Colab free)")
+ap.add_argument("--guide", default="control_plate.mp4", help="control video name; falls back to the raw clip")
 args = ap.parse_args()
 
 W = Path("/tmp/Wan2GP")          # models go under it: /tmp is larger than /kaggle/working
@@ -37,8 +39,11 @@ if not W.exists():
     subprocess.run(pip + ["-r", str(W / "req_kaggle.txt")], check=False)
 
 
-def find(name):
-    return glob.glob(f"/kaggle/input/**/{name}", recursive=True)[0]
+def find(name, fallback=None):
+    hits = glob.glob(f"/kaggle/input/**/{name}", recursive=True) + glob.glob(f"/content/**/{name}", recursive=True)
+    if not hits and fallback:
+        return find(fallback)
+    return hits[0]
 
 
 os.makedirs(args.out, exist_ok=True)
@@ -46,7 +51,7 @@ os.chdir(W)
 sys.path.insert(0, str(W))
 from shared.api import init  # noqa: E402
 
-session = init(root=W, cli_args=["--attention", "sdpa", "--profile", "4", "--fp16", "--output-dir", args.out])
+session = init(root=W, cli_args=["--attention", "sdpa", "--profile", args.profile, "--fp16", "--output-dir", args.out])
 
 settings = {
     "model_type": args.model,
@@ -56,7 +61,7 @@ settings = {
     "negative_prompt": "cartoon, CGI, 3D render, plastic skin, doll, porcelain, deformed hands, extra fingers, "
                        "blurry, text, watermark, flicker",
     "video_prompt_type": "IV03A",          # image refs, control video, replace 3 persons, masked area
-    "video_guide": find("beat06-mothers-10s.mp4"),
+    "video_guide": find(args.guide, "beat06-mothers-10s.mp4"),
     "video_mask": find("mask_colors.mp4"),
     "image_refs": [find("ref_mid.png"), find("ref_right.png"), find("ref_left.png")],
     "resolution": args.res,
