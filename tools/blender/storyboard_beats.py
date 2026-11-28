@@ -788,6 +788,7 @@ def place_human3d(st, scene_set, plan, spec, seconds, words, n, c, bounds):
             strip.extrapolation = "NOTHING"
             strip.blend_out = min(8.0, (f_arrive - f0) / 3)
             if f_arrive < f1:
+                human3d.bake_walk(inst, f0, f_arrive)
                 human3d.set_pose(inst, "stand", f_arrive + 6)
         human3d.lean(inst, f0, f_arrive, FPS)
         print(f"HUMAN3D_WALK {n} {c['who']} {dist:.2f} m at {speed:.2f} m/s, arrives {f_arrive} of {f1}", flush=True)
@@ -885,6 +886,38 @@ def wrist_report(name, seconds):
                         worst, at = d, f
                 prev = q
             print(f"    WRIST {name} person {p['n']} {side}: min frame-to-frame dot {worst:.4f} at frame {at}")
+
+
+def foot_report(name, seconds):
+    """Per person, `stance slide` (mean ground speed of a foot while it is flat on the floor, m/s; a planted
+    foot reads about 0) and the highest ankle above the lowest one (a walker lifts its feet, a person who
+    stands in place reads 0)."""
+    sc = bpy.context.scene
+    for p in PLACED:
+        rig = p["inst"]["rig"]
+        if rig.pose.bones.get("DEF-foot.L") is None:
+            continue
+        total = round(seconds * FPS)
+        pts = {"L": [], "R": []}
+        for f in range(1, total + 1, 2):
+            sc.frame_set(f)
+            bpy.context.view_layer.update()
+            ev = rig.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            for side in ("L", "R"):
+                pts[side].append(tuple(ev.matrix_world @ ev.pose.bones[f"DEF-foot.{side}"].head))
+        if not pts["L"]:
+            continue
+        low = min(z for side in pts for _, _, z in pts[side])
+        speeds = []
+        for side in pts:
+            for a, b in zip(pts[side], pts[side][1:]):
+                if max(a[2], b[2]) < low + 0.012:
+                    speeds.append(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 / (2 / FPS))
+        worst = sum(speeds) / len(speeds) if speeds else 0.0
+        lift = max(z for side in pts for _, _, z in pts[side]) - low
+        walks = p["c"].get("walk") or p["c"].get("walk_to")
+        print(f"    FEET {name} person {p['n']} {p['c']['who']}{' (walks)' if walks else ''}: stance slide {worst:.3f} m/s, "
+              f"highest ankle {lift:.3f} m above the lowest")
 
 
 def drop_set_extras(st):
@@ -1151,6 +1184,7 @@ def main():
             for line in st.problems:
                 print(f"    FRAMING {name}: {line}")
             wrist_report(name, seconds)
+            foot_report(name, seconds)
             print(f"  [{idx + 1}/{len(names)}] {name} checked in {time.time() - t0:.1f}s")
             continue
         out_path = out_dir / f"{name}.mp4"

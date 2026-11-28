@@ -422,6 +422,35 @@ def play_walk(inst, start_frame):
     strip.extrapolation = "HOLD_FORWARD"
 
 
+def bake_walk(inst, f0, f1):
+    """Write the walk clip's bone rotations for frames f0..f1 into the person's own action.
+
+    The poses keyed by set_pose live in the active action, which is evaluated over the NLA. A later pose key
+    (the stand after a walk ends) is a one-key curve for every bone, and a one-key curve holds its value over
+    the whole timeline, so it overrode the clip: the legs stood still while the body travelled. With the clip
+    baked into the action itself the walk and the stand that follows it are keys on one curve."""
+    import bpy as _bpy
+    rig, walk = inst["rig"], inst["walk"]
+    if walk is None or rig.animation_data is None:
+        return
+    bones = sorted({fc.data_path.split('"')[1] for fc in walk.fcurves
+                    if fc.data_path.endswith(".rotation_quaternion") and 'bones["' in fc.data_path})
+    bones = [b for b in bones if rig.pose.bones.get(b) is not None]
+    sc = _bpy.context.scene
+    keep = sc.frame_current
+    samples = {}
+    for f in range(f0, f1 + 1):
+        sc.frame_set(f)
+        for b in bones:
+            samples[(b, f)] = tuple(rig.pose.bones[b].rotation_quaternion)
+    for (b, f), q in samples.items():
+        pb = rig.pose.bones[b]
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = q
+        pb.keyframe_insert("rotation_quaternion", frame=f)
+    sc.frame_set(keep)
+
+
 def _key_sets(inst):
     """The body's shape keys, then those of the parts that carry the same face keys (MPFB eyebrows,
     eyelashes and beards), so the brows move with the forehead."""
