@@ -79,6 +79,9 @@ if args.int8_kernels == "pytorch":
     # WanGP's Triton INT8 matmul does not compile on Turing (T4: "PassManager::run failed" in make_llir); quanto's PyTorch path
     from shared.kernels import int8_backend  # noqa: E402
     int8_backend.resolve_backend = lambda selection, precision: ("pytorch", None)
+    # the same for WanGP's other fused Triton kernels (LoRA output, norms...): every dispatch.choose() takes the PyTorch path
+    from shared.kernels import kernel_policy  # noqa: E402
+    kernel_policy.first = lambda candidates: None
 from shared.api import init  # noqa: E402
 
 session = init(root=W, cli_args=["--attention", "sdpa", "--profile", args.profile, "--fp16", "--output-dir", args.out,
