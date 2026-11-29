@@ -27,6 +27,7 @@ ap.add_argument("--profile", default="4", help="WanGP memory profile; 5 for litt
 ap.add_argument("--guide", default="control_plate.mp4", help="control video name; falls back to the raw clip")
 ap.add_argument("--mask", default="mask_colors_420.mp4", help="colour mask video (4:2:0 H.264: some readers return no frames for 4:4:4)")
 ap.add_argument("--upscale", default="", help='WanGP spatial upsampling after generation, e.g. "flashvsr*2" (empty: none)')
+ap.add_argument("--int8-kernels", default="pytorch", choices=["pytorch", "auto"], help="pytorch: skip WanGP's Triton INT8 kernels")
 args = ap.parse_args()
 
 W = Path("/tmp/Wan2GP")          # models go under it: /tmp is larger than /kaggle/working
@@ -73,6 +74,11 @@ def _scaled_or_plain(fn, input, weight, bias, stride, padding, dilation, groups,
 
 
 scaled_fp16._scaled = _scaled_or_plain
+
+if args.int8_kernels == "pytorch":
+    # WanGP's Triton INT8 matmul does not compile on Turing (T4: "PassManager::run failed" in make_llir); quanto's PyTorch path
+    from shared.kernels import int8_backend  # noqa: E402
+    int8_backend.resolve_backend = lambda selection, precision: ("pytorch", None)
 from shared.api import init  # noqa: E402
 
 session = init(root=W, cli_args=["--attention", "sdpa", "--profile", args.profile, "--fp16", "--output-dir", args.out,
