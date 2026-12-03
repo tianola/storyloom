@@ -1,0 +1,343 @@
+{
+  "name": "scruff",
+  "description": "Hand-drawn crayon character: hunched, spiky black hair, grey body, striped shorts, holding a plate with two lines on it. Cut out of the user's own drawing (reference.png); nothing is redrawn.",
+  "reference": "reference.png",
+  "crop": [
+    100,
+    160,
+    540,
+    720
+  ],
+  "scale": 2,
+  "draw_order": [
+    "lleg",
+    "lfoot",
+    "rleg",
+    "rfoot",
+    "torso",
+    "shorts",
+    "arm",
+    "plate",
+    "head",
+    "tufts"
+  ],
+  "pieces": {
+    "root": {
+      "description": "group: travel and nothing else"
+    },
+    "lleg": {
+      "polygon": [
+        [
+          110,
+          735
+        ],
+        [
+          252,
+          735
+        ],
+        [
+          252,
+          813
+        ],
+        [
+          110,
+          813
+        ]
+      ],
+      "parent": "root",
+      "pivot": [
+        178,
+        750
+      ]
+    },
+    "lfoot": {
+      "polygon": [
+        [
+          110,
+          806
+        ],
+        [
+          252,
+          806
+        ],
+        [
+          252,
+          895
+        ],
+        [
+          110,
+          895
+        ]
+      ],
+      "parent": "lleg",
+      "pivot": [
+        185,
+        812
+      ]
+    },
+    "rleg": {
+      "polygon": [
+        [
+          248,
+          735
+        ],
+        [
+          420,
+          735
+        ],
+        [
+          420,
+          810
+        ],
+        [
+          248,
+          810
+        ]
+      ],
+      "parent": "root",
+      "pivot": [
+        295,
+        750
+      ]
+    },
+    "rfoot": {
+      "polygon": [
+        [
+          248,
+          803
+        ],
+        [
+          420,
+          803
+        ],
+        [
+          420,
+          895
+        ],
+        [
+          248,
+          895
+        ]
+      ],
+      "parent": "rleg",
+      "pivot": [
+        300,
+        808
+      ]
+    },
+    "shorts": {
+      "polygon": [
+        [
+          110,
+          590
+        ],
+        [
+          400,
+          590
+        ],
+        [
+          400,
+          775
+        ],
+        [
+          110,
+          775
+        ]
+      ],
+      "pivot": [
+        270,
+        770
+      ],
+      "parent": "root"
+    },
+    "torso": {
+      "polygon": [
+        [
+          185,
+          425
+        ],
+        [
+          345,
+          425
+        ],
+        [
+          345,
+          494
+        ],
+        [
+          362,
+          494
+        ],
+        [
+          362,
+          545
+        ],
+        [
+          345,
+          545
+        ],
+        [
+          345,
+          612
+        ],
+        [
+          185,
+          612
+        ]
+      ],
+      "parent": "shorts",
+      "pivot": [
+        270,
+        605
+      ]
+    },
+    "head": {
+      "polygon": [
+        [
+          190,
+          165
+        ],
+        [
+          610,
+          165
+        ],
+        [
+          610,
+          375
+        ],
+        [
+          568,
+          460
+        ],
+        [
+          470,
+          460
+        ],
+        [
+          430,
+          470
+        ],
+        [
+          400,
+          472
+        ],
+        [
+          340,
+          470
+        ],
+        [
+          300,
+          452
+        ],
+        [
+          250,
+          445
+        ],
+        [
+          190,
+          445
+        ]
+      ],
+      "erase": [
+        [
+          [
+            466,
+            376
+          ],
+          [
+            556,
+            376
+          ],
+          [
+            574,
+            466
+          ],
+          [
+            466,
+            466
+          ]
+        ]
+      ],
+      "parent": "torso",
+      "pivot": [
+        330,
+        455
+      ]
+    },
+    "tufts": {
+      "polygon": [
+        [
+          452,
+          350
+        ],
+        [
+          556,
+          350
+        ],
+        [
+          572,
+          459
+        ],
+        [
+          452,
+          459
+        ]
+      ],
+      "parent": "head",
+      "pivot": [
+        500,
+        365
+      ]
+    },
+    "arm": {
+      "polygon": [
+        [
+          296,
+          466
+        ],
+        [
+          452,
+          466
+        ],
+        [
+          452,
+          502
+        ],
+        [
+          296,
+          502
+        ]
+      ],
+      "parent": "torso",
+      "pivot": [
+        318,
+        485
+      ]
+    },
+    "plate": {
+      "polygon": [
+        [
+          415,
+          450
+        ],
+        [
+          605,
+          450
+        ],
+        [
+          605,
+          585
+        ],
+        [
+          415,
+          585
+        ]
+      ],
+      "parent": "arm",
+      "pivot": [
+        440,
+        500
+      ]
+    }
+  }
+}

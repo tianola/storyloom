@@ -1,0 +1,31 @@
+[
+  {
+    "id": "parliament-ottawa-2014",
+    "file": "assets/archive/parliament-ottawa-2014.jpg",
+    "creator": "Tony Webster",
+    "date_taken": "2014-07-26",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Canadian_Parliament,_Ottawa_(17403714212).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "retrieved_date": "2026-12-03",
+    "sha256": "1bb570543bfa2f34ac83ef266d4a2fdf1aa9d1980ed91a38cdd0040848055b6f",
+    "dimensions": [
+      3094,
+      2321
+    ],
+    "status": "downloaded and visually inspected; not assigned to timeline",
+    "credit_line": "Ottawa, 2014 — Tony Webster / CC BY 2.0",
+    "obligations": [
+      "Credit creator and source",
+      "Link license",
+      "Indicate editorial modifications",
+      "Do not imply endorsement"
+    ],
+    "editorial_notes": [
+      "Establish Ottawa location only; not evidence of the intrusion",
+      "Image includes public visitors, national flag and Centennial Flame; do not imply people are involved in incident or flame is attack damage",
+      "Avoid long hold; use a short establishing insert with visible 2014 label"
+    ],
+    "rights_metadata": "research/parliament-source-metadata.json"
+  }
+]

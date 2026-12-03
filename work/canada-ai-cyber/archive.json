@@ -1,0 +1,15 @@
+{
+  "ottawa-2014": {
+    "asset": "assets/archive/parliament-ottawa-2014.jpg",
+    "licence": "parliament-ottawa-2014",
+    "form": "still",
+    "aspect": "pillarbox_visible_edge",
+    "treatment": "keep_distinct",
+    "carries": "real_place",
+    "still_move": {
+      "pan_deg": 1.5,
+      "zoom_from": 1.02,
+      "zoom_to": 1.12
+    }
+  }
+}

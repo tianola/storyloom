@@ -1,0 +1,11 @@
+[
+  {
+    "id": "piper-el-gr-rapunzelina-medium",
+    "provider": "rhasspy/piper-voices on Hugging Face (model MIT, dataset CC0)",
+    "license": "MIT",
+    "url": "https://huggingface.co/rhasspy/piper-voices/tree/main/el/el_GR/rapunzelina/medium",
+    "file": "models/piper/el_GR-rapunzelina-medium/ATTRIBUTION.txt",
+    "asset": "Greek narration voice el_GR-rapunzelina-medium",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/el/el_GR/rapunzelina/medium"
+  }
+]

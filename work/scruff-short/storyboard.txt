@@ -1,0 +1,9 @@
+SCENE 1 establishing  (72 frames, 3.0s, keys at [0, 14, 25, 39, 47, 54, 62, 69, 71])
+  Wide, locked off. He just stands over his plate: breathing, head heavy, weight shifting. Last beat: he decides to move.
+
+SCENE 2 the stagger  (120 frames, 5.0s, keys at [0, 4, 10, 13, 22, 30, 39, 47, 58, 66, 70, 74, 79, 89, 92, 98, 107, 113, 119])
+  Tracking shot, side on. Uneven steps, leaning with his speed, slowing, swaying back, one step the wrong way.
+
+SCENE 3 the save  (96 frames, 4.0s, keys at [0, 6, 10, 19, 24, 30, 38, 45, 54, 62, 65, 75, 80, 85, 88, 93, 95])
+  Closer. Falling forward, he lunges to catch himself, recovers, stands proud and hiccups.
+

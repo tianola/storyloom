@@ -1,0 +1,26 @@
+{
+ "script": {
+  "inputs": "5ee710707cacac14be9b4180a6d588d7a2a1c264",
+  "finished": "2026-12-03T21:11:55"
+ },
+ "shots": {
+  "inputs": "e2f6473adec6a47da4593a9d03a14d488900c11e",
+  "finished": "2026-12-03T21:12:17"
+ },
+ "captions": {
+  "inputs": "5c57c0acf7ca7e500111727ca326320d02042031",
+  "finished": "2026-12-03T21:12:17"
+ },
+ "lengths": {
+  "inputs": "5c57c0acf7ca7e500111727ca326320d02042031",
+  "finished": "2026-12-03T21:12:18"
+ },
+ "narration": {
+  "inputs": "ce42e455c5c38554e73ab09160a0005c0a6a8f75",
+  "finished": "2026-12-03T21:12:17"
+ },
+ "plan": {
+  "inputs": "5e662c8570f5c1f839027df1ee5577f4743fdb2d",
+  "finished": "2026-12-03T21:12:18"
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Just standing there: slow breathing, head nod, hair tufts drifting, plate trembling. Seamless 2 s loop.",
+  "fps": 24,
+  "frames": 48,
+  "loop": true,
+  "curves": {},
+  "channels": {
+    "shorts.rot": [{"sin": {"period": 48, "amp": 0.5}}],
+    "torso.rot": [{"sin": {"period": 48, "amp": 1.0}}],
+    "torso.dy": [{"sin": {"period": 48, "amp": 2.5}}],
+    "head.rot": [{"sin": {"period": 48, "amp": 1.2, "phase": 0.9}}],
+    "arm.rot": [{"sin": {"period": 48, "amp": 0.5}}],
+    "plate.rot": [{"sin": {"period": 6, "amp": 0.9}}],
+    "tufts.rot": [{"sin": {"period": 24, "amp": 2.5}}, {"channel": "head.rot", "gain": -0.6}]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Bored breathing and sway, then he lifts the plate, looks up and lowers it. Seamless 4 s loop.",
+  "fps": 24,
+  "frames": 96,
+  "loop": true,
+  "curves": {
+    "lift": [[0, 0], [26, 0], [34, -0.25], [46, 1], [60, 1], [72, -0.12], [82, 0], [96, 0]],
+    "calm": {"from": "lift", "op": "calm"},
+    "dip": {"from": "lift", "op": "neg_part"}
+  },
+  "channels": {
+    "shorts.rot": [{"sin": {"period": 96, "amp": 0.6}}],
+    "torso.rot": [{"curve": "lift", "gain": -2.5}, {"sin": {"period": 48, "amp": 1.0}}],
+    "torso.dy": [{"sin": {"period": 48, "amp": 2.5}}, {"curve": "dip", "gain": -3}],
+    "head.rot": [{"curve": "lift", "gain": -7}, {"sin": {"period": 48, "amp": 1.2, "phase": 0.9}}],
+    "arm.rot": [{"curve": "lift", "gain": -9}, {"sin": {"period": 48, "amp": 0.5}}],
+    "plate.rot": [{"curve": "lift", "gain": -6}, {"sin": {"period": 6, "amp": 0.9}, "times": "calm"}],
+    "tufts.rot": [{"sin": {"period": 32, "amp": 2.5}}, {"channel": "head.rot", "gain": -0.6}]
+  }
+}

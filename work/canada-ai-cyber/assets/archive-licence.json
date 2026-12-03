@@ -1,0 +1,37 @@
+[
+  {
+    "id": "parliament-ottawa-2014",
+    "provider": "Tony Webster via Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0/",
+    "file": "assets/archive/parliament-ottawa-2014.jpg",
+    "source_archive": "Wikimedia Commons",
+    "rights_basis": "cc_by",
+    "credit_line": "Ottawa, 2014 — Tony Webster / CC BY 2.0",
+    "retrieval_url": "https://commons.wikimedia.org/wiki/File:Canadian_Parliament,_Ottawa_(17403714212).jpg",
+    "retrieved_date": "2026-12-03",
+    "purpose_of_use": "Establish Ottawa as the seat of government; explicitly dated historical location image, not incident evidence.",
+    "third_party_rights": [
+      "Incidental public visitors; no endorsement or involvement implied",
+      "Canadian flag and architecture shown in documentary location context"
+    ],
+    "in_timecode": "00:00:00:00",
+    "out_timecode": "00:00:10:13",
+    "timebase": 30,
+    "source_frame_rate": 30,
+    "licence_version": "Creative Commons Attribution 2.0 Generic",
+    "obligations": [
+      "Credit Tony Webster and link source/license",
+      "Disclose pan, zoom and editorial grading",
+      "Do not imply endorsement"
+    ],
+    "qc_watermark": false,
+    "derivative_transformations": [
+      "Editorial pan and zoom",
+      "Source/date credit overlay",
+      "Episode color grade"
+    ],
+    "uploaded_as_is": false,
+    "source_year": 2014
+  }
+]

@@ -1,0 +1,27 @@
+{
+ "status": "running",
+ "pid": 36640,
+ "log": "F:\\AI-PROJECTS\\longform-explainer\\work\\canada-ai-cyber\\qc\\render-all-1920x1080.log",
+ "beats": [
+  "beat-01",
+  "beat-02",
+  "beat-03",
+  "beat-04",
+  "beat-05",
+  "beat-06",
+  "beat-07",
+  "beat-08",
+  "beat-09",
+  "beat-10",
+  "beat-11",
+  "beat-12",
+  "beat-13",
+  "beat-14",
+  "beat-15",
+  "beat-16",
+  "beat-17",
+  "beat-18",
+  "beat-19"
+ ],
+ "started": "2026-12-03T21:14:12"
+}
