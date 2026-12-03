@@ -483,21 +483,27 @@ def apply_gaze():
         turns = []
         timed = None
         if look is None:
-            if c.get("speaker") == "narrator" or c.get("pose") == "walk":
+            if c.get("pose") == "walk":
                 _finish_face(p, turns)
                 continue
-            other = next((q for q in speakers if q is not p and q["c"].get("shot", 0) == c.get("shot", 0)), None)
-            if other is None:
+            if c.get("speaker") == "narrator":
+                look = "camera"          # the narrator talks to the viewer: eyes and head on the lens
+            other = None
+            if look != "camera":
+                other = next((q for q in speakers if q is not p and q["c"].get("shot", 0) == c.get("shot", 0)), None)
+            if other is None and look != "camera":
                 _finish_face(p, turns)
                 continue
-            look = other["n"]
-            # a listener turns to the speaker when she speaks, and back after; nods now and then at the
-            # end of a phrase, each listener on her own delay
-            timed = [(round(a * FPS) + 1, round(b * FPS) + 1) for a, b in other["spans"]]
-            rnd = random.Random(p.get("seed", 0) * 17 + 5)
-            for a, b in timed:
-                if rnd.random() < 0.6:
-                    human3d.nod(p["inst"], c.get("pose", "stand"), b + round(rnd.uniform(0.1, 0.5) * FPS), FPS)
+            if other is not None:
+                look = other["n"]
+            if other is not None:
+                # a listener turns to the speaker when she speaks, and back after; nods now and then at the
+                # end of a phrase, each listener on her own delay
+                timed = [(round(a * FPS) + 1, round(b * FPS) + 1) for a, b in other["spans"]]
+                rnd = random.Random(p.get("seed", 0) * 17 + 5)
+                for a, b in timed:
+                    if rnd.random() < 0.6:
+                        human3d.nod(p["inst"], c.get("pose", "stand"), b + round(rnd.uniform(0.1, 0.5) * FPS), FPS)
         if look == "camera":
             target = p["cam"]
         elif isinstance(look, int) and look in by_n:
@@ -513,7 +519,8 @@ def apply_gaze():
         want = math.atan2(d.x, -d.y)
         yaw = (want - p["yaw"] + math.pi) % (2 * math.pi) - math.pi
         pitch = math.atan2(-d.z, max(0.05, Vector((d.x, d.y)).length))
-        turns = human3d.gaze(p["inst"], yaw, pitch, spans=timed, fps=FPS, seed=p.get("seed", 0))
+        turns = human3d.gaze(p["inst"], yaw, pitch, spans=timed, fps=FPS, seed=p.get("seed", 0), target=target,
+                             total=p.get("total"))
         _finish_face(p, turns)
         print(f"HUMAN3D_GAZE {p['n']} {c['who']} -> {look} yaw={math.degrees(yaw):.0f} pitch={math.degrees(pitch):.0f}"
               f" timed={bool(timed)}", flush=True)
@@ -920,6 +927,35 @@ def foot_report(name, seconds):
               f"highest ankle {lift:.3f} m above the lowest")
 
 
+def gaze_report(name):
+    """Per person that looks at something, the angle between each eye's forward axis and the line from that
+    eye to the target, over the frames where the look is held (every 3rd frame): mean and worst, in degrees.
+    A person who looks at a far point with eyes at the edge of their range reads higher; 0 is eye contact."""
+    sc = bpy.context.scene
+    for p in PLACED:
+        inst = p["inst"]
+        log = inst.get("gaze_log")
+        if not log:
+            continue
+        rig = inst["rig"]
+        target = Vector(log["target"])
+        angles = {"L": [], "R": []}
+        for a, b in log["frames"]:
+            for f in range(a, max(a, b) + 1, 3):
+                sc.frame_set(f)
+                bpy.context.view_layer.update()
+                ev = rig.evaluated_get(bpy.context.evaluated_depsgraph_get())
+                for side in ("L", "R"):
+                    pb = ev.pose.bones[f"DEF-eye.{side}"]
+                    fwd = (ev.matrix_world.to_3x3() @ pb.matrix.to_3x3().col[1]).normalized()
+                    to = (target - ev.matrix_world @ pb.head).normalized()
+                    angles[side].append(math.degrees(math.acos(max(-1.0, min(1.0, fwd.dot(to))))))
+        if angles["L"]:
+            print(f"    GAZE {name} person {p['n']} {p['c']['who']}: eye to target, mean/worst "
+                  f"L {sum(angles['L']) / len(angles['L']):.1f}/{max(angles['L']):.1f}  "
+                  f"R {sum(angles['R']) / len(angles['R']):.1f}/{max(angles['R']):.1f} deg over {len(angles['L'])} frames")
+
+
 def drop_set_extras(st):
     """Remove the pixel people the scene builder put in its set (guards, queues, walkers, students).
 
@@ -1185,6 +1221,7 @@ def main():
                 print(f"    FRAMING {name}: {line}")
             wrist_report(name, seconds)
             foot_report(name, seconds)
+            gaze_report(name)
             print(f"  [{idx + 1}/{len(names)}] {name} checked in {time.time() - t0:.1f}s")
             continue
         out_path = out_dir / f"{name}.mp4"

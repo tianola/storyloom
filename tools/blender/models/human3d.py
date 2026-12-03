@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
 
 # mouth_timing.json shapes -> expression shape keys (CharMorph's 83 expression keys, male and female alike)
 MOUTH = {
@@ -510,12 +511,15 @@ def face_idle(inst, seed, fps):
             m.offset = 0.0
 
 
-def gaze(inst, yaw, pitch, spans=None, fps=30, seed=0):
+def gaze(inst, yaw, pitch, spans=None, fps=30, seed=0, target=None, total=None):
     """Turn the head (and a little of the neck) by `yaw` radians (positive = to the person's left) and tip it
     down by `pitch`, as a layer over the pose and the idle head motion. Without `spans` the look holds for
     the whole shot (someone reading, someone at a board). With `spans` ([(f0, f1)] frames, when the one
     looked at speaks) the person turns toward the speaker a moment after the speaker starts, the head
     leading and the neck following a few frames behind, holds, and turns back after the line, all eased.
+    `target` (a world point) is what the eyes are aimed at, see aim_eyes; the head then takes 80 % of the turn
+    (the neck and chest bones add to the look of the turn but do not carry the head in this rig, so only the head's
+    share counts) and the eyes the rest.
     Returns the frames at which the head starts to turn (a blink goes there)."""
     import math
     import random
@@ -525,7 +529,7 @@ def gaze(inst, yaw, pitch, spans=None, fps=30, seed=0):
         return []
     rnd = random.Random(seed * 409 + 3)
     yaw = max(-1.05, min(1.05, yaw))
-    pitch = max(-0.35, min(0.5, pitch))
+    pitch = max(-0.35, min(0.5 if target is None else 0.8, pitch))   # aimed eyes take what the head leaves
     turns = []
     windows = [(None, None)] if not spans else []
     for f0, f1 in spans or []:
@@ -534,7 +538,8 @@ def gaze(inst, yaw, pitch, spans=None, fps=30, seed=0):
         turns.append(f0 + delay)
     # the eyes go first (eye_aim), the head a few frames later, then the neck, and last the shoulders follow
     # a part of the turn, so a look travels down the body instead of the head swivelling alone
-    for bone, share, lag in (("head", 0.6, 3), ("neck", 0.3, 6), ("chest", 0.18, 10)):
+    shares = (("head", 0.6, 3), ("neck", 0.3, 6), ("chest", 0.18, 10)) if target is None else         (("head", 0.8, 3), ("neck", 0.3, 6), ("chest", 0.18, 10))
+    for bone, share, lag in shares:
         for axis, angle in ((2, yaw * share), (1, pitch * share if bone != "chest" else 0.0)):
             fc = act.fcurves.find(f'pose.bones["{bone}"].rotation_quaternion', index=axis)
             if fc is None or abs(angle) < 1e-4:
@@ -551,8 +556,82 @@ def gaze(inst, yaw, pitch, spans=None, fps=30, seed=0):
                     m.frame_end = max(a + lag + 12, b + lag)
                     m.blend_in = min(9 + lag, (m.frame_end - m.frame_start) / 2 - 1)
                     m.blend_out = min(12, (m.frame_end - m.frame_start) / 2 - 1)
-    eye_aim(inst, yaw * 0.4, pitch * 0.3, windows)
+    if target is None:
+        eye_aim(inst, yaw * 0.4, pitch * 0.3, windows)
+    else:
+        aim_eyes(inst, target, windows, fps, total or bpy.context.scene.frame_end, seed)
     return turns
+
+
+# How far an eye turns from straight ahead in the head, radians: about 35 degrees to the side, 29 down, 25 up.
+EYE_YAW, EYE_DOWN, EYE_UP = 0.61, 0.5, 0.44
+
+
+def aim_eyes(inst, world_target, windows, fps, total, seed=0):
+    """Point both eyes at `world_target`. The two eye controls (eye.L, eye.R) are put on the line from each
+    eyeball to the target (at most 2.5 m out, so the eyes converge on something near and run almost parallel
+    on something far), inside the range an eye can turn, and keyed every few frames while the look lasts. The
+    head is moving meanwhile, and a key per few frames makes the eyes hold the target through it (the way a
+    real eye does), so they lead the head by a quick jump, then ride its turn. A fixation drifts a little and
+    jumps a hair every second or so (small saccades). `windows` are (first, last) frames; (None, None) is the
+    whole shot. Outside a window the controls go back to the rest position, straight ahead in the head."""
+    import math
+    import random
+    rig = inst["rig"]
+    sc = bpy.context.scene
+    ctrl = [(n, rig.pose.bones.get(n), rig.pose.bones.get("DEF-" + n)) for n in ("eye.L", "eye.R")]
+    ctrl = [(n, c, e) for n, c, e in ctrl if c is not None and e is not None]
+    head = rig.pose.bones.get("head")
+    if not ctrl or head is None:
+        return
+    rnd = random.Random(seed * 523 + 17)
+    p_t = world_to_arm(inst, world_target)
+    rest_h = head.bone.matrix_local.to_3x3()
+    keep = sc.frame_current
+    inst["gaze_log"] = {"target": tuple(world_target), "frames": []}
+
+    def key_rest(f):
+        for _, c, _ in ctrl:
+            c.location = (0.0, 0.0, 0.0)
+            c.keyframe_insert("location", frame=f)
+
+    for a, b in windows:
+        first, last = (1, total) if a is None else (a + 1, b)
+        if a is not None:
+            key_rest(max(1, a - 2))
+        jitter, until = (0.0, 0.0), 0
+        f = first
+        while f <= last:
+            sc.frame_set(f)
+            bpy.context.view_layer.update()
+            if f >= until:
+                jitter = (rnd.uniform(-0.025, 0.025), rnd.uniform(-0.015, 0.015))
+                until = f + round(rnd.uniform(0.6, 1.4) * fps)
+            # the head's turn away from its rest orientation: directions are worked out in a frame that
+            # turns with the head, in which "ahead" is -y and up is +z, the way the character is built
+            turn = head.matrix.to_3x3() @ rest_h.inverted()
+            for _, c, e in ctrl:
+                centre = e.head.copy()
+                d = turn.inverted() @ (p_t - centre)
+                dist = max(0.3, min(2.5, d.length))
+                yaw = math.atan2(d.x, -d.y) + jitter[0]
+                pitch = math.atan2(d.z, math.hypot(d.x, d.y)) + jitter[1]
+                yaw = max(-EYE_YAW, min(EYE_YAW, yaw))
+                pitch = max(-EYE_DOWN, min(EYE_UP, pitch))
+                v = Vector((math.sin(yaw) * math.cos(pitch), -math.cos(yaw) * math.cos(pitch), math.sin(pitch)))
+                rest = c.bone.matrix_local.copy()
+                rest.translation = centre + (turn @ v) * dist
+                c.rotation_mode = "QUATERNION"
+                c.matrix = rest
+                bpy.context.view_layer.update()
+                c.keyframe_insert("location", frame=f)
+            # quick at the start of a look (a saccade takes about 3 frames), then every few frames
+            f += 2 if a is not None and f < first + 12 else 4
+        inst["gaze_log"]["frames"].append((first + 12 if a is not None else first, last))
+        if a is not None:
+            key_rest(last + 4)
+            key_rest(last + 9)
+    sc.frame_set(keep)
 
 
 def eye_aim(inst, yaw, pitch, windows):
