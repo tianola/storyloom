@@ -29,13 +29,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import archive_ingest
-import look_pass
-import loudness
-import music_bed
-import audio_finish
-import captions
-
-import archive_ingest
+from compose.graph import concat_list
 import look_pass
 import loudness
 import music_bed
@@ -45,8 +39,8 @@ import captions
 from workflow.capabilities import REFUSED, stage_report  # noqa: E402
 from workflow.config import style_contract  # noqa: E402
 from workflow.episode import (  # noqa: E402
-    archive_sources, graded_path, master, music_bed_path, render_dir, require_coverage, resolve,
-    segments_dir, shot_lengths_path, shots, vo_dir,
+    archive_sources, cut_path, graded_path, master, music_bed_path, render_dir, require_coverage,
+    resolve, segments_dir, shot_lengths_path, shots, vo_dir,
 )
 
 # The delivery spec is the contract's, not this file's: qc_episode.py judges the master against
@@ -122,31 +116,32 @@ def narration_rate(manifest) -> int:
     return int(manifest["sampleRate"])
 
 
+def file_print(path):
+    """Name, size and modification time of a file: enough to tell a cached product from a stale one."""
+    p = Path(path)
+    st = p.stat()
+    return f"{p.resolve()}|{st.st_size}|{st.st_mtime_ns}"
+
+
 def concat_audio(episode, manifest):
     """Concatenate all utterance WAVs into one file.
 
-    A cached `full-audio.wav` is reused only when its duration still matches the manifest: the
-    file used to be trusted on existence alone, so re-synthesised lines kept the old track and
-    the master carried audio the shot list no longer described.
+    The file is reused only when it was made from these very utterance files: an episode whose
+    narration was re-synthesised keeps the ids u001..., and reusing on existence alone ships the
+    old voice under the new pictures (it happened: a rewrite assembled with the previous cut's audio).
     """
     print("Concatenating audio...", flush=True)
     audio_dir = vo_dir(episode)
     audio_path = audio_dir / "full-audio.wav"
-    expected = float(manifest["totalSamples"]) / float(manifest["sampleRate"])
-    if audio_path.exists():
-        try:
-            actual = probe_duration(audio_path)
-        except Exception:
-            actual = None
-        if actual is not None and abs(actual - expected) <= 0.1:
-            return audio_path
-        print(f"  full-audio.wav is {actual if actual is None else f'{actual:.2f}s'}, "
-              f"the manifest asks for {expected:.2f}s; rebuilding", flush=True)
+    stamp_path = audio_dir / "full-audio.stamp"
+    stamp = "\n".join(file_print(audio_dir / u["file"]) for u in manifest["utterances"])
+    if audio_path.exists() and stamp_path.exists() and stamp_path.read_text(encoding="utf-8") == stamp:
+        return audio_path
 
     list_file = audio_dir / "concat-list.txt"
-    with open(list_file, "w") as f:
-        for u in manifest["utterances"]:
-            f.write(f"file '{audio_dir / u['file']}'\n")
+    # UTF-8 with quotes escaped (compose.concat_list): the OS default code page and a bare '...'
+    # broke on a Greek folder name or an apostrophe in the path
+    list_file.write_text(concat_list(audio_dir / u["file"] for u in manifest["utterances"]), encoding="utf-8")
 
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0",
@@ -154,11 +149,12 @@ def concat_audio(episode, manifest):
         "-c", "copy",
         str(audio_path),
     ], capture_output=True, check=True)
+    stamp_path.write_text(stamp, encoding="utf-8")
     print(f"  Audio: {audio_path}", flush=True)
     return audio_path
 
 
-def add_music_bed(voice_path, bed_path, mixed_path):
+def add_music_bed(voice_path, bed_path, mixed_path, drops=()):
     """Lay the generated bed under the narration and hand back the track for the mux.
 
     The bed is synthesised rather than sourced: anything that ships inside the master has to be
@@ -173,7 +169,7 @@ def add_music_bed(voice_path, bed_path, mixed_path):
     """
     print("Adding the music bed...", flush=True)
     voice_duration = probe_duration(voice_path)
-    music_bed.write_bed(bed_path, voice_duration + BED_TAIL_S, fade_end_s=voice_duration)
+    music_bed.write_bed(bed_path, voice_duration + BED_TAIL_S, fade_end_s=voice_duration, drops=drops)
     uncut = Path(mixed_path).with_name(f"{Path(mixed_path).stem}-uncut.wav")
     music_bed.mix_under(voice_path, bed_path, uncut)
     subprocess.run([
@@ -234,6 +230,18 @@ def _overlay(img, band):
     return Image.alpha_composite(img.convert("RGBA"), band).convert("RGB")
 
 
+def _card_font(face, size):
+    """The house face from workflow/style.json (Inter, shipped in tools/fonts), so a card looks the
+    same on every machine. It used to ask the OS for "arial.ttf", which exists only on Windows:
+    anywhere else the cards fell back to Pillow's tiny bitmap font."""
+    fonts = CONTRACT.get("graphics", {}).get("fonts", {})
+    path = PROJECT_ROOT / fonts.get(face, f"tools/fonts/Inter-{face.capitalize()}.ttf")
+    try:
+        return ImageFont.truetype(str(path), size)
+    except OSError:
+        return ImageFont.load_default(size)
+
+
 def card_frame(entry, t, duration_s):
     """One frame of an animated card.
 
@@ -264,12 +272,8 @@ def card_frame(entry, t, duration_s):
         # designed on, not an absolute pixel count.
         return int(round(px * SCALE))
 
-    try:
-        font_title = ImageFont.truetype("arial.ttf", s(28))
-        font_sub = ImageFont.truetype("arial.ttf", s(18))
-    except OSError:
-        font_title = ImageFont.load_default()
-        font_sub = ImageFont.load_default()
+    font_title = _card_font("bold", s(28))
+    font_sub = _card_font("regular", s(18))
 
     y_center = HEIGHT // 2
     border = s(40)
@@ -502,10 +506,25 @@ def build_segments(episode, manifest, shot_map):
     seg_dir.mkdir(parents=True, exist_ok=True)
     consumed = {}
     rate = narration_rate(manifest)
+    # a cached segment is reused only if it was cut from the same file, at the same slice and length:
+    # ids are reused across rewrites, so existence alone would splice the previous cut's pictures in
+    stamps_path = seg_dir / "stamps.json"
+    try:
+        stamps = json.loads(stamps_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        stamps = {}
 
+    clock = 0                         # the film clock in samples, for manifests without start/end
     for u in manifest["utterances"]:
         uid = u["id"]
         duration_s = u["samples"] / rate
+        # Frames come from the line's place on the film clock, not from its own length: cutting
+        # each segment with -t rounds it to whole frames on its own, and 127 roundings drifted
+        # the picture 0.14 s behind the voice by the first minute and 0.65 s by the tenth
+        # (measured 2026-11-18 on ask-chatgpt against the storyboard's known cuts).
+        begin = u.get("startSample", clock)
+        clock = u.get("endSample", begin + u["samples"])
+        frames = round(clock / rate * FPS) - round(begin / rate * FPS)
         visual_path = visual_for(episode, uid, shot_map[uid], CONTRACT)
         seg_path = seg_dir / f"{uid}.mp4"
 
@@ -518,15 +537,17 @@ def build_segments(episode, manifest, shot_map):
             start = consumed.get(str(visual_path), 0.0)
             consumed[str(visual_path)] = start + duration_s
 
-        if seg_path.exists():
+        key = f"{file_print(visual_path)}|{start if start is not None else 0.0:.3f}|{duration_s:.4f}|{frames}f"
+        if seg_path.exists() and stamps.get(uid) == key:
             continue
+        stamps.pop(uid, None)
 
         ext = visual_path.suffix.lower()
         if ext == ".png":
             subprocess.run([
                 "ffmpeg", "-y",
                 "-loop", "1", "-i", str(visual_path),
-                "-t", str(duration_s),
+                "-frames:v", str(frames),
                 "-vf", f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p",
                 "-preset", "ultrafast", "-crf", "23",
@@ -551,7 +572,7 @@ def build_segments(episode, manifest, shot_map):
             subprocess.run([
                 "ffmpeg", "-y",
                 *input_args,
-                "-t", str(duration_s),
+                "-frames:v", str(frames),
                 "-vf", vf,
                 "-c:v", "libx264", "-pix_fmt", "yuv420p",
                 "-preset", "ultrafast", "-crf", "23",
@@ -559,8 +580,10 @@ def build_segments(episode, manifest, shot_map):
                 "-an",
                 str(seg_path),
             ], capture_output=True, check=True)
+        stamps[uid] = key
+        stamps_path.write_text(json.dumps(stamps, indent=0), encoding="utf-8")
 
-    print(f"  Built {len(list(seg_dir.glob('*.mp4')))} segments", flush=True)
+    print(f"  Built {len(manifest['utterances'])} segments", flush=True)
 
 
 def concat_segments(episode, manifest):
@@ -570,10 +593,7 @@ def concat_segments(episode, manifest):
     video_only = episode / "video-only.mp4"
 
     list_file = episode / "segment-list.txt"
-    with open(list_file, "w") as f:
-        for u in manifest["utterances"]:
-            seg = seg_dir / f"{u['id']}.mp4"
-            f.write(f"file '{seg}'\n")
+    list_file.write_text(concat_list(seg_dir / f"{u['id']}.mp4" for u in manifest["utterances"]), encoding="utf-8")
 
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0",
@@ -608,7 +628,7 @@ def mux_final(episode, video_path, audio_path, output=None, captions_path=None):
         "-filter:a", loudness.loudnorm_filter(measured),
         "-ac", str(AUDIO["channels_min"]),
         "-c:v", "copy", "-c:a", "aac", *subs,
-        "-b:a", "192k",
+        "-b:a", AUDIO["aac_bitrate"],
         "-shortest",
         "-movflags", "+faststart",
         str(output),
@@ -650,6 +670,64 @@ def verify(episode, manifest, output=None):
     print(f"  Output: {output}", flush=True)
 
 
+def edit_mode(episode):
+    """"cut" when the episode is cut from a cut list (cut.json), "legacy" when from shots.json.
+
+    The legacy path is the code that has always cut the older films, left as it was: an episode
+    without a cut list assembles byte for byte as before, and `tools/edit/legacy.py` is the bridge
+    that lets the newer tools read those films as cut lists anyway.
+    """
+    return "cut" if cut_path(episode).is_file() else "legacy"
+
+
+def pad_audio(path, seconds):
+    """Silence after the last word, so the picture's tail (black, a held end frame) is not cut off."""
+    have = probe_duration(path)
+    if seconds <= have + 1e-3:
+        return Path(path)
+    padded = Path(path).with_name(Path(path).stem + "-padded.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-af", f"apad=whole_dur={seconds:.6f}",
+                    "-c:a", "pcm_s16le", str(padded)], check=True)
+    return padded
+
+
+def assemble_cut(episode, manifest, args, root):
+    """The v6 path: cut list -> resolved cut -> pieces -> grade -> mux."""
+    from edit import assemble as cut_assembly
+    resolved = cut_assembly.resolve_episode(episode, manifest, CONTRACT)
+    cut_assembly.publish(episode, resolved)
+    lengths = cut_assembly.write_lengths(episode, resolved)
+    print(f"  Resolved {len(resolved['shots'])} shots over {resolved['duration']:.2f}s; "
+          f"{len(lengths)} rendered sources sized", flush=True)
+    if args.shot_lengths_only:
+        return 0
+    voice_path = concat_audio(episode, manifest)
+    finish_report = {}
+    if not args.no_finish:
+        print("Finishing the narration (levels, level rides, transitions)...", flush=True)
+        voice_path, finish_report = audio_finish.finish_voice(episode, manifest, resolved)
+    voice_path = pad_audio(voice_path, resolved["duration"])
+    audio_path = add_music_bed(voice_path, music_bed_path(episode),
+                               vo_dir(episode) / "full-audio-with-bed.wav",
+                               drops=finish_report.get("_sound", {}).get("music_drops", ()))
+    captions_path = captions.write_all(episode, manifest)
+    if args.remux:
+        video_path = graded_path(episode)
+    else:
+        print("Cutting from the cut list...", flush=True)
+        sources = cut_assembly.prepare_sources(episode, resolved, CONTRACT, root=root)
+        video_path = cut_assembly.build_pieces(episode, resolved, CONTRACT, sources)
+        video_path = look_pass.apply(video_path, graded_path(episode))
+    output = Path(args.out) if args.out else master(episode)
+    mux_final(episode, video_path, audio_path, output=output, captions_path=captions_path)
+    if args.burn_captions:
+        burned = output.with_name(output.stem + "-burned.mp4")
+        captions.attach(output, captions_path, burned, burn=True)
+    verify(episode, manifest, output)
+    print("\nDone!", flush=True)
+    return 0
+
+
 def main(argv=None, host=None, root=None):
     argv = sys.argv[1:] if argv is None else list(argv)
     root = PROJECT_ROOT if root is None else Path(root)
@@ -680,8 +758,11 @@ def main(argv=None, host=None, root=None):
     args = parser.parse_args(argv)
 
     episode = resolve(root, args.episode)
-    shot_map = shots(episode, CONTRACT)
     manifest = load_manifest(episode)
+    if edit_mode(episode) == "cut":
+        print(f"=== {episode.name}: episode assembly from cut.json ===\n", flush=True)
+        return assemble_cut(episode, manifest, args, root)
+    shot_map = shots(episode, CONTRACT)
 
     # Coverage is checked before the first ffmpeg call: assembling a film whose shot table and
     # narration describe different timelines produces a master that looks finished.
@@ -698,12 +779,14 @@ def main(argv=None, host=None, root=None):
         return 0
 
     voice_path = concat_audio(episode, manifest)
+    finish_report = {}
     if not args.no_finish:
         print("Finishing the narration (levels, level rides, transitions)...", flush=True)
-        voice_path, _ = audio_finish.finish_voice(episode, manifest, json.loads(
+        voice_path, finish_report = audio_finish.finish_voice(episode, manifest, json.loads(
             (episode / "shots.json").read_text(encoding="utf-8")))
     audio_path = add_music_bed(voice_path, music_bed_path(episode),
-                               vo_dir(episode) / "full-audio-with-bed.wav")
+                               vo_dir(episode) / "full-audio-with-bed.wav",
+                               drops=finish_report.get("_sound", {}).get("music_drops", ()))
     captions_path = captions.write_all(episode, manifest)
     if args.remux:
         video_path = graded_path(episode)

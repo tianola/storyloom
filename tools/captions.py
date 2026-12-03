@@ -3,10 +3,12 @@
     python tools/captions.py --episode work/X                    # words.json, word_timing.json, captions.srt/.vtt
     python tools/captions.py --episode work/X --attach MASTER --out OUT [--burn]
 
-Kokoro returns audio without word marks, so each word is placed inside its utterance by the length
-of the word (plus a pause after punctuation), across the span where the utterance is actually
-voiced (leading and trailing silence found from the waveform). It is an estimate, good to a few
-tenths of a second, which is what captions and `word:` label times need.
+Word times come from `vo/word_marks.json` (tools/word_marks.py: the voice model's own phoneme
+durations, kept only when they describe exactly the wav on disk). Where a line has no valid
+marks, each word is placed inside its utterance by the length of the word (plus a pause after
+punctuation), across the span where the utterance is actually voiced. That estimate was measured
+on ask-chatgpt at 0.09 s median and 0.28 s at the 90th percentile off the exact times, which is
+too loose for `word:` cues that fire an action on screen.
 
 Outputs, under `<episode>/vo/` unless noted:
   words.json          [{"uid", "word", "start", "end"}] in film seconds
@@ -26,6 +28,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
 
 LINE_CHARS = 42
 MAX_CUE_S = 6.5
@@ -75,21 +78,53 @@ def place_words(text, start, end):
     return out
 
 
+def exact_marks(episode, u):
+    """[(word, start, end)] from vo/word_marks.json (tools/word_marks.py) when they were read from
+    exactly this wav and this text; None otherwise, and the estimate is used."""
+    path = Path(episode) / "vo" / "word_marks.json"
+    if not path.exists():
+        return None
+    entry = json.loads(path.read_text(encoding="utf-8")).get(u["id"])
+    if not entry or entry.get("text") != u["text"] or len(entry["words"]) != len(u["text"].split()):
+        return None
+    from word_marks import wav_print
+    if entry.get("wav") != wav_print(Path(episode) / "vo" / u["file"]):
+        return None
+    return [tuple(w) for w in entry["words"]]
+
+
 def word_timings(episode, manifest=None):
+    """Every word in film seconds: exact marks from the voice model where they match the audio,
+    else spread by length across the voiced span."""
     episode = Path(episode)
     manifest = manifest or json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
     words = []
     for u in manifest["utterances"]:
-        rate, samples = read_wav(episode / "vo" / u["file"])
         offset = u["startSample"] / manifest["sampleRate"]
-        a, b = voiced_span(samples, rate)
-        for word, s, e in place_words(u["text"], a, b):
+        placed = exact_marks(episode, u)
+        if placed is None:
+            rate, samples = read_wav(episode / "vo" / u["file"])
+            a, b = voiced_span(samples, rate)
+            placed = place_words(u["text"], a, b)
+        for word, s, e in placed:
             words.append({"uid": u["id"], "word": word, "start": round(offset + s, 3), "end": round(offset + e, 3)})
     return words
 
 
 def beat_word_timing(episode, words):
-    """{beat: [{"word", "start"}]} with starts relative to the first word of the beat's utterances."""
+    """{beat: [{"word", "start"}]} with starts relative to the first word of the beat's utterances.
+
+    For a cut-list episode a beat's clock starts at its frame 0 (`cutlist.beat_spans` origin), and
+    its words are those spoken while it is on screen — a line can now span several beats.
+    """
+    from edit import cutlist
+    cut = cutlist.episode_cut(episode)
+    if cut is not None:
+        out = {}
+        for name, span in cutlist.beat_spans(cut).items():
+            out[name] = [{"word": w["word"], "start": round(w["start"] - span["origin"], 3)}
+                         for w in words if span["start"] - 0.05 <= w["start"] < span["end"]]
+        return out
     shots = json.loads((Path(episode) / "shots.json").read_text(encoding="utf-8"))
     out, origin = {}, {}
     for w in words:
@@ -168,7 +203,7 @@ def write_all(episode, manifest=None):
     words = word_timings(episode, manifest)
     vo = episode / "vo"
     (vo / "words.json").write_text(json.dumps(words, indent=1), encoding="utf-8")
-    if (episode / "shots.json").exists():
+    if (episode / "shots.json").exists() or (episode / "cut.json").exists():
         (episode / "word_timing.json").write_text(json.dumps(beat_word_timing(episode, words), indent=1), encoding="utf-8")
     cue_list = cues(words)
     write_srt(cue_list, vo / "captions.srt")

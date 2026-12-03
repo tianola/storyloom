@@ -13,6 +13,10 @@ tools/mograph-gn-presets/
 
 # rendered media and scratch output
 *.mp4
+*.webm
+*.ogv
+*.mkv
+*.mov
 *.wav
 *.blend
 *.blend1
@@ -29,3 +33,22 @@ undefined
 
 # local secrets (API tokens)
 .env.local
+
+# Manim's text cache (hash-named SVGs), regenerated on render
+media/texts/
+
+# secrets (API keys): never committed
+.env
+.env.*
+
+# downloaded CC0 assets (tools/fetch_assets.py fetches them again from workflow/assets.json)
+assets/polyhaven/*
+!assets/polyhaven/manifest.json
+assets/kenney/
+assets/quaternius/
+assets/_zips/
+assets/makehuman/
+
+# Semmelweis 3D test: character database (735 MB, licence per character) and built cast files
+work/semmelweis-10min/human3d/db/
+work/semmelweis-10min/human3d/*.blend

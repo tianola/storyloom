@@ -44,6 +44,60 @@ class MakeEpisode(unittest.TestCase):
             self.assertEqual(M.status("script", ep, state, False)[0], "run")
             self.assertEqual(M.status("script", ep, state, True)[1], "forced")
 
+    def test_a_deleted_beat_render_reopens_render_and_assemble(self):
+        """Deleting a beat's mp4 is how a beat is sent back to Blender; the stage must notice.
+
+        2026-11-16, euv-machine: 12 beats were deleted for a geometry fix and `--from ingest`
+        reported render and assemble as done, because render declared no outputs and assemble did
+        not read the renders, so the master kept the old beats and QC passed on them.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            (ep / "renders" / "3d").mkdir(parents=True)
+            shots = {"u001": {"kind": "3d", "name": "b01"}, "u002": {"kind": "archive", "name": "a"},
+                     "u003": {"kind": "3d", "name": "b02"}}
+            (ep / "shots.json").write_text(json.dumps(shots), encoding="utf-8")
+            for b in ("b01", "b02"):
+                (ep / "renders" / "3d" / f"{b}.mp4").write_bytes(b"old " + b.encode())
+            state = {s: {"inputs": M.digest(M.inputs_of(s, ep)), "finished": "now"} for s in ("render", "assemble")}
+            self.assertEqual(M.status("render", ep, state, False)[0], "done")
+            (ep / "renders" / "3d" / "b02.mp4").unlink()
+            self.assertEqual(M.status("render", ep, state, False), ("run", "outputs missing"))
+            (ep / "renders" / "3d" / "b02.mp4").write_bytes(b"redrawn")
+            self.assertEqual(M.status("assemble", ep, state, False)[0], "run")
+
+    def test_a_stage_built_with_older_code_is_named_but_not_rerun(self):
+        """A code change is flagged, not acted on: re-rendering hours of beats is the author's call."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tools").mkdir()
+            gate = root / "tools" / "qc_script.py"
+            gate.write_bytes(b"rule = 1\r\n")
+            record = {"inputs": "x", "code": M.code_digest("script", root), "finished": "now"}
+            self.assertIsNone(M.code_note("script", record, root))
+            gate.write_bytes(b"rule = 1\n")                 # line endings only: not a change
+            self.assertIsNone(M.code_note("script", record, root))
+            gate.write_bytes(b"rule = 2\n")
+            self.assertIn("--force --only script", M.code_note("script", record, root))
+            self.assertIsNone(M.code_note("script", {"inputs": "x", "finished": "then"}, root))
+
+    def test_every_stage_names_code_that_exists(self):
+        for stage in M.STAGES:
+            self.assertTrue(M.code_of(stage), stage)
+
+    def test_a_stage_is_declared_in_every_table_that_needs_it(self):
+        """A new stage added to STAGES but not to the input, code, output or command tables only fails mid-run."""
+        self.assertEqual(set(M.CODE), set(M.STAGES))
+        self.assertEqual(len(M.STAGES), len(set(M.STAGES)))
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            ep.mkdir()
+            args = type("A", (), {"replan": False, "ask_cmd": "x", "models": "m", "ask_api": False})()
+            for stage in M.STAGES:
+                self.assertIsInstance(M.inputs_of(stage, ep), list, stage)
+                self.assertIsInstance(M.outputs_exist(stage, ep), bool, stage)
+                self.assertTrue(M.commands(stage, ep, args), stage)
+
     def test_plan_without_a_planner_or_storyboard_is_blocked_with_a_brief(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = Path(tmp) / "ep"

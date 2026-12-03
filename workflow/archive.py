@@ -300,10 +300,8 @@ def mix_findings(shots, contract: dict, *, mode: str | None = None) -> list[Find
                          "share over a zero-length film")
     archive_seconds = by_seconds["archive"]
     floor = float(mix["min_share"]["archive"])
-    required = int(mix["min_per_act"]["archive"])
-    if archive_seconds <= 0 and floor <= 0 and required <= 0:
-        # no floor: archive is evidence where there is some, not a quota
-        return findings
+    if archive_seconds <= 0 and floor <= 0 and int(mix["min_per_act"]["archive"]) <= 0:
+        return findings     # no floor: archive is evidence where there is some, not a quota
     if archive_seconds <= 0:
         findings.append(Finding(
             "archive_layer_missing", severity,
@@ -319,6 +317,7 @@ def mix_findings(shots, contract: dict, *, mode: str | None = None) -> list[Find
             f"{floor} ({archive_seconds:.1f} s)"))
 
     _low, high = (float(value) for value in mix["act_seconds"])
+    required = int(mix["min_per_act"]["archive"])
     first = min(float(shot["start"]) for shot in shots)
     last = max(float(shot["start"]) + float(shot["seconds"]) for shot in shots)
     acts = max(1, math.ceil((last - first) / high))
@@ -364,10 +363,21 @@ def key_side(contract: dict) -> str:
     return contract["lighting"]["key_side"]
 
 
-def _relative_posix(value: str, field: str, name: str) -> str:
+def relative_posix_problem(value) -> str | None:
+    """'empty', 'unsafe' (a backslash, an absolute path or a '..'), or None for a safe relative
+    POSIX path. Shared by the archive and episode loaders, which word their own messages."""
     if not isinstance(value, str) or not value.strip():
-        raise ValueError(f"{name}: {field} must be a non-empty path")
+        return "empty"
     if "\\" in value or PurePosixPath(value).is_absolute() or ".." in PurePosixPath(value).parts:
+        return "unsafe"
+    return None
+
+
+def _relative_posix(value: str, field: str, name: str) -> str:
+    problem = relative_posix_problem(value)
+    if problem == "empty":
+        raise ValueError(f"{name}: {field} must be a non-empty path")
+    if problem:
         raise ValueError(f"{name}: {field} must be an episode-relative POSIX path, got {value!r}")
     return value
 
