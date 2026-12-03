@@ -1,4 +1,11 @@
 # STATE
+- Current update: 2026-12-03. Active episode is `work/canada-ai-cyber`; read its HANDOFF.md and `docs/RECENT-UPDATES.md` first. The Nov. 15 entries below are retained history, including old targets/test counts and obsolete “Next” instructions.
+- User authorized a new Greek, fast-paced, approximately eight-minute mechanical explainer. Latest Piper synthesis is 472.78 seconds over 34 WAVs. Script includes the official Dec. 2 NEXCOL update. No master exists; archive sourcing remains unfinished.
+- Current blockers/tasks: empty archive layer fails planning; script QC and timing outputs predate latest revision; new digits need speech-safe wording; storyboard needs editorial reconciliation. No approval is needed merely to continue authorized sourcing and production.
+- Git remains main at inspected commit 7f69b30; current episode and Greek adapter are untracked. Preserve the unrelated Nov. 23–25 character/flight work. See recent-work inventory in docs/RECENT-UPDATES.md.
+
+## Historical state — November 15
+
 - Updated: 2026-11-15 (night). ALL phases 0-9 of `docs/COMPLETION-PLAN.md` are done; the code is complete. Nothing has been run end to end on a new topic yet.
 
 ## How to run an episode (read this first in a new chat)
@@ -66,3 +73,18 @@
 - Narration "GeForce twenty-five-ninety" (should be 256); "personal life" line unsourced; script 3:08 vs 600-900 s; no captions; archive share 10%; 4 loudness jumps at archive cuts.
 - "Today" tag in `valuation` close-up sits against the bar (cosmetic).
 - Map scene with real coastlines needs a public-domain coastline file: ask the user before downloading.
+
+## Latest continuation — 2026-12-03
+
+- This section supersedes earlier timing/staleness notes above. Numbers in narration are now spelled out, opening filler removed, and the short AI chapter merged into the preceding chapter (four chapters total).
+- Fresh script gate: 34 lines, 1122 words, 475 estimated seconds, 10 verified claim IDs; zero errors and zero warnings. This checks structure and claim links, not independent fact accuracy or listening quality.
+- Narration request voice metadata corrected to Piper; all 34 WAVs regenerated successfully. Actual duration: 471.43 seconds (7:51.43), 10395136 samples at 22050 Hz.
+- Captions, word timings and 19 shot lengths regenerated from that manifest. Storyboard brief remains older. Planning again stopped on zero archive screen time. No render/master produced.
+- Next production task is archival sourcing and editorial shot design, followed by updated storyboard/brief and rendering. Full listening/visual review remains required.
+
+## First archive ingest completed — 2026-12-03
+
+- Ottawa 2014 photo now assigned to u004 in shots.json and script/shots-hint.json. Production rights row written to assets/archive-licence.json and record to archive.json, including a terminating pan/zoom and keep_distinct treatment.
+- Source resolution/ledger validation succeeded. rollout_render ingest exited 0 and produced renders/archive/ottawa-2014.mp4. ffprobe: 1920×1080, video only, 10.433008 s. Full clip playback has not yet been reviewed.
+- Captions, word timing, shot lengths and storyboard brief refreshed after reassignment. Structural storyboard check reports only archive mix deficiencies: 10.4 s / 471.4 s (2.2%, floor 20%) and no archive insert in second act. Empty-archive status in earlier notes is superseded.
+- Current insert is longer than the six-second rhythm recommendation; shorten via deliberate cut design before final delivery. Do not inflate other holds to meet archive share. Remaining assets and shot design are still needed.

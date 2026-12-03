@@ -1,4 +1,6 @@
 # PROJECT
+- Current entry point: `.memory/HANDOFF.md`; current production details: `work/canada-ai-cyber/HANDOFF.md`; dated changes: `docs/RECENT-UPDATES.md`.
+- Greek narration addition (Dec. 3): local Piper adapter `tools/narrate_piper.py`, isolated `.venv-greek-tts`, model under `models/piper/`. It emits the existing manifest format but is not yet selected automatically by make_episode.
 - Root: `F:/AI-PROJECTS/longform-explainer`; local studio for research, narrated documentary and engineering explainer videos.
 - Stack: Python 3 + Blender 4.5 + FFmpeg for documentary episodes; Node 24/TypeScript + Zod + SQLite + `@resvg/resvg-js` for the separate deterministic SVG pipeline; Kokoro ONNX narration adapter.
 - Main layout: `workflow/` episode/archive/style contracts; `tools/blender/models/` reusable 3D kit; `tools/blender/*_beats.py` episode builders; `tools/assemble_episode.py` assembler; `tools/qc_episode.py` master QC; `python/` tests and adapters; `src/` TypeScript app.

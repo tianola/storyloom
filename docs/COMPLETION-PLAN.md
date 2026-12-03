@@ -1,5 +1,7 @@
 # Completion plan (2026-11-15)
 
+Current status, 2026-12-03: this is the historical pipeline implementation plan. The Nov. 15 memory records phases 0–9 complete; those test counts have not been rerun in this session. The user subsequently authorized production of `work/canada-ai-cyber`. Continue from `.memory/HANDOFF.md` and the episode's `HANDOFF.md`. The original baseline and exclusions below are historical, including the Kokoro-only assumption.
+
 Goal: a topic goes in, a Fern-style long-form documentary comes out, without anyone writing
 Blender code for that episode. No new episode is produced until every phase below is done;
 the existing Jensen episode is the regression fixture.

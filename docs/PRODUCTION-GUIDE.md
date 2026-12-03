@@ -1,5 +1,7 @@
 # Οδηγός παραγωγής — πώς βγαίνει ένα επεισόδιο «σωστό»
 
+Ενημέρωση 2026-12-03: το ενεργό επεισόδιο είναι `work/canada-ai-cyber`. Διαβάστε πρώτα το `HANDOFF.md` μέσα στον φάκελό του και το `docs/RECENT-UPDATES.md`. Η ελληνική αφήγηση χρησιμοποιεί χειροκίνητα το `tools/narrate_piper.py` από το `.venv-greek-tts`, ενώ το narration stage της παρακάτω εντολής εξακολουθεί να καλεί Kokoro. Τα κοινά όρια script είναι τώρα 450–540 s. Η τελευταία σύνθεση είναι 472.78 s, αλλά captions/timings/QC χρειάζονται ανανέωση και λείπει το archive. Οι παλιότερες μετρήσεις και οι αναφορές Artemis παρακάτω είναι ιστορικές, όχι πιστοποίηση του νέου επεισοδίου.
+
 **Έκδοση:** 2026-11-12 · **Ισχύει για:** όλα τα επόμενα επεισόδια — και για το Artemis II, που
 πλέον περνάει τον έλεγχο με 0 errors (§9.1)
 
@@ -1110,3 +1112,11 @@ Tier 2 = καθιερωμένη ανάλυση ή τύπος. Tier 3 = forum, sn
 easing, μήκος πλάνου, fonts, μουσική στάθμη, chapters, act count ή media crediting του Fern.
 Κάθε αριθμητικό όριο σε αυτόν τον οδηγό είναι είτε δική μας μέτρηση (με ημερομηνία και
 αρχείο) είτε από την πηγή που αναφέρεται δίπλα του.
+
+## Latest continuation — 2026-12-03
+
+- This section supersedes earlier timing/staleness notes above. Numbers in narration are now spelled out, opening filler removed, and the short AI chapter merged into the preceding chapter (four chapters total).
+- Fresh script gate: 34 lines, 1122 words, 475 estimated seconds, 10 verified claim IDs; zero errors and zero warnings. This checks structure and claim links, not independent fact accuracy or listening quality.
+- Narration request voice metadata corrected to Piper; all 34 WAVs regenerated successfully. Actual duration: 471.43 seconds (7:51.43), 10395136 samples at 22050 Hz.
+- Captions, word timings and 19 shot lengths regenerated from that manifest. Storyboard brief remains older. Planning again stopped on zero archive screen time. No render/master produced.
+- Next production task is archival sourcing and editorial shot design, followed by updated storyboard/brief and rendering. Full listening/visual review remains required.
