@@ -123,12 +123,25 @@ def narration_rate(manifest) -> int:
 
 
 def concat_audio(episode, manifest):
-    """Concatenate all utterance WAVs into one file."""
+    """Concatenate all utterance WAVs into one file.
+
+    A cached `full-audio.wav` is reused only when its duration still matches the manifest: the
+    file used to be trusted on existence alone, so re-synthesised lines kept the old track and
+    the master carried audio the shot list no longer described.
+    """
     print("Concatenating audio...", flush=True)
     audio_dir = vo_dir(episode)
     audio_path = audio_dir / "full-audio.wav"
+    expected = float(manifest["totalSamples"]) / float(manifest["sampleRate"])
     if audio_path.exists():
-        return audio_path
+        try:
+            actual = probe_duration(audio_path)
+        except Exception:
+            actual = None
+        if actual is not None and abs(actual - expected) <= 0.1:
+            return audio_path
+        print(f"  full-audio.wav is {actual if actual is None else f'{actual:.2f}s'}, "
+              f"the manifest asks for {expected:.2f}s; rebuilding", flush=True)
 
     list_file = audio_dir / "concat-list.txt"
     with open(list_file, "w") as f:

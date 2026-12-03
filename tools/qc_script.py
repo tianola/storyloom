@@ -57,6 +57,29 @@ def spoken_seconds(text, wps):
     return len(text.split()) / wps
 
 
+def episode_target(episode, cfg):
+    """The run time the episode's owner authorized, or None for the house target.
+
+    The house target lives in `workflow/style.json`; an episode may carry its own [min, max] in
+    `episode.json` under the key the contract names. The key is contract data rather than a literal
+    here, so an episode cannot opt into a target the house style does not know about.
+    """
+    key = cfg.get("episode_duration_target_key")
+    path = Path(episode) / "episode.json"
+    if not key or not path.is_file():
+        return None
+    target = json.loads(path.read_text(encoding="utf-8")).get(key)
+    if target is None:
+        return None
+    if (not isinstance(target, list) or len(target) != 2
+            or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in target)):
+        raise ValueError(f"{path}: {key} must be [min, max] seconds, got {target!r}")
+    low, high = float(target[0]), float(target[1])
+    if not 0 < low <= high:
+        raise ValueError(f"{path}: {key} must satisfy 0 < min <= max, got {target!r}")
+    return low, high
+
+
 def check(episode, contract=None):
     """-> {"findings": [{severity, rule, line, message}], "stats": {...}}"""
     contract = contract or load_contract()
@@ -69,14 +92,22 @@ def check(episode, contract=None):
     def add(severity, rule, line, message):
         findings.append({"severity": severity, "rule": rule, "line": line, "message": message})
 
+    low, high = cfg["min_seconds"], cfg["max_seconds"]
+    try:
+        authorized = episode_target(episode, cfg)
+    except ValueError as exc:
+        add("error", "length", None, str(exc))
+    else:
+        if authorized:
+            low, high = authorized
     words = sum(len(t.split()) for t in script.values())
     seconds = words / wps
-    if seconds < cfg["min_seconds"]:
+    if seconds < low:
         add("error", "length", None, f"script runs about {seconds:.0f} s ({words} words); the target is "
-            f"{cfg['min_seconds']}-{cfg['max_seconds']} s, so about {math.ceil(cfg['min_seconds'] * wps) - words} more words are needed")
-    elif seconds > cfg["max_seconds"]:
+            f"{low}-{high} s, so about {math.ceil(low * wps) - words} more words are needed")
+    elif seconds > high:
         add("error", "length", None, f"script runs about {seconds:.0f} s ({words} words); the target is "
-            f"{cfg['min_seconds']}-{cfg['max_seconds']} s")
+            f"{low}-{high} s")
 
     first = next(iter(script), None)
     if first:

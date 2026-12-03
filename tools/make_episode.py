@@ -8,7 +8,7 @@
 
 Stages, in order (each is an existing tool; this file only sequences them):
   script     tools/qc_script.py          the script gate; nothing is synthesised for a script that fails
-  narration  python/narrate.py           one wav per line + vo/manifest.json (Kokoro, offline)
+  narration  the adapter in episode.json (Kokoro by default; `narration` -> piper for Greek)
   shots      tools/plan_shots.py         shots.json: which line plays over which beat or archive shot (kept if present)
   captions   tools/captions.py           word timings, captions.srt/.vtt, word_timing.json
   lengths    assemble_episode.py --shot-lengths-only    narration seconds per beat
@@ -43,13 +43,36 @@ def _files(episode, *names):
     return [episode / n for n in names]
 
 
+def narration_spec(episode):
+    """The narration adapter an episode declares, or None for the default Kokoro stage.
+
+    A non-English episode needs a voice Kokoro does not carry. The choice belongs in the episode
+    (`episode.json` -> `narration`), beside the builder and baseline for the same reason: a driver
+    that guessed would re-synthesise a Greek film in English and every later gate would pass.
+    """
+    path = episode / "episode.json"
+    document = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    spec = document.get("narration") or {}
+    adapter = spec.get("adapter", "kokoro")
+    if adapter == "kokoro":
+        return None
+    if adapter != "piper":
+        raise SystemExit(f"{path}: narration.adapter {adapter!r} is not one of kokoro, piper")
+    missing = [key for key in ("interpreter", "script") if not str(spec.get(key, "")).strip()]
+    if missing:
+        raise SystemExit(f"{path}: narration declares piper but no {missing}")
+    return {"interpreter": ROOT / spec["interpreter"], "script": ROOT / spec["script"]}
+
+
 def inputs_of(stage, episode):
     """Files whose content decides whether a finished stage is still valid."""
     style = ROOT / "workflow" / "style.json"
+    narration = narration_spec(episode)
     table = {
         "script": _files(episode, "script/narration.md", "script/chapters.json", "script/claims.json",
                          "research/sources.md") + [style],
-        "narration": _files(episode, "script/narration.md"),
+        "narration": (_files(episode, "script/narration.md", "episode.json")
+                      + ([narration["script"]] if narration else [])),
         "shots": _files(episode, "vo/manifest.json", "archive.json", "script/shots-hint.json"),
         "captions": _files(episode, "vo/manifest.json", "shots.json"),
         "lengths": _files(episode, "vo/manifest.json", "shots.json"),
@@ -104,6 +127,9 @@ def commands(stage, episode, args):
     if stage == "script":
         return [[PY, str(tools / "qc_script.py"), "--episode", ep]]
     if stage == "narration":
+        spec = narration_spec(episode)
+        if spec:
+            return [[str(spec["interpreter"]), str(spec["script"]), "--episode", ep]]
         models = Path(args.models)
         return [[PY, str(ROOT / "python" / "narrate.py"), "--input", str(episode / "script" / "narration-request.json"),
                  "--output", str(episode / "vo"), "--model", str(models / "kokoro-v1.0.onnx"),

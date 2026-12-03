@@ -123,6 +123,9 @@ def load_episode(episode_dir):
 
 if __name__ == "__main__":
     import sys
-    problems = validate(*load_episode(sys.argv[1]))
+    board, lengths = load_episode(sys.argv[1])
+    # `load_episode` returns (board, lengths); passing that straight into `validate` put the
+    # lengths where the catalog belongs and every named scene read as unknown.
+    problems = validate(board, None, lengths)
     print("\n".join(problems) or "storyboard OK")
     sys.exit(1 if problems else 0)

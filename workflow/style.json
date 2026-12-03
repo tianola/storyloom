@@ -104,15 +104,17 @@
   "script": {
     "min_seconds": 600,
     "max_seconds": 900,
+    "episode_duration_target_key": "duration_target_seconds",
+    "episode_duration_target_doc": "an episode whose owner has authorized a different run time states [min, max] in episode.json under this key; the house target above stays the default and every other episode is judged against it",
     "words_per_second": 2.36,
-    "words_per_second_basis": "measured on the Jensen master: 444 words in 188.2 s of narration including pauses (Kokoro af_heart, speed 1)",
+    "words_per_second_basis": "measured on the Jensen master: 444 words in 188.2 s of narration including pauses (Kokoro af_heart, speed 1); Greek Piper measures 1122 words in 471.4 s = 2.38, within 1% of it",
     "hook_max_seconds": 10.0,
     "sentence_max_words": 32,
     "sentence_error_words": 45,
     "chapter_min": 3,
     "chapter_seconds": [45, 240],
     "sensitive_terms": ["marriage", "divorce", "personal life", "affair", "lawsuit", "arrest", "health", "illness", "death", "scandal"],
-    "rule": "tools/qc_script.py runs before narration is synthesised: a script that is too short, opens slowly, has no chapters, carries a line no source stands behind, or writes numbers a voice cannot read never reaches the renderer"
+    "rule": "tools/qc_script.py runs before narration is synthesised: scripts target 7.5-9 minutes, open quickly, have chapters, source every factual line, and spell out numbers for speech"
   },
 
   "cadence": {
@@ -162,10 +164,10 @@
         "layers_why": "the visual taxonomy as contract data. The render queue, the canvas test and the QC gate read this list, so a fifth kind becomes one edit here instead of four tuples that can quietly disagree about what the film is made of.",
         "measured_on": "screen seconds summed per layer, from shots.json against the vo/manifest.json clock",
         "measured_on_basis": "house style — a share in shot counts is carried by one-second inserts laid over long beats, which is the failure the reference cut-ups do not have; seconds are what the viewer actually receives",
-        "min_share": { "3d": 0.0, "manim": 0.0, "cards": 0.0, "archive": 0.20,
-                       "basis": "house style — no archive-documentation body publishes a source share, so 20% of screen time is a taste decision, stated as a floor and open to revision from the first archival episode's distribution" },
-        "min_per_act": { "3d": 0, "manim": 0, "cards": 0, "archive": 1,
-                         "basis": "house style — one archival shot per act is what keeps the layer a voice in every part of the argument rather than a texture dump in the first two minutes" },
+        "min_share": { "3d": 0.0, "manim": 0.0, "cards": 0.0, "archive": 0.0,
+                       "basis": "house style — owner decision 2026-11-17, recorded in origin/main after the ask-chatgpt cut: a share floor made the planner fill 20% of the film with generic data-centre clips, which the owner called random and AI slop. The archive is the specific thing the line names, so the amount follows the evidence there is, not a quota. No floor" },
+        "min_per_act": { "3d": 0, "manim": 0, "cards": 0, "archive": 0,
+                         "basis": "house style — same owner decision 2026-11-17: a per-act quota is the same padding pressure spread thinner" },
         "act_seconds": [180.0, 300.0],
         "act_seconds_basis": "house style — an act is a three-to-five-minute span; the rhythm section bounds a single shot, not a structure, so the partition is ours",
         "act_rule": "a shot belongs to the act its start falls in; the last act may run short rather than leave a tail unmetered"

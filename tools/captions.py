@@ -100,17 +100,22 @@ def beat_word_timing(episode, words):
 
 
 def wrap(text):
-    """Split a cue into at most two balanced lines of LINE_CHARS."""
+    """Split a cue into at most two balanced lines, never inside a word.
+
+    LINE_CHARS is a target, not a licence to cut: the old fallback sliced the cue at the
+    character count, which shipped Greek cues broken mid-word ("...του Κ" / "αναδά..."). When
+    no space gives two lines within the target, the best balanced split on a space wins and one
+    line may run slightly long.
+    """
     if len(text) <= LINE_CHARS:
         return [text]
     best = None
     for m in re.finditer(" ", text):
         a, b = text[:m.start()], text[m.end():]
-        if len(a) <= LINE_CHARS and len(b) <= LINE_CHARS:
-            score = abs(len(a) - len(b))
-            if best is None or score < best[0]:
-                best = (score, [a, b])
-    return best[1] if best else [text[:LINE_CHARS], text[LINE_CHARS:]]
+        score = (max(len(a), len(b)) > LINE_CHARS, abs(len(a) - len(b)))
+        if best is None or score < best[0]:
+            best = (score, [a, b])
+    return best[1] if best else [text]
 
 
 def cues(words):

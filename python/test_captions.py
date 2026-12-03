@@ -55,6 +55,16 @@ class Captions(unittest.TestCase):
         for (_, e, _), (s, _, _) in zip(cue_list, cue_list[1:]):
             self.assertLessEqual(e, s + 1e-9, "cues must not overlap")
 
+    def test_a_long_cue_is_never_split_inside_a_word(self):
+        """Greek words are long; the old character-count fallback cut "Καναδά" in two."""
+        text = ("Μια παραβίαση σε κυβερνητικό σύστημα του Καναδά επηρέασε "
+                "περίπου εκατόν είκοσι πέντε")
+        lines = C.wrap(text)
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(" ".join(lines).split(), text.split())
+        for line in lines:
+            self.assertEqual(line, line.strip())
+
     def test_srt_and_vtt_stamps(self):
         self.assertEqual(C.stamp(3661.5), "01:01:01,500")
         self.assertEqual(C.stamp(1.25, comma=False), "00:00:01.250")

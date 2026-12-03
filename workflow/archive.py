@@ -119,9 +119,9 @@ def profile(contract: dict) -> dict:
                 raise ValueError(f"mix.min_share[{layer!r}] is {number}, outside 0..1")
             if bound == "min_per_act" and number < 0:
                 raise ValueError(f"mix.min_per_act[{layer!r}] is {number}")
-    if float(mix["min_share"]["archive"]) <= 0.0:
-        raise ValueError("mix.min_share.archive is zero, so the profile asks for no archival "
-                         "screen time and the default is a label rather than a rule")
+    # A zero floor is a legitimate contract: the owner decision of 2026-11-17 removed the archive
+    # quota, because a floor made the planner fill the film with generic clips. The layer is then
+    # judged where it exists (rhythm, rights, cohesion), not by an amount it must reach.
 
     act = mix["act_seconds"]
     if (not isinstance(act, list) or len(act) != 2 or not 0 < float(act[0]) <= float(act[1])):
@@ -299,6 +299,11 @@ def mix_findings(shots, contract: dict, *, mode: str | None = None) -> list[Find
         raise ValueError("the shot list carries no screen seconds at all; refusing to compute a "
                          "share over a zero-length film")
     archive_seconds = by_seconds["archive"]
+    floor = float(mix["min_share"]["archive"])
+    required = int(mix["min_per_act"]["archive"])
+    if archive_seconds <= 0 and floor <= 0 and required <= 0:
+        # no floor: archive is evidence where there is some, not a quota
+        return findings
     if archive_seconds <= 0:
         findings.append(Finding(
             "archive_layer_missing", severity,
@@ -307,7 +312,6 @@ def mix_findings(shots, contract: dict, *, mode: str | None = None) -> list[Find
         return findings
 
     share = archive_seconds / total
-    floor = float(mix["min_share"]["archive"])
     if share < floor:
         findings.append(Finding(
             "archive_share_low", severity,
@@ -315,7 +319,6 @@ def mix_findings(shots, contract: dict, *, mode: str | None = None) -> list[Find
             f"{floor} ({archive_seconds:.1f} s)"))
 
     _low, high = (float(value) for value in mix["act_seconds"])
-    required = int(mix["min_per_act"]["archive"])
     first = min(float(shot["start"]) for shot in shots)
     last = max(float(shot["start"]) + float(shot["seconds"]) for shot in shots)
     acts = max(1, math.ceil((last - first) / high))

@@ -38,6 +38,20 @@ from workflow.config import style_contract  # noqa: E402
 CONTRACT = style_contract(ROOT)
 
 
+def with_quota(share=0.2, per_act=1):
+    """The shipped contract with an archive quota put back.
+
+    The owner removed the quota on 2026-11-17 (a floor filled the film with generic clips), so the
+    share and per-act code paths are exercised through a synthetic contract instead of being
+    deleted with the rule.
+    """
+    contract = json.loads(json.dumps(CONTRACT))
+    mix = contract["archive"]["episode_profile"]["mix"]
+    mix["min_share"]["archive"] = share
+    mix["min_per_act"]["archive"] = per_act
+    return contract
+
+
 def stripped(*keys):
     """The shipped contract with one or more nested keys deleted.
 
@@ -109,15 +123,16 @@ class TestVisualMix(unittest.TestCase):
                          "the taxonomy is contract data now: the render queue and the canvas "
                          "test read it instead of each carrying its own tuple")
 
-    def test_the_default_mix_asks_for_some_archive_time(self):
-        """A profile whose archival share is zero is a profile that changes nothing.
+    def test_the_default_mix_sets_no_archive_quota(self):
+        """Owner decision 2026-11-17: archive is evidence where there is some, not a quota.
 
-        Checked as data rather than as a constant in this file so that lowering the share is a
-        visible edit to style.json, not a test edit.
+        A share floor made the planner fill 20% of a film with generic data-centre clips, which
+        the owner called random and AI slop. Stated as data so reinstating a quota is a visible
+        edit to style.json, not a quiet test edit.
         """
         mix = profile(CONTRACT)["mix"]
-        self.assertGreater(float(mix["min_share"]["archive"]), 0.0)
-        self.assertLessEqual(float(mix["min_share"]["archive"]), 1.0)
+        self.assertEqual(float(mix["min_share"]["archive"]), 0.0)
+        self.assertEqual(int(mix["min_per_act"]["archive"]), 0)
 
     def test_the_share_is_measured_in_screen_seconds_not_shot_counts(self):
         """Counts let a film be carried by three one-second inserts over ninety 20-second beats.
@@ -352,14 +367,22 @@ class TestMixObligation(unittest.TestCase):
         with self.assertRaises(ValueError):
             mix_findings([], CONTRACT)
 
-    def test_a_3d_only_film_names_the_missing_layer_once(self):
+    def test_a_3d_only_film_is_quiet_when_the_contract_sets_no_quota(self):
+        """No floor means no obligation: the layer is evidence where there is some.
+
+        Reporting a missing quota here would be the padding pressure the owner removed.
+        """
+        timeline = shots(**{"3d": [(0.0, 240.0), (240.0, 300.0)]})
+        self.assertEqual(mix_findings(timeline, CONTRACT), [])
+
+    def test_a_3d_only_film_names_the_missing_layer_once_when_a_quota_is_stated(self):
         """One blocking code, not three, so the report says what to fix.
 
         Emitting share_low and act_missing next to layer_missing describes one fact three ways
         and pushes the reader to compare numbers instead of adding the layer.
         """
         timeline = shots(**{"3d": [(0.0, 240.0), (240.0, 300.0)]})
-        found = mix_findings(timeline, CONTRACT)
+        found = mix_findings(timeline, with_quota())
         self.assertEqual([f.code for f in found], ["archive_layer_missing"])
         self.assertEqual(found[0].severity, "warning",
                          "warn mode reports what closed would refuse, without refusing it")
@@ -372,7 +395,7 @@ class TestMixObligation(unittest.TestCase):
         """
         timeline = shots(**{"3d": [(i * 20.0, 20.0) for i in range(12)],
                             "archive": [(10.0, 2.0), (150.0, 2.0), (300.0, 2.0)]})
-        found = mix_findings(timeline, CONTRACT)
+        found = mix_findings(timeline, with_quota())
         self.assertIn("archive_share_low", [f.code for f in found])
 
     def test_an_act_with_no_archival_shot_is_named_by_its_bounds(self):
@@ -383,7 +406,7 @@ class TestMixObligation(unittest.TestCase):
         """
         timeline = shots(**{"3d": [(0.0, 120.0), (120.0, 120.0), (300.0, 240.0)],
                             "archive": [(10.0, 60.0)]})
-        found = mix_findings(timeline, CONTRACT)
+        found = mix_findings(timeline, with_quota(share=0.0, per_act=1))
         self.assertIn("archive_act_missing", [f.code for f in found])
         message = [f.message for f in found if f.code == "archive_act_missing"][0]
         self.assertIn("270", message)
@@ -407,9 +430,10 @@ class TestMixObligation(unittest.TestCase):
 
     def test_closed_refuses_and_warn_does_not(self):
         timeline = shots(**{"3d": [(0.0, 540.0)]})
-        require_mix(timeline, CONTRACT, mode="warn")
+        contract = with_quota()
+        require_mix(timeline, contract, mode="warn")
         with self.assertRaises(ValueError) as caught:
-            require_mix(timeline, CONTRACT, mode="closed")
+            require_mix(timeline, contract, mode="closed")
         self.assertIn("archive_layer_missing", str(caught.exception))
 
     def test_the_act_partition_is_the_same_one_the_finding_names(self):
