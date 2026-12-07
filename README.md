@@ -37,7 +37,6 @@ Longer guide (Greek): `docs/PRODUCTION-GUIDE.md`. Current state and open problem
 - `workflow/`: episode, style, archive and capability contracts (data in JSON, loaded by Python).
 - `tools/`: stage tools. `blender/` (sets, people, lighting), `edit/` (cut list), `graphics/`, `compose/`, `pixel/`, `ai/` (video-to-video test notebook), `sourcing/`.
 - `python/`: narration adapters and the Python tests (`test_*.py`).
-- `src/`, `tests/`: the older TypeScript SVG pipeline, idle since 2026-11-15.
 - `work/<episode>/`: one folder per episode. Media is git-ignored.
 - `docs/`: guides, research notes, credits (`human3d-credits.md`).
 

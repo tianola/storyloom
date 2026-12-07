@@ -21,8 +21,10 @@ model-written JavaScript. Motion Canvas 3.17.2 can still be added as a second re
 async `Exporter.handleFrame`, its `range` is expressed in seconds with an inclusive end frame, and completion is reported
 through `onFinished`. No adapter was written; nothing depends on one.
 
-**Status:** implemented and covered by tests. The spec's Architecture paragraph still names Motion Canvas as the initial
-choice; read this entry as the current reality.
+**Status:** retired 2026-12-07. The renderer was written, tested and then left idle after 2026-11-15, when the pipeline moved to
+Blender and Python. `src/`, `tests/`, `public/`, `package.json` and `tsconfig.json` were removed; recover them from git history
+(last commit that has them: `97e750e`) if the SVG path is ever needed again. The spec's Architecture
+paragraph still names Motion Canvas as the initial choice; this entry and the Python pipeline are the current reality.
 
 ## D-002 — One claims ledger, inside the script (2026-11-06)
 

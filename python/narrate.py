@@ -123,6 +123,24 @@ def write_wav(path: Path, audio) -> int:
     return frames
 
 
+CONTEXT_ENV = "STORYLOOM_ELEVEN_CONTEXT"
+
+
+def neighbour_text(lines, position):
+    """The spoken text of the lines either side, for ElevenLabs' previous_text / next_text.
+
+    Off unless STORYLOOM_ELEVEN_CONTEXT=1: sending them changes the cache key, so turning it on
+    for an episode already narrated makes every line a new paid request."""
+    def spoken(item):
+        return item.get("spoken") or item["text"]
+    found = {}
+    if position > 0:
+        found["previous_text"] = spoken(lines[position - 1])
+    if position + 1 < len(lines):
+        found["next_text"] = spoken(lines[position + 1])
+    return found
+
+
 def synthesize(request: dict, output_dir, engine) -> dict:
     value = validate_request(request)
     output_dir = Path(output_dir)
@@ -138,7 +156,8 @@ def synthesize(request: dict, output_dir, engine) -> dict:
     chunks = []
     output_dir.mkdir(parents=True, exist_ok=True)
     cloud = None
-    for utterance in value["utterances"]:
+    lines = value["utterances"]
+    for position, utterance in enumerate(lines):
         identity, text = utterance["id"], utterance["text"]
         voice = voice_of(value, utterance)
         speaker = engine
@@ -147,8 +166,11 @@ def synthesize(request: dict, output_dir, engine) -> dict:
                 cloud = eleven_engine(output_dir / "eleven-cache")
             speaker = cloud
         try:
+            extra = {}
+            if speaker is cloud and cloud is not None and os.environ.get(CONTEXT_ENV) == "1":
+                extra = neighbour_text(lines, position)
             audio, sample_rate = speaker.create(utterance.get("spoken") or text, voice,
-                                                speed=utterance.get("speed", value["speed"]))
+                                                speed=utterance.get("speed", value["speed"]), **extra)
         except (ValueError, EngineError):
             raise
         except Exception as error:
