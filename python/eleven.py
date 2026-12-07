@@ -71,9 +71,16 @@ class ElevenEngine:
                     raise RuntimeError(f"ElevenLabs could not be reached: {exc}") from None
             self.sleep(RETRY_WAITS[attempt])
 
-    def create(self, text, voice, speed=1.0):
+    def create(self, text, voice, speed=1.0, previous_text=None, next_text=None):
         voice_id = voice.split(":", 1)[1]
         body = {"text": text, "model_id": MODEL, "voice_settings": dict(SETTINGS)}
+        # The neighbouring lines let ElevenLabs carry pitch and pace across a cut. They change the
+        # request, so they change the cache key: only sent when asked for (narrate.CONTEXT_ENV),
+        # which keeps every line already paid for a cache hit.
+        if previous_text:
+            body["previous_text"] = previous_text
+        if next_text:
+            body["next_text"] = next_text
         if speed != 1.0:                 # ElevenLabs honours 0.7-1.2; 1.0 stays out so old caches still hit
             body["voice_settings"]["speed"] = min(1.2, max(0.7, float(speed)))
         h = hashlib.sha1(json.dumps([voice_id, body], sort_keys=True).encode("utf-8")).hexdigest()[:20]

@@ -95,6 +95,23 @@ class Transport(unittest.TestCase):
         self.assertIn("audio_base64", json.loads(entry.read_text(encoding="utf-8")))
         self.assertEqual([p.name for p in Path(self.tmp.name).iterdir()], [entry.name])  # no temporaries
 
+    def test_neighbour_text_is_sent_only_when_given_and_changes_the_cache_key(self):
+        audio = base64.b64encode(b"\x00\x01" * 50).decode()
+        engine, calls = self.engine([{"audio_base64": audio}, {"audio_base64": audio}, {"audio_base64": audio}])
+        engine.create("Hello.", "eleven:v1")
+        engine.create("Hello.", "eleven:v1", previous_text="Before.", next_text="After.")
+        engine.create("Hello.", "eleven:v1")                      # same as the first: cached
+        self.assertEqual(len(calls), 2)
+        plain, with_context = (json.loads(c.data) for c in calls)
+        self.assertNotIn("previous_text", plain)
+        self.assertEqual((with_context["previous_text"], with_context["next_text"]), ("Before.", "After."))
+
+    def test_neighbour_text_takes_the_spoken_form_and_skips_missing_ends(self):
+        lines = [{"text": "A", "spoken": "a spoken"}, {"text": "B"}, {"text": "C"}]
+        self.assertEqual(narrate.neighbour_text(lines, 0), {"next_text": "B"})
+        self.assertEqual(narrate.neighbour_text(lines, 1), {"previous_text": "a spoken", "next_text": "C"})
+        self.assertEqual(narrate.neighbour_text(lines, 2), {"previous_text": "B"})
+
 
 class CloudOnlyNarration(unittest.TestCase):
     """An episode spoken entirely by ElevenLabs does not need Kokoro installed, downloaded or loaded."""
