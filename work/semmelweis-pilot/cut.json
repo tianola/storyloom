@@ -908,8 +908,6 @@
    "overlays": [
     {
      "graphic": "tally",
-     "start": 13.85,
-     "end": 16.766667,
      "spec": {
       "left": {
        "label": "First Clinic",
@@ -937,7 +935,8 @@
        "number": 0.1
       }
      },
-     "provenance": "graphic-data"
+     "provenance": "graphic-data",
+     "at": 0.15
     }
    ],
    "audio": {},
@@ -1115,8 +1114,6 @@
    "overlays": [
     {
      "graphic": "day_labels",
-     "start": 25.533333,
-     "end": 28.166667,
      "spec": {
       "cycle": [
        [
@@ -1138,7 +1135,8 @@
        "number": 0.1
       }
      },
-     "provenance": "graphic-schematic"
+     "provenance": "graphic-schematic",
+     "at": 0.1
     }
    ],
    "audio": {},
@@ -1819,8 +1817,6 @@
    "overlays": [
     {
      "graphic": "board_card",
-     "start": 73.25,
-     "end": 74.533333,
      "spec": {
       "title": "POSITION",
       "pin": true,
@@ -1830,7 +1826,8 @@
        "number": 0.1
       }
      },
-     "provenance": "graphic-schematic"
+     "provenance": "graphic-schematic",
+     "at": 0.35
     }
    ],
    "audio": {},
@@ -2408,8 +2405,6 @@
    "overlays": [
     {
      "graphic": "date_stamp",
-     "start": 107.033333,
-     "end": 110.433333,
      "spec": {
       "text": "March 1847",
       "type": {
@@ -2417,7 +2412,8 @@
        "number": 0.1
       }
      },
-     "provenance": "graphic-data"
+     "provenance": "graphic-data",
+     "at": 0.1
     }
    ],
    "audio": {},
@@ -2849,5 +2845,6 @@
    "to_build": [],
    "note": "black tail"
   }
- ]
+ ],
+ "tail": 1.0
 }
