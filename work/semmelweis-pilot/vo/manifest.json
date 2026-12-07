@@ -22,41 +22,41 @@
       "id": "u003",
       "file": "u003.wav",
       "text": "The hospital has two maternity clinics. In the first, one mother in nine dies. Yet in the second, it's one in thirty six.",
-      "samples": 185039,
+      "samples": 206399,
       "startSample": 272879,
-      "endSample": 457918
+      "endSample": 479278
     },
     {
       "id": "u004",
       "file": "u004.wav",
       "text": "But here's what nobody can explain: why does it matter so much which day she walks in?",
       "samples": 124081,
-      "startSample": 457918,
-      "endSample": 581999
+      "startSample": 479278,
+      "endSample": 603359
     },
     {
       "id": "u005",
       "file": "u005.wav",
       "text": "They take women in on alternate days.",
-      "samples": 79201,
-      "startSample": 581999,
-      "endSample": 661200
+      "samples": 65280,
+      "startSample": 603359,
+      "endSample": 668639
     },
     {
       "id": "u006",
       "file": "u006.wav",
       "text": "Doctors and medical students run the first one, and midwives run the second.",
       "samples": 124800,
-      "startSample": 661200,
-      "endSample": 786000
+      "startSample": 668639,
+      "endSample": 793439
     },
     {
       "id": "u007",
       "file": "u007.wav",
       "text": "And the women know it, so well that they beg on their knees to be taken anywhere else.",
       "samples": 130320,
-      "startSample": 786000,
-      "endSample": 916320
+      "startSample": 793439,
+      "endSample": 923759
     },
     {
       "id": "u008",
@@ -66,24 +66,24 @@
       "speaker": "mother",
       "voice": "eleven:rCmVtv8cYU60uhlsOo1M",
       "mode": "say",
-      "startSample": 916320,
-      "endSample": 975840
+      "startSample": 923759,
+      "endSample": 983279
     },
     {
       "id": "u009",
       "file": "u009.wav",
       "text": "Same building. Same city. Same air. So if you were the doctor here, what would you check first?",
       "samples": 154321,
-      "startSample": 975840,
-      "endSample": 1130161
+      "startSample": 983279,
+      "endSample": 1137600
     },
     {
       "id": "u010",
       "file": "u010.wav",
       "text": "That question eats at a young doctor called Ignaz Semmelweis. He's twenty eight, and the new assistant in the first clinic.",
       "samples": 179279,
-      "startSample": 1130161,
-      "endSample": 1309440
+      "startSample": 1137600,
+      "endSample": 1316879
     },
     {
       "id": "u011",
@@ -93,48 +93,48 @@
       "speaker": "semmelweis",
       "voice": "eleven:tMSJwjBGNGcJ7WVIJhg4",
       "mode": "thought",
-      "startSample": 1309440,
-      "endSample": 1457280
+      "startSample": 1316879,
+      "endSample": 1464719
     },
     {
       "id": "u012",
       "file": "u012.wav",
       "text": "So Semmelweis starts testing his guesses, one at a time.",
       "samples": 94560,
-      "startSample": 1457280,
-      "endSample": 1551840
+      "startSample": 1464719,
+      "endSample": 1559279
     },
     {
       "id": "u013",
       "file": "u013.wav",
       "text": "Maybe it's the air. Yet women who give birth in the street, on their way to the hospital, hardly ever catch the fever.",
       "samples": 183120,
-      "startSample": 1551840,
-      "endSample": 1734960
+      "startSample": 1559279,
+      "endSample": 1742399
     },
     {
       "id": "u014",
       "file": "u014.wav",
       "text": "Maybe it's how they give birth. The midwives' mothers lie on their side, so he has the women in his clinic do the same.",
       "samples": 159600,
-      "startSample": 1734960,
-      "endSample": 1894560
+      "startSample": 1742399,
+      "endSample": 1901999
     },
     {
       "id": "u015",
       "file": "u015.wav",
       "text": "Nothing changes.",
       "samples": 24960,
-      "startSample": 1894560,
-      "endSample": 1919520
+      "startSample": 1901999,
+      "endSample": 1926959
     },
     {
       "id": "u016",
       "file": "u016.wav",
       "text": "Maybe it's fear. Whenever a woman is dying, a priest comes through the ward to her bed, and a man walks ahead of him ringing a bell.",
       "samples": 206880,
-      "startSample": 1919520,
-      "endSample": 2126400
+      "startSample": 1926959,
+      "endSample": 2133839
     },
     {
       "id": "u017",
@@ -144,32 +144,32 @@
       "speaker": "semmelweis",
       "voice": "eleven:tMSJwjBGNGcJ7WVIJhg4",
       "mode": "say",
-      "startSample": 2126400,
-      "endSample": 2297280
+      "startSample": 2133839,
+      "endSample": 2304719
     },
     {
       "id": "u018",
       "file": "u018.wav",
       "text": "So he sends the priest the long way round, but the mothers keep dying.",
       "samples": 105600,
-      "startSample": 2297280,
-      "endSample": 2402880
+      "startSample": 2304719,
+      "endSample": 2410319
     },
     {
       "id": "u019",
       "file": "u019.wav",
       "text": "By now, whatever you guessed first, he's probably tried it. And every time, he was wrong.",
       "samples": 148560,
-      "startSample": 2402880,
-      "endSample": 2551440
+      "startSample": 2410319,
+      "endSample": 2558879
     },
     {
       "id": "u020",
       "file": "u020.wav",
       "text": "Then, in March eighteen forty seven, his friend Jakob Kolletschka, a professor of forensic medicine, is cut by a student's knife during an autopsy. And he dies.",
       "samples": 273121,
-      "startSample": 2551440,
-      "endSample": 2824561
+      "startSample": 2558879,
+      "endSample": 2832000
     },
     {
       "id": "u021",
@@ -179,73 +179,73 @@
       "speaker": "semmelweis",
       "voice": "eleven:tMSJwjBGNGcJ7WVIJhg4",
       "mode": "thought",
-      "startSample": 2824561,
-      "endSample": 2937841
+      "startSample": 2832000,
+      "endSample": 2945280
     },
     {
       "id": "u022",
       "file": "u022.wav",
       "text": "And when they examine his friend's body, they find something he can't shake. It's the same disease that's killing the mothers.",
       "samples": 166561,
-      "startSample": 2937841,
-      "endSample": 3104402
+      "startSample": 2945280,
+      "endSample": 3111841
     },
     {
       "id": "u023",
       "file": "u023.wav",
       "text": "Now think about who does the autopsies in this hospital.",
       "samples": 84480,
-      "startSample": 3104402,
-      "endSample": 3188882
+      "startSample": 3111841,
+      "endSample": 3196321
     },
     {
       "id": "u024",
       "file": "u024.wav",
       "text": "The doctors. The students. The same people who walk from the morgue straight to the mothers in the first clinic.",
       "samples": 155520,
-      "startSample": 3188882,
-      "endSample": 3344402
+      "startSample": 3196321,
+      "endSample": 3351841
     },
     {
       "id": "u025",
       "file": "u025.wav",
       "text": "With the same bare hands.",
       "samples": 39360,
-      "startSample": 3344402,
-      "endSample": 3383762
+      "startSample": 3351841,
+      "endSample": 3391201
     },
     {
       "id": "u026",
       "file": "u026.wav",
       "text": "So what are those hands carrying?",
       "samples": 51601,
-      "startSample": 3383762,
-      "endSample": 3435363
+      "startSample": 3391201,
+      "endSample": 3442802
     },
     {
       "id": "u027",
       "file": "u027.wav",
       "text": "Semmelweis is about to find out.",
       "samples": 49920,
-      "startSample": 3435363,
-      "endSample": 3485283
+      "startSample": 3442802,
+      "endSample": 3492722
     },
     {
       "id": "u028",
       "file": "u028.wav",
       "text": "And what happens next will change medicine.",
       "samples": 63360,
-      "startSample": 3485283,
-      "endSample": 3548643
+      "startSample": 3492722,
+      "endSample": 3556082
     },
     {
       "id": "u029",
       "file": "u029.wav",
       "text": "But first, he'll have to convince a world that doesn't want to listen.",
       "samples": 78000,
-      "startSample": 3548643,
-      "endSample": 3626643
+      "startSample": 3556082,
+      "endSample": 3634082
     }
   ],
-  "totalSamples": 3626643
+  "totalSamples": 3634082
 }
