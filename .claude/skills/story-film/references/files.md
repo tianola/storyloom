@@ -43,7 +43,7 @@ render, assemble, qc). `docs/PRODUCTION-GUIDE.md` section 0 has the run notes.
   - `cast`: `[{"who": sprite, "speaker": cast name, "bust": bool, "screen": [x, y], "height": share of frame,
     "pose", "face", "acts": [{"at": "word:So" | seconds, "pose", "face"}], "shot": index | "span": [i, j]}]`;
   - `actions`: scene actions at a time; `hud`: at most a place/date card; `cut`: travel | montage | steady.
-- New views, places, props or behaviours are code in `tools/blender/models/` (world.py, characters.py) plus an entry in
+- New views, places, props or behaviours are code in `tools/blender/models/` (world.py, world_scenes.py, characters.py) plus an entry in
   `workflow/scenes.json`; the world bible says what they must contain.
 
 ## Gates to run

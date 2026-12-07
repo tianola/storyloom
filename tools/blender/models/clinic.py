@@ -11,7 +11,7 @@
              column under a small drawn street (`columns: street`). Action `tally` adds a cross.
 * `wing`     the dissecting room, a corridor and the First Clinic's ward built as one place, so the
              held shot can follow the doctors from the morgue to a mother's bed without a cut: the
-             continuity is the argument (c12, c15). It reuses `world.ward` (with its far door open)
+             continuity is the argument (c12, c15). It reuses `world_scenes.ward` (with its far door open)
              and `world.anatomy` (without Kolletschka, whose body is now the one on the table).
 """
 import math
@@ -24,6 +24,7 @@ import characters
 import kit
 import look
 import world
+import world_scenes
 from kit import FPS, placed
 
 PERSON_H = world.PERSON_H
@@ -411,7 +412,7 @@ def wing(p, seconds):
     and `walk_to` are fractions of the beat for the walk; the views follow the same path."""
     params = dict(p)
     params.update(through=True, bell=False, flicker=False)   # one held move: the lamps must not step
-    s = world.ward(params, seconds)
+    s = world_scenes.ward(params, seconds)
     n = s.frames
     seed = int(p.get("seed", 5))
     # the corridor: plaster walls, a flagstone floor, two small windows, one lamp
