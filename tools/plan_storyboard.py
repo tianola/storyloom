@@ -267,7 +267,10 @@ STABLE_END = "\n\nBEATS ("   # everything before the beat list is the same on ev
 
 def api_ask(call=None):
     """The planner through the Anthropic API (tools/claude_client.py). The rules and the scene catalog
-    go in a cached system block, so repair rounds pay for them once; the beats and errors follow."""
+    go in a cached system block, so repair rounds pay for them once; the beats and errors follow.
+    The named video system (tools/video_system.py) leads the system block, so the plan is drawn
+    inside one look, one set of fonts and colours, and one move per cut instead of inventing a
+    fresh style per beat."""
     if call is None:
         import claude_client
         call = claude_client.ask_text
@@ -278,6 +281,11 @@ def api_ask(call=None):
             stable, rest = "You plan the 3D pictures of a narrated documentary.", prompt
         else:
             rest = sep.lstrip("\n") + rest
+        try:
+            import video_system
+            stable = video_system.system_prompt_text(video_system.load_system()) + "\n\n" + stable
+        except (OSError, ValueError, KeyError):
+            pass                          # no system file: plan without it, as before
         try:
             return call(stable + "\n\nAnswer with the storyboard JSON object only.", rest)
         except RuntimeError as exc:       # ClaudeError: no usable answer at all

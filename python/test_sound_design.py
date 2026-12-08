@@ -90,5 +90,43 @@ class Events(unittest.TestCase):
         self.assertTrue(0.0 < float(out[650, 0]) < 1.0)    # easing back in
 
 
+class FreeSfx(unittest.TestCase):
+    def test_uisfx_comes_first_and_is_fully_free(self):
+        self.assertEqual(S.free_sfx_sources()[0], "uisfx")
+        self.assertTrue(S.free_tier_allows("uisfx", used=900))
+        self.assertEqual(S.FREE_SFX_SOURCES["uisfx"]["licence_audio"], "CC0 1.0")
+
+    def test_bencho_stops_at_twenty_four_free_sounds(self):
+        self.assertTrue(S.free_tier_allows("bencho", used=23))
+        self.assertFalse(S.free_tier_allows("bencho", used=24))
+
+    def test_typeui_allows_two_prompts_per_category_only(self):
+        self.assertTrue(S.free_tier_allows("typeui", category="buttons", used_in_category=1))
+        self.assertFalse(S.free_tier_allows("typeui", category="buttons", used_in_category=2))
+        self.assertFalse(S.free_tier_allows("typeui", category=None, used_in_category=0))
+
+    def test_an_unknown_source_is_never_assumed_free(self):
+        self.assertFalse(S.free_tier_allows("some-paid-library", used=0))
+
+    def test_provenance_needs_source_name_url_licence_and_date(self):
+        record = S.sfx_provenance("uisfx", "success", "https://uisfx.com", "CC0 1.0", date="2026-12-08")
+        self.assertEqual(record, {"source": "uisfx", "name": "success", "url": "https://uisfx.com",
+                                  "licence": "CC0 1.0", "date": "2026-12-08"})
+        for kwargs in ({"source": "unknown", "name": "x", "url": "https://example.org", "licence": "CC0"},
+                       {"source": "uisfx", "name": "", "url": "https://example.org", "licence": "CC0"},
+                       {"source": "uisfx", "name": "x", "url": "", "licence": "CC0"},
+                       {"source": "uisfx", "name": "x", "url": "https://example.org", "licence": ""}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                S.sfx_provenance(**kwargs)
+
+    def test_provenance_is_logged_as_json_lines(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sfx-provenance.jsonl"
+            record = S.sfx_provenance("bencho", "tick", "https://bencho.dev/sounds", "MIT",
+                                      date="2026-12-08")
+            S.append_provenance(path, record)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8").strip()), record)
+
+
 if __name__ == "__main__":
     unittest.main()

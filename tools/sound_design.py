@@ -303,6 +303,92 @@ def bell(rate, strikes=3, gap=0.42, length=2.6):
 SFX = {"bell": bell}
 
 
+# ---------------------------------------------------------------- free sourced SFX
+
+# Ready-made interface sounds, free only, from the Instagram review (hugomxnning). The house
+# track is synthesised and owned outright; these libraries are the step to take before
+# synthesising a sound nobody has made yet. uisfx comes first: its audio is CC0, so every sound
+# is free. Bencho and TypeUI are freemium: only their free tier counts, and anything beyond it
+# is refused here rather than paid for. No sound is downloaded by this module or its tests; the
+# step is sourcing and logging, and the files arrive the way the repo already ingests assets.
+FREE_SFX_SOURCES = {
+    "uisfx": {
+        "url": "https://uisfx.com", "repo": "https://github.com/romainsimon/uisfx",
+        "sounds": "900+ free", "licence_audio": "CC0 1.0", "licence_code": "MIT",
+        "free_limit": None,
+        "note": "936 sounds in the package listing; audio CC0, player code MIT; files under "
+                ".generated are not covered by the CC0 dedication, so check the licence file "
+                "of the sound taken.",
+    },
+    "bencho": {
+        "url": "https://bencho.dev/sounds", "repo": "https://github.com/cabralorenzo/bencho",
+        "sounds": "140+ total, 24 free", "licence_audio": "MIT (free selection in the repo)",
+        "licence_code": "MIT", "free_limit": 24,
+        "note": "Free sounds are synthesised Web Audio recipes in the repo, not audio files; "
+                "WAV downloads are Pro-only. The repo docs now say 30 free sounds; the limit "
+                "here stays at 24, the lower number, until the free selection is rechecked.",
+    },
+    "typeui": {
+        "url": "https://www.typeui.sh/ui-sounds", "repo": None,
+        "sounds": "120 total, 2 prompts per category free", "licence_audio": "check per sound",
+        "licence_code": None, "free_limit_per_category": 2,
+        "note": "The free samples are the first two prompts in each category; copying further "
+                "prompts needs a paid plan. A prompt is not an audio file: the sound still has "
+                "to be made or sourced, and its licence checked, before it ships.",
+    },
+}
+
+
+def free_sfx_sources():
+    """Free SFX sources in the order to try them: uisfx first, then the free tiers only."""
+    return list(FREE_SFX_SOURCES)
+
+
+def free_tier_allows(source, used=0, category=None, used_in_category=0):
+    """True when taking one more sound from `source` stays inside its free tier.
+
+    `used` counts the free sounds already taken from that source; for TypeUI the count is per
+    category. Unknown sources and paid tiers are refused, never assumed free.
+    """
+    info = FREE_SFX_SOURCES.get(source)
+    if info is None:
+        return False
+    limit = info.get("free_limit")
+    if limit is not None:
+        return used < limit
+    per_category = info.get("free_limit_per_category")
+    if per_category is not None:
+        return category is not None and used_in_category < per_category
+    return True
+
+
+def sfx_provenance(source, name, url, licence, date=None):
+    """The provenance record for one sourced sound. Every sound ships with its source, its
+    licence, the URL it came from and the date it was taken; a record with any of those missing,
+    or from an unknown source, is refused instead of logged."""
+    from datetime import date as _date
+    if source not in FREE_SFX_SOURCES:
+        raise ValueError(f"unknown SFX source {source!r}; try one of {free_sfx_sources()}")
+    if not str(name or "").strip():
+        raise ValueError("a sourced sound needs a name")
+    if not str(url or "").strip():
+        raise ValueError(f"sourced sound {name!r} needs the URL it came from")
+    if not str(licence or "").strip():
+        raise ValueError(f"sourced sound {name!r} needs its licence checked and recorded")
+    return {"source": source, "name": str(name), "url": str(url), "licence": str(licence),
+            "date": date or _date.today().isoformat()}
+
+
+def append_provenance(path, record):
+    """Append one provenance record as a JSON line. The log is the audit trail: a sound with
+    no line in it has no licence on record and does not ship."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return path
+
+
 def _lay(track, sound, at, rate, gain):
     start = int(at * rate)
     a, b = max(0, start), min(len(track), start + len(sound))

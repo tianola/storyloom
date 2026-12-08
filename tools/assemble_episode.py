@@ -368,6 +368,65 @@ def make_scene_card(entry, output_path, duration_s=10.0):
     return output_path
 
 
+# The twelve animation principles (Disney's, via the Instagram review), as a checklist for
+# card and title motion. The documentary tone stays subtle: squash is a bar settling, not a
+# cartoon bounce; exaggeration is a clear beat, not a gag. Each principle names what to look
+# for in the frames, not a number to hit.
+ANIMATION_PRINCIPLES = [
+    {"name": "squash and stretch", "note": "a bar or element settles with a slight give, never a rigid stop"},
+    {"name": "anticipation", "note": "a small move precedes the main one, so the viewer is ready for it"},
+    {"name": "staging", "note": "one idea is on screen at a time; the frame never competes with itself"},
+    {"name": "straight ahead and pose to pose", "note": "key states are planned first, the in-between is eased"},
+    {"name": "follow through and overlapping action", "note": "parts stop at slightly different times, like the sweep leaving after the content"},
+    {"name": "slow in and slow out", "note": "every move eases at both ends; nothing starts or stops dead"},
+    {"name": "arcs", "note": "a travelling element follows a curved path where a straight one would read as mechanical"},
+    {"name": "secondary action", "note": "a small supporting move (the sweep, the tint) backs the main reveal"},
+    {"name": "timing", "note": "the reveal lands on the word that names it, not before or after"},
+    {"name": "exaggeration", "note": "the important change is clear enough to read at a glance, and no clearer"},
+    {"name": "solid drawing", "note": "the settled frame is a clean, legible composition on its own"},
+    {"name": "appeal", "note": "the card is worth looking at: one focal point, room to breathe"},
+]
+
+
+def _frame_pixels(entry, t, duration_s):
+    """One card frame as a float array, for measuring motion instead of claiming it."""
+    return np.asarray(card_frame(entry, t, duration_s), dtype=np.float64)
+
+
+def _changed_share(frame):
+    """Share of pixels that differ from the background colour by more than a hair."""
+    bg = np.asarray(BG_COLOR, dtype=np.float64)
+    return float((np.abs(frame - bg).max(axis=2) > 10).mean())
+
+
+def motion_checklist(entry, duration_s):
+    """Motion-carry checks for one animated card, measured on its own frames.
+
+    Motion carries, it does not cut: an element grows from its origin and returns to it, and
+    nothing just appears. Returns {"principles": [the twelve names], "checks": {name: bool},
+    "passed": bool}. The checks are:
+      starts_from_rest: the first frame is the bare background, no content at full strength
+      grows_from_origin: content arrives in stages, more of the frame is lit mid-clip than early
+      eases_not_snaps: a frame halfway through the reveal is between the start and the settled frame
+      returns_and_settles: the last half second is the settled frame, the sweep has left
+    """
+    if duration_s <= 0:
+        raise ValueError("a card needs a positive duration")
+    first = _frame_pixels(entry, 0.0, duration_s)
+    early = _frame_pixels(entry, min(1.0, duration_s * 0.1), duration_s)
+    mid = _frame_pixels(entry, duration_s * 0.5, duration_s)
+    settled = _frame_pixels(entry, duration_s, duration_s)
+    late = _frame_pixels(entry, max(0.0, duration_s - 0.5), duration_s)
+    checks = {
+        "starts_from_rest": bool(np.abs(first - np.asarray(BG_COLOR)).max() == 0),
+        "grows_from_origin": _changed_share(mid) > _changed_share(early),
+        "eases_not_snaps": bool(np.abs(mid - first).mean() > 0 and np.abs(mid - settled).mean() > 0),
+        "returns_and_settles": bool(np.array_equal(late, settled)),
+    }
+    return {"principles": [p["name"] for p in ANIMATION_PRINCIPLES], "checks": checks,
+            "passed": all(checks.values())}
+
+
 def generate_cards(episode, manifest, shot_map):
     """Render every card as a clip sized to the utterance it plays under."""
     print("Generating scene cards...", flush=True)

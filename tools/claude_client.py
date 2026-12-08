@@ -14,12 +14,42 @@ it once. Credentials: ANTHROPIC_API_KEY in the environment or in `.env.local` at
 The model is claude-opus-5-5 unless STORYLOOM_CLAUDE_MODEL says otherwise.
 """
 import base64
+import json
 import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = os.environ.get("STORYLOOM_CLAUDE_MODEL", "claude-opus-5-5")
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+ROUTING_ENV = "STORYLOOM_MODEL_ROUTING"
+ROUTING_CONFIG = ROOT / "workflow" / "model_routing.json"
+
+
+def load_model_routing():
+    """The model routing config (workflow/model_routing.json), or {} when it is absent."""
+    if not ROUTING_CONFIG.is_file():
+        return {}
+    try:
+        return json.loads(ROUTING_CONFIG.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+
+
+def model_for(role):
+    """The model for a role, when routing is opted into and only then.
+
+    Default behaviour never changes: without STORYLOOM_MODEL_ROUTING=1 this returns MODEL
+    (claude-opus-5-5 unless STORYLOOM_CLAUDE_MODEL says otherwise) for every role. With the
+    opt-in, plan stays on Opus, execute moves to Sonnet, subagent searches to Haiku, and QC
+    never leaves Opus. The routing feature itself is UNVERIFIED in the user's Claude Code
+    version (see workflow/model_routing.json): verify it exists there before enabling it.
+    """
+    if os.environ.get(ROUTING_ENV) != "1":
+        return MODEL
+    role_model = load_model_routing().get("roles", {}).get(role)
+    if role == "qc":
+        return MODEL
+    return role_model or MODEL
 
 
 class ClaudeError(RuntimeError):

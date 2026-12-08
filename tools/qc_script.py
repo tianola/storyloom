@@ -163,6 +163,99 @@ def story_shape(script, cfg):
             "questions_per_minute": round(sum(s.strip().endswith("?") for _, s in sentences) / minutes, 2)}
 
 
+# Novelty and stakes, as warnings only, per chapter (one chapter is one beat of attention).
+# The technique comes from the Instagram review (quinn.tests.ai, many.talks.biz): a boring topic
+# feels new through a new reveal, a contrast against what the viewer believes, urgency and
+# proof; a beat holds through stakes (character, risk, urgency), a big question and a head fake
+# (the plausible guess, then the turn that breaks it). These are heuristics over the words on
+# the page, in English and in Greek, and they never fail the gate: a warning says a chapter
+# reads flat, not that it is wrong. Documentary truth comes first, so nothing here rewards
+# hype: a reveal has to be in the text, and a shocking claim still needs its verified source.
+NOVELTY_SIGNALS = {
+    "new reveal": ["new", "first", "never before", "revealed", "discovered", "hidden",
+                   "νέο", "νέα", "νέος", "πρώτη φορά", "αποκαλύπτει", "ανακάλυψε", "κρυφό", "άγνωστο"],
+    "contrast vs viewer belief": ["but", "however", "yet", "instead", "wrong", "actually",
+                                  "αλλά", "όμως", "ωστόσο", "αντίθετα"],
+    "urgency": ["now", "urgent", "running out", "too late", "τώρα", "άμεσα", "επείγον", "πριν"],
+    "proof": ["measured", "counted", "record shows", "μετρήθηκε", "μετρήσαμε", "μέτρηση", "στοιχεία",
+              "αποδεικνύει", "έδειξε"],
+}
+STAKES_SIGNALS = {
+    "character": ["we ", "our ", "εμείς", "μας", "εμάς"],
+    "risk": ["risk", "danger", "fail", "lose", "lost", "cost", "κίνδυνος", "κινδυνεύει",
+             "αποτυχία", "χάνω", "χάνει", "κόστος"],
+    "urgency": NOVELTY_SIGNALS["urgency"],
+}
+QUESTION_WORDS = ["why", "how", "what", "γιατί", "πώς", "τι"]
+BELIEF_WORDS = ["everyone thinks", "seems", "looks like", "assumed", "νομίζουν", "φαίνεται", "μοιάζει"]
+TURN_WORDS = ["but", "actually", "turns out", "αλλά", "όμως", "τελικά"]
+
+
+def _has(text, words):
+    """True when any of `words` appears in the lowered text (word boundary for single words)."""
+    low = " " + text.lower() + " "
+    for w in words:
+        if " " in w.strip():
+            if w in low:
+                return True
+        elif re.search(rf"\b{re.escape(w)}\b", low):
+            return True
+    return False
+
+
+def chapter_texts(script, chapters):
+    """[(first line id, joined text)] for each declared chapter, in film order."""
+    ids = list(script)
+    starts = [ids.index(c["from"]) for c in chapters if c.get("from") in ids]
+    if not starts or starts[0] != 0:
+        return []
+    bounds = starts + [len(ids)]
+    return [(ids[a], " ".join(script[u] for u in ids[a:b])) for a, b in zip(bounds, bounds[1:])]
+
+
+def novelty_warnings(script, chapters, story, add):
+    """Per-chapter novelty and stakes warnings. Warnings only: this never adds an error.
+
+    Returns the number of warnings added. A chapter that carries all four novelty signals and
+    all five stakes elements is left alone; anything else is named once per chapter, with the
+    signals that are missing, so the writer knows what to reach for instead of guessing.
+    """
+    count = 0
+    people = [p.get("name", "") for p in (story or {}).get("people") or []]
+    for first, text in chapter_texts(script, chapters):
+        missing = [name for name, words in NOVELTY_SIGNALS.items()
+                   if name != "proof" and not _has(text, words)]
+        if not _has(text, NOVELTY_SIGNALS["proof"]) and not NUMBER.search(text):
+            missing.append("proof")
+        if missing:
+            add("warn", "novelty", first,
+                f"chapter from {first} carries no {', '.join(missing)}: a flat chapter reads as a "
+                "list of facts; give the viewer something new, a contrast with what they believe, "
+                "a reason it matters now, or proof from a real source")
+            count += 1
+        named = any(p and _has(text, [p.split()[-1].lower()]) for p in people)
+        character = _has(text, STAKES_SIGNALS["character"]) or named
+        stakes = [name for name, words in STAKES_SIGNALS.items()
+                  if name != "character" and not _has(text, words)]
+        if not character:
+            stakes.insert(0, "character")
+        if "?" not in text and not _has(text, QUESTION_WORDS):
+            stakes.append("big question")
+        low = text.lower()
+        belief_at = min([low.find(w) for w in BELIEF_WORDS if w in low] or [-1])
+        turn_after = [low.find(w, belief_at + 1) for w in TURN_WORDS
+                      if belief_at >= 0 and low.find(w, belief_at + 1) >= 0]
+        if belief_at < 0 or not turn_after:
+            stakes.append("head fake")
+        if stakes:
+            add("warn", "stakes", first,
+                f"chapter from {first} is missing {', '.join(stakes)}: stakes are a character, a "
+                "risk and urgency, a big question in the viewer's mind, and a head fake (the guess "
+                "the viewer would make, then the turn that breaks it)")
+            count += 1
+    return count
+
+
 def check_story(episode, script, chapters, cfg, add):
     """A film is a story the viewer follows, not a list of facts (`script.story` in style.json)."""
     rule = cfg["story"]
@@ -371,6 +464,9 @@ def check(episode, contract=None):
             add("error", "unsourced", uid, f"{why}: \"{text[:70]}...\"")
 
     story_stats = check_story(episode, script, chapters, cfg, add)
+    story_path = episode / "script" / "story.json"
+    story = json.loads(story_path.read_text(encoding="utf-8")) if story_path.exists() else {}
+    novelty_count = novelty_warnings(script, chapters, story, add)
     lines = read_lines(episode)
     if any(l["speaker"] != NARRATOR for l in lines.values()) or (episode / "script" / "cast.json").exists():
         d_path = episode / "script" / "dramatisation.json"
@@ -378,7 +474,7 @@ def check(episode, contract=None):
         check_cast(lines, read_cast(episode), dramatisation, known, add)
 
     stats = {"lines": len(script), "words": words, "estimated_seconds": round(seconds), "chapters": len(chapters),
-             "verified_claims": len(known), **story_stats}
+             "verified_claims": len(known), "novelty_warnings": novelty_count, **story_stats}
     return {"findings": findings, "stats": stats}
 
 

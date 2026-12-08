@@ -192,5 +192,41 @@ class ScriptGate(unittest.TestCase):
                 self.assertTrue((ep / "qc" / "script-qc.json").exists())
 
 
+class NoveltyAndStakesWarnings(unittest.TestCase):
+    def findings(self, lines, chapters):
+        tmp, ep = episode(lines, chapters=chapters,
+                          claims={f"u{i:03d}": "framing" for i in range(1, len(lines) + 1)})
+        with tmp:
+            return Q.check(ep)["findings"]
+
+    def test_a_flat_chapter_warns_on_novelty_and_stakes_but_never_errors(self):
+        lines = ["The lamp is old.", "The lamp stands on the street.", "The lamp is on at night.",
+                 "The street is quiet.", "The lamp stays on.", "Nothing changes."]
+        found = self.findings(lines, [{"title": "a", "from": "u001"}, {"title": "b", "from": "u004"},
+                                       {"title": "c", "from": "u005"}])
+        for rule in ("novelty", "stakes"):
+            with self.subTest(rule=rule):
+                self.assertTrue(any(f["rule"] == rule and f["severity"] == "warn" for f in found))
+                self.assertFalse(any(f["rule"] == rule and f["severity"] == "error" for f in found))
+
+    def test_a_chapter_carrying_every_signal_gets_no_novelty_or_stakes_warning(self):
+        rich = ("Why does the new lamp fail now? We measured forty volts, but everyone thinks the bulb "
+                "is at fault. It turns out the tram line is the risk.")
+        lines = [rich, "The lamp keeps time with the trams.", rich, "The lamp keeps time with the trams.",
+                 rich, "The lamp keeps time with the trams."]
+        found = self.findings(lines, [{"title": "a", "from": "u001"}, {"title": "b", "from": "u003"},
+                                       {"title": "c", "from": "u005"}])
+        self.assertEqual([f for f in found if f["rule"] in ("novelty", "stakes")], [])
+
+    def test_greek_signals_count_the_same_as_english_ones(self):
+        rich = ("Γιατί αποτυγχάνει τώρα το νέο φως; Εμείς μετρήσαμε σαράντα βολτ, αλλά όλοι νομίζουν πως "
+                "φταίει η λάμπα. Τελικά ο κίνδυνος είναι η γραμμή του τραμ;")
+        lines = [rich, "Το φως ακολουθεί τα τραμ.", rich, "Το φως ακολουθεί τα τραμ.",
+                 rich, "Το φως ακολουθεί τα τραμ."]
+        found = self.findings(lines, [{"title": "a", "from": "u001"}, {"title": "b", "from": "u003"},
+                                       {"title": "c", "from": "u005"}])
+        self.assertEqual([f for f in found if f["rule"] in ("novelty", "stakes")], [])
+
+
 if __name__ == "__main__":
     unittest.main()

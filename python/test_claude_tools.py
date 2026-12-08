@@ -4,6 +4,7 @@ No network and no credits: the SDK client and the model's answers are replaced.
 """
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -100,6 +101,14 @@ class ApiPlanner(unittest.TestCase):
         self.assertNotIn("BEATS (", system)
         self.assertTrue(user.startswith("BEATS ("))
 
+    def test_the_video_system_leads_the_cached_system_block(self):
+        seen = []
+        ask = P.api_ask(lambda system, user: seen.append((system, user)) or '{"beats": {}}')
+        ask("RULES\n\nSCENE CATALOG\nx\n\nBEATS (name, seconds on screen, narration)\n- a (5 s): hi")
+        system, _ = seen[0]
+        self.assertIn("VIDEO SYSTEM", system)
+        self.assertLess(system.index("VIDEO SYSTEM"), system.index("SCENE CATALOG"))
+
     def test_the_real_prompt_splits_before_the_beats(self):
         beats = [{"name": "a", "seconds": 5.0, "text": "x"}]
         prompt = P.build_prompt(beats, {}, ["one error"], {"beats": {}})
@@ -113,6 +122,39 @@ class ApiPlanner(unittest.TestCase):
         with self.assertRaises(SystemExit) as caught:
             P.api_ask(broken)("x\n\nBEATS (y")
         self.assertIn("key was refused", str(caught.exception))
+
+
+class ModelRouting(unittest.TestCase):
+    def setUp(self):
+        self.saved = os.environ.pop(CC.ROUTING_ENV, None)
+
+    def tearDown(self):
+        if self.saved is None:
+            os.environ.pop(CC.ROUTING_ENV, None)
+        else:
+            os.environ[CC.ROUTING_ENV] = self.saved
+
+    def test_routing_is_off_by_default_and_changes_nothing(self):
+        self.assertEqual(CC.model_for("plan"), CC.MODEL)
+        self.assertEqual(CC.model_for("execute"), CC.MODEL)
+        self.assertEqual(CC.model_for("search"), CC.MODEL)
+        self.assertEqual(CC.model_for("qc"), CC.MODEL)
+
+    def test_routing_opt_in_routes_by_role_but_never_qc_to_the_cheapest(self):
+        os.environ[CC.ROUTING_ENV] = "1"
+        self.assertEqual(CC.model_for("plan"), "claude-opus-5-5")
+        self.assertEqual(CC.model_for("execute"), "claude-sonnet-5-5")
+        self.assertEqual(CC.model_for("search"), "claude-haiku-5-5")
+        self.assertEqual(CC.model_for("qc"), CC.MODEL)
+
+    def test_an_unknown_role_falls_back_to_the_default_model(self):
+        os.environ[CC.ROUTING_ENV] = "1"
+        self.assertEqual(CC.model_for("something-else"), CC.MODEL)
+
+    def test_the_routing_config_is_marked_unverified(self):
+        config = CC.load_model_routing()
+        self.assertIn("UNVERIFIED", config["status"])
+        self.assertIn("verification_step", config)
 
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg is not installed")
