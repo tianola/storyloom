@@ -89,6 +89,18 @@ def check_application(episode, spec, board, lengths):
                                    f"{name} was rendered with --no-video-system: no spec was "
                                    "applied to it"))
             continue
+        if sidecar.get("profile") == "draft":
+            # A draft is a preview, not the contract look: one finding that says
+            # so, instead of a dozen mismatched fields (canvas, pixels) that
+            # would each blame the render for being exactly what it was asked
+            # to be. Re-render with the full profile for the gate.
+            canvas = sidecar.get("canvas") or {}
+            findings.append(_error(name, "draft_render",
+                                   f"{name} was rendered with the draft profile "
+                                   f"({canvas.get('width')}x{canvas.get('height')}, "
+                                   f"lite grade): a draft is a preview, not the contract "
+                                   "look — re-render with the full profile for the gate"))
+            continue
         if sidecar.get("error"):
             findings.append(_error(name, "sidecar_error", f"{name}: {sidecar['error']}"))
             continue

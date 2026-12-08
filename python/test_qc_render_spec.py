@@ -86,6 +86,19 @@ class Application(unittest.TestCase):
             findings, _ = Q.check_episode(fx.ep)
             self.assertIn("legacy_render", [f["code"] for f in findings if f["beat"] == "a"])
 
+    def test_a_draft_render_gets_one_clear_finding_not_a_dozen(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = RenderedEpisode(tmp)
+            sidecar = json.loads((fx.renders / "a.video-system.json").read_text(encoding="utf-8"))
+            sidecar["profile"] = "draft"
+            sidecar["canvas"] = {"width": 1280, "height": 720, "fps": 30}
+            (fx.renders / "a.video-system.json").write_text(json.dumps(sidecar), encoding="utf-8")
+            findings, _ = Q.check_episode(fx.ep)
+            mine = [f for f in findings if f["beat"] == "a"]
+            self.assertEqual([f["code"] for f in mine], ["draft_render"])
+            self.assertIn("draft profile", mine[0]["message"])
+            self.assertIn("full profile", mine[0]["message"])
+
     def test_a_sidecar_from_a_stale_spec_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             fx = RenderedEpisode(tmp)

@@ -77,7 +77,7 @@ def _keys_linear(id_data):
                 kp.interpolation = "LINEAR"
 
 
-def open_set(seconds, res=None, *, tone=None, exposure=None):
+def open_set(seconds, res=None, *, tone=None, exposure=None, raytracing=True, fast_gi=True):
     """An empty set under the haze sky, ready for objects. Returns the frame count.
 
     Split from the camera so a scene can be built first and then asked which views it
@@ -86,7 +86,10 @@ def open_set(seconds, res=None, *, tone=None, exposure=None):
     `tone` is {"base": (r, g, b), "accent_glow": float} from the video system's paper:
     with no spec the set keeps the grey it always had, so an un-spec'd beat renders
     unchanged; a spec passes its paper and the set reads as the system. `exposure`
-    likewise defaults to the look's 0.25."""
+    likewise defaults to the look's 0.25. `raytracing` / `fast_gi` are the draft
+    profile's switches: off they cost less per frame and lose the screen-space
+    reflections and refraction — the document/card scenes barely use either, so
+    the draft turns them off. Both default on, which is the render as before."""
     frames = int(round(seconds * FPS))
     kit.common.wipe()
     kit.reset_materials()
@@ -104,11 +107,11 @@ def open_set(seconds, res=None, *, tone=None, exposure=None):
     scene = bpy.context.scene
     # screen-traced reflections and AO: the floor mirrors what glows on it and parts sit on
     # the ground instead of floating in it
-    scene.eevee.use_raytracing = True
+    scene.eevee.use_raytracing = raytracing
     if hasattr(scene.eevee, "ray_tracing_method"):
         scene.eevee.ray_tracing_method = "SCREEN"
     if hasattr(scene.eevee, "use_fast_gi"):
-        scene.eevee.use_fast_gi = True
+        scene.eevee.use_fast_gi = fast_gi
     scene.view_settings.exposure = 0.25 if exposure is None else exposure
     # the default shadow pool, so a beat that needs more pages sets its own (see world.ward)
     scene.eevee.shadow_pool_size = "512"

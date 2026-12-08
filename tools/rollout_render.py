@@ -24,6 +24,15 @@ the three things that say *how* it is rendered — the builder script, the luma 
 beats a bare `finish` re-cuts — which live in its `episode.json`, because a queue that guesses a
 builder spends the night rendering last week's film.
 
+Profiles (`--profile`, workflow/render_profiles.py): `full` is the contract render and the
+default — 1920x1080, full grade, ray tracing — and the only profile the render-spec gate
+passes. `draft` is the fast preview: 1280x720, lite grade (no bloom, no vignette),
+12 TAA samples, no ray tracing. The draft is measured ~3x faster than the full render
+on beat-01 (see docs/fast-render-profile.md) and costs the bloom, the vignette, the
+crispness of 1080p and some edge stability. A draft cost file is named for its own
+canvas (`cost-1280x720-draft.json`), never for the contract's, and a draft render's
+sidecar says so, so the gate flags it instead of blessing a preview as the master.
+
 Nothing here uploads or publishes anywhere but on this disk. Stashing is a move, not a delete,
 so a bad render is reversible.
 """
@@ -47,6 +56,8 @@ for _path in (ROOT, ROOT / "tools"):
         sys.path.insert(0, str(_path))
 from workflow.capabilities import REFUSED, stage_report  # noqa: E402
 from workflow.config import blender_executable, style_contract  # noqa: E402
+from workflow.console import ensure_utf8_stdout  # noqa: E402
+from workflow import render_profiles  # noqa: E402
 from workflow.episode import (dist_path, master, qc_dir, render_dir, rollout_plan,  # noqa: E402
                               resolve, segments_dir, shot_lengths_path, shots)
 
@@ -55,6 +66,23 @@ import assemble_episode  # noqa: E402
 # --force-render-without-spec, set by main(): render even when the spec is missing or stale.
 # Loud, and recorded in the rollout state, so a forced render is visible rather than quiet.
 FORCE_WITHOUT_SPEC = False
+
+# --profile, set by main(): the render profile (workflow/render_profiles.py). "full" is
+# the contract render and the default; "draft" is the fast preview. The driver passes
+# it to the builder, and the cost file is named for the canvas it actually measured.
+PROFILE = "full"
+
+
+def effective_profile():
+    """The resolved profile this process renders with."""
+    return render_profiles.resolve_profile(PROFILE)
+
+
+def effective_tag():
+    """The tag cost files and logs are named for: the canvas actually rendered, and
+    the profile when it is not the full one. The full profile keeps the plain
+    `1920x1080` tag, so every cost file written before profiles still reads."""
+    return render_profiles.cost_tag(effective_profile(), CONTRACT["canvas"])
 
 
 def spec_staleness():
@@ -221,6 +249,7 @@ def builder_args(args):
         spec = Path(EPISODE) / "video-system-spec.json" if EPISODE is not None else None
         if spec is not None:
             args += ["--video-system", str(spec)]
+        args += ["--profile", PROFILE]
     return args
 
 
@@ -327,11 +356,13 @@ def mean_luma(path):
     return float(arr[::3, ::3].mean() / 255.0)
 
 
-def previous_cost():
-    """The last timed cost for this canvas, or None: the baseline a new estimate is read
-    against. It used to be a literal in this file (0.197 s/frame at 640x360), which went
-    stale the day the canvas changed and then kept describing a render nobody did."""
-    path = QC / f"cost-{CANVAS_TAG}.json"
+def previous_cost(tag=None):
+    """The last timed cost for this canvas (and profile), or None: the baseline a new
+    estimate is read against. It used to be a literal in this file (0.197 s/frame at
+    640x360), which went stale the day the canvas changed and then kept describing a
+    render nobody did. A draft cost is compared against the last draft cost, never
+    silently against a full one: the tag names the canvas and the profile."""
+    path = QC / f"cost-{tag or effective_tag()}.json"
     if not path.is_file():
         return None
     try:
@@ -346,8 +377,12 @@ def cost(name):
         return refusal
     require_fresh_spec()
     QC.mkdir(parents=True, exist_ok=True)
+    profile = effective_profile()
+    canvas = render_profiles.effective_canvas(profile, CANVAS)
+    tag = render_profiles.cost_tag(profile, CANVAS)
     log = QC / f"cost-{name}.log"
-    print(f"timed {CANVAS_TAG} render of one beat: {name}", flush=True)
+    print(f"timed {tag} render of one beat: {name} "
+          f"(profile {profile['name']}: {profile['description']})", flush=True)
     table = json.loads(SHOT_LENGTHS.read_text(encoding="utf-8"))
     if name not in table:
         raise SystemExit(f"no shot length for beat {name!r} in {SHOT_LENGTHS}: cost cannot "
@@ -366,18 +401,32 @@ def cost(name):
         done = len([n for n in beat_names() if (BEATS / f"{n}.mp4").exists()])
         print(f"  remaining: {remaining} frames -> {spf * remaining / 60:.1f} min "
               f"({done} of {len(beat_names())} beats already rendered)")
-    prev = previous_cost()
+    prev = previous_cost(tag)
     if prev and prev.get("s_per_frame"):
-        print(f"  (previous timed cost: {prev['s_per_frame']:.3f} s/frame on beat {prev.get('beat')}, "
-              f"measured {prev.get('measured')})")
+        print(f"  (previous timed cost for this profile: {prev['s_per_frame']:.3f} s/frame "
+              f"on beat {prev.get('beat')}, measured {prev.get('measured')})")
     else:
-        print("  (no previous timed cost recorded for this canvas)")
-    (QC / f"cost-{CANVAS_TAG}.json").write_text(json.dumps(
+        print("  (no previous timed cost recorded for this profile)")
+    if profile["name"] != "full":
+        # the comparison the draft exists for: same beat, same machine, the
+        # full profile's last measured cost. A draft that is not faster than
+        # the full render has no reason to exist, and this line says so.
+        full = previous_cost(CANVAS_TAG)
+        if full and full.get("s_per_frame"):
+            print(f"  (full profile last measured: {full['s_per_frame']:.3f} s/frame on beat "
+                  f"{full.get('beat')}, measured {full.get('measured')} — this draft is "
+                  f"{full['s_per_frame'] / spf:.2f}x faster)")
+    (QC / f"cost-{tag}.json").write_text(json.dumps(
         {"beat": name, "frames": frames, "seconds": round(dt, 1),
          "s_per_frame": round(spf, 4), "episode_frames": all_frames,
          "remaining_frames": remaining,
          "episode_minutes": round(spf * all_frames / 60, 1),
          "remaining_minutes": round(spf * remaining / 60, 1),
+         "profile": profile["name"],
+         "resolution": f"{canvas['width']}x{canvas['height']}",
+         "taa_samples": profile["taa_samples"],
+         "grade": profile["grade"],
+         "raytracing": profile["raytracing"],
          "measured": datetime.now().isoformat(timespec="seconds")}, indent=1),
         encoding="utf-8")
     return 0
@@ -448,7 +497,9 @@ def render(poll=30, limit=6 * 3600):
     names = beat_names()
     # Named for the canvas, not the beat count: `render-all19-v4.log` was written by a driver that
     # had already stopped rendering 19 beats, which is how an evidence file starts lying.
-    log = QC / f"render-all-{CANVAS_TAG}.log"
+    # The tag is the canvas actually rendered (and the profile when it is not full), so a
+    # draft rollout's log cannot be read as a contract render's.
+    log = QC / f"render-all-{effective_tag()}.log"
     state = read_state()
     pid = state.get("pid")
     if state.get("status") == "running" and _alive(pid):
@@ -806,6 +857,10 @@ def stage_callable(stage):
 
 
 def main(argv=None, root=ROOT):
+    # First, before any print: the plan table carries Greek notes, and the default
+    # Windows console is cp1252 — without this, `plan` dies with UnicodeEncodeError
+    # before a single beat is described. On a UTF-8 terminal it is a no-op.
+    ensure_utf8_stdout()
     argv = sys.argv[1:] if argv is None else list(argv)
     parser = argparse.ArgumentParser(
         description="Drive one episode's render rollout: cost, stash, ingest, render, qc, "
@@ -816,6 +871,12 @@ def main(argv=None, root=ROOT):
     parser.add_argument("--force-render-without-spec", action="store_true",
                         help="render even when the video-system spec is missing or stale "
                              "(loud warning, recorded in the rollout state)")
+    parser.add_argument("--profile", choices=sorted(render_profiles.PROFILES),
+                        default="full",
+                        help="render profile (workflow/render_profiles.py): full is the "
+                             "contract render (default), draft is the fast preview "
+                             "(1280x720, lite grade, no ray tracing) — the draft is not "
+                             "gate-eligible, and its cost file is named for its own canvas")
     parser.add_argument("stage", nargs="?", default="report",
                         help="one of " + ", ".join(sorted(set(STAGES) | {"cost"}))
                              + " (default: report)")
@@ -823,8 +884,9 @@ def main(argv=None, root=ROOT):
                         help="the beat list: the one beat to time for `cost`, the comma-separated "
                              "beats to re-cut for `finish`")
     args = parser.parse_args(argv)
-    global FORCE_WITHOUT_SPEC
+    global FORCE_WITHOUT_SPEC, PROFILE
     FORCE_WITHOUT_SPEC = args.force_render_without_spec
+    PROFILE = args.profile
     select_episode(args.episode, root)
 
     if args.stage == "cost":

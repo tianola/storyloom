@@ -360,6 +360,11 @@ def legacy_record(plan_beat=None):
 
 
 def main(argv=None):
+    # The plan table carries Greek notes; the default Windows console is cp1252,
+    # and printing it there dies with UnicodeEncodeError. Same fix as the
+    # rollout driver: reconfigure to UTF-8 before any print.
+    from workflow import console as _console
+    _console.ensure_utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--episode", type=Path, required=True)
     ap.add_argument("--print", action="store_true", help="print the per-beat render plan, no Blender")

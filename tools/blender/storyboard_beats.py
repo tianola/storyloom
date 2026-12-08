@@ -58,6 +58,7 @@ import video_system_apply as vsa  # noqa: E402
 from kit import FPS  # noqa: E402
 
 from workflow import storyboard as timing  # noqa: E402  (kit put the project root on sys.path)
+from workflow import render_profiles  # noqa: E402
 
 MOUTHS = {}          # mouth_timing.json of the episode: {beat: [{"uid", "speaker", "mode", "visemes"}]}
 BEAT = {"name": None}
@@ -442,43 +443,9 @@ def light_people(seconds, colours=None):
                     kp.interpolation = "CONSTANT"
 
 
-def film_finish(view_transform="AgX", look="AgX - Medium High Contrast", people=False):
-    """A gentle film grade in the render itself: AgX with a little more contrast, and a soft bloom on what
-    glows (windows, lamps) through the compositor. Grain is added at assembly.
-    The grade is the video system's grade (`look`/`view_transform`); a system that names a
-    grade the finish does not know is refused at plan time, so this never silently renders
-    another grade. It runs for every beat now, not only beats with people: it used to run
-    inside `if PLACED`, so a beat with no cast — every beat of canada-ai-cyber — rendered
-    with no grade at all, and the look depended on whether a person happened to stand in
-    the shot. `people` only decides the half-stop exposure step, whose reason is the
-    people's own key light; a beat without people keeps its exposure."""
-    scene = bpy.context.scene
-    scene.view_settings.view_transform = view_transform
-    if people and scene.view_settings.exposure < 0.4:
-        # daylight sets are exposed for themselves and read washed out once the people carry their own
-        # key: half a stop down lets the faces and the bright windows hold their shape
-        scene.view_settings.exposure -= 0.45
-    try:
-        scene.view_settings.look = look
-    except TypeError:
-        pass
-    scene.use_nodes = True
-    nt = scene.node_tree
-    for n in list(nt.nodes):
-        nt.nodes.remove(n)
-    rl = nt.nodes.new("CompositorNodeRLayers")
-    glare = nt.nodes.new("CompositorNodeGlare")
-    glare.glare_type = "BLOOM" if "BLOOM" in [i.identifier for i in glare.bl_rna.properties["glare_type"].enum_items] else "FOG_GLOW"
-    glare.quality = "MEDIUM"
-    glare.threshold = 1.2
-    if hasattr(glare, "mix"):
-        glare.mix = -0.75
-    if hasattr(glare, "size"):
-        glare.size = 7
-    comp = nt.nodes.new("CompositorNodeComposite")
-    nt.links.new(rl.outputs["Image"], glare.inputs["Image"])
-    # the grade: cool shadows and warm highlights (lift / gain), a gentle S-curve for contrast, and a soft
-    # vignette that keeps the eye on the people in the middle of the frame
+def _colour_nodes(nt):
+    """The colour half of the grade, shared by the full and lite finishes: cool shadows
+    and warm highlights (lift / gain) and a gentle S-curve for contrast."""
     cb = nt.nodes.new("CompositorNodeColorBalance")
     cb.correction_method = "LIFT_GAMMA_GAIN"
     cb.lift = (0.97, 0.99, 1.04)
@@ -491,6 +458,63 @@ def film_finish(view_transform="AgX", look="AgX - Medium High Contrast", people=
     c.points.new(0.25, 0.20)
     c.points.new(0.75, 0.80)
     curve.mapping.update()
+    return cb, curve
+
+
+def film_finish(view_transform="AgX", look="AgX - Medium High Contrast", people=False, grade="full"):
+    """A gentle film grade in the render itself: AgX with a little more contrast, and a soft bloom on what
+    glows (windows, lamps) through the compositor. Grain is added at assembly.
+    The grade is the video system's grade (`look`/`view_transform`); a system that names a
+    grade the finish does not know is refused at plan time, so this never silently renders
+    another grade. It runs for every beat now, not only beats with people: it used to run
+    inside `if PLACED`, so a beat with no cast — every beat of canada-ai-cyber — rendered
+    with no grade at all, and the look depended on whether a person happened to stand in
+    the shot. `people` only decides the half-stop exposure step, whose reason is the
+    people's own key light; a beat without people keeps its exposure.
+    `grade` is the render profile's grade (workflow/render_profiles.py): "full" is the
+    whole chain below; "lite" keeps the view transform, the look and the colour nodes
+    and drops the bloom and the vignette — the compositor is ~53% of a full frame's
+    time (measured 0.84 s of 1.57 s on beat-01), and the blur behind the vignette is
+    the expensive half of it, so lite is where the speed comes from; "off" sets the
+    view transform and look only and builds no compositor at all."""
+    scene = bpy.context.scene
+    scene.view_settings.view_transform = view_transform
+    if people and scene.view_settings.exposure < 0.4:
+        # daylight sets are exposed for themselves and read washed out once the people carry their own
+        # key: half a stop down lets the faces and the bright windows hold their shape
+        scene.view_settings.exposure -= 0.45
+    try:
+        scene.view_settings.look = look
+    except TypeError:
+        pass
+    if grade == "off":
+        return
+    if grade not in ("full", "lite"):
+        raise ValueError(f"unknown film-finish grade {grade!r}; expected 'full', 'lite' or 'off'")
+    scene.use_nodes = True
+    nt = scene.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    rl = nt.nodes.new("CompositorNodeRLayers")
+    comp = nt.nodes.new("CompositorNodeComposite")
+    if grade == "lite":
+        cb, curve = _colour_nodes(nt)
+        nt.links.new(rl.outputs["Image"], cb.inputs["Image"])
+        nt.links.new(cb.outputs["Image"], curve.inputs["Image"])
+        nt.links.new(curve.outputs["Image"], comp.inputs["Image"])
+        return
+    glare = nt.nodes.new("CompositorNodeGlare")
+    glare.glare_type = "BLOOM" if "BLOOM" in [i.identifier for i in glare.bl_rna.properties["glare_type"].enum_items] else "FOG_GLOW"
+    glare.quality = "MEDIUM"
+    glare.threshold = 1.2
+    if hasattr(glare, "mix"):
+        glare.mix = -0.75
+    if hasattr(glare, "size"):
+        glare.size = 7
+    nt.links.new(rl.outputs["Image"], glare.inputs["Image"])
+    # the grade: cool shadows and warm highlights (lift / gain), a gentle S-curve for contrast, and a soft
+    # vignette that keeps the eye on the people in the middle of the frame
+    cb, curve = _colour_nodes(nt)
     mask = nt.nodes.new("CompositorNodeEllipseMask")
     mask.width, mask.height = 1.15, 1.05
     blur = nt.nodes.new("CompositorNodeBlur")
@@ -1019,12 +1043,15 @@ def drop_set_extras(st):
         print(f"EXTRAS_DROPPED {len(gone)} {', '.join(gone)}", flush=True)
 
 
-def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="render"):
+def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="render", profile=None):
     """forced: [(start_seconds, anchor)] — the shot running then becomes a close-up on that anchor.
     `plan_beat` is the beat's video-system render plan (tools/blender/video_system_apply.py):
     with one, the palette, fonts, sizes, effective cut, camera move and grade all come from
     the spec; without one the beat builds exactly as before. What was applied is left on
-    `st.video_system`, so main() can write the sidecar the render-spec gate reads."""
+    `st.video_system`, so main() can write the sidecar the render-spec gate reads.
+    `profile` is the resolved render profile (workflow/render_profiles.py): its
+    resolution, ray tracing and grade are the draft's speed levers; None is the
+    full profile as before."""
     import characters
     import human3d
     BEAT["name"] = name
@@ -1044,7 +1071,10 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
     applied["camera_move_applied"] = (plan_beat or {}).get("camera_move")
     if plan_beat is not None:
         vsa.apply_look(plan_beat)
-    frames = look.open_set(seconds, **(vsa.open_set_kwargs(plan_beat) if plan_beat is not None else {}))
+    frames = look.open_set(seconds, res=(profile or {}).get("resolution"),
+                           raytracing=(profile or {}).get("raytracing", True),
+                           fast_gi=(profile or {}).get("fast_gi", True),
+                           **(vsa.open_set_kwargs(plan_beat) if plan_beat is not None else {}))
     scene = scenes.SCENES[spec["scene"]](spec.get("params") or {}, seconds)
     plan = plan_shots(scene, eff, seconds, words)
     plan = apply_forced(plan, forced, seconds)
@@ -1073,7 +1103,8 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
     # `if PLACED`, so a beat with no cast rendered with no grade at all
     view_transform, look_name = (plan_beat["grade_mapped"] if plan_beat is not None
                                 else ("AgX", "AgX - Medium High Contrast"))
-    film_finish(view_transform, look_name, people=bool(PLACED))
+    film_finish(view_transform, look_name, people=bool(PLACED),
+                grade=(profile or {}).get("grade", "full"))
     characters.finish_actors(st.cam)
 
     bounds = [(s["start"], plan[i + 1]["start"] if i + 1 < len(plan) else seconds) for i, s in enumerate(plan)]
@@ -1173,12 +1204,12 @@ def cut_text(st, bounds, travels=None, margin=0.005):
     return problems
 
 
-def build_beat_framed(name, spec, seconds, words, plan_beat=None, mode="render"):
+def build_beat_framed(name, spec, seconds, words, plan_beat=None, mode="render", profile=None):
     """Build a beat; where a label's anchor is off screen in its shot, cut to a close-up on it
     and build again (twice at most). Whatever still fails is left in `st.problems`."""
     forced = []
     for _ in range(3):
-        st = build_beat(name, spec, seconds, words, forced, plan_beat, mode)
+        st = build_beat(name, spec, seconds, words, forced, plan_beat, mode, profile)
         fresh = [f for f in st.offscreen if f not in forced]
         if not fresh:
             return st
@@ -1205,8 +1236,8 @@ def dump_catalog(path):
     print(f"catalog of {len(out)} scenes -> {path}")
 
 
-def configure_video(scene, out_path):
-    scene.eevee.taa_render_samples = 24
+def configure_video(scene, out_path, taa_samples=24):
+    scene.eevee.taa_render_samples = taa_samples
     if os.environ.get("SEMMELWEIS_720"):
         # the 2-minute 3D test renders at 720p; the episode itself stays at its own resolution
         scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = 1280, 720, 100
@@ -1235,7 +1266,38 @@ def main():
                     help="with --video-system: render from a stale spec anyway, with a loud warning")
     ap.add_argument("--no-video-system", action="store_true",
                     help="render the old look with no spec (the sidecar records this as legacy)")
+    ap.add_argument("--profile", choices=sorted(render_profiles.PROFILES), default="full",
+                    help="render profile (workflow/render_profiles.py): full is the contract "
+                         "render, draft is the fast preview (1280x720, lite grade, no ray "
+                         "tracing) — the draft is not gate-eligible, see the sidecar")
+    ap.add_argument("--grade", choices=render_profiles.GRADES, default=None,
+                    help="override the profile's grade: full, lite or off (a probe knob; "
+                         "the draft profile already uses lite)")
+    ap.add_argument("--taa", type=int, default=None,
+                    help="override the profile's Eevee TAA samples (a probe knob)")
+    ap.add_argument("--no-raytracing", action="store_true",
+                    help="override the profile: no screen-space ray tracing (a probe knob)")
+    ap.add_argument("--frames", type=int, default=None,
+                    help="render only the first N frames (a probe knob: measure the "
+                         "per-frame cost without paying for the whole beat)")
     args = ap.parse_args(argv)
+
+    # The effective profile: the named profile, with the probe knobs applied.
+    # Resolved here, once, so the build, the grade, the samples and the sidecar
+    # all read the same profile instead of each re-deriving it.
+    overrides = {}
+    if args.grade is not None:
+        overrides["grade"] = args.grade
+    if args.taa is not None:
+        overrides["taa_samples"] = args.taa
+    if args.no_raytracing:
+        overrides["raytracing"] = False
+    try:
+        effective = render_profiles.resolve_profile(args.profile, overrides)
+    except ValueError as exc:
+        raise SystemExit(str(exc))
+    if args.frames is not None and args.frames < 1:
+        raise SystemExit("--frames must render at least one frame")
 
     if args.catalog:
         dump_catalog(args.catalog)
@@ -1289,16 +1351,28 @@ def main():
     def sidecar(name, st):
         """The record of what the render actually applied, beside the render: the
         evidence the render-spec gate checks, instead of trusting that a spec file
-        exists. A legacy render records that it is one."""
+        exists. A legacy render records that it is one. The profile and the
+        canvas actually rendered at are recorded too: the spec's canvas is the
+        contract's, and a draft render at 1280x720 would otherwise claim the
+        contract canvas — the gate reads the profile to tell a preview from a
+        master, instead of failing it on a dozen mismatched fields."""
         if render_plan is None:
-            return vsa.legacy_record()
-        plan_beat = render_plan["beats"].get(name) if render_plan else None
-        if plan_beat is None:
-            return {"mode": "render", "beat": name, "legacy": False,
-                    "error": "this beat has no entry in the video-system spec; the render "
-                             "was built without a look for it"}
-        applied = (st.video_system or {}).get("applied", {}) if st is not None else {}
-        return vsa.apply_record(render_plan, plan_beat, applied)
+            record = vsa.legacy_record()
+        else:
+            plan_beat = render_plan["beats"].get(name) if render_plan else None
+            if plan_beat is None:
+                record = {"mode": "render", "beat": name, "legacy": False,
+                          "error": "this beat has no entry in the video-system spec; the render "
+                                   "was built without a look for it"}
+            else:
+                applied = (st.video_system or {}).get("applied", {}) if st is not None else {}
+                record = vsa.apply_record(render_plan, plan_beat, applied)
+        record["profile"] = effective["name"]
+        scene = bpy.context.scene
+        record["canvas"] = {"width": scene.render.resolution_x,
+                            "height": scene.render.resolution_y,
+                            "fps": scene.render.fps}
+        return record
 
     names = args.beat or [n for n in board if n in lengths]
     unknown = [n for n in names if n not in board]
@@ -1314,7 +1388,8 @@ def main():
         t0 = time.time()
         plan_beat = (render_plan or {}).get("beats", {}).get(name)
         if args.still:
-            st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "still")
+            st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "still",
+                                   profile=effective)
             bpy.context.scene.render.resolution_percentage = 100 if os.environ.get("STORYLOOM_STILL_FULL") else 50
             if os.environ.get("STORYLOOM_CYCLES_STILLS"):
                 # a machine without a GPU (the cloud checks): Cycles on the CPU, a few samples, denoised
@@ -1336,7 +1411,8 @@ def main():
             print(f"  [{idx + 1}/{len(names)}] {name} stills in {time.time() - t0:.1f}s")
             continue
         if args.check:
-            st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "check")
+            st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "check",
+                                   profile=effective)
             (out_dir / f"{name}.framing.json").write_text(json.dumps(st.problems, indent=0), encoding="utf-8")
             # what the camera does, so a code change can be checked for which renders it makes stale
             (out_dir / f"{name}.camera.json").write_text(json.dumps(camera_signature(st)), encoding="utf-8")
@@ -1351,19 +1427,27 @@ def main():
         if out_path.exists() and out_path.stat().st_size > 0 and not args.force:
             print(f"  [{idx + 1}/{len(names)}] {name} already rendered, skipping")
             continue
-        print(f"  [{idx + 1}/{len(names)}] {name} ({seconds}s = {seconds * FPS} frames)...")
-        st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "render")
+        print(f"  [{idx + 1}/{len(names)}] {name} ({seconds}s = {seconds * FPS} frames, "
+              f"profile {effective['name']})...")
+        st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "render",
+                               profile=effective)
         for line in st.problems:
             print(f"    FRAMING {name}: {line}")
         # beside the render, so QC can report it without re-building the scene
         (out_dir / f"{name}.framing.json").write_text(json.dumps(st.problems, indent=0), encoding="utf-8")
-        configure_video(bpy.context.scene, out_path)
+        configure_video(bpy.context.scene, out_path, taa_samples=effective["taa_samples"])
+        if args.frames is not None:
+            # a probe: only the first N frames, so the per-frame cost is measured
+            # without paying for the whole beat
+            bpy.context.scene.frame_end = min(args.frames, bpy.context.scene.frame_end)
+            print(f"    probe: rendering the first {args.frames} frames only")
         bpy.ops.render.render(animation=True)
         # the mid still the rollout QC reads: nothing ever wrote it, so that stage could
         # not pass — one frame at 16 samples beside a render of hundreds
         mid_frame = max(1, round(seconds * FPS / 2))
-        kit.common.render_still(mid_frame, out_dir / f"{name}-mid.png", samples=16)
-        print(f"    mid still {name}-mid.png (frame {mid_frame})")
+        if args.frames is None or mid_frame <= args.frames:
+            kit.common.render_still(mid_frame, out_dir / f"{name}-mid.png", samples=16)
+            print(f"    mid still {name}-mid.png (frame {mid_frame})")
         # after the render, not before it: the sidecar claims what the render applied,
         # and a render that dies halfway must not leave one behind
         (out_dir / f"{name}.video-system.json").write_text(
