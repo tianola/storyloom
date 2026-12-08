@@ -364,6 +364,32 @@ def check_canvas(width, height, fps, contract) -> list[Finding]:
     return findings
 
 
+def check_stale_master(episode: Path, master: Path) -> list[Finding]:
+    """Is the master newer than the artefacts it was cut from?
+
+    A master that predates its narration manifest, its shot table or its storyboard was not
+    built from them: it is an older film wearing this episode's name, and every pixel check
+    below would judge that older film and call this one clean. The digest-based resumability
+    in `make_episode.py` catches a changed input before a rebuild; this catches the master
+    that was never rebuilt at all — a restored backup, a copied master, a clock skew.
+    """
+    episode, master = Path(episode), Path(master)
+    inputs = [episode / "vo" / "manifest.json",
+              episode / ("cut.resolved.json" if (episode / "cut.json").is_file() else "shots.json"),
+              episode / "storyboard.json"]
+    present = [p for p in inputs if p.is_file()]
+    if not present:
+        return []
+    newest = max(present, key=lambda p: p.stat().st_mtime_ns)
+    if master.stat().st_mtime_ns < newest.stat().st_mtime_ns:
+        return [error("master_stale", str(master),
+                      f"the master predates {newest.name} — it was not built from the narration, "
+                      "shot table and storyboard on disk now, so judging it judges an older film. "
+                      "Re-run assemble (make_episode re-runs a stage whose outputs are older than "
+                      "its inputs) and gate the new master")]
+    return []
+
+
 def check_duration(measured, expected, contract) -> list[Finding]:
     tolerance = contract["qc"]["duration_tolerance_seconds"]
     if abs(measured - expected) > tolerance:
@@ -915,18 +941,26 @@ def run(episode: Path, master: Path, contract: dict | None = None,
     if not master.is_file():
         return [error("master_missing", str(master), "no such file — nothing to judge")]
 
-    streams = probe(master)
-    manifest = json.loads((episode / "vo/manifest.json").read_text(encoding="utf-8"))
-    expected = manifest["totalSamples"] / manifest["sampleRate"]
-
     shots_path = episode / ("cut.resolved.json" if (episode / "cut.json").is_file() else "shots.json")
     if not shots_path.is_file():
         return [error("shot_map_missing", str(shots_path),
                       "the assembler has not published a shot map, so no scene can be judged")]
+    try:
+        manifest = json.loads((episode / "vo/manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        # A gate reports, it does not traceback: an episode with no narration manifest has
+        # nothing to judge against, and the operator needs that sentence, not a stack trace.
+        return [error("manifest_missing", str(episode / "vo" / "manifest.json"),
+                      f"the narration manifest cannot be read ({exc}), so no timeline can be "
+                      "judged — the narration stage did not finish, or its output was deleted")]
+    expected = manifest["totalSamples"] / manifest["sampleRate"]
+
+    streams = probe(master)
     shots = load_timeline(episode)
     document = read_episode_document(episode) if (episode / EPISODE_DOCUMENT).is_file() else {}
 
     findings = []
+    findings += check_stale_master(episode, master)
     findings += check_coverage(shots, manifest_ids(episode), contract)
     findings += check_canvas(streams["width"], streams["height"], streams["fps"], contract)
     findings += check_streams(streams, contract)

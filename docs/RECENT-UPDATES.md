@@ -6,7 +6,7 @@
 - Created research ledger, 34-line script/claims, five chapters, episode metadata, shot mapping and 19-beat storyboard. Added local Greek Piper adapter and downloaded voice into ignored models storage.
 - Latest official research changed the story: Dec. 2 update gives approximately 125,000 affected documents and 4,600 notified people/organizations. Updated relevant script lines, claims and opening storyboard. Regenerated the request and all WAVs: 472.78 s. Review wording and pronunciation before final production.
 - Earlier pipeline run reached plan and failed for zero archive screen time. No archive file, video master or final review produced. Current QC/captions/lengths/brief are stale. Candidate media and rights caveats are recorded in the episode handoff.
-- Shared style.json duration changed from 600–900 to 450–540 seconds. No automatic Greek routing was added to make_episode. The minimal voice license-manifest entry needs reconciliation with the expected manifest schema.
+- The episode's own duration target is 450–540 seconds (`episode.json:duration_target_seconds`); the house target in `workflow/style.json:script` is still 600–900 and was not changed. No automatic Greek routing was added to make_episode. The minimal voice license-manifest entry needs reconciliation with the expected manifest schema.
 
 ## Other local work preserved
 
@@ -54,5 +54,5 @@ Inventory inspected from current files; existence is not a quality review or com
 
 - Ottawa 2014 photo now assigned to u004 in shots.json and script/shots-hint.json. Production rights row written to assets/archive-licence.json and record to archive.json, including a terminating pan/zoom and keep_distinct treatment.
 - Source resolution/ledger validation succeeded. rollout_render ingest exited 0 and produced renders/archive/ottawa-2014.mp4. ffprobe: 1920×1080, video only, 10.433008 s. Full clip playback has not yet been reviewed.
-- Captions, word timing, shot lengths and storyboard brief refreshed after reassignment. Structural storyboard check reports only archive mix deficiencies: 10.4 s / 471.4 s (2.2%, floor 20%) and no archive insert in second act. Empty-archive status in earlier notes is superseded.
+- Captions, word timing, shot lengths and storyboard brief refreshed after reassignment. Structural storyboard check reports only archive mix deficiencies: 10.4 s / 471.4 s (2.2%) and no archive insert in second act. There is no 20% archive floor any more — the contract's `min_share.archive` is 0.0 by owner decision 2026-11-17, and `archive.evidence` (depicts) is the gate that replaced the quota. Empty-archive status in earlier notes is superseded.
 - Current insert is longer than the six-second rhythm recommendation; shorten via deliberate cut design before final delivery. Do not inflate other holds to meet archive share. Remaining assets and shot design are still needed.

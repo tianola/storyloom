@@ -156,6 +156,8 @@
   "script": {
     "min_seconds": 600,
     "max_seconds": 900,
+    "episode_duration_target_key": "duration_target_seconds",
+    "episode_duration_target_key_basis": "an episode may authorise its own [min, max] run time in episode.json under this key (canada-ai-cyber: 450-540 s); without the key the house 600-900 s applied and the episode failed its own target. The key is contract data, not a literal, so an episode cannot opt into a target the house style does not know about.",
     "words_per_second": 2.36,
     "words_per_second_basis": "measured on the Jensen master: 444 words in 188.2 s of narration including pauses (Kokoro af_heart, speed 1)",
     "hook_max_seconds": 10.0,

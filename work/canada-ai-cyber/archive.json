@@ -6,6 +6,8 @@
     "aspect": "pillarbox_visible_edge",
     "treatment": "keep_distinct",
     "carries": "real_place",
+    "depicts": ["Parliament Hill, Ottawa"],
+    "role": "place-establishing",
     "still_move": {
       "pan_deg": 1.5,
       "zoom_from": 1.02,

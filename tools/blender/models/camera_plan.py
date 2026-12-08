@@ -34,18 +34,23 @@ def stable_sign(key):
     return 1.0 if hashlib.md5(str(key).encode("utf-8")).digest()[0] % 2 == 0 else -1.0
 
 
-def drift_amount(duration, move=None):
+def drift_amount(duration, move=None, max_deg_per_second=None):
     """(azimuth degrees, radius factor) the camera moves over a held shot of `duration` seconds.
 
     Positive azimuth is to be multiplied by the beat's sign by the caller. A shot under LOCK_UNDER
     seconds does not move at all, whatever it asks for: a 1.2 s insert that jerks 7 degrees reads as
     a mistake. "drift" breathes at <= 0.6 deg/s and 1%/s (capped 4 deg and 8%); "push" and "pull"
-    are the deliberate moves of 2%/s up to 15%."""
+    are the deliberate moves of 2%/s up to 15%. `max_deg_per_second` is the video system's cap
+    on the drift rate: a system that allows less than the house 0.6 deg/s gets less, never more —
+    the house rate is a ceiling the system tightens, not a floor it loosens."""
     move = check_move(move) or "drift"
     if move == "lock" or duration < LOCK_UNDER:
         return 0.0, 1.0
     if move == "drift":
-        return (min(DRIFT_AZIMUTH_RATE * duration, DRIFT_AZIMUTH_CAP),
+        rate = DRIFT_AZIMUTH_RATE
+        if max_deg_per_second is not None:
+            rate = min(rate, max(0.0, float(max_deg_per_second)))
+        return (min(rate * duration, DRIFT_AZIMUTH_CAP),
                 1.0 - min(DRIFT_PUSH_RATE * duration, DRIFT_PUSH_CAP))
     share = min(PUSH_RATE * duration, PUSH_CAP)
     return 0.0, (1.0 - share) if move == "push" else (1.0 + share)
@@ -135,17 +140,33 @@ def _toward(entry, f):
     return out
 
 
-def govern_travel(entry, duration, lens=50.0, limit=None):
+def _within(entry, duration, lens, pan_limit, deg_limit):
+    """True when a travel is inside both speed limits: the pan limit (frame widths/s) and,
+    when given, the angular limit (degrees/s) from the video system. A travel can be inside
+    the pan limit while still whipping the view direction round — the old govern only
+    watched the pan, so a fast turn on a near target sailed through."""
+    speed = shot_speed(entry, duration, lens)
+    if speed["pan_frames_s"] > pan_limit:
+        return False
+    if deg_limit is not None and speed["angular_deg_s"] > deg_limit:
+        return False
+    return True
+
+
+def govern_travel(entry, duration, lens=50.0, limit=None, max_deg_per_second=None):
     """A travel that would pan faster than `limit` (MAX_PAN by default) goes only as far as it can
     at that speed: the camera never rushes, it lands short of the next view instead.
+    `max_deg_per_second` adds the video system's angular cap the same way: a travel that turns
+    the view too fast is shortened until the turn is inside the cap, too.
     -> (entry, fraction of the way travelled)."""
     limit = MAX_PAN if limit is None else limit
-    if "target_to" not in entry or shot_speed(entry, duration, lens)["pan_frames_s"] <= limit:
+    if "target_to" not in entry or _within(entry, duration, lens, limit, max_deg_per_second):
         return entry, 1.0
     lo, hi = 0.0, 1.0
     for _ in range(30):
         mid = (lo + hi) / 2
-        if shot_speed(_toward(entry, mid), duration, lens)["pan_frames_s"] <= limit * 0.98:
+        if _within(_toward(entry, mid), duration, lens, limit * 0.98,
+                  None if max_deg_per_second is None else max_deg_per_second * 0.98):
             lo = mid
         else:
             hi = mid

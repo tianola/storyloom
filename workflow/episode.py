@@ -347,12 +347,90 @@ def rollout_plan(episode, root) -> dict:
     return plan
 
 
+def narration_spec(episode, root):
+    """The narration adapter an episode declares, or None for the default Kokoro stage.
+
+    A non-English episode needs a voice Kokoro does not carry. The choice belongs in the episode
+    (`episode.json` -> `narration`), beside the builder and baseline for the same reason: a driver
+    that guessed would re-synthesise a Greek film in English and every later gate would pass.
+    Raises ValueError (the orchestrator turns it into its own exit) when the episode declares an
+    adapter nobody wrote, or a Piper adapter without the interpreter and script that run it.
+    """
+    path = Path(episode) / EPISODE_DOCUMENT
+    doc = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    spec = doc.get("narration") or {}
+    adapter = spec.get("adapter", "kokoro")
+    if adapter == "kokoro":
+        return None
+    if adapter != "piper":
+        raise ValueError(f"{path}: narration.adapter {adapter!r} is not one of kokoro, piper")
+    missing = [key for key in ("interpreter", "script") if not str(spec.get(key, "")).strip()]
+    if missing:
+        raise ValueError(f"{path}: narration declares piper but no {missing}")
+    return {"interpreter": Path(root) / spec["interpreter"], "script": Path(root) / spec["script"]}
+
+
+def has_characters(episode):
+    """True when the episode casts characters who speak in their own voice (script/cast.json)."""
+    return (Path(episode) / "script" / "cast.json").is_file()
+
+
+def shot_table(episode):
+    """The file that says what is on screen: cut.json for a cut-list episode, else shots.json."""
+    return "cut.json" if (Path(episode) / "cut.json").is_file() else "shots.json"
+
+
+def beat_renders(episode):
+    """renders/3d/<beat>.mp4 for every 3D beat in the shot table: what the render stage owes the edit."""
+    episode = Path(episode)
+    path = episode / shot_table(episode)
+    if not path.is_file():
+        return []
+    body = json.loads(path.read_text(encoding="utf-8"))
+    records = [s["source"] for s in body.get("shots", [])] if path.name == "cut.json" else body.values()
+    beats = {s["name"] for s in records if s.get("kind") == "3d"}
+    return [f"renders/3d/{b}.mp4" for b in sorted(beats)]
+
+
 def require_coverage(episode, shot_map: dict, utterance_ids) -> None:
     """Refuse a film whose shots and words do not describe the same timeline.
 
     Checked before the first ffmpeg call, not during the segment build: an uncovered utterance is
     a black frame in the master, and an orphan shot is GPU minutes burned on a clip nobody sees.
+
+    A cut-list episode is judged on its own terms: `shots()` there is keyed by shot id, not by
+    utterance, so comparing its keys against utterance ids would refuse every cut episode
+    (that is how `qc_montage` and `qc_shot_continuity` used to die on the Semmelweis pilot).
+    For a cut episode coverage means every utterance is played over by at least one shot's
+    `lines`, and every shot carries at least one line — read off the published resolved cut
+    when the assembler wrote one, else resolved on the spot from the cut list and the voice.
     """
+    episode = Path(episode)
+    if cut_path(episode).is_file():
+        cut = resolved_cut(episode)
+        if cut is None:
+            # Function-level import, and tools/ on the path for it: workflow/ is imported by
+            # tools/, never the reverse, so this stays a local dependency rather than a cycle.
+            import sys
+            tools_dir = str(Path(__file__).resolve().parents[1] / "tools")
+            if tools_dir not in sys.path:
+                sys.path.insert(0, tools_dir)
+            from edit import cutlist
+            cut = cutlist.episode_cut(episode)
+        covered = {line for shot in cut["shots"] for line in shot.get("lines", [])}
+        ids = list(utterance_ids)
+        missing = [uid for uid in ids if uid not in covered]
+        orphans = [shot.get("id", f"shot {i + 1}") for i, shot in enumerate(cut["shots"])
+                   if not shot.get("lines")]
+        problems = []
+        if missing:
+            problems.append(f"{len(missing)} utterance(s) no shot plays over: {', '.join(missing)}")
+        if orphans:
+            problems.append(f"{len(orphans)} shot(s) play over no utterance: {', '.join(orphans)}")
+        if problems:
+            raise ValueError(f"{cut_path(episode)} and the narration manifest disagree for "
+                             f"{episode.name}: " + "; ".join(problems))
+        return
     ids = list(utterance_ids)
     missing = [uid for uid in ids if uid not in shot_map]
     orphans = [uid for uid in shot_map if uid not in set(ids)]

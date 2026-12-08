@@ -24,10 +24,12 @@ measurement must come from one function, which is what `test_the_motion_bounds_s
 now enforces.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import wave
 from pathlib import Path
@@ -493,6 +495,50 @@ class MeasurementOnRealPixels(unittest.TestCase):
         self.assertTrue(any(f.severity == "error" for f in report))
         text = qc_episode.render(report)
         self.assertIn("frozen", text)
+
+
+class StaleMasterAndMissingManifest(unittest.TestCase):
+    def test_a_master_older_than_its_manifest_is_stale_not_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            master = ep / "ep.mp4"
+            master.parent.mkdir(parents=True)
+            master.write_bytes(b"fake")
+            manifest = ep / "vo" / "manifest.json"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text("{}", encoding="utf-8")
+            old = time.time() - 100
+            os.utime(master, (old, old))
+            found = qc_episode.check_stale_master(ep, master)
+            self.assertEqual([f.code for f in found], ["master_stale"])
+            self.assertEqual(found[0].severity, "error")
+            os.utime(master, None)  # a fresh master is not stale
+            self.assertEqual(qc_episode.check_stale_master(ep, master), [])
+
+    def test_a_missing_manifest_is_a_finding_not_a_traceback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            ep.mkdir()
+            master = ep / "ep.mp4"
+            master.write_bytes(b"fake")
+            (ep / "shots.json").write_text(
+                json.dumps({"u001": {"kind": "3d", "name": "beat-01"}}), encoding="utf-8")
+            found = qc_episode.run(ep, master, measure=False)
+            self.assertEqual([f.code for f in found], ["manifest_missing"])
+            self.assertEqual(found[0].severity, "error")
+
+    def test_a_corrupt_manifest_is_the_same_finding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            ep.mkdir()
+            master = ep / "ep.mp4"
+            master.write_bytes(b"fake")
+            (ep / "shots.json").write_text(
+                json.dumps({"u001": {"kind": "3d", "name": "beat-01"}}), encoding="utf-8")
+            (ep / "vo").mkdir()
+            (ep / "vo" / "manifest.json").write_text("{not json", encoding="utf-8")
+            found = qc_episode.run(ep, master, measure=False)
+            self.assertEqual([f.code for f in found], ["manifest_missing"])
 
 
 if __name__ == "__main__":

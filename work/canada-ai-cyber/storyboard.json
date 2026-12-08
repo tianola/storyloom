@@ -1,23 +1,788 @@
 {
-  "beats": {
-    "beat-01": {"scene": "document", "labels": [{"text": "125.000 έγγραφα", "anchor": "title", "at": 0.08}, {"text": "4.600 άτομα", "anchor": "mark", "at": 0.42}, {"text": "τι έκανε το εργαλείο;", "anchor": "mark", "at": 0.82}]},
-    "beat-02": {"scene": "flow-diagram", "params": {"nodes": ["Επιβεβαίωση", "Δυνατότητα AI", "Άγνωστο"]}},
-    "beat-03": {"scene": "timeline", "params": {"events": ["Ανακοίνωση", "NEXCOL", "2 Δεκεμβρίου"]}},
-    "beat-04": {"scene": "document", "labels": [{"text": "Επηρεάστηκαν", "anchor": "title", "at": 0.1}, {"text": "Ποια έγγραφα;", "anchor": "mark", "at": 0.35}, {"text": "Προσωρινή διακοπή", "anchor": "mark", "at": 0.72}]},
-    "beat-05": {"scene": "statement", "params": {"mood": "cool"}, "labels": [{"text": "Η επίσημη διατύπωση", "anchor": "centre", "at": 0.4}]},
-    "beat-06": {"scene": "flow-diagram", "params": {"nodes": ["Στόχος", "Χαρτογράφηση", "Αδυναμίες", "Πρόσβαση", "Έλεγχος"]}},
-    "beat-07": {"scene": "layer-stack", "params": {"layers": ["Αναζήτηση", "Σύνοψη", "Κώδικας", "Εντολές"], "highlight": "Σύνοψη", "base": "none"}},
-    "beat-08": {"scene": "scale-compare", "params": {"many": 100}, "labels": [{"text": "Ταχύτητα × κλίμακα", "anchor": "many", "at": 0.55}]},
-    "beat-09": {"scene": "server-racks", "params": {"count": 3, "pull": 1}, "labels": [{"text": "Γνωστά κενά", "anchor": "drawer", "at": 0.45}, {"text": "Εκτεθειμένη υπηρεσία", "anchor": "racks", "at": 0.75}]},
-    "beat-10": {"scene": "document", "labels": [{"text": "Δοκιμές", "anchor": "title", "at": 0.15}, {"text": "Δεν αποδεικνύει ευπάθεια", "anchor": "mark", "at": 0.6}]},
-    "beat-11": {"scene": "scale-compare", "params": {"many": 60}, "labels": [{"text": "Πολλές πόρτες", "anchor": "many", "at": 0.3}]},
-    "beat-12": {"scene": "neural-network", "params": {"layers": [4, 6, 6, 6, 3]}, "labels": [{"text": "Καταγραφή δικτύου", "anchor": "input", "at": 0.1}, {"text": "Ασυνήθιστη κίνηση", "anchor": "output", "at": 0.5}, {"text": "Ψευδείς συναγερμοί", "anchor": "hidden", "at": 0.78}]},
-    "beat-13": {"scene": "pages", "params": {"count": 7}, "labels": [{"text": "Χωρίς τεχνική έκθεση", "anchor": "front", "at": 0.55}]},
-    "beat-14": {"scene": "server-racks", "params": {"count": 3, "pull": 1}, "labels": [{"text": "Απόσυρση υπηρεσιών", "anchor": "drawer", "at": 0.6}, {"text": "Διορθώσεις", "anchor": "racks", "at": 0.8}]},
-    "beat-15": {"scene": "flow-diagram", "params": {"nodes": ["Απομόνωση", "Καταγραφές", "Διόρθωση", "Επαναφορά"]}},
-    "beat-16": {"scene": "layer-stack", "params": {"layers": ["Απογραφή", "Ενημερώσεις", "Ταυτότητα", "Δικαιώματα"], "highlight": "Ενημερώσεις", "base": "none"}},
-    "beat-17": {"scene": "server-racks", "params": {"count": 5, "pull": 2}, "labels": [{"text": "Τμηματοποίηση", "anchor": "racks", "at": 0.2}, {"text": "Απομόνωση", "anchor": "drawer", "at": 0.62}]},
-    "beat-18": {"scene": "document", "labels": [{"text": "125.000 έγγραφα", "anchor": "title", "at": 0.5}, {"text": "Δημόσιο υλικό ελλιπές", "anchor": "mark", "at": 0.8}]},
-    "beat-19": {"scene": "statement", "params": {"mood": "warm"}, "labels": [{"text": "Περισσότερες πόρτες", "anchor": "centre", "at": 0.45}]}
+ "beats": {
+  "beat-01": {
+   "scene": "document",
+   "cut": "montage",
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0.0
+    },
+    {
+     "view": "at:title",
+     "start": 4.0
+    },
+    {
+     "view": "at:mark",
+     "start": 5.4
+    },
+    {
+     "view": "mark",
+     "start": 7.6
+    },
+    {
+     "view": "wide",
+     "start": 8.8
+    },
+    {
+     "view": "at:title",
+     "start": 11.4
+    },
+    {
+     "view": "at:mark",
+     "start": 13.0
+    },
+    {
+     "view": "mark",
+     "start": 14.9
+    },
+    {
+     "view": "wide",
+     "start": 16.3
+    },
+    {
+     "view": "at:title",
+     "start": 18.5
+    },
+    {
+     "view": "at:mark",
+     "start": 19.7
+    },
+    {
+     "view": "mark",
+     "start": 22.3
+    },
+    {
+     "view": "wide",
+     "start": 23.9
+    },
+    {
+     "view": "at:title",
+     "start": 25.8
+    },
+    {
+     "view": "at:mark",
+     "start": 27.2
+    }
+   ],
+   "labels": [
+    {
+     "text": "125.000 έγγραφα",
+     "anchor": "title",
+     "at": "word:έγγραφα"
+    },
+    {
+     "text": "τι έκανε το εργαλείο;",
+     "anchor": "mark",
+     "at": "word:εργαλείο"
+    }
+   ],
+   "actions": [
+    {
+     "name": "mark",
+     "at": "word:επηρέασε"
+    }
+   ],
+   "note": "hook: the document fills the frame, the number grows on the word that says it, then the film asks its question on screen before any explanation"
+  },
+  "beat-02": {
+   "scene": "flow-diagram",
+   "cut": "travel",
+   "params": {
+    "nodes": [
+     "Επιβεβαίωση",
+     "Δυνατότητα AI",
+     "Άγνωστο"
+    ]
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "first",
+     "start": 0,
+     "glide": "log"
+    },
+    {
+     "view": "first",
+     "to": "last",
+     "start": 4,
+     "glide": "log"
+    }
+   ],
+   "actions": [
+    {
+     "name": "run",
+     "at": 0.3
+    }
+   ],
+   "note": "the three-way split is the picture: the camera walks the chain node by node, no labels — the nodes are the words"
+  },
+  "beat-03": {
+   "scene": "timeline",
+   "cut": "travel",
+   "params": {
+    "events": [
+     "Ανακοίνωση",
+     "NEXCOL",
+     "2 Δεκεμβρίου"
+    ]
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "start",
+     "start": 0,
+     "glide": "log"
+    },
+    {
+     "view": "start",
+     "to": "end",
+     "start": 12,
+     "glide": "log"
+    }
+   ],
+   "actions": [
+    {
+     "name": "run",
+     "at": "word:NEXCOL"
+    }
+   ],
+   "note": "dates light as the story reaches them; the run lands on NEXCOL, the name that turns suspicion into a breach"
+  },
+  "beat-04": {
+   "scene": "document",
+   "cut": "travel",
+   "shots": [
+    {
+     "view": "wide",
+     "to": "mark",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Επηρεάστηκαν",
+     "anchor": "title",
+     "at": 0.1
+    }
+   ],
+   "actions": [
+    {
+     "name": "mark",
+     "at": 0.15
+    }
+   ],
+   "note": "one word, one slow push-in: the label is timed, not word-tied, because the guillemets around the word defeat word: lookup (see replan doc, bug B-7)"
+  },
+  "beat-05": {
+   "scene": "statement",
+   "cut": "travel",
+   "params": {
+    "mood": "cool"
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "low",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "note": "no text at all: the analogy is spoken, the field only breathes; the cut before this beat is the last fast one for a while"
+  },
+  "beat-06": {
+   "scene": "flow-diagram",
+   "cut": "montage",
+   "params": {
+    "nodes": [
+     "Στόχος",
+     "Χαρτογράφηση",
+     "Αδυναμίες",
+     "Πρόσβαση",
+     "Έλεγχος"
+    ]
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0.0
+    },
+    {
+     "view": "at:node1",
+     "start": 4.0
+    },
+    {
+     "view": "at:node4",
+     "start": 5.4
+    },
+    {
+     "view": "first",
+     "start": 7.6
+    },
+    {
+     "view": "at:node2",
+     "start": 8.8
+    },
+    {
+     "view": "at:node5",
+     "start": 11.4
+    },
+    {
+     "view": "last",
+     "start": 13.0
+    },
+    {
+     "view": "at:node3",
+     "start": 14.9
+    },
+    {
+     "view": "wide",
+     "start": 16.3
+    },
+    {
+     "view": "at:node1",
+     "start": 18.5
+    },
+    {
+     "view": "at:node4",
+     "start": 19.7
+    },
+    {
+     "view": "first",
+     "start": 22.3
+    },
+    {
+     "view": "at:node2",
+     "start": 23.9
+    },
+    {
+     "view": "at:node5",
+     "start": 25.8
+    },
+    {
+     "view": "last",
+     "start": 27.2
+    },
+    {
+     "view": "at:node3",
+     "start": 29.4
+    },
+    {
+     "view": "wide",
+     "start": 30.6
+    }
+   ],
+   "actions": [
+    {
+     "name": "run",
+     "at": 0.55
+    }
+   ],
+   "cast": [
+    {
+     "who": "explorer",
+     "screen": [
+      0.82,
+      0.55
+     ],
+     "height": 0.3,
+     "acts": [
+      {
+       "at": "word:αλυσίδα",
+       "pose": "point"
+      }
+     ],
+     "span": [
+      0.45,
+      0.7
+     ]
+    }
+   ],
+   "note": "reversal beat: the montage breaks the travel rhythm exactly where the narration breaks the guess — the guide points at the chain as it starts to run"
+  },
+  "beat-07": {
+   "scene": "layer-stack",
+   "cut": "travel",
+   "params": {
+    "layers": [
+     "Αναζήτηση",
+     "Σύνοψη",
+     "Κώδικας",
+     "Εντολές"
+    ],
+    "highlight": "Σύνοψη",
+    "base": "none"
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "top",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "actions": [
+    {
+     "name": "stack",
+     "at": 0.2
+    }
+   ],
+   "note": "the slabs drop bottom-first while the camera descends with them; the highlighted layer is the summary, the step a model actually does"
+  },
+  "beat-08": {
+   "scene": "scale-compare",
+   "cut": "travel",
+   "params": {
+    "many": 100
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "many",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "actions": [
+    {
+     "name": "fill",
+     "at": "word:κλίμακα"
+    }
+   ],
+   "note": "no label: the picture is the thesis (one against a hundred) and the fill lands on the word 'κλίμακα'"
+  },
+  "beat-09": {
+   "scene": "server-racks",
+   "cut": "montage",
+   "params": {
+    "count": 3,
+    "pull": 1
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0.0
+    },
+    {
+     "view": "at:racks",
+     "start": 4.0
+    },
+    {
+     "view": "at:drawer",
+     "start": 5.4
+    },
+    {
+     "view": "drawer",
+     "start": 7.6
+    },
+    {
+     "view": "wide",
+     "start": 8.8
+    },
+    {
+     "view": "at:racks",
+     "start": 11.4
+    },
+    {
+     "view": "at:drawer",
+     "start": 13.0
+    },
+    {
+     "view": "drawer",
+     "start": 14.9
+    },
+    {
+     "view": "wide",
+     "start": 16.3
+    },
+    {
+     "view": "at:racks",
+     "start": 18.5
+    },
+    {
+     "view": "at:drawer",
+     "start": 19.7
+    },
+    {
+     "view": "drawer",
+     "start": 22.3
+    },
+    {
+     "view": "wide",
+     "start": 23.9
+    },
+    {
+     "view": "at:racks",
+     "start": 25.8
+    }
+   ],
+   "labels": [
+    {
+     "text": "Γνωστά κενά",
+     "anchor": "drawer",
+     "at": 0.45
+    }
+   ],
+   "actions": [
+    {
+     "name": "open",
+     "at": 0.45
+    }
+   ],
+   "note": "second montage: the Cyber Centre warning arrives as quick cuts down the rack hall; the drawer opens on 'γνωστών αδυναμιών'"
+  },
+  "beat-10": {
+   "scene": "document",
+   "cut": "travel",
+   "shots": [
+    {
+     "view": "wide",
+     "to": "mark",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Δεν αποδεικνύει ευπάθεια",
+     "anchor": "mark",
+     "at": 0.6
+    }
+   ],
+   "actions": [
+    {
+     "name": "mark",
+     "at": "word:αποδεικνύει"
+    }
+   ],
+   "note": "the mark lands on the denial: a software version alone proves nothing"
+  },
+  "beat-11": {
+   "scene": "scale-compare",
+   "cut": "travel",
+   "params": {
+    "many": 60
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "many",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Πολλές πόρτες",
+     "anchor": "many",
+     "at": 0.3
+    }
+   ],
+   "actions": [
+    {
+     "name": "fill",
+     "at": "word:πόρτες"
+    }
+   ],
+   "cast": [
+    {
+     "who": "explorer",
+     "screen": [
+      0.15,
+      0.6
+     ],
+     "height": 0.3,
+     "acts": [
+      {
+       "at": "word:πόρτες",
+       "pose": "point"
+      }
+     ]
+    }
+   ],
+   "note": "the guide stands among the doors and points as they fill: the metaphor the whole film closes on, introduced here, not at the end"
+  },
+  "beat-12": {
+   "scene": "neural-network",
+   "cut": "travel",
+   "params": {
+    "layers": [
+     4,
+     6,
+     6,
+     6,
+     3
+    ]
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "input",
+     "start": 0,
+     "glide": "log"
+    },
+    {
+     "view": "input",
+     "to": "output",
+     "start": 10,
+     "glide": "log"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Ασυνήθιστη κίνηση",
+     "anchor": "output",
+     "at": 0.5
+    },
+    {
+     "text": "Ψευδείς συναγερμοί",
+     "anchor": "hidden",
+     "at": 0.78
+    }
+   ],
+   "note": "into the layers and out the other side: the signal sweeps forward, the false alarms sit in the hidden layer where the narration puts them"
+  },
+  "beat-13": {
+   "scene": "pages",
+   "cut": "montage",
+   "params": {
+    "count": 7
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0.0
+    },
+    {
+     "view": "close",
+     "start": 4.0
+    },
+    {
+     "view": "at:front",
+     "start": 5.4
+    },
+    {
+     "view": "wide",
+     "start": 7.6
+    },
+    {
+     "view": "close",
+     "start": 8.8
+    },
+    {
+     "view": "at:front",
+     "start": 11.4
+    },
+    {
+     "view": "wide",
+     "start": 13.0
+    },
+    {
+     "view": "close",
+     "start": 14.9
+    }
+   ],
+   "labels": [
+    {
+     "text": "Χωρίς τεχνική έκθεση",
+     "anchor": "front",
+     "at": 0.55
+    }
+   ],
+   "note": "third montage, and the emptiest: front pages drift past with nothing legible to quote, because there is no technical report to quote from"
+  },
+  "beat-14": {
+   "scene": "server-racks",
+   "cut": "travel",
+   "params": {
+    "count": 3,
+    "pull": 1
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "drawer",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Απόσυρση υπηρεσιών",
+     "anchor": "drawer",
+     "at": 0.6
+    }
+   ],
+   "actions": [
+    {
+     "name": "open",
+     "at": 0.6
+    }
+   ],
+   "note": "the same racks as beat-09, one slow move this time: exposure is measured by what gets pulled, not by what is claimed"
+  },
+  "beat-15": {
+   "scene": "flow-diagram",
+   "cut": "travel",
+   "params": {
+    "nodes": [
+     "Απομόνωση",
+     "Καταγραφές",
+     "Διόρθωση",
+     "Επαναφορά"
+    ]
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "last",
+     "start": 0,
+     "glide": "log"
+    },
+    {
+     "view": "last",
+     "to": "first",
+     "start": 10,
+     "glide": "log"
+    }
+   ],
+   "actions": [
+    {
+     "name": "run",
+     "at": 0.3
+    }
+   ],
+   "note": "the attack chain's mirror: the camera travels the response chain last-to-first, the same machine run in reverse — isolate, keep the logs, patch, restore"
+  },
+  "beat-16": {
+   "scene": "layer-stack",
+   "cut": "travel",
+   "params": {
+    "layers": [
+     "Απογραφή",
+     "Ενημερώσεις",
+     "Ταυτότητα",
+     "Δικαιώματα"
+    ],
+    "highlight": "Ενημερώσεις",
+    "base": "none"
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "top",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "actions": [
+    {
+     "name": "stack",
+     "at": 0.3
+    }
+   ],
+   "note": "the stack returns with a different glowing layer: updates, the unglamorous step that closes the known gaps of beat-09"
+  },
+  "beat-17": {
+   "scene": "server-racks",
+   "cut": "travel",
+   "params": {
+    "count": 5,
+    "pull": 2
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "drawer",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Τμηματοποίηση",
+     "anchor": "racks",
+     "at": 0.2
+    }
+   ],
+   "actions": [
+    {
+     "name": "open",
+     "at": 0.5
+    }
+   ],
+   "note": "five racks this time, not three: the network is bigger because it is divided; the drawer is the isolation, not the breach"
+  },
+  "beat-18": {
+   "scene": "document",
+   "cut": "travel",
+   "shots": [
+    {
+     "view": "wide",
+     "to": "mark",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "labels": [
+    {
+     "text": "125.000 έγγραφα",
+     "anchor": "title",
+     "at": "word:έγγραφα"
+    },
+    {
+     "text": "Δημόσιο υλικό ελλιπές",
+     "anchor": "mark",
+     "at": 0.8
+    }
+   ],
+   "actions": [
+    {
+     "name": "mark",
+     "at": "word:έγγραφα"
+    }
+   ],
+   "note": "bookend: the same sheet, the same number, a different mark — the film closes its circle on what the public record still cannot say"
+  },
+  "beat-19": {
+   "scene": "statement",
+   "cut": "travel",
+   "params": {
+    "mood": "warm"
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "low",
+     "start": 0,
+     "glide": "log"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Περισσότερες πόρτες",
+     "anchor": "centre",
+     "at": "word:πόρτες"
+    }
+   ],
+   "cast": [
+    {
+     "who": "explorer",
+     "screen": [
+      0.5,
+      0.62
+     ],
+     "height": 0.35,
+     "acts": [
+      {
+       "at": 0.2,
+       "face": "worried"
+      }
+     ]
+    }
+   ],
+   "note": "the closing line lands on the doors from beat-11, the guide worried beside them; the label is the last text in the film"
   }
+ }
 }

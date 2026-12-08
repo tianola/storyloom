@@ -1,0 +1,1249 @@
+{
+ "system": "canada-ai-cyber-video-system",
+ "episode": "canada-ai-cyber",
+ "system_file": "workflow/video_system_canada_ai_cyber.json",
+ "system_sha1": "d0dbdd63c144d8a19220c7e7ca6c45d05734c35e",
+ "storyboard_sha1": "996a3c85cad9e3d44ca43fdc5ff15bb0d609964a",
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "beats": {
+  "beat-01": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "montage",
+   "moves": {
+    "camera": "quick-cuts",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "document",
+   "seconds": 29,
+   "note": "hook: quick cuts, the breach stated before the explanation starts; the number grows on its word"
+  },
+  "beat-02": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "flow-diagram",
+   "seconds": 11,
+   "note": "flow diagram: one continuous move through the three-way split, node by node"
+  },
+  "beat-03": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "timeline",
+   "seconds": 31,
+   "note": "timeline: the camera travels along the dates; the run lands on NEXCOL"
+  },
+  "beat-04": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "document",
+   "seconds": 25,
+   "note": "document: one slow push-in on a single word; the label is timed, not word-tied"
+  },
+  "beat-05": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "statement",
+   "seconds": 26,
+   "note": "statement: hold on the field, no cut under the claim; the analogy is spoken"
+  },
+  "beat-06": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "montage",
+   "moves": {
+    "camera": "quick-cuts",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "flow-diagram",
+   "seconds": 32,
+   "note": "reversal: the denials smash the travel rhythm, one cut per 'Δεν είπε'; the guide points at the chain as it starts to run"
+  },
+  "beat-07": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "layer-stack",
+   "seconds": 29,
+   "note": "layer stack: one unbroken descent as the slabs drop; the summary layer glows"
+  },
+  "beat-08": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "scale-compare",
+   "seconds": 26,
+   "note": "scale compare: one continuous crossing from one cube to a hundred; no label, the picture is the thesis"
+  },
+  "beat-09": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "montage",
+   "moves": {
+    "camera": "quick-cuts",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "server-racks",
+   "seconds": 28,
+   "note": "server racks: second montage — the Cyber Centre warning arrives as quick cuts down the rack hall; the drawer opens on 'γνωστών αδυναμιών'"
+  },
+  "beat-10": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "document",
+   "seconds": 17,
+   "note": "document: hold on the record while the caution is read out"
+  },
+  "beat-11": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "scale-compare",
+   "seconds": 27,
+   "note": "scale compare: the doors; the guide stands among them and points as they fill"
+  },
+  "beat-12": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "neural-network",
+   "seconds": 28,
+   "note": "neural network: travel into the layers and out the analyst's screen"
+  },
+  "beat-13": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "montage",
+   "moves": {
+    "camera": "quick-cuts",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "pages",
+   "seconds": 17,
+   "note": "pages: quick cuts over blank pages; the cuts themselves say nothing is here to quote"
+  },
+  "beat-14": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "server-racks",
+   "seconds": 29,
+   "note": "server racks: the same hall as beat-09, one slow move; exposure is measured by what gets pulled"
+  },
+  "beat-15": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "flow-diagram",
+   "seconds": 28,
+   "note": "flow diagram: the response chain travelled last-to-first, the attack chain run in reverse"
+  },
+  "beat-16": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "layer-stack",
+   "seconds": 17,
+   "note": "layer stack: the stack returns with a different glowing layer — updates"
+  },
+  "beat-17": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "server-racks",
+   "seconds": 23,
+   "note": "server racks: five racks, not three — the network is bigger because it is divided"
+  },
+  "beat-18": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "document",
+   "seconds": 31,
+   "note": "document: the number returns on the same sheet, marked with the gap"
+  },
+  "beat-19": {
+   "look": "fern-minimal",
+   "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+   "fonts": {
+    "display": "tools/fonts/InterDisplay-Bold.ttf",
+    "bold": "tools/fonts/Inter-Bold.ttf",
+    "regular": "tools/fonts/Inter-Regular.ttf"
+   },
+   "element_fonts": {
+    "title": "display",
+    "card": "bold",
+    "lower_third": "regular",
+    "label": "bold"
+   },
+   "element_sizes": {
+    "title": 0.2,
+    "label": 0.06,
+    "lower_third": 0.06
+   },
+   "colours": {
+    "accent": "#d9822b",
+    "cool": "#2f6f9f",
+    "danger": "#b3261e",
+    "data_b": "#b84a30",
+    "ink": "#14181f",
+    "mat": "#15171c",
+    "paper": "#f4efe6",
+    "warm": "#e0a458"
+   },
+   "colours_oklch": {
+    "accent": "oklch(0.686 0.144 60.4)",
+    "cool": "oklch(0.523 0.100 244.2)",
+    "danger": "oklch(0.501 0.178 28.7)",
+    "data_b": "oklch(0.551 0.148 34.6)",
+    "ink": "oklch(0.208 0.015 261.6)",
+    "mat": "oklch(0.205 0.010 268.2)",
+    "paper": "oklch(0.954 0.013 82.4)",
+    "warm": "oklch(0.761 0.117 70.9)"
+   },
+   "timing": {
+    "ease_in": "cubic_in",
+    "ease_out": "cubic_out",
+    "settle": "back_out",
+    "title_in_seconds": 0.6,
+    "card_build_stagger_seconds": 0.08,
+    "camera_max_deg_per_second": 4.0,
+    "transition_seconds": 0.0,
+    "label_in_seconds": 0.5,
+    "title_settle_seconds": 2.5,
+    "hook_max_seconds": 10.0
+   },
+   "cut": "travel",
+   "moves": {
+    "camera": "slow-linear-drift",
+    "titles": "fade-rise",
+    "cards": "grow-from-origin",
+    "lower_third": "slide-in-settle",
+    "label": "fade-in-on-word",
+    "transition": "hard-cut"
+   },
+   "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
+   "scene": "statement",
+   "seconds": 15,
+   "note": "statement: hold on the closing line, the doors from beat-11 behind it, then settle"
+  }
+ }
+}

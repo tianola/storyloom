@@ -1,0 +1,471 @@
+WEBVTT
+
+NOTE Estimated timing from word counts at 2.36 words/s, not from audio. Regenerate with tools/captions.py --lang en after synthesis; do not use for word cues.
+
+00:00:00.000 --> 00:00:04.572
+A breach of a Canadian government system
+affected about one hundred twenty-five
+
+00:00:04.572 --> 00:00:05.672
+thousand documents.
+
+00:00:06.019 --> 00:00:10.765
+The authorities say the activity on state
+networks appeared to involve artificial
+
+00:00:10.765 --> 00:00:11.864
+intelligence tools.
+
+00:00:11.864 --> 00:00:17.022
+About four thousand six hundred people
+and organizations were notified.
+
+00:00:17.458 --> 00:00:21.816
+But that does not mean an AI
+"hacked" a country all by itself.
+
+00:00:22.252 --> 00:00:28.644
+The real question is what the tool did
+inside the attack — and how quickly it helped
+
+00:00:28.644 --> 00:00:29.661
+the intruders.
+
+00:00:29.661 --> 00:00:33.277
+To see what happened, we need
+to separate three things:
+
+00:00:33.530 --> 00:00:38.478
+what Canada confirmed, what artificial
+intelligence can do in a cyberattack,
+
+00:00:38.668 --> 00:00:40.254
+and what remains unknown.
+
+00:00:40.254 --> 00:00:45.339
+In late November, the Office of the
+Chief Information Officer of the Canadian
+
+00:00:45.339 --> 00:00:50.424
+government announced that it had detected
+unauthorized activity on its networks.
+
+00:00:50.424 --> 00:00:54.498
+The activity, it wrote, had
+unfolded over several weeks.
+
+00:00:54.905 --> 00:01:00.610
+The first announcement named no attacker
+and did not confirm that any data had been
+
+00:01:00.610 --> 00:01:01.017
+taken.
+
+00:01:01.017 --> 00:01:04.214
+Officials then confirmed that
+NEXCOL had been breached,
+
+00:01:04.389 --> 00:01:07.993
+Global Affairs Canada's portal
+for export permit applications.
+
+00:01:08.342 --> 00:01:13.051
+On December second, the government
+announced that about one hundred twenty-five
+
+00:01:13.051 --> 00:01:17.992
+thousand documents had been affected and
+that about four thousand six hundred people
+
+00:01:17.992 --> 00:01:20.085
+and organizations had been notified.
+
+00:01:20.085 --> 00:01:21.951
+The word "affected" matters:
+
+00:01:22.238 --> 00:01:28.122
+the update does not explain publicly
+exactly which documents were exposed or what
+
+00:01:28.122 --> 00:01:29.198
+they contained.
+
+00:01:29.629 --> 00:01:34.222
+So now we know it was not only
+suspicious activity on a network;
+
+00:01:34.509 --> 00:01:37.881
+we also know the scale
+of the impact on NEXCOL.
+
+00:01:37.881 --> 00:01:42.879
+The government warned that some public
+websites and services might temporarily go
+
+00:01:42.879 --> 00:01:46.780
+out of service while technical
+teams installed security updates.
+
+00:01:46.780 --> 00:01:50.534
+That move looks like closing
+a road to repair a bridge.
+
+00:01:50.944 --> 00:01:53.197
+Citizens temporarily lose access,
+
+00:01:53.402 --> 00:01:59.068
+but isolating a system can stop someone
+from continuing to move inside the network.
+
+00:01:59.068 --> 00:02:01.955
+The word "AI" appeared in
+the official description,
+
+00:02:02.131 --> 00:02:07.257
+but with careful wording: the activity
+appeared to come from malicious actors using
+
+00:02:07.257 --> 00:02:10.085
+tools with artificial
+intelligence capabilities.
+
+00:02:10.085 --> 00:02:14.835
+It did not say that a model made
+the decision to attack on its own.
+
+00:02:15.260 --> 00:02:20.932
+It did not say that artificial intelligence
+broke encryption or discovered some
+
+00:02:20.932 --> 00:02:22.421
+unknown security gap.
+
+00:02:22.846 --> 00:02:24.902
+Those are much bigger claims,
+
+00:02:25.115 --> 00:02:28.305
+and they do not follow
+from the announcement.
+
+00:02:28.305 --> 00:02:31.375
+So what does artificial
+intelligence change?
+
+00:02:31.794 --> 00:02:34.933
+Let us look at an attack
+as a chain of tasks.
+
+00:02:35.352 --> 00:02:38.422
+First the attacker looks
+for whom to target.
+
+00:02:38.840 --> 00:02:42.050
+Then it maps the systems,
+finds weak points,
+
+00:02:42.259 --> 00:02:45.678
+tries access routes and
+attempts to keep control.
+
+00:02:45.678 --> 00:02:47.619
+Many of these steps are repetitive.
+
+00:02:47.952 --> 00:02:50.115
+A person can search public information,
+
+00:02:50.281 --> 00:02:54.940
+read technical manuals, compare software
+versions and write tailored messages for
+
+00:02:54.940 --> 00:02:56.271
+different organizations.
+
+00:02:56.271 --> 00:02:59.058
+A model can help with
+summarizing documents,
+
+00:02:59.248 --> 00:03:02.542
+translation, creating code
+or organizing findings.
+
+00:03:02.922 --> 00:03:08.179
+A software agent can also run commands in
+sequence and return results for the next
+
+00:03:08.179 --> 00:03:08.559
+cycle.
+
+00:03:08.559 --> 00:03:11.807
+That does not remove the
+need for human judgment.
+
+00:03:12.205 --> 00:03:15.055
+The tools make mistakes, misread outputs,
+
+00:03:15.254 --> 00:03:20.424
+suggest irrelevant actions and need
+access to real systems to have any effect.
+
+00:03:20.424 --> 00:03:23.421
+The dangerous change is pace and scale.
+
+00:03:23.882 --> 00:03:30.260
+If the same team can automate part of the
+search and repeat the same steps against
+
+00:03:30.260 --> 00:03:35.254
+many targets, defenders have less
+time to find and close a gap.
+
+00:03:35.254 --> 00:03:39.773
+The Canadian Centre for Cyber Security
+warns about exactly this capability:
+
+00:03:40.014 --> 00:03:44.714
+tools that link and repeat many stages
+of an attack against different targets,
+
+00:03:44.895 --> 00:03:48.390
+accelerating the exploitation
+of already known weaknesses.
+
+00:03:48.390 --> 00:03:50.936
+The phrase "known gaps" is critical.
+
+00:03:51.385 --> 00:03:55.280
+Many attacks do not need
+some magical new technique.
+
+00:03:55.729 --> 00:03:58.875
+It is enough for a system to be unpatched,
+
+00:03:59.099 --> 00:04:01.047
+a password to have leaked,
+
+00:04:01.271 --> 00:04:04.492
+or a service to be
+exposed to the internet.
+
+00:04:04.492 --> 00:04:06.696
+A tool can search public addresses,
+
+00:04:06.885 --> 00:04:10.475
+compare services against known
+problems and repeat tests.
+
+00:04:10.853 --> 00:04:13.247
+The results, though, can be wrong:
+
+00:04:13.499 --> 00:04:18.475
+a software version alone does not prove
+that the specific system is vulnerable.
+
+00:04:18.475 --> 00:04:22.356
+Think of it as a door whose
+lock is already broken.
+
+00:04:22.813 --> 00:04:27.227
+Artificial intelligence does
+not need to invent a new key.
+
+00:04:27.683 --> 00:04:33.620
+It can help the intruder check many
+doors faster and keep notes on which ones
+
+00:04:33.620 --> 00:04:34.153
+opened.
+
+00:04:34.153 --> 00:04:37.491
+For defense, the same
+speed can work in reverse.
+
+00:04:37.892 --> 00:04:40.229
+Security systems can triage alerts,
+
+00:04:40.429 --> 00:04:45.169
+spot unusual behavior and help analysts
+examine a large volume of logs.
+
+00:04:45.169 --> 00:04:48.099
+A network log shows
+which account connected,
+
+00:04:48.299 --> 00:04:50.430
+from where and to which service.
+
+00:04:50.829 --> 00:04:56.423
+Machine learning tools can pick out patterns
+that diverge from ordinary traffic and
+
+00:04:56.423 --> 00:04:59.153
+bring them to the analyst's screen first.
+
+00:04:59.153 --> 00:05:04.471
+But automation without oversight can cause
+false alarms or hide important findings
+
+00:05:04.471 --> 00:05:05.392
+in noise.
+
+00:05:05.432 --> 00:05:09.148
+Security teams need procedures
+that confirm what happened,
+
+00:05:09.341 --> 00:05:12.288
+not just an algorithm
+that gives a risk score.
+
+00:05:12.288 --> 00:05:15.478
+This is where the Canadian
+case gets difficult.
+
+00:05:15.885 --> 00:05:21.178
+The government confirmed the breach and
+gave the number of affected documents.
+
+00:05:21.585 --> 00:05:25.521
+But it did not publish a
+technical report with a timeline,
+
+00:05:25.725 --> 00:05:29.661
+code samples or proof of exactly
+which step was automated.
+
+00:05:29.661 --> 00:05:34.923
+So we do not know whether artificial
+intelligence was used to write messages,
+
+00:05:35.128 --> 00:05:39.776
+examine data, find access routes
+or simply to speed up other work.
+
+00:05:40.186 --> 00:05:44.492
+Without that evidence, we cannot
+measure how decisive it was.
+
+00:05:44.492 --> 00:05:46.985
+What we can measure is the exposure.
+
+00:05:47.401 --> 00:05:52.249
+When government teams temporarily
+withdraw services and install fixes,
+
+00:05:52.457 --> 00:05:58.344
+they try to reduce the intruder's room to
+move and bring the systems back on a safer
+
+00:05:58.344 --> 00:05:58.898
+footing.
+
+00:05:58.898 --> 00:06:04.520
+The response begins with isolating the
+systems that may have been affected and
+
+00:06:04.520 --> 00:06:06.299
+preserving the log files.
+
+00:06:06.726 --> 00:06:11.423
+The teams check whether the same
+access method shows up elsewhere,
+
+00:06:11.636 --> 00:06:17.542
+but they take care not to erase the traces
+before learning how the attacker got in.
+
+00:06:17.542 --> 00:06:20.441
+Then they change
+passwords and access keys,
+
+00:06:20.643 --> 00:06:26.036
+fix the vulnerabilities, check the backups
+and restore the services gradually.
+
+00:06:26.441 --> 00:06:31.834
+One patch is not enough if a second
+account is still active or another way back
+
+00:06:31.834 --> 00:06:32.373
+remains.
+
+00:06:32.373 --> 00:06:36.433
+For an organization, defense
+begins before a new model appears.
+
+00:06:36.808 --> 00:06:40.868
+It needs an inventory of the
+systems reachable from the internet,
+
+00:06:41.055 --> 00:06:43.429
+fast installation of critical updates,
+
+00:06:43.616 --> 00:06:48.051
+strong identity verification and
+limits on the rights of every account.
+
+00:06:48.051 --> 00:06:51.651
+It also needs to split
+the network into segments.
+
+00:06:52.092 --> 00:06:55.252
+If one account or one
+computer is breached,
+
+00:06:55.472 --> 00:07:00.763
+the intruder must not be able to move
+straight into every other service.
+
+00:07:00.763 --> 00:07:03.224
+And when suspicious activity appears,
+
+00:07:03.423 --> 00:07:07.414
+teams must be able to isolate
+the affected computer quickly,
+
+00:07:07.614 --> 00:07:12.203
+preserve the log files and know who
+is responsible for each decision.
+
+00:07:12.203 --> 00:07:15.962
+AI did not change the basic
+goal of a cyberattack:
+
+00:07:16.263 --> 00:07:20.172
+to find a weakness before
+the organization fixes it.
+
+00:07:20.623 --> 00:07:24.758
+But it can reduce the time
+an attacker needs to search,
+
+00:07:24.984 --> 00:07:26.186
+test and repeat.
+
+00:07:26.186 --> 00:07:32.070
+In Canada, the authorities link AI tools
+to a real breach of a government system,
+
+00:07:32.283 --> 00:07:36.324
+which affected one hundred
+twenty-five thousand documents.
+
+00:07:36.749 --> 00:07:42.349
+The public record is not yet enough to
+say which part of the attack the AI did,
+
+00:07:42.562 --> 00:07:44.831
+or how autonomously it operated.
+
+00:07:44.831 --> 00:07:51.080
+And that is the point: the question is
+not whether an artificial intelligence can
+
+00:07:51.080 --> 00:07:52.992
+"hack a country" on its own.
+
+00:07:53.433 --> 00:07:57.330
+It is whether attackers can
+use AI to try more doors,
+
+00:07:57.550 --> 00:08:00.932
+faster, than defenders
+can manage to secure.

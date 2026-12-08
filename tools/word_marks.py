@@ -1,6 +1,7 @@
 """Exact word times, read from the voice model itself.
 
-    python tools/word_marks.py --episode work/X        # writes vo/word_marks.json, prints the gain over the estimate
+    python tools/word_marks.py --episode work/X             # writes vo/word_marks.json, prints the gain over the estimate
+    python tools/word_marks.py --episode work/X --lang en   # writes vo/word_marks-en.json
 
 Kokoro predicts how many frames every phoneme lasts before it makes any sound; the export we use
 just does not return that tensor. Here the graph is extended in memory (the model file is never
@@ -20,11 +21,16 @@ phoneme aligned to.
 
 Needs the `onnx` package (to extend the graph). captions.py uses these marks when they match the
 wav on disk and falls back to its estimate otherwise.
+
+Piper voices (the Greek and English narration) have no duration tensor to read, so for them this
+tool logs the fact and writes nothing: captions keep their estimate, which is the documented
+fallback, instead of failing on the missing Kokoro model.
 """
 import argparse
 import difflib
 import hashlib
 import json
+import re
 import sys
 import wave
 from pathlib import Path
@@ -105,11 +111,24 @@ def word_marks(engine, text, spoken):
     return out
 
 
-def build(episode, model_path, voices_path, log=print):
-    """Write vo/word_marks.json for every line whose re-synthesis matches its wav."""
+def _is_kokoro_voice(voice):
+    """True for a Kokoro voice id (af_heart, am_adam, ...); Piper and ElevenLabs ids are not."""
+    return re.fullmatch(r"[ab][fm]_[a-z0-9_]+", voice or "") is not None
+
+
+def build(episode, model_path, voices_path, log=print, lang="el"):
+    """Write vo/word_marks[-en].json for every line whose re-synthesis matches its wav."""
     episode = Path(episode)
-    request = json.loads((episode / "script" / "narration-request.json").read_text(encoding="utf-8"))
+    suffix = "-en" if lang == "en" else ""
+    request_path = episode / "script" / f"narration-request{suffix}.json"
+    if not request_path.exists():
+        raise SystemExit(f"no {request_path.name}; write it from script/narration{suffix}.md first")
+    request = json.loads(request_path.read_text(encoding="utf-8"))
     voice, speed = request["voice"], request.get("speed", 1.0)
+    if not voice.startswith("eleven:") and not _is_kokoro_voice(voice):
+        log(f"word marks: {voice} is a Piper voice; it exposes no phoneme durations, so no "
+            f"vo/word_marks{suffix}.json is written and captions keep their estimate")
+        return {}
     engine = None
     marks, skipped = {}, []
     for u in request["utterances"]:
@@ -143,7 +162,7 @@ def build(episode, model_path, voices_path, log=print):
         words = [[w, a, b] for w, (_, a, b) in zip(u["text"].split(), word_marks(engine, said_text, spoken))]
         phones = [[p, round(a, 3), round(b, 3)] for p, a, b in spoken]
         marks[u["id"]] = {"wav": wav_print(wav), "text": u["text"], "words": words, "phones": phones}
-    out = episode / "vo" / "word_marks.json"
+    out = episode / "vo" / f"word_marks{suffix}.json"
     out.write_text(json.dumps(marks, indent=0, ensure_ascii=False), encoding="utf-8")
     log(f"word marks for {len(marks)} lines -> {out}" + (f"; not identical, left to the estimate: {skipped}" if skipped else ""))
     return marks
@@ -167,6 +186,8 @@ def compare(episode, marks):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=Path, required=True)
+    ap.add_argument("--lang", choices=["el", "en"], default="el",
+                    help="language variant to mark (default el)")
     ap.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     ap.add_argument("--voices", type=Path, default=None)
     args = ap.parse_args(argv)
@@ -176,7 +197,7 @@ def main(argv=None):
     except ImportError:
         print("word_marks: the onnx package is not installed; captions keep their estimated word times")
         return 0
-    marks = build(args.episode, args.model, voices)
+    marks = build(args.episode, args.model, voices, lang=args.lang)
     if marks:
         print("estimate error:", compare(args.episode, marks))
     return 0

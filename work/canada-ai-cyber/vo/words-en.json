@@ -1,0 +1,6812 @@
+[
+ {
+  "uid": "u001",
+  "word": "A",
+  "start": 0.0,
+  "end": 0.116
+ },
+ {
+  "uid": "u001",
+  "word": "breach",
+  "start": 0.116,
+  "end": 0.521
+ },
+ {
+  "uid": "u001",
+  "word": "of",
+  "start": 0.521,
+  "end": 0.695
+ },
+ {
+  "uid": "u001",
+  "word": "a",
+  "start": 0.695,
+  "end": 0.81
+ },
+ {
+  "uid": "u001",
+  "word": "Canadian",
+  "start": 0.81,
+  "end": 1.331
+ },
+ {
+  "uid": "u001",
+  "word": "government",
+  "start": 1.331,
+  "end": 1.968
+ },
+ {
+  "uid": "u001",
+  "word": "system",
+  "start": 1.968,
+  "end": 2.373
+ },
+ {
+  "uid": "u001",
+  "word": "affected",
+  "start": 2.373,
+  "end": 2.894
+ },
+ {
+  "uid": "u001",
+  "word": "about",
+  "start": 2.894,
+  "end": 3.241
+ },
+ {
+  "uid": "u001",
+  "word": "one",
+  "start": 3.241,
+  "end": 3.473
+ },
+ {
+  "uid": "u001",
+  "word": "hundred",
+  "start": 3.473,
+  "end": 3.936
+ },
+ {
+  "uid": "u001",
+  "word": "twenty-five",
+  "start": 3.936,
+  "end": 4.572
+ },
+ {
+  "uid": "u001",
+  "word": "thousand",
+  "start": 4.572,
+  "end": 5.093
+ },
+ {
+  "uid": "u001",
+  "word": "documents.",
+  "start": 5.093,
+  "end": 5.672
+ },
+ {
+  "uid": "u001",
+  "word": "The",
+  "start": 6.019,
+  "end": 6.251
+ },
+ {
+  "uid": "u001",
+  "word": "authorities",
+  "start": 6.251,
+  "end": 6.945
+ },
+ {
+  "uid": "u001",
+  "word": "say",
+  "start": 6.945,
+  "end": 7.177
+ },
+ {
+  "uid": "u001",
+  "word": "the",
+  "start": 7.177,
+  "end": 7.408
+ },
+ {
+  "uid": "u001",
+  "word": "activity",
+  "start": 7.408,
+  "end": 7.929
+ },
+ {
+  "uid": "u001",
+  "word": "on",
+  "start": 7.929,
+  "end": 8.103
+ },
+ {
+  "uid": "u001",
+  "word": "state",
+  "start": 8.103,
+  "end": 8.45
+ },
+ {
+  "uid": "u001",
+  "word": "networks",
+  "start": 8.45,
+  "end": 8.971
+ },
+ {
+  "uid": "u001",
+  "word": "appeared",
+  "start": 8.971,
+  "end": 9.492
+ },
+ {
+  "uid": "u001",
+  "word": "to",
+  "start": 9.492,
+  "end": 9.665
+ },
+ {
+  "uid": "u001",
+  "word": "involve",
+  "start": 9.665,
+  "end": 10.128
+ },
+ {
+  "uid": "u001",
+  "word": "artificial",
+  "start": 10.128,
+  "end": 10.765
+ },
+ {
+  "uid": "u001",
+  "word": "intelligence",
+  "start": 10.765,
+  "end": 11.517
+ },
+ {
+  "uid": "u001",
+  "word": "tools.",
+  "start": 11.517,
+  "end": 11.864
+ },
+ {
+  "uid": "u002",
+  "word": "About",
+  "start": 11.864,
+  "end": 12.3
+ },
+ {
+  "uid": "u002",
+  "word": "four",
+  "start": 12.3,
+  "end": 12.663
+ },
+ {
+  "uid": "u002",
+  "word": "thousand",
+  "start": 12.663,
+  "end": 13.317
+ },
+ {
+  "uid": "u002",
+  "word": "six",
+  "start": 13.317,
+  "end": 13.608
+ },
+ {
+  "uid": "u002",
+  "word": "hundred",
+  "start": 13.608,
+  "end": 14.189
+ },
+ {
+  "uid": "u002",
+  "word": "people",
+  "start": 14.189,
+  "end": 14.697
+ },
+ {
+  "uid": "u002",
+  "word": "and",
+  "start": 14.697,
+  "end": 14.988
+ },
+ {
+  "uid": "u002",
+  "word": "organizations",
+  "start": 14.988,
+  "end": 16.005
+ },
+ {
+  "uid": "u002",
+  "word": "were",
+  "start": 16.005,
+  "end": 16.368
+ },
+ {
+  "uid": "u002",
+  "word": "notified.",
+  "start": 16.368,
+  "end": 17.022
+ },
+ {
+  "uid": "u002",
+  "word": "But",
+  "start": 17.458,
+  "end": 17.748
+ },
+ {
+  "uid": "u002",
+  "word": "that",
+  "start": 17.748,
+  "end": 18.111
+ },
+ {
+  "uid": "u002",
+  "word": "does",
+  "start": 18.111,
+  "end": 18.475
+ },
+ {
+  "uid": "u002",
+  "word": "not",
+  "start": 18.475,
+  "end": 18.765
+ },
+ {
+  "uid": "u002",
+  "word": "mean",
+  "start": 18.765,
+  "end": 19.128
+ },
+ {
+  "uid": "u002",
+  "word": "an",
+  "start": 19.128,
+  "end": 19.346
+ },
+ {
+  "uid": "u002",
+  "word": "AI",
+  "start": 19.346,
+  "end": 19.564
+ },
+ {
+  "uid": "u002",
+  "word": "\"hacked\"",
+  "start": 19.564,
+  "end": 20.073
+ },
+ {
+  "uid": "u002",
+  "word": "a",
+  "start": 20.073,
+  "end": 20.218
+ },
+ {
+  "uid": "u002",
+  "word": "country",
+  "start": 20.218,
+  "end": 20.799
+ },
+ {
+  "uid": "u002",
+  "word": "all",
+  "start": 20.799,
+  "end": 21.09
+ },
+ {
+  "uid": "u002",
+  "word": "by",
+  "start": 21.09,
+  "end": 21.308
+ },
+ {
+  "uid": "u002",
+  "word": "itself.",
+  "start": 21.308,
+  "end": 21.816
+ },
+ {
+  "uid": "u002",
+  "word": "The",
+  "start": 22.252,
+  "end": 22.542
+ },
+ {
+  "uid": "u002",
+  "word": "real",
+  "start": 22.542,
+  "end": 22.906
+ },
+ {
+  "uid": "u002",
+  "word": "question",
+  "start": 22.906,
+  "end": 23.559
+ },
+ {
+  "uid": "u002",
+  "word": "is",
+  "start": 23.559,
+  "end": 23.777
+ },
+ {
+  "uid": "u002",
+  "word": "what",
+  "start": 23.777,
+  "end": 24.14
+ },
+ {
+  "uid": "u002",
+  "word": "the",
+  "start": 24.14,
+  "end": 24.431
+ },
+ {
+  "uid": "u002",
+  "word": "tool",
+  "start": 24.431,
+  "end": 24.794
+ },
+ {
+  "uid": "u002",
+  "word": "did",
+  "start": 24.794,
+  "end": 25.085
+ },
+ {
+  "uid": "u002",
+  "word": "inside",
+  "start": 25.085,
+  "end": 25.593
+ },
+ {
+  "uid": "u002",
+  "word": "the",
+  "start": 25.593,
+  "end": 25.884
+ },
+ {
+  "uid": "u002",
+  "word": "attack",
+  "start": 25.884,
+  "end": 26.392
+ },
+ {
+  "uid": "u002",
+  "word": "\u2014",
+  "start": 26.392,
+  "end": 26.465
+ },
+ {
+  "uid": "u002",
+  "word": "and",
+  "start": 26.755,
+  "end": 27.046
+ },
+ {
+  "uid": "u002",
+  "word": "how",
+  "start": 27.046,
+  "end": 27.337
+ },
+ {
+  "uid": "u002",
+  "word": "quickly",
+  "start": 27.337,
+  "end": 27.918
+ },
+ {
+  "uid": "u002",
+  "word": "it",
+  "start": 27.918,
+  "end": 28.136
+ },
+ {
+  "uid": "u002",
+  "word": "helped",
+  "start": 28.136,
+  "end": 28.644
+ },
+ {
+  "uid": "u002",
+  "word": "the",
+  "start": 28.644,
+  "end": 28.935
+ },
+ {
+  "uid": "u002",
+  "word": "intruders.",
+  "start": 28.935,
+  "end": 29.661
+ },
+ {
+  "uid": "u003",
+  "word": "To",
+  "start": 29.661,
+  "end": 29.851
+ },
+ {
+  "uid": "u003",
+  "word": "see",
+  "start": 29.851,
+  "end": 30.105
+ },
+ {
+  "uid": "u003",
+  "word": "what",
+  "start": 30.105,
+  "end": 30.422
+ },
+ {
+  "uid": "u003",
+  "word": "happened,",
+  "start": 30.422,
+  "end": 30.993
+ },
+ {
+  "uid": "u003",
+  "word": "we",
+  "start": 31.183,
+  "end": 31.374
+ },
+ {
+  "uid": "u003",
+  "word": "need",
+  "start": 31.374,
+  "end": 31.691
+ },
+ {
+  "uid": "u003",
+  "word": "to",
+  "start": 31.691,
+  "end": 31.881
+ },
+ {
+  "uid": "u003",
+  "word": "separate",
+  "start": 31.881,
+  "end": 32.452
+ },
+ {
+  "uid": "u003",
+  "word": "three",
+  "start": 32.452,
+  "end": 32.833
+ },
+ {
+  "uid": "u003",
+  "word": "things:",
+  "start": 32.833,
+  "end": 33.277
+ },
+ {
+  "uid": "u003",
+  "word": "what",
+  "start": 33.53,
+  "end": 33.848
+ },
+ {
+  "uid": "u003",
+  "word": "Canada",
+  "start": 33.848,
+  "end": 34.292
+ },
+ {
+  "uid": "u003",
+  "word": "confirmed,",
+  "start": 34.292,
+  "end": 34.926
+ },
+ {
+  "uid": "u003",
+  "word": "what",
+  "start": 35.116,
+  "end": 35.433
+ },
+ {
+  "uid": "u003",
+  "word": "artificial",
+  "start": 35.433,
+  "end": 36.131
+ },
+ {
+  "uid": "u003",
+  "word": "intelligence",
+  "start": 36.131,
+  "end": 36.956
+ },
+ {
+  "uid": "u003",
+  "word": "can",
+  "start": 36.956,
+  "end": 37.209
+ },
+ {
+  "uid": "u003",
+  "word": "do",
+  "start": 37.209,
+  "end": 37.4
+ },
+ {
+  "uid": "u003",
+  "word": "in",
+  "start": 37.4,
+  "end": 37.59
+ },
+ {
+  "uid": "u003",
+  "word": "a",
+  "start": 37.59,
+  "end": 37.717
+ },
+ {
+  "uid": "u003",
+  "word": "cyberattack,",
+  "start": 37.717,
+  "end": 38.478
+ },
+ {
+  "uid": "u003",
+  "word": "and",
+  "start": 38.668,
+  "end": 38.922
+ },
+ {
+  "uid": "u003",
+  "word": "what",
+  "start": 38.922,
+  "end": 39.239
+ },
+ {
+  "uid": "u003",
+  "word": "remains",
+  "start": 39.239,
+  "end": 39.747
+ },
+ {
+  "uid": "u003",
+  "word": "unknown.",
+  "start": 39.747,
+  "end": 40.254
+ },
+ {
+  "uid": "u004",
+  "word": "In",
+  "start": 40.254,
+  "end": 40.445
+ },
+ {
+  "uid": "u004",
+  "word": "late",
+  "start": 40.445,
+  "end": 40.763
+ },
+ {
+  "uid": "u004",
+  "word": "November,",
+  "start": 40.763,
+  "end": 41.335
+ },
+ {
+  "uid": "u004",
+  "word": "the",
+  "start": 41.525,
+  "end": 41.78
+ },
+ {
+  "uid": "u004",
+  "word": "Office",
+  "start": 41.78,
+  "end": 42.225
+ },
+ {
+  "uid": "u004",
+  "word": "of",
+  "start": 42.225,
+  "end": 42.415
+ },
+ {
+  "uid": "u004",
+  "word": "the",
+  "start": 42.415,
+  "end": 42.669
+ },
+ {
+  "uid": "u004",
+  "word": "Chief",
+  "start": 42.669,
+  "end": 43.051
+ },
+ {
+  "uid": "u004",
+  "word": "Information",
+  "start": 43.051,
+  "end": 43.814
+ },
+ {
+  "uid": "u004",
+  "word": "Officer",
+  "start": 43.814,
+  "end": 44.322
+ },
+ {
+  "uid": "u004",
+  "word": "of",
+  "start": 44.322,
+  "end": 44.513
+ },
+ {
+  "uid": "u004",
+  "word": "the",
+  "start": 44.513,
+  "end": 44.767
+ },
+ {
+  "uid": "u004",
+  "word": "Canadian",
+  "start": 44.767,
+  "end": 45.339
+ },
+ {
+  "uid": "u004",
+  "word": "government",
+  "start": 45.339,
+  "end": 46.038
+ },
+ {
+  "uid": "u004",
+  "word": "announced",
+  "start": 46.038,
+  "end": 46.674
+ },
+ {
+  "uid": "u004",
+  "word": "that",
+  "start": 46.674,
+  "end": 46.992
+ },
+ {
+  "uid": "u004",
+  "word": "it",
+  "start": 46.992,
+  "end": 47.182
+ },
+ {
+  "uid": "u004",
+  "word": "had",
+  "start": 47.182,
+  "end": 47.436
+ },
+ {
+  "uid": "u004",
+  "word": "detected",
+  "start": 47.436,
+  "end": 48.008
+ },
+ {
+  "uid": "u004",
+  "word": "unauthorized",
+  "start": 48.008,
+  "end": 48.835
+ },
+ {
+  "uid": "u004",
+  "word": "activity",
+  "start": 48.835,
+  "end": 49.407
+ },
+ {
+  "uid": "u004",
+  "word": "on",
+  "start": 49.407,
+  "end": 49.597
+ },
+ {
+  "uid": "u004",
+  "word": "its",
+  "start": 49.597,
+  "end": 49.852
+ },
+ {
+  "uid": "u004",
+  "word": "networks.",
+  "start": 49.852,
+  "end": 50.424
+ },
+ {
+  "uid": "u005",
+  "word": "The",
+  "start": 50.424,
+  "end": 50.695
+ },
+ {
+  "uid": "u005",
+  "word": "activity,",
+  "start": 50.695,
+  "end": 51.306
+ },
+ {
+  "uid": "u005",
+  "word": "it",
+  "start": 51.51,
+  "end": 51.714
+ },
+ {
+  "uid": "u005",
+  "word": "wrote,",
+  "start": 51.714,
+  "end": 52.121
+ },
+ {
+  "uid": "u005",
+  "word": "had",
+  "start": 52.325,
+  "end": 52.597
+ },
+ {
+  "uid": "u005",
+  "word": "unfolded",
+  "start": 52.597,
+  "end": 53.208
+ },
+ {
+  "uid": "u005",
+  "word": "over",
+  "start": 53.208,
+  "end": 53.547
+ },
+ {
+  "uid": "u005",
+  "word": "several",
+  "start": 53.547,
+  "end": 54.091
+ },
+ {
+  "uid": "u005",
+  "word": "weeks.",
+  "start": 54.091,
+  "end": 54.498
+ },
+ {
+  "uid": "u005",
+  "word": "The",
+  "start": 54.905,
+  "end": 55.177
+ },
+ {
+  "uid": "u005",
+  "word": "first",
+  "start": 55.177,
+  "end": 55.585
+ },
+ {
+  "uid": "u005",
+  "word": "announcement",
+  "start": 55.585,
+  "end": 56.467
+ },
+ {
+  "uid": "u005",
+  "word": "named",
+  "start": 56.467,
+  "end": 56.875
+ },
+ {
+  "uid": "u005",
+  "word": "no",
+  "start": 56.875,
+  "end": 57.078
+ },
+ {
+  "uid": "u005",
+  "word": "attacker",
+  "start": 57.078,
+  "end": 57.69
+ },
+ {
+  "uid": "u005",
+  "word": "and",
+  "start": 57.69,
+  "end": 57.961
+ },
+ {
+  "uid": "u005",
+  "word": "did",
+  "start": 57.961,
+  "end": 58.233
+ },
+ {
+  "uid": "u005",
+  "word": "not",
+  "start": 58.233,
+  "end": 58.504
+ },
+ {
+  "uid": "u005",
+  "word": "confirm",
+  "start": 58.504,
+  "end": 59.048
+ },
+ {
+  "uid": "u005",
+  "word": "that",
+  "start": 59.048,
+  "end": 59.387
+ },
+ {
+  "uid": "u005",
+  "word": "any",
+  "start": 59.387,
+  "end": 59.659
+ },
+ {
+  "uid": "u005",
+  "word": "data",
+  "start": 59.659,
+  "end": 59.998
+ },
+ {
+  "uid": "u005",
+  "word": "had",
+  "start": 59.998,
+  "end": 60.27
+ },
+ {
+  "uid": "u005",
+  "word": "been",
+  "start": 60.27,
+  "end": 60.61
+ },
+ {
+  "uid": "u005",
+  "word": "taken.",
+  "start": 60.61,
+  "end": 61.017
+ },
+ {
+  "uid": "u006",
+  "word": "Officials",
+  "start": 61.017,
+  "end": 61.598
+ },
+ {
+  "uid": "u006",
+  "word": "then",
+  "start": 61.598,
+  "end": 61.889
+ },
+ {
+  "uid": "u006",
+  "word": "confirmed",
+  "start": 61.889,
+  "end": 62.47
+ },
+ {
+  "uid": "u006",
+  "word": "that",
+  "start": 62.47,
+  "end": 62.761
+ },
+ {
+  "uid": "u006",
+  "word": "NEXCOL",
+  "start": 62.761,
+  "end": 63.168
+ },
+ {
+  "uid": "u006",
+  "word": "had",
+  "start": 63.168,
+  "end": 63.4
+ },
+ {
+  "uid": "u006",
+  "word": "been",
+  "start": 63.4,
+  "end": 63.691
+ },
+ {
+  "uid": "u006",
+  "word": "breached,",
+  "start": 63.691,
+  "end": 64.214
+ },
+ {
+  "uid": "u006",
+  "word": "Global",
+  "start": 64.389,
+  "end": 64.796
+ },
+ {
+  "uid": "u006",
+  "word": "Affairs",
+  "start": 64.796,
+  "end": 65.261
+ },
+ {
+  "uid": "u006",
+  "word": "Canada's",
+  "start": 65.261,
+  "end": 65.784
+ },
+ {
+  "uid": "u006",
+  "word": "portal",
+  "start": 65.784,
+  "end": 66.191
+ },
+ {
+  "uid": "u006",
+  "word": "for",
+  "start": 66.191,
+  "end": 66.423
+ },
+ {
+  "uid": "u006",
+  "word": "export",
+  "start": 66.423,
+  "end": 66.83
+ },
+ {
+  "uid": "u006",
+  "word": "permit",
+  "start": 66.83,
+  "end": 67.237
+ },
+ {
+  "uid": "u006",
+  "word": "applications.",
+  "start": 67.237,
+  "end": 67.993
+ },
+ {
+  "uid": "u006",
+  "word": "On",
+  "start": 68.342,
+  "end": 68.516
+ },
+ {
+  "uid": "u006",
+  "word": "December",
+  "start": 68.516,
+  "end": 69.039
+ },
+ {
+  "uid": "u006",
+  "word": "second,",
+  "start": 69.039,
+  "end": 69.446
+ },
+ {
+  "uid": "u006",
+  "word": "the",
+  "start": 69.621,
+  "end": 69.853
+ },
+ {
+  "uid": "u006",
+  "word": "government",
+  "start": 69.853,
+  "end": 70.493
+ },
+ {
+  "uid": "u006",
+  "word": "announced",
+  "start": 70.493,
+  "end": 71.074
+ },
+ {
+  "uid": "u006",
+  "word": "that",
+  "start": 71.074,
+  "end": 71.365
+ },
+ {
+  "uid": "u006",
+  "word": "about",
+  "start": 71.365,
+  "end": 71.714
+ },
+ {
+  "uid": "u006",
+  "word": "one",
+  "start": 71.714,
+  "end": 71.946
+ },
+ {
+  "uid": "u006",
+  "word": "hundred",
+  "start": 71.946,
+  "end": 72.411
+ },
+ {
+  "uid": "u006",
+  "word": "twenty-five",
+  "start": 72.411,
+  "end": 73.051
+ },
+ {
+  "uid": "u006",
+  "word": "thousand",
+  "start": 73.051,
+  "end": 73.574
+ },
+ {
+  "uid": "u006",
+  "word": "documents",
+  "start": 73.574,
+  "end": 74.155
+ },
+ {
+  "uid": "u006",
+  "word": "had",
+  "start": 74.155,
+  "end": 74.388
+ },
+ {
+  "uid": "u006",
+  "word": "been",
+  "start": 74.388,
+  "end": 74.678
+ },
+ {
+  "uid": "u006",
+  "word": "affected",
+  "start": 74.678,
+  "end": 75.202
+ },
+ {
+  "uid": "u006",
+  "word": "and",
+  "start": 75.202,
+  "end": 75.434
+ },
+ {
+  "uid": "u006",
+  "word": "that",
+  "start": 75.434,
+  "end": 75.725
+ },
+ {
+  "uid": "u006",
+  "word": "about",
+  "start": 75.725,
+  "end": 76.074
+ },
+ {
+  "uid": "u006",
+  "word": "four",
+  "start": 76.074,
+  "end": 76.364
+ },
+ {
+  "uid": "u006",
+  "word": "thousand",
+  "start": 76.364,
+  "end": 76.887
+ },
+ {
+  "uid": "u006",
+  "word": "six",
+  "start": 76.887,
+  "end": 77.12
+ },
+ {
+  "uid": "u006",
+  "word": "hundred",
+  "start": 77.12,
+  "end": 77.585
+ },
+ {
+  "uid": "u006",
+  "word": "people",
+  "start": 77.585,
+  "end": 77.992
+ },
+ {
+  "uid": "u006",
+  "word": "and",
+  "start": 77.992,
+  "end": 78.224
+ },
+ {
+  "uid": "u006",
+  "word": "organizations",
+  "start": 78.224,
+  "end": 79.038
+ },
+ {
+  "uid": "u006",
+  "word": "had",
+  "start": 79.038,
+  "end": 79.271
+ },
+ {
+  "uid": "u006",
+  "word": "been",
+  "start": 79.271,
+  "end": 79.562
+ },
+ {
+  "uid": "u006",
+  "word": "notified.",
+  "start": 79.562,
+  "end": 80.085
+ },
+ {
+  "uid": "u007",
+  "word": "The",
+  "start": 80.085,
+  "end": 80.372
+ },
+ {
+  "uid": "u007",
+  "word": "word",
+  "start": 80.372,
+  "end": 80.731
+ },
+ {
+  "uid": "u007",
+  "word": "\"affected\"",
+  "start": 80.731,
+  "end": 81.376
+ },
+ {
+  "uid": "u007",
+  "word": "matters:",
+  "start": 81.376,
+  "end": 81.951
+ },
+ {
+  "uid": "u007",
+  "word": "the",
+  "start": 82.238,
+  "end": 82.525
+ },
+ {
+  "uid": "u007",
+  "word": "update",
+  "start": 82.525,
+  "end": 83.027
+ },
+ {
+  "uid": "u007",
+  "word": "does",
+  "start": 83.027,
+  "end": 83.386
+ },
+ {
+  "uid": "u007",
+  "word": "not",
+  "start": 83.386,
+  "end": 83.673
+ },
+ {
+  "uid": "u007",
+  "word": "explain",
+  "start": 83.673,
+  "end": 84.247
+ },
+ {
+  "uid": "u007",
+  "word": "publicly",
+  "start": 84.247,
+  "end": 84.893
+ },
+ {
+  "uid": "u007",
+  "word": "exactly",
+  "start": 84.893,
+  "end": 85.467
+ },
+ {
+  "uid": "u007",
+  "word": "which",
+  "start": 85.467,
+  "end": 85.897
+ },
+ {
+  "uid": "u007",
+  "word": "documents",
+  "start": 85.897,
+  "end": 86.615
+ },
+ {
+  "uid": "u007",
+  "word": "were",
+  "start": 86.615,
+  "end": 86.974
+ },
+ {
+  "uid": "u007",
+  "word": "exposed",
+  "start": 86.974,
+  "end": 87.548
+ },
+ {
+  "uid": "u007",
+  "word": "or",
+  "start": 87.548,
+  "end": 87.763
+ },
+ {
+  "uid": "u007",
+  "word": "what",
+  "start": 87.763,
+  "end": 88.122
+ },
+ {
+  "uid": "u007",
+  "word": "they",
+  "start": 88.122,
+  "end": 88.481
+ },
+ {
+  "uid": "u007",
+  "word": "contained.",
+  "start": 88.481,
+  "end": 89.198
+ },
+ {
+  "uid": "u007",
+  "word": "So",
+  "start": 89.629,
+  "end": 89.844
+ },
+ {
+  "uid": "u007",
+  "word": "now",
+  "start": 89.844,
+  "end": 90.131
+ },
+ {
+  "uid": "u007",
+  "word": "we",
+  "start": 90.131,
+  "end": 90.347
+ },
+ {
+  "uid": "u007",
+  "word": "know",
+  "start": 90.347,
+  "end": 90.705
+ },
+ {
+  "uid": "u007",
+  "word": "it",
+  "start": 90.705,
+  "end": 90.921
+ },
+ {
+  "uid": "u007",
+  "word": "was",
+  "start": 90.921,
+  "end": 91.208
+ },
+ {
+  "uid": "u007",
+  "word": "not",
+  "start": 91.208,
+  "end": 91.495
+ },
+ {
+  "uid": "u007",
+  "word": "only",
+  "start": 91.495,
+  "end": 91.853
+ },
+ {
+  "uid": "u007",
+  "word": "suspicious",
+  "start": 91.853,
+  "end": 92.643
+ },
+ {
+  "uid": "u007",
+  "word": "activity",
+  "start": 92.643,
+  "end": 93.289
+ },
+ {
+  "uid": "u007",
+  "word": "on",
+  "start": 93.289,
+  "end": 93.504
+ },
+ {
+  "uid": "u007",
+  "word": "a",
+  "start": 93.504,
+  "end": 93.647
+ },
+ {
+  "uid": "u007",
+  "word": "network;",
+  "start": 93.647,
+  "end": 94.222
+ },
+ {
+  "uid": "u007",
+  "word": "we",
+  "start": 94.509,
+  "end": 94.724
+ },
+ {
+  "uid": "u007",
+  "word": "also",
+  "start": 94.724,
+  "end": 95.083
+ },
+ {
+  "uid": "u007",
+  "word": "know",
+  "start": 95.083,
+  "end": 95.441
+ },
+ {
+  "uid": "u007",
+  "word": "the",
+  "start": 95.441,
+  "end": 95.729
+ },
+ {
+  "uid": "u007",
+  "word": "scale",
+  "start": 95.729,
+  "end": 96.159
+ },
+ {
+  "uid": "u007",
+  "word": "of",
+  "start": 96.159,
+  "end": 96.374
+ },
+ {
+  "uid": "u007",
+  "word": "the",
+  "start": 96.374,
+  "end": 96.661
+ },
+ {
+  "uid": "u007",
+  "word": "impact",
+  "start": 96.661,
+  "end": 97.164
+ },
+ {
+  "uid": "u007",
+  "word": "on",
+  "start": 97.164,
+  "end": 97.379
+ },
+ {
+  "uid": "u007",
+  "word": "NEXCOL.",
+  "start": 97.379,
+  "end": 97.881
+ },
+ {
+  "uid": "u008",
+  "word": "The",
+  "start": 97.881,
+  "end": 98.125
+ },
+ {
+  "uid": "u008",
+  "word": "government",
+  "start": 98.125,
+  "end": 98.796
+ },
+ {
+  "uid": "u008",
+  "word": "warned",
+  "start": 98.796,
+  "end": 99.222
+ },
+ {
+  "uid": "u008",
+  "word": "that",
+  "start": 99.222,
+  "end": 99.527
+ },
+ {
+  "uid": "u008",
+  "word": "some",
+  "start": 99.527,
+  "end": 99.832
+ },
+ {
+  "uid": "u008",
+  "word": "public",
+  "start": 99.832,
+  "end": 100.258
+ },
+ {
+  "uid": "u008",
+  "word": "websites",
+  "start": 100.258,
+  "end": 100.807
+ },
+ {
+  "uid": "u008",
+  "word": "and",
+  "start": 100.807,
+  "end": 101.051
+ },
+ {
+  "uid": "u008",
+  "word": "services",
+  "start": 101.051,
+  "end": 101.599
+ },
+ {
+  "uid": "u008",
+  "word": "might",
+  "start": 101.599,
+  "end": 101.965
+ },
+ {
+  "uid": "u008",
+  "word": "temporarily",
+  "start": 101.965,
+  "end": 102.696
+ },
+ {
+  "uid": "u008",
+  "word": "go",
+  "start": 102.696,
+  "end": 102.879
+ },
+ {
+  "uid": "u008",
+  "word": "out",
+  "start": 102.879,
+  "end": 103.123
+ },
+ {
+  "uid": "u008",
+  "word": "of",
+  "start": 103.123,
+  "end": 103.306
+ },
+ {
+  "uid": "u008",
+  "word": "service",
+  "start": 103.306,
+  "end": 103.793
+ },
+ {
+  "uid": "u008",
+  "word": "while",
+  "start": 103.793,
+  "end": 104.159
+ },
+ {
+  "uid": "u008",
+  "word": "technical",
+  "start": 104.159,
+  "end": 104.768
+ },
+ {
+  "uid": "u008",
+  "word": "teams",
+  "start": 104.768,
+  "end": 105.134
+ },
+ {
+  "uid": "u008",
+  "word": "installed",
+  "start": 105.134,
+  "end": 105.744
+ },
+ {
+  "uid": "u008",
+  "word": "security",
+  "start": 105.744,
+  "end": 106.292
+ },
+ {
+  "uid": "u008",
+  "word": "updates.",
+  "start": 106.292,
+  "end": 106.78
+ },
+ {
+  "uid": "u009",
+  "word": "That",
+  "start": 106.78,
+  "end": 107.121
+ },
+ {
+  "uid": "u009",
+  "word": "move",
+  "start": 107.121,
+  "end": 107.462
+ },
+ {
+  "uid": "u009",
+  "word": "looks",
+  "start": 107.462,
+  "end": 107.872
+ },
+ {
+  "uid": "u009",
+  "word": "like",
+  "start": 107.872,
+  "end": 108.213
+ },
+ {
+  "uid": "u009",
+  "word": "closing",
+  "start": 108.213,
+  "end": 108.759
+ },
+ {
+  "uid": "u009",
+  "word": "a",
+  "start": 108.759,
+  "end": 108.896
+ },
+ {
+  "uid": "u009",
+  "word": "road",
+  "start": 108.896,
+  "end": 109.237
+ },
+ {
+  "uid": "u009",
+  "word": "to",
+  "start": 109.237,
+  "end": 109.442
+ },
+ {
+  "uid": "u009",
+  "word": "repair",
+  "start": 109.442,
+  "end": 109.92
+ },
+ {
+  "uid": "u009",
+  "word": "a",
+  "start": 109.92,
+  "end": 110.056
+ },
+ {
+  "uid": "u009",
+  "word": "bridge.",
+  "start": 110.056,
+  "end": 110.534
+ },
+ {
+  "uid": "u009",
+  "word": "Citizens",
+  "start": 110.944,
+  "end": 111.558
+ },
+ {
+  "uid": "u009",
+  "word": "temporarily",
+  "start": 111.558,
+  "end": 112.378
+ },
+ {
+  "uid": "u009",
+  "word": "lose",
+  "start": 112.378,
+  "end": 112.719
+ },
+ {
+  "uid": "u009",
+  "word": "access,",
+  "start": 112.719,
+  "end": 113.197
+ },
+ {
+  "uid": "u009",
+  "word": "but",
+  "start": 113.402,
+  "end": 113.675
+ },
+ {
+  "uid": "u009",
+  "word": "isolating",
+  "start": 113.675,
+  "end": 114.357
+ },
+ {
+  "uid": "u009",
+  "word": "a",
+  "start": 114.357,
+  "end": 114.494
+ },
+ {
+  "uid": "u009",
+  "word": "system",
+  "start": 114.494,
+  "end": 114.972
+ },
+ {
+  "uid": "u009",
+  "word": "can",
+  "start": 114.972,
+  "end": 115.245
+ },
+ {
+  "uid": "u009",
+  "word": "stop",
+  "start": 115.245,
+  "end": 115.586
+ },
+ {
+  "uid": "u009",
+  "word": "someone",
+  "start": 115.586,
+  "end": 116.132
+ },
+ {
+  "uid": "u009",
+  "word": "from",
+  "start": 116.132,
+  "end": 116.474
+ },
+ {
+  "uid": "u009",
+  "word": "continuing",
+  "start": 116.474,
+  "end": 117.225
+ },
+ {
+  "uid": "u009",
+  "word": "to",
+  "start": 117.225,
+  "end": 117.429
+ },
+ {
+  "uid": "u009",
+  "word": "move",
+  "start": 117.429,
+  "end": 117.771
+ },
+ {
+  "uid": "u009",
+  "word": "inside",
+  "start": 117.771,
+  "end": 118.249
+ },
+ {
+  "uid": "u009",
+  "word": "the",
+  "start": 118.249,
+  "end": 118.522
+ },
+ {
+  "uid": "u009",
+  "word": "network.",
+  "start": 118.522,
+  "end": 119.068
+ },
+ {
+  "uid": "u010",
+  "word": "The",
+  "start": 119.068,
+  "end": 119.303
+ },
+ {
+  "uid": "u010",
+  "word": "word",
+  "start": 119.303,
+  "end": 119.598
+ },
+ {
+  "uid": "u010",
+  "word": "\"AI\"",
+  "start": 119.598,
+  "end": 119.775
+ },
+ {
+  "uid": "u010",
+  "word": "appeared",
+  "start": 119.775,
+  "end": 120.305
+ },
+ {
+  "uid": "u010",
+  "word": "in",
+  "start": 120.305,
+  "end": 120.482
+ },
+ {
+  "uid": "u010",
+  "word": "the",
+  "start": 120.482,
+  "end": 120.717
+ },
+ {
+  "uid": "u010",
+  "word": "official",
+  "start": 120.717,
+  "end": 121.248
+ },
+ {
+  "uid": "u010",
+  "word": "description,",
+  "start": 121.248,
+  "end": 121.955
+ },
+ {
+  "uid": "u010",
+  "word": "but",
+  "start": 122.131,
+  "end": 122.367
+ },
+ {
+  "uid": "u010",
+  "word": "with",
+  "start": 122.367,
+  "end": 122.662
+ },
+ {
+  "uid": "u010",
+  "word": "careful",
+  "start": 122.662,
+  "end": 123.133
+ },
+ {
+  "uid": "u010",
+  "word": "wording:",
+  "start": 123.133,
+  "end": 123.604
+ },
+ {
+  "uid": "u010",
+  "word": "the",
+  "start": 123.84,
+  "end": 124.076
+ },
+ {
+  "uid": "u010",
+  "word": "activity",
+  "start": 124.076,
+  "end": 124.606
+ },
+ {
+  "uid": "u010",
+  "word": "appeared",
+  "start": 124.606,
+  "end": 125.136
+ },
+ {
+  "uid": "u010",
+  "word": "to",
+  "start": 125.136,
+  "end": 125.313
+ },
+ {
+  "uid": "u010",
+  "word": "come",
+  "start": 125.313,
+  "end": 125.607
+ },
+ {
+  "uid": "u010",
+  "word": "from",
+  "start": 125.607,
+  "end": 125.902
+ },
+ {
+  "uid": "u010",
+  "word": "malicious",
+  "start": 125.902,
+  "end": 126.491
+ },
+ {
+  "uid": "u010",
+  "word": "actors",
+  "start": 126.491,
+  "end": 126.903
+ },
+ {
+  "uid": "u010",
+  "word": "using",
+  "start": 126.903,
+  "end": 127.257
+ },
+ {
+  "uid": "u010",
+  "word": "tools",
+  "start": 127.257,
+  "end": 127.61
+ },
+ {
+  "uid": "u010",
+  "word": "with",
+  "start": 127.61,
+  "end": 127.905
+ },
+ {
+  "uid": "u010",
+  "word": "artificial",
+  "start": 127.905,
+  "end": 128.553
+ },
+ {
+  "uid": "u010",
+  "word": "intelligence",
+  "start": 128.553,
+  "end": 129.319
+ },
+ {
+  "uid": "u010",
+  "word": "capabilities.",
+  "start": 129.319,
+  "end": 130.085
+ },
+ {
+  "uid": "u011",
+  "word": "It",
+  "start": 130.085,
+  "end": 130.297
+ },
+ {
+  "uid": "u011",
+  "word": "did",
+  "start": 130.297,
+  "end": 130.581
+ },
+ {
+  "uid": "u011",
+  "word": "not",
+  "start": 130.581,
+  "end": 130.865
+ },
+ {
+  "uid": "u011",
+  "word": "say",
+  "start": 130.865,
+  "end": 131.148
+ },
+ {
+  "uid": "u011",
+  "word": "that",
+  "start": 131.148,
+  "end": 131.503
+ },
+ {
+  "uid": "u011",
+  "word": "a",
+  "start": 131.503,
+  "end": 131.644
+ },
+ {
+  "uid": "u011",
+  "word": "model",
+  "start": 131.644,
+  "end": 132.07
+ },
+ {
+  "uid": "u011",
+  "word": "made",
+  "start": 132.07,
+  "end": 132.424
+ },
+ {
+  "uid": "u011",
+  "word": "the",
+  "start": 132.424,
+  "end": 132.708
+ },
+ {
+  "uid": "u011",
+  "word": "decision",
+  "start": 132.708,
+  "end": 133.346
+ },
+ {
+  "uid": "u011",
+  "word": "to",
+  "start": 133.346,
+  "end": 133.559
+ },
+ {
+  "uid": "u011",
+  "word": "attack",
+  "start": 133.559,
+  "end": 134.055
+ },
+ {
+  "uid": "u011",
+  "word": "on",
+  "start": 134.055,
+  "end": 134.268
+ },
+ {
+  "uid": "u011",
+  "word": "its",
+  "start": 134.268,
+  "end": 134.551
+ },
+ {
+  "uid": "u011",
+  "word": "own.",
+  "start": 134.551,
+  "end": 134.835
+ },
+ {
+  "uid": "u011",
+  "word": "It",
+  "start": 135.26,
+  "end": 135.473
+ },
+ {
+  "uid": "u011",
+  "word": "did",
+  "start": 135.473,
+  "end": 135.756
+ },
+ {
+  "uid": "u011",
+  "word": "not",
+  "start": 135.756,
+  "end": 136.04
+ },
+ {
+  "uid": "u011",
+  "word": "say",
+  "start": 136.04,
+  "end": 136.324
+ },
+ {
+  "uid": "u011",
+  "word": "that",
+  "start": 136.324,
+  "end": 136.678
+ },
+ {
+  "uid": "u011",
+  "word": "artificial",
+  "start": 136.678,
+  "end": 137.458
+ },
+ {
+  "uid": "u011",
+  "word": "intelligence",
+  "start": 137.458,
+  "end": 138.38
+ },
+ {
+  "uid": "u011",
+  "word": "broke",
+  "start": 138.38,
+  "end": 138.805
+ },
+ {
+  "uid": "u011",
+  "word": "encryption",
+  "start": 138.805,
+  "end": 139.585
+ },
+ {
+  "uid": "u011",
+  "word": "or",
+  "start": 139.585,
+  "end": 139.798
+ },
+ {
+  "uid": "u011",
+  "word": "discovered",
+  "start": 139.798,
+  "end": 140.577
+ },
+ {
+  "uid": "u011",
+  "word": "some",
+  "start": 140.577,
+  "end": 140.932
+ },
+ {
+  "uid": "u011",
+  "word": "unknown",
+  "start": 140.932,
+  "end": 141.499
+ },
+ {
+  "uid": "u011",
+  "word": "security",
+  "start": 141.499,
+  "end": 142.137
+ },
+ {
+  "uid": "u011",
+  "word": "gap.",
+  "start": 142.137,
+  "end": 142.421
+ },
+ {
+  "uid": "u011",
+  "word": "Those",
+  "start": 142.846,
+  "end": 143.271
+ },
+ {
+  "uid": "u011",
+  "word": "are",
+  "start": 143.271,
+  "end": 143.555
+ },
+ {
+  "uid": "u011",
+  "word": "much",
+  "start": 143.555,
+  "end": 143.91
+ },
+ {
+  "uid": "u011",
+  "word": "bigger",
+  "start": 143.91,
+  "end": 144.406
+ },
+ {
+  "uid": "u011",
+  "word": "claims,",
+  "start": 144.406,
+  "end": 144.902
+ },
+ {
+  "uid": "u011",
+  "word": "and",
+  "start": 145.115,
+  "end": 145.398
+ },
+ {
+  "uid": "u011",
+  "word": "they",
+  "start": 145.398,
+  "end": 145.753
+ },
+ {
+  "uid": "u011",
+  "word": "do",
+  "start": 145.753,
+  "end": 145.966
+ },
+ {
+  "uid": "u011",
+  "word": "not",
+  "start": 145.966,
+  "end": 146.249
+ },
+ {
+  "uid": "u011",
+  "word": "follow",
+  "start": 146.249,
+  "end": 146.745
+ },
+ {
+  "uid": "u011",
+  "word": "from",
+  "start": 146.745,
+  "end": 147.1
+ },
+ {
+  "uid": "u011",
+  "word": "the",
+  "start": 147.1,
+  "end": 147.383
+ },
+ {
+  "uid": "u011",
+  "word": "announcement.",
+  "start": 147.383,
+  "end": 148.305
+ },
+ {
+  "uid": "u012",
+  "word": "So",
+  "start": 148.305,
+  "end": 148.514
+ },
+ {
+  "uid": "u012",
+  "word": "what",
+  "start": 148.514,
+  "end": 148.863
+ },
+ {
+  "uid": "u012",
+  "word": "does",
+  "start": 148.863,
+  "end": 149.212
+ },
+ {
+  "uid": "u012",
+  "word": "artificial",
+  "start": 149.212,
+  "end": 149.98
+ },
+ {
+  "uid": "u012",
+  "word": "intelligence",
+  "start": 149.98,
+  "end": 150.887
+ },
+ {
+  "uid": "u012",
+  "word": "change?",
+  "start": 150.887,
+  "end": 151.375
+ },
+ {
+  "uid": "u012",
+  "word": "Let",
+  "start": 151.794,
+  "end": 152.073
+ },
+ {
+  "uid": "u012",
+  "word": "us",
+  "start": 152.073,
+  "end": 152.282
+ },
+ {
+  "uid": "u012",
+  "word": "look",
+  "start": 152.282,
+  "end": 152.631
+ },
+ {
+  "uid": "u012",
+  "word": "at",
+  "start": 152.631,
+  "end": 152.84
+ },
+ {
+  "uid": "u012",
+  "word": "an",
+  "start": 152.84,
+  "end": 153.049
+ },
+ {
+  "uid": "u012",
+  "word": "attack",
+  "start": 153.049,
+  "end": 153.538
+ },
+ {
+  "uid": "u012",
+  "word": "as",
+  "start": 153.538,
+  "end": 153.747
+ },
+ {
+  "uid": "u012",
+  "word": "a",
+  "start": 153.747,
+  "end": 153.887
+ },
+ {
+  "uid": "u012",
+  "word": "chain",
+  "start": 153.887,
+  "end": 154.305
+ },
+ {
+  "uid": "u012",
+  "word": "of",
+  "start": 154.305,
+  "end": 154.515
+ },
+ {
+  "uid": "u012",
+  "word": "tasks.",
+  "start": 154.515,
+  "end": 154.933
+ },
+ {
+  "uid": "u012",
+  "word": "First",
+  "start": 155.352,
+  "end": 155.771
+ },
+ {
+  "uid": "u012",
+  "word": "the",
+  "start": 155.771,
+  "end": 156.05
+ },
+ {
+  "uid": "u012",
+  "word": "attacker",
+  "start": 156.05,
+  "end": 156.678
+ },
+ {
+  "uid": "u012",
+  "word": "looks",
+  "start": 156.678,
+  "end": 157.096
+ },
+ {
+  "uid": "u012",
+  "word": "for",
+  "start": 157.096,
+  "end": 157.375
+ },
+ {
+  "uid": "u012",
+  "word": "whom",
+  "start": 157.375,
+  "end": 157.724
+ },
+ {
+  "uid": "u012",
+  "word": "to",
+  "start": 157.724,
+  "end": 157.933
+ },
+ {
+  "uid": "u012",
+  "word": "target.",
+  "start": 157.933,
+  "end": 158.422
+ },
+ {
+  "uid": "u012",
+  "word": "Then",
+  "start": 158.84,
+  "end": 159.189
+ },
+ {
+  "uid": "u012",
+  "word": "it",
+  "start": 159.189,
+  "end": 159.399
+ },
+ {
+  "uid": "u012",
+  "word": "maps",
+  "start": 159.399,
+  "end": 159.747
+ },
+ {
+  "uid": "u012",
+  "word": "the",
+  "start": 159.747,
+  "end": 160.027
+ },
+ {
+  "uid": "u012",
+  "word": "systems,",
+  "start": 160.027,
+  "end": 160.585
+ },
+ {
+  "uid": "u012",
+  "word": "finds",
+  "start": 160.794,
+  "end": 161.213
+ },
+ {
+  "uid": "u012",
+  "word": "weak",
+  "start": 161.213,
+  "end": 161.562
+ },
+ {
+  "uid": "u012",
+  "word": "points,",
+  "start": 161.562,
+  "end": 162.05
+ },
+ {
+  "uid": "u012",
+  "word": "tries",
+  "start": 162.259,
+  "end": 162.678
+ },
+ {
+  "uid": "u012",
+  "word": "access",
+  "start": 162.678,
+  "end": 163.166
+ },
+ {
+  "uid": "u012",
+  "word": "routes",
+  "start": 163.166,
+  "end": 163.655
+ },
+ {
+  "uid": "u012",
+  "word": "and",
+  "start": 163.655,
+  "end": 163.934
+ },
+ {
+  "uid": "u012",
+  "word": "attempts",
+  "start": 163.934,
+  "end": 164.562
+ },
+ {
+  "uid": "u012",
+  "word": "to",
+  "start": 164.562,
+  "end": 164.771
+ },
+ {
+  "uid": "u012",
+  "word": "keep",
+  "start": 164.771,
+  "end": 165.12
+ },
+ {
+  "uid": "u012",
+  "word": "control.",
+  "start": 165.12,
+  "end": 165.678
+ },
+ {
+  "uid": "u013",
+  "word": "Many",
+  "start": 165.678,
+  "end": 165.955
+ },
+ {
+  "uid": "u013",
+  "word": "of",
+  "start": 165.955,
+  "end": 166.122
+ },
+ {
+  "uid": "u013",
+  "word": "these",
+  "start": 166.122,
+  "end": 166.454
+ },
+ {
+  "uid": "u013",
+  "word": "steps",
+  "start": 166.454,
+  "end": 166.787
+ },
+ {
+  "uid": "u013",
+  "word": "are",
+  "start": 166.787,
+  "end": 167.009
+ },
+ {
+  "uid": "u013",
+  "word": "repetitive.",
+  "start": 167.009,
+  "end": 167.619
+ },
+ {
+  "uid": "u013",
+  "word": "A",
+  "start": 167.952,
+  "end": 168.063
+ },
+ {
+  "uid": "u013",
+  "word": "person",
+  "start": 168.063,
+  "end": 168.451
+ },
+ {
+  "uid": "u013",
+  "word": "can",
+  "start": 168.451,
+  "end": 168.673
+ },
+ {
+  "uid": "u013",
+  "word": "search",
+  "start": 168.673,
+  "end": 169.061
+ },
+ {
+  "uid": "u013",
+  "word": "public",
+  "start": 169.061,
+  "end": 169.449
+ },
+ {
+  "uid": "u013",
+  "word": "information,",
+  "start": 169.449,
+  "end": 170.115
+ },
+ {
+  "uid": "u013",
+  "word": "read",
+  "start": 170.281,
+  "end": 170.559
+ },
+ {
+  "uid": "u013",
+  "word": "technical",
+  "start": 170.559,
+  "end": 171.113
+ },
+ {
+  "uid": "u013",
+  "word": "manuals,",
+  "start": 171.113,
+  "end": 171.557
+ },
+ {
+  "uid": "u013",
+  "word": "compare",
+  "start": 171.723,
+  "end": 172.167
+ },
+ {
+  "uid": "u013",
+  "word": "software",
+  "start": 172.167,
+  "end": 172.666
+ },
+ {
+  "uid": "u013",
+  "word": "versions",
+  "start": 172.666,
+  "end": 173.165
+ },
+ {
+  "uid": "u013",
+  "word": "and",
+  "start": 173.165,
+  "end": 173.387
+ },
+ {
+  "uid": "u013",
+  "word": "write",
+  "start": 173.387,
+  "end": 173.72
+ },
+ {
+  "uid": "u013",
+  "word": "tailored",
+  "start": 173.72,
+  "end": 174.219
+ },
+ {
+  "uid": "u013",
+  "word": "messages",
+  "start": 174.219,
+  "end": 174.718
+ },
+ {
+  "uid": "u013",
+  "word": "for",
+  "start": 174.718,
+  "end": 174.94
+ },
+ {
+  "uid": "u013",
+  "word": "different",
+  "start": 174.94,
+  "end": 175.495
+ },
+ {
+  "uid": "u013",
+  "word": "organizations.",
+  "start": 175.495,
+  "end": 176.271
+ },
+ {
+  "uid": "u014",
+  "word": "A",
+  "start": 176.271,
+  "end": 176.398
+ },
+ {
+  "uid": "u014",
+  "word": "model",
+  "start": 176.398,
+  "end": 176.778
+ },
+ {
+  "uid": "u014",
+  "word": "can",
+  "start": 176.778,
+  "end": 177.031
+ },
+ {
+  "uid": "u014",
+  "word": "help",
+  "start": 177.031,
+  "end": 177.348
+ },
+ {
+  "uid": "u014",
+  "word": "with",
+  "start": 177.348,
+  "end": 177.665
+ },
+ {
+  "uid": "u014",
+  "word": "summarizing",
+  "start": 177.665,
+  "end": 178.425
+ },
+ {
+  "uid": "u014",
+  "word": "documents,",
+  "start": 178.425,
+  "end": 179.058
+ },
+ {
+  "uid": "u014",
+  "word": "translation,",
+  "start": 179.248,
+  "end": 180.008
+ },
+ {
+  "uid": "u014",
+  "word": "creating",
+  "start": 180.198,
+  "end": 180.768
+ },
+ {
+  "uid": "u014",
+  "word": "code",
+  "start": 180.768,
+  "end": 181.085
+ },
+ {
+  "uid": "u014",
+  "word": "or",
+  "start": 181.085,
+  "end": 181.275
+ },
+ {
+  "uid": "u014",
+  "word": "organizing",
+  "start": 181.275,
+  "end": 181.972
+ },
+ {
+  "uid": "u014",
+  "word": "findings.",
+  "start": 181.972,
+  "end": 182.542
+ },
+ {
+  "uid": "u014",
+  "word": "A",
+  "start": 182.922,
+  "end": 183.049
+ },
+ {
+  "uid": "u014",
+  "word": "software",
+  "start": 183.049,
+  "end": 183.619
+ },
+ {
+  "uid": "u014",
+  "word": "agent",
+  "start": 183.619,
+  "end": 183.999
+ },
+ {
+  "uid": "u014",
+  "word": "can",
+  "start": 183.999,
+  "end": 184.252
+ },
+ {
+  "uid": "u014",
+  "word": "also",
+  "start": 184.252,
+  "end": 184.569
+ },
+ {
+  "uid": "u014",
+  "word": "run",
+  "start": 184.569,
+  "end": 184.822
+ },
+ {
+  "uid": "u014",
+  "word": "commands",
+  "start": 184.822,
+  "end": 185.392
+ },
+ {
+  "uid": "u014",
+  "word": "in",
+  "start": 185.392,
+  "end": 185.582
+ },
+ {
+  "uid": "u014",
+  "word": "sequence",
+  "start": 185.582,
+  "end": 186.152
+ },
+ {
+  "uid": "u014",
+  "word": "and",
+  "start": 186.152,
+  "end": 186.406
+ },
+ {
+  "uid": "u014",
+  "word": "return",
+  "start": 186.406,
+  "end": 186.849
+ },
+ {
+  "uid": "u014",
+  "word": "results",
+  "start": 186.849,
+  "end": 187.356
+ },
+ {
+  "uid": "u014",
+  "word": "for",
+  "start": 187.356,
+  "end": 187.609
+ },
+ {
+  "uid": "u014",
+  "word": "the",
+  "start": 187.609,
+  "end": 187.863
+ },
+ {
+  "uid": "u014",
+  "word": "next",
+  "start": 187.863,
+  "end": 188.179
+ },
+ {
+  "uid": "u014",
+  "word": "cycle.",
+  "start": 188.179,
+  "end": 188.559
+ },
+ {
+  "uid": "u015",
+  "word": "That",
+  "start": 188.559,
+  "end": 188.891
+ },
+ {
+  "uid": "u015",
+  "word": "does",
+  "start": 188.891,
+  "end": 189.222
+ },
+ {
+  "uid": "u015",
+  "word": "not",
+  "start": 189.222,
+  "end": 189.487
+ },
+ {
+  "uid": "u015",
+  "word": "remove",
+  "start": 189.487,
+  "end": 189.951
+ },
+ {
+  "uid": "u015",
+  "word": "the",
+  "start": 189.951,
+  "end": 190.216
+ },
+ {
+  "uid": "u015",
+  "word": "need",
+  "start": 190.216,
+  "end": 190.548
+ },
+ {
+  "uid": "u015",
+  "word": "for",
+  "start": 190.548,
+  "end": 190.813
+ },
+ {
+  "uid": "u015",
+  "word": "human",
+  "start": 190.813,
+  "end": 191.211
+ },
+ {
+  "uid": "u015",
+  "word": "judgment.",
+  "start": 191.211,
+  "end": 191.807
+ },
+ {
+  "uid": "u015",
+  "word": "The",
+  "start": 192.205,
+  "end": 192.47
+ },
+ {
+  "uid": "u015",
+  "word": "tools",
+  "start": 192.47,
+  "end": 192.868
+ },
+ {
+  "uid": "u015",
+  "word": "make",
+  "start": 192.868,
+  "end": 193.199
+ },
+ {
+  "uid": "u015",
+  "word": "mistakes,",
+  "start": 193.199,
+  "end": 193.796
+ },
+ {
+  "uid": "u015",
+  "word": "misread",
+  "start": 193.994,
+  "end": 194.525
+ },
+ {
+  "uid": "u015",
+  "word": "outputs,",
+  "start": 194.525,
+  "end": 195.055
+ },
+ {
+  "uid": "u015",
+  "word": "suggest",
+  "start": 195.254,
+  "end": 195.784
+ },
+ {
+  "uid": "u015",
+  "word": "irrelevant",
+  "start": 195.784,
+  "end": 196.513
+ },
+ {
+  "uid": "u015",
+  "word": "actions",
+  "start": 196.513,
+  "end": 197.043
+ },
+ {
+  "uid": "u015",
+  "word": "and",
+  "start": 197.043,
+  "end": 197.308
+ },
+ {
+  "uid": "u015",
+  "word": "need",
+  "start": 197.308,
+  "end": 197.64
+ },
+ {
+  "uid": "u015",
+  "word": "access",
+  "start": 197.64,
+  "end": 198.104
+ },
+ {
+  "uid": "u015",
+  "word": "to",
+  "start": 198.104,
+  "end": 198.303
+ },
+ {
+  "uid": "u015",
+  "word": "real",
+  "start": 198.303,
+  "end": 198.634
+ },
+ {
+  "uid": "u015",
+  "word": "systems",
+  "start": 198.634,
+  "end": 199.164
+ },
+ {
+  "uid": "u015",
+  "word": "to",
+  "start": 199.164,
+  "end": 199.363
+ },
+ {
+  "uid": "u015",
+  "word": "have",
+  "start": 199.363,
+  "end": 199.695
+ },
+ {
+  "uid": "u015",
+  "word": "any",
+  "start": 199.695,
+  "end": 199.96
+ },
+ {
+  "uid": "u015",
+  "word": "effect.",
+  "start": 199.96,
+  "end": 200.424
+ },
+ {
+  "uid": "u016",
+  "word": "The",
+  "start": 200.424,
+  "end": 200.731
+ },
+ {
+  "uid": "u016",
+  "word": "dangerous",
+  "start": 200.731,
+  "end": 201.5
+ },
+ {
+  "uid": "u016",
+  "word": "change",
+  "start": 201.5,
+  "end": 202.037
+ },
+ {
+  "uid": "u016",
+  "word": "is",
+  "start": 202.037,
+  "end": 202.268
+ },
+ {
+  "uid": "u016",
+  "word": "pace",
+  "start": 202.268,
+  "end": 202.652
+ },
+ {
+  "uid": "u016",
+  "word": "and",
+  "start": 202.652,
+  "end": 202.96
+ },
+ {
+  "uid": "u016",
+  "word": "scale.",
+  "start": 202.96,
+  "end": 203.421
+ },
+ {
+  "uid": "u016",
+  "word": "If",
+  "start": 203.882,
+  "end": 204.112
+ },
+ {
+  "uid": "u016",
+  "word": "the",
+  "start": 204.112,
+  "end": 204.42
+ },
+ {
+  "uid": "u016",
+  "word": "same",
+  "start": 204.42,
+  "end": 204.804
+ },
+ {
+  "uid": "u016",
+  "word": "team",
+  "start": 204.804,
+  "end": 205.188
+ },
+ {
+  "uid": "u016",
+  "word": "can",
+  "start": 205.188,
+  "end": 205.495
+ },
+ {
+  "uid": "u016",
+  "word": "automate",
+  "start": 205.495,
+  "end": 206.187
+ },
+ {
+  "uid": "u016",
+  "word": "part",
+  "start": 206.187,
+  "end": 206.571
+ },
+ {
+  "uid": "u016",
+  "word": "of",
+  "start": 206.571,
+  "end": 206.802
+ },
+ {
+  "uid": "u016",
+  "word": "the",
+  "start": 206.802,
+  "end": 207.109
+ },
+ {
+  "uid": "u016",
+  "word": "search",
+  "start": 207.109,
+  "end": 207.647
+ },
+ {
+  "uid": "u016",
+  "word": "and",
+  "start": 207.647,
+  "end": 207.954
+ },
+ {
+  "uid": "u016",
+  "word": "repeat",
+  "start": 207.954,
+  "end": 208.492
+ },
+ {
+  "uid": "u016",
+  "word": "the",
+  "start": 208.492,
+  "end": 208.8
+ },
+ {
+  "uid": "u016",
+  "word": "same",
+  "start": 208.8,
+  "end": 209.184
+ },
+ {
+  "uid": "u016",
+  "word": "steps",
+  "start": 209.184,
+  "end": 209.645
+ },
+ {
+  "uid": "u016",
+  "word": "against",
+  "start": 209.645,
+  "end": 210.26
+ },
+ {
+  "uid": "u016",
+  "word": "many",
+  "start": 210.26,
+  "end": 210.644
+ },
+ {
+  "uid": "u016",
+  "word": "targets,",
+  "start": 210.644,
+  "end": 211.258
+ },
+ {
+  "uid": "u016",
+  "word": "defenders",
+  "start": 211.489,
+  "end": 212.257
+ },
+ {
+  "uid": "u016",
+  "word": "have",
+  "start": 212.257,
+  "end": 212.642
+ },
+ {
+  "uid": "u016",
+  "word": "less",
+  "start": 212.642,
+  "end": 213.026
+ },
+ {
+  "uid": "u016",
+  "word": "time",
+  "start": 213.026,
+  "end": 213.41
+ },
+ {
+  "uid": "u016",
+  "word": "to",
+  "start": 213.41,
+  "end": 213.641
+ },
+ {
+  "uid": "u016",
+  "word": "find",
+  "start": 213.641,
+  "end": 214.025
+ },
+ {
+  "uid": "u016",
+  "word": "and",
+  "start": 214.025,
+  "end": 214.332
+ },
+ {
+  "uid": "u016",
+  "word": "close",
+  "start": 214.332,
+  "end": 214.793
+ },
+ {
+  "uid": "u016",
+  "word": "a",
+  "start": 214.793,
+  "end": 214.947
+ },
+ {
+  "uid": "u016",
+  "word": "gap.",
+  "start": 214.947,
+  "end": 215.254
+ },
+ {
+  "uid": "u017",
+  "word": "The",
+  "start": 215.254,
+  "end": 215.495
+ },
+ {
+  "uid": "u017",
+  "word": "Canadian",
+  "start": 215.495,
+  "end": 216.038
+ },
+ {
+  "uid": "u017",
+  "word": "Centre",
+  "start": 216.038,
+  "end": 216.459
+ },
+ {
+  "uid": "u017",
+  "word": "for",
+  "start": 216.459,
+  "end": 216.7
+ },
+ {
+  "uid": "u017",
+  "word": "Cyber",
+  "start": 216.7,
+  "end": 217.062
+ },
+ {
+  "uid": "u017",
+  "word": "Security",
+  "start": 217.062,
+  "end": 217.604
+ },
+ {
+  "uid": "u017",
+  "word": "warns",
+  "start": 217.604,
+  "end": 217.966
+ },
+ {
+  "uid": "u017",
+  "word": "about",
+  "start": 217.966,
+  "end": 218.327
+ },
+ {
+  "uid": "u017",
+  "word": "exactly",
+  "start": 218.327,
+  "end": 218.809
+ },
+ {
+  "uid": "u017",
+  "word": "this",
+  "start": 218.809,
+  "end": 219.111
+ },
+ {
+  "uid": "u017",
+  "word": "capability:",
+  "start": 219.111,
+  "end": 219.773
+ },
+ {
+  "uid": "u017",
+  "word": "tools",
+  "start": 220.014,
+  "end": 220.376
+ },
+ {
+  "uid": "u017",
+  "word": "that",
+  "start": 220.376,
+  "end": 220.677
+ },
+ {
+  "uid": "u017",
+  "word": "link",
+  "start": 220.677,
+  "end": 220.978
+ },
+ {
+  "uid": "u017",
+  "word": "and",
+  "start": 220.978,
+  "end": 221.219
+ },
+ {
+  "uid": "u017",
+  "word": "repeat",
+  "start": 221.219,
+  "end": 221.641
+ },
+ {
+  "uid": "u017",
+  "word": "many",
+  "start": 221.641,
+  "end": 221.943
+ },
+ {
+  "uid": "u017",
+  "word": "stages",
+  "start": 221.943,
+  "end": 222.364
+ },
+ {
+  "uid": "u017",
+  "word": "of",
+  "start": 222.364,
+  "end": 222.545
+ },
+ {
+  "uid": "u017",
+  "word": "an",
+  "start": 222.545,
+  "end": 222.726
+ },
+ {
+  "uid": "u017",
+  "word": "attack",
+  "start": 222.726,
+  "end": 223.148
+ },
+ {
+  "uid": "u017",
+  "word": "against",
+  "start": 223.148,
+  "end": 223.63
+ },
+ {
+  "uid": "u017",
+  "word": "different",
+  "start": 223.63,
+  "end": 224.232
+ },
+ {
+  "uid": "u017",
+  "word": "targets,",
+  "start": 224.232,
+  "end": 224.714
+ },
+ {
+  "uid": "u017",
+  "word": "accelerating",
+  "start": 224.895,
+  "end": 225.678
+ },
+ {
+  "uid": "u017",
+  "word": "the",
+  "start": 225.678,
+  "end": 225.919
+ },
+ {
+  "uid": "u017",
+  "word": "exploitation",
+  "start": 225.919,
+  "end": 226.703
+ },
+ {
+  "uid": "u017",
+  "word": "of",
+  "start": 226.703,
+  "end": 226.883
+ },
+ {
+  "uid": "u017",
+  "word": "already",
+  "start": 226.883,
+  "end": 227.365
+ },
+ {
+  "uid": "u017",
+  "word": "known",
+  "start": 227.365,
+  "end": 227.727
+ },
+ {
+  "uid": "u017",
+  "word": "weaknesses.",
+  "start": 227.727,
+  "end": 228.39
+ },
+ {
+  "uid": "u018",
+  "word": "The",
+  "start": 228.39,
+  "end": 228.689
+ },
+ {
+  "uid": "u018",
+  "word": "phrase",
+  "start": 228.689,
+  "end": 229.214
+ },
+ {
+  "uid": "u018",
+  "word": "\"known",
+  "start": 229.214,
+  "end": 229.663
+ },
+ {
+  "uid": "u018",
+  "word": "gaps\"",
+  "start": 229.663,
+  "end": 230.037
+ },
+ {
+  "uid": "u018",
+  "word": "is",
+  "start": 230.037,
+  "end": 230.262
+ },
+ {
+  "uid": "u018",
+  "word": "critical.",
+  "start": 230.262,
+  "end": 230.936
+ },
+ {
+  "uid": "u018",
+  "word": "Many",
+  "start": 231.385,
+  "end": 231.76
+ },
+ {
+  "uid": "u018",
+  "word": "attacks",
+  "start": 231.76,
+  "end": 232.359
+ },
+ {
+  "uid": "u018",
+  "word": "do",
+  "start": 232.359,
+  "end": 232.584
+ },
+ {
+  "uid": "u018",
+  "word": "not",
+  "start": 232.584,
+  "end": 232.883
+ },
+ {
+  "uid": "u018",
+  "word": "need",
+  "start": 232.883,
+  "end": 233.258
+ },
+ {
+  "uid": "u018",
+  "word": "some",
+  "start": 233.258,
+  "end": 233.632
+ },
+ {
+  "uid": "u018",
+  "word": "magical",
+  "start": 233.632,
+  "end": 234.231
+ },
+ {
+  "uid": "u018",
+  "word": "new",
+  "start": 234.231,
+  "end": 234.531
+ },
+ {
+  "uid": "u018",
+  "word": "technique.",
+  "start": 234.531,
+  "end": 235.28
+ },
+ {
+  "uid": "u018",
+  "word": "It",
+  "start": 235.729,
+  "end": 235.954
+ },
+ {
+  "uid": "u018",
+  "word": "is",
+  "start": 235.954,
+  "end": 236.179
+ },
+ {
+  "uid": "u018",
+  "word": "enough",
+  "start": 236.179,
+  "end": 236.703
+ },
+ {
+  "uid": "u018",
+  "word": "for",
+  "start": 236.703,
+  "end": 237.002
+ },
+ {
+  "uid": "u018",
+  "word": "a",
+  "start": 237.002,
+  "end": 237.152
+ },
+ {
+  "uid": "u018",
+  "word": "system",
+  "start": 237.152,
+  "end": 237.676
+ },
+ {
+  "uid": "u018",
+  "word": "to",
+  "start": 237.676,
+  "end": 237.901
+ },
+ {
+  "uid": "u018",
+  "word": "be",
+  "start": 237.901,
+  "end": 238.126
+ },
+ {
+  "uid": "u018",
+  "word": "unpatched,",
+  "start": 238.126,
+  "end": 238.875
+ },
+ {
+  "uid": "u018",
+  "word": "a",
+  "start": 239.099,
+  "end": 239.249
+ },
+ {
+  "uid": "u018",
+  "word": "password",
+  "start": 239.249,
+  "end": 239.923
+ },
+ {
+  "uid": "u018",
+  "word": "to",
+  "start": 239.923,
+  "end": 240.148
+ },
+ {
+  "uid": "u018",
+  "word": "have",
+  "start": 240.148,
+  "end": 240.522
+ },
+ {
+  "uid": "u018",
+  "word": "leaked,",
+  "start": 240.522,
+  "end": 241.047
+ },
+ {
+  "uid": "u018",
+  "word": "or",
+  "start": 241.271,
+  "end": 241.496
+ },
+ {
+  "uid": "u018",
+  "word": "a",
+  "start": 241.496,
+  "end": 241.646
+ },
+ {
+  "uid": "u018",
+  "word": "service",
+  "start": 241.646,
+  "end": 242.245
+ },
+ {
+  "uid": "u018",
+  "word": "to",
+  "start": 242.245,
+  "end": 242.469
+ },
+ {
+  "uid": "u018",
+  "word": "be",
+  "start": 242.469,
+  "end": 242.694
+ },
+ {
+  "uid": "u018",
+  "word": "exposed",
+  "start": 242.694,
+  "end": 243.293
+ },
+ {
+  "uid": "u018",
+  "word": "to",
+  "start": 243.293,
+  "end": 243.518
+ },
+ {
+  "uid": "u018",
+  "word": "the",
+  "start": 243.518,
+  "end": 243.818
+ },
+ {
+  "uid": "u018",
+  "word": "internet.",
+  "start": 243.818,
+  "end": 244.492
+ },
+ {
+  "uid": "u019",
+  "word": "A",
+  "start": 244.492,
+  "end": 244.617
+ },
+ {
+  "uid": "u019",
+  "word": "tool",
+  "start": 244.617,
+  "end": 244.932
+ },
+ {
+  "uid": "u019",
+  "word": "can",
+  "start": 244.932,
+  "end": 245.184
+ },
+ {
+  "uid": "u019",
+  "word": "search",
+  "start": 245.184,
+  "end": 245.625
+ },
+ {
+  "uid": "u019",
+  "word": "public",
+  "start": 245.625,
+  "end": 246.066
+ },
+ {
+  "uid": "u019",
+  "word": "addresses,",
+  "start": 246.066,
+  "end": 246.696
+ },
+ {
+  "uid": "u019",
+  "word": "compare",
+  "start": 246.885,
+  "end": 247.389
+ },
+ {
+  "uid": "u019",
+  "word": "services",
+  "start": 247.389,
+  "end": 247.956
+ },
+ {
+  "uid": "u019",
+  "word": "against",
+  "start": 247.956,
+  "end": 248.46
+ },
+ {
+  "uid": "u019",
+  "word": "known",
+  "start": 248.46,
+  "end": 248.838
+ },
+ {
+  "uid": "u019",
+  "word": "problems",
+  "start": 248.838,
+  "end": 249.404
+ },
+ {
+  "uid": "u019",
+  "word": "and",
+  "start": 249.404,
+  "end": 249.656
+ },
+ {
+  "uid": "u019",
+  "word": "repeat",
+  "start": 249.656,
+  "end": 250.097
+ },
+ {
+  "uid": "u019",
+  "word": "tests.",
+  "start": 250.097,
+  "end": 250.475
+ },
+ {
+  "uid": "u019",
+  "word": "The",
+  "start": 250.853,
+  "end": 251.105
+ },
+ {
+  "uid": "u019",
+  "word": "results,",
+  "start": 251.105,
+  "end": 251.609
+ },
+ {
+  "uid": "u019",
+  "word": "though,",
+  "start": 251.798,
+  "end": 252.239
+ },
+ {
+  "uid": "u019",
+  "word": "can",
+  "start": 252.428,
+  "end": 252.68
+ },
+ {
+  "uid": "u019",
+  "word": "be",
+  "start": 252.68,
+  "end": 252.869
+ },
+ {
+  "uid": "u019",
+  "word": "wrong:",
+  "start": 252.869,
+  "end": 253.247
+ },
+ {
+  "uid": "u019",
+  "word": "a",
+  "start": 253.499,
+  "end": 253.625
+ },
+ {
+  "uid": "u019",
+  "word": "software",
+  "start": 253.625,
+  "end": 254.191
+ },
+ {
+  "uid": "u019",
+  "word": "version",
+  "start": 254.191,
+  "end": 254.695
+ },
+ {
+  "uid": "u019",
+  "word": "alone",
+  "start": 254.695,
+  "end": 255.073
+ },
+ {
+  "uid": "u019",
+  "word": "does",
+  "start": 255.073,
+  "end": 255.388
+ },
+ {
+  "uid": "u019",
+  "word": "not",
+  "start": 255.388,
+  "end": 255.64
+ },
+ {
+  "uid": "u019",
+  "word": "prove",
+  "start": 255.64,
+  "end": 256.018
+ },
+ {
+  "uid": "u019",
+  "word": "that",
+  "start": 256.018,
+  "end": 256.333
+ },
+ {
+  "uid": "u019",
+  "word": "the",
+  "start": 256.333,
+  "end": 256.585
+ },
+ {
+  "uid": "u019",
+  "word": "specific",
+  "start": 256.585,
+  "end": 257.152
+ },
+ {
+  "uid": "u019",
+  "word": "system",
+  "start": 257.152,
+  "end": 257.593
+ },
+ {
+  "uid": "u019",
+  "word": "is",
+  "start": 257.593,
+  "end": 257.782
+ },
+ {
+  "uid": "u019",
+  "word": "vulnerable.",
+  "start": 257.782,
+  "end": 258.475
+ },
+ {
+  "uid": "u020",
+  "word": "Think",
+  "start": 258.475,
+  "end": 258.931
+ },
+ {
+  "uid": "u020",
+  "word": "of",
+  "start": 258.931,
+  "end": 259.16
+ },
+ {
+  "uid": "u020",
+  "word": "it",
+  "start": 259.16,
+  "end": 259.388
+ },
+ {
+  "uid": "u020",
+  "word": "as",
+  "start": 259.388,
+  "end": 259.616
+ },
+ {
+  "uid": "u020",
+  "word": "a",
+  "start": 259.616,
+  "end": 259.768
+ },
+ {
+  "uid": "u020",
+  "word": "door",
+  "start": 259.768,
+  "end": 260.149
+ },
+ {
+  "uid": "u020",
+  "word": "whose",
+  "start": 260.149,
+  "end": 260.606
+ },
+ {
+  "uid": "u020",
+  "word": "lock",
+  "start": 260.606,
+  "end": 260.986
+ },
+ {
+  "uid": "u020",
+  "word": "is",
+  "start": 260.986,
+  "end": 261.214
+ },
+ {
+  "uid": "u020",
+  "word": "already",
+  "start": 261.214,
+  "end": 261.823
+ },
+ {
+  "uid": "u020",
+  "word": "broken.",
+  "start": 261.823,
+  "end": 262.356
+ },
+ {
+  "uid": "u020",
+  "word": "Artificial",
+  "start": 262.813,
+  "end": 263.65
+ },
+ {
+  "uid": "u020",
+  "word": "intelligence",
+  "start": 263.65,
+  "end": 264.639
+ },
+ {
+  "uid": "u020",
+  "word": "does",
+  "start": 264.639,
+  "end": 265.02
+ },
+ {
+  "uid": "u020",
+  "word": "not",
+  "start": 265.02,
+  "end": 265.324
+ },
+ {
+  "uid": "u020",
+  "word": "need",
+  "start": 265.324,
+  "end": 265.705
+ },
+ {
+  "uid": "u020",
+  "word": "to",
+  "start": 265.705,
+  "end": 265.933
+ },
+ {
+  "uid": "u020",
+  "word": "invent",
+  "start": 265.933,
+  "end": 266.466
+ },
+ {
+  "uid": "u020",
+  "word": "a",
+  "start": 266.466,
+  "end": 266.618
+ },
+ {
+  "uid": "u020",
+  "word": "new",
+  "start": 266.618,
+  "end": 266.922
+ },
+ {
+  "uid": "u020",
+  "word": "key.",
+  "start": 266.922,
+  "end": 267.227
+ },
+ {
+  "uid": "u020",
+  "word": "It",
+  "start": 267.683,
+  "end": 267.912
+ },
+ {
+  "uid": "u020",
+  "word": "can",
+  "start": 267.912,
+  "end": 268.216
+ },
+ {
+  "uid": "u020",
+  "word": "help",
+  "start": 268.216,
+  "end": 268.597
+ },
+ {
+  "uid": "u020",
+  "word": "the",
+  "start": 268.597,
+  "end": 268.901
+ },
+ {
+  "uid": "u020",
+  "word": "intruder",
+  "start": 268.901,
+  "end": 269.586
+ },
+ {
+  "uid": "u020",
+  "word": "check",
+  "start": 269.586,
+  "end": 270.043
+ },
+ {
+  "uid": "u020",
+  "word": "many",
+  "start": 270.043,
+  "end": 270.423
+ },
+ {
+  "uid": "u020",
+  "word": "doors",
+  "start": 270.423,
+  "end": 270.88
+ },
+ {
+  "uid": "u020",
+  "word": "faster",
+  "start": 270.88,
+  "end": 271.413
+ },
+ {
+  "uid": "u020",
+  "word": "and",
+  "start": 271.413,
+  "end": 271.717
+ },
+ {
+  "uid": "u020",
+  "word": "keep",
+  "start": 271.717,
+  "end": 272.098
+ },
+ {
+  "uid": "u020",
+  "word": "notes",
+  "start": 272.098,
+  "end": 272.554
+ },
+ {
+  "uid": "u020",
+  "word": "on",
+  "start": 272.554,
+  "end": 272.783
+ },
+ {
+  "uid": "u020",
+  "word": "which",
+  "start": 272.783,
+  "end": 273.239
+ },
+ {
+  "uid": "u020",
+  "word": "ones",
+  "start": 273.239,
+  "end": 273.62
+ },
+ {
+  "uid": "u020",
+  "word": "opened.",
+  "start": 273.62,
+  "end": 274.153
+ },
+ {
+  "uid": "u021",
+  "word": "For",
+  "start": 274.153,
+  "end": 274.42
+ },
+ {
+  "uid": "u021",
+  "word": "defense,",
+  "start": 274.42,
+  "end": 274.954
+ },
+ {
+  "uid": "u021",
+  "word": "the",
+  "start": 275.154,
+  "end": 275.421
+ },
+ {
+  "uid": "u021",
+  "word": "same",
+  "start": 275.421,
+  "end": 275.755
+ },
+ {
+  "uid": "u021",
+  "word": "speed",
+  "start": 275.755,
+  "end": 276.156
+ },
+ {
+  "uid": "u021",
+  "word": "can",
+  "start": 276.156,
+  "end": 276.423
+ },
+ {
+  "uid": "u021",
+  "word": "work",
+  "start": 276.423,
+  "end": 276.757
+ },
+ {
+  "uid": "u021",
+  "word": "in",
+  "start": 276.757,
+  "end": 276.957
+ },
+ {
+  "uid": "u021",
+  "word": "reverse.",
+  "start": 276.957,
+  "end": 277.491
+ },
+ {
+  "uid": "u021",
+  "word": "Security",
+  "start": 277.892,
+  "end": 278.493
+ },
+ {
+  "uid": "u021",
+  "word": "systems",
+  "start": 278.493,
+  "end": 279.027
+ },
+ {
+  "uid": "u021",
+  "word": "can",
+  "start": 279.027,
+  "end": 279.294
+ },
+ {
+  "uid": "u021",
+  "word": "triage",
+  "start": 279.294,
+  "end": 279.761
+ },
+ {
+  "uid": "u021",
+  "word": "alerts,",
+  "start": 279.761,
+  "end": 280.229
+ },
+ {
+  "uid": "u021",
+  "word": "spot",
+  "start": 280.429,
+  "end": 280.763
+ },
+ {
+  "uid": "u021",
+  "word": "unusual",
+  "start": 280.763,
+  "end": 281.297
+ },
+ {
+  "uid": "u021",
+  "word": "behavior",
+  "start": 281.297,
+  "end": 281.898
+ },
+ {
+  "uid": "u021",
+  "word": "and",
+  "start": 281.898,
+  "end": 282.165
+ },
+ {
+  "uid": "u021",
+  "word": "help",
+  "start": 282.165,
+  "end": 282.499
+ },
+ {
+  "uid": "u021",
+  "word": "analysts",
+  "start": 282.499,
+  "end": 283.1
+ },
+ {
+  "uid": "u021",
+  "word": "examine",
+  "start": 283.1,
+  "end": 283.634
+ },
+ {
+  "uid": "u021",
+  "word": "a",
+  "start": 283.634,
+  "end": 283.767
+ },
+ {
+  "uid": "u021",
+  "word": "large",
+  "start": 283.767,
+  "end": 284.168
+ },
+ {
+  "uid": "u021",
+  "word": "volume",
+  "start": 284.168,
+  "end": 284.635
+ },
+ {
+  "uid": "u021",
+  "word": "of",
+  "start": 284.635,
+  "end": 284.836
+ },
+ {
+  "uid": "u021",
+  "word": "logs.",
+  "start": 284.836,
+  "end": 285.169
+ },
+ {
+  "uid": "u022",
+  "word": "A",
+  "start": 285.169,
+  "end": 285.303
+ },
+ {
+  "uid": "u022",
+  "word": "network",
+  "start": 285.303,
+  "end": 285.835
+ },
+ {
+  "uid": "u022",
+  "word": "log",
+  "start": 285.835,
+  "end": 286.102
+ },
+ {
+  "uid": "u022",
+  "word": "shows",
+  "start": 286.102,
+  "end": 286.501
+ },
+ {
+  "uid": "u022",
+  "word": "which",
+  "start": 286.501,
+  "end": 286.901
+ },
+ {
+  "uid": "u022",
+  "word": "account",
+  "start": 286.901,
+  "end": 287.433
+ },
+ {
+  "uid": "u022",
+  "word": "connected,",
+  "start": 287.433,
+  "end": 288.099
+ },
+ {
+  "uid": "u022",
+  "word": "from",
+  "start": 288.299,
+  "end": 288.632
+ },
+ {
+  "uid": "u022",
+  "word": "where",
+  "start": 288.632,
+  "end": 289.031
+ },
+ {
+  "uid": "u022",
+  "word": "and",
+  "start": 289.031,
+  "end": 289.298
+ },
+ {
+  "uid": "u022",
+  "word": "to",
+  "start": 289.298,
+  "end": 289.498
+ },
+ {
+  "uid": "u022",
+  "word": "which",
+  "start": 289.498,
+  "end": 289.897
+ },
+ {
+  "uid": "u022",
+  "word": "service.",
+  "start": 289.897,
+  "end": 290.43
+ },
+ {
+  "uid": "u022",
+  "word": "Machine",
+  "start": 290.829,
+  "end": 291.362
+ },
+ {
+  "uid": "u022",
+  "word": "learning",
+  "start": 291.362,
+  "end": 291.961
+ },
+ {
+  "uid": "u022",
+  "word": "tools",
+  "start": 291.961,
+  "end": 292.361
+ },
+ {
+  "uid": "u022",
+  "word": "can",
+  "start": 292.361,
+  "end": 292.627
+ },
+ {
+  "uid": "u022",
+  "word": "pick",
+  "start": 292.627,
+  "end": 292.96
+ },
+ {
+  "uid": "u022",
+  "word": "out",
+  "start": 292.96,
+  "end": 293.226
+ },
+ {
+  "uid": "u022",
+  "word": "patterns",
+  "start": 293.226,
+  "end": 293.826
+ },
+ {
+  "uid": "u022",
+  "word": "that",
+  "start": 293.826,
+  "end": 294.159
+ },
+ {
+  "uid": "u022",
+  "word": "diverge",
+  "start": 294.159,
+  "end": 294.691
+ },
+ {
+  "uid": "u022",
+  "word": "from",
+  "start": 294.691,
+  "end": 295.024
+ },
+ {
+  "uid": "u022",
+  "word": "ordinary",
+  "start": 295.024,
+  "end": 295.623
+ },
+ {
+  "uid": "u022",
+  "word": "traffic",
+  "start": 295.623,
+  "end": 296.156
+ },
+ {
+  "uid": "u022",
+  "word": "and",
+  "start": 296.156,
+  "end": 296.423
+ },
+ {
+  "uid": "u022",
+  "word": "bring",
+  "start": 296.423,
+  "end": 296.822
+ },
+ {
+  "uid": "u022",
+  "word": "them",
+  "start": 296.822,
+  "end": 297.155
+ },
+ {
+  "uid": "u022",
+  "word": "to",
+  "start": 297.155,
+  "end": 297.355
+ },
+ {
+  "uid": "u022",
+  "word": "the",
+  "start": 297.355,
+  "end": 297.621
+ },
+ {
+  "uid": "u022",
+  "word": "analyst's",
+  "start": 297.621,
+  "end": 298.287
+ },
+ {
+  "uid": "u022",
+  "word": "screen",
+  "start": 298.287,
+  "end": 298.753
+ },
+ {
+  "uid": "u022",
+  "word": "first.",
+  "start": 298.753,
+  "end": 299.153
+ },
+ {
+  "uid": "u023",
+  "word": "But",
+  "start": 299.153,
+  "end": 299.409
+ },
+ {
+  "uid": "u023",
+  "word": "automation",
+  "start": 299.409,
+  "end": 300.114
+ },
+ {
+  "uid": "u023",
+  "word": "without",
+  "start": 300.114,
+  "end": 300.626
+ },
+ {
+  "uid": "u023",
+  "word": "oversight",
+  "start": 300.626,
+  "end": 301.267
+ },
+ {
+  "uid": "u023",
+  "word": "can",
+  "start": 301.267,
+  "end": 301.523
+ },
+ {
+  "uid": "u023",
+  "word": "cause",
+  "start": 301.523,
+  "end": 301.908
+ },
+ {
+  "uid": "u023",
+  "word": "false",
+  "start": 301.908,
+  "end": 302.292
+ },
+ {
+  "uid": "u023",
+  "word": "alarms",
+  "start": 302.292,
+  "end": 302.741
+ },
+ {
+  "uid": "u023",
+  "word": "or",
+  "start": 302.741,
+  "end": 302.933
+ },
+ {
+  "uid": "u023",
+  "word": "hide",
+  "start": 302.933,
+  "end": 303.253
+ },
+ {
+  "uid": "u023",
+  "word": "important",
+  "start": 303.253,
+  "end": 303.894
+ },
+ {
+  "uid": "u023",
+  "word": "findings",
+  "start": 303.894,
+  "end": 304.471
+ },
+ {
+  "uid": "u023",
+  "word": "in",
+  "start": 304.471,
+  "end": 304.663
+ },
+ {
+  "uid": "u023",
+  "word": "noise.",
+  "start": 304.663,
+  "end": 305.048
+ },
+ {
+  "uid": "u023",
+  "word": "Security",
+  "start": 305.432,
+  "end": 306.009
+ },
+ {
+  "uid": "u023",
+  "word": "teams",
+  "start": 306.009,
+  "end": 306.393
+ },
+ {
+  "uid": "u023",
+  "word": "need",
+  "start": 306.393,
+  "end": 306.714
+ },
+ {
+  "uid": "u023",
+  "word": "procedures",
+  "start": 306.714,
+  "end": 307.418
+ },
+ {
+  "uid": "u023",
+  "word": "that",
+  "start": 307.418,
+  "end": 307.739
+ },
+ {
+  "uid": "u023",
+  "word": "confirm",
+  "start": 307.739,
+  "end": 308.251
+ },
+ {
+  "uid": "u023",
+  "word": "what",
+  "start": 308.251,
+  "end": 308.572
+ },
+ {
+  "uid": "u023",
+  "word": "happened,",
+  "start": 308.572,
+  "end": 309.148
+ },
+ {
+  "uid": "u023",
+  "word": "not",
+  "start": 309.341,
+  "end": 309.597
+ },
+ {
+  "uid": "u023",
+  "word": "just",
+  "start": 309.597,
+  "end": 309.917
+ },
+ {
+  "uid": "u023",
+  "word": "an",
+  "start": 309.917,
+  "end": 310.11
+ },
+ {
+  "uid": "u023",
+  "word": "algorithm",
+  "start": 310.11,
+  "end": 310.75
+ },
+ {
+  "uid": "u023",
+  "word": "that",
+  "start": 310.75,
+  "end": 311.071
+ },
+ {
+  "uid": "u023",
+  "word": "gives",
+  "start": 311.071,
+  "end": 311.455
+ },
+ {
+  "uid": "u023",
+  "word": "a",
+  "start": 311.455,
+  "end": 311.583
+ },
+ {
+  "uid": "u023",
+  "word": "risk",
+  "start": 311.583,
+  "end": 311.904
+ },
+ {
+  "uid": "u023",
+  "word": "score.",
+  "start": 311.904,
+  "end": 312.288
+ },
+ {
+  "uid": "u024",
+  "word": "This",
+  "start": 312.288,
+  "end": 312.627
+ },
+ {
+  "uid": "u024",
+  "word": "is",
+  "start": 312.627,
+  "end": 312.831
+ },
+ {
+  "uid": "u024",
+  "word": "where",
+  "start": 312.831,
+  "end": 313.238
+ },
+ {
+  "uid": "u024",
+  "word": "the",
+  "start": 313.238,
+  "end": 313.51
+ },
+ {
+  "uid": "u024",
+  "word": "Canadian",
+  "start": 313.51,
+  "end": 314.12
+ },
+ {
+  "uid": "u024",
+  "word": "case",
+  "start": 314.12,
+  "end": 314.46
+ },
+ {
+  "uid": "u024",
+  "word": "gets",
+  "start": 314.46,
+  "end": 314.799
+ },
+ {
+  "uid": "u024",
+  "word": "difficult.",
+  "start": 314.799,
+  "end": 315.478
+ },
+ {
+  "uid": "u024",
+  "word": "The",
+  "start": 315.885,
+  "end": 316.156
+ },
+ {
+  "uid": "u024",
+  "word": "government",
+  "start": 316.156,
+  "end": 316.903
+ },
+ {
+  "uid": "u024",
+  "word": "confirmed",
+  "start": 316.903,
+  "end": 317.581
+ },
+ {
+  "uid": "u024",
+  "word": "the",
+  "start": 317.581,
+  "end": 317.853
+ },
+ {
+  "uid": "u024",
+  "word": "breach",
+  "start": 317.853,
+  "end": 318.328
+ },
+ {
+  "uid": "u024",
+  "word": "and",
+  "start": 318.328,
+  "end": 318.599
+ },
+ {
+  "uid": "u024",
+  "word": "gave",
+  "start": 318.599,
+  "end": 318.939
+ },
+ {
+  "uid": "u024",
+  "word": "the",
+  "start": 318.939,
+  "end": 319.21
+ },
+ {
+  "uid": "u024",
+  "word": "number",
+  "start": 319.21,
+  "end": 319.685
+ },
+ {
+  "uid": "u024",
+  "word": "of",
+  "start": 319.685,
+  "end": 319.889
+ },
+ {
+  "uid": "u024",
+  "word": "affected",
+  "start": 319.889,
+  "end": 320.5
+ },
+ {
+  "uid": "u024",
+  "word": "documents.",
+  "start": 320.5,
+  "end": 321.178
+ },
+ {
+  "uid": "u024",
+  "word": "But",
+  "start": 321.585,
+  "end": 321.857
+ },
+ {
+  "uid": "u024",
+  "word": "it",
+  "start": 321.857,
+  "end": 322.06
+ },
+ {
+  "uid": "u024",
+  "word": "did",
+  "start": 322.06,
+  "end": 322.332
+ },
+ {
+  "uid": "u024",
+  "word": "not",
+  "start": 322.332,
+  "end": 322.603
+ },
+ {
+  "uid": "u024",
+  "word": "publish",
+  "start": 322.603,
+  "end": 323.146
+ },
+ {
+  "uid": "u024",
+  "word": "a",
+  "start": 323.146,
+  "end": 323.282
+ },
+ {
+  "uid": "u024",
+  "word": "technical",
+  "start": 323.282,
+  "end": 323.961
+ },
+ {
+  "uid": "u024",
+  "word": "report",
+  "start": 323.961,
+  "end": 324.436
+ },
+ {
+  "uid": "u024",
+  "word": "with",
+  "start": 324.436,
+  "end": 324.775
+ },
+ {
+  "uid": "u024",
+  "word": "a",
+  "start": 324.775,
+  "end": 324.911
+ },
+ {
+  "uid": "u024",
+  "word": "timeline,",
+  "start": 324.911,
+  "end": 325.521
+ },
+ {
+  "uid": "u024",
+  "word": "code",
+  "start": 325.725,
+  "end": 326.064
+ },
+ {
+  "uid": "u024",
+  "word": "samples",
+  "start": 326.064,
+  "end": 326.607
+ },
+ {
+  "uid": "u024",
+  "word": "or",
+  "start": 326.607,
+  "end": 326.811
+ },
+ {
+  "uid": "u024",
+  "word": "proof",
+  "start": 326.811,
+  "end": 327.218
+ },
+ {
+  "uid": "u024",
+  "word": "of",
+  "start": 327.218,
+  "end": 327.422
+ },
+ {
+  "uid": "u024",
+  "word": "exactly",
+  "start": 327.422,
+  "end": 327.964
+ },
+ {
+  "uid": "u024",
+  "word": "which",
+  "start": 327.964,
+  "end": 328.372
+ },
+ {
+  "uid": "u024",
+  "word": "step",
+  "start": 328.372,
+  "end": 328.711
+ },
+ {
+  "uid": "u024",
+  "word": "was",
+  "start": 328.711,
+  "end": 328.982
+ },
+ {
+  "uid": "u024",
+  "word": "automated.",
+  "start": 328.982,
+  "end": 329.661
+ },
+ {
+  "uid": "u025",
+  "word": "So",
+  "start": 329.661,
+  "end": 329.866
+ },
+ {
+  "uid": "u025",
+  "word": "we",
+  "start": 329.866,
+  "end": 330.071
+ },
+ {
+  "uid": "u025",
+  "word": "do",
+  "start": 330.071,
+  "end": 330.276
+ },
+ {
+  "uid": "u025",
+  "word": "not",
+  "start": 330.276,
+  "end": 330.549
+ },
+ {
+  "uid": "u025",
+  "word": "know",
+  "start": 330.549,
+  "end": 330.891
+ },
+ {
+  "uid": "u025",
+  "word": "whether",
+  "start": 330.891,
+  "end": 331.438
+ },
+ {
+  "uid": "u025",
+  "word": "artificial",
+  "start": 331.438,
+  "end": 332.19
+ },
+ {
+  "uid": "u025",
+  "word": "intelligence",
+  "start": 332.19,
+  "end": 333.078
+ },
+ {
+  "uid": "u025",
+  "word": "was",
+  "start": 333.078,
+  "end": 333.352
+ },
+ {
+  "uid": "u025",
+  "word": "used",
+  "start": 333.352,
+  "end": 333.693
+ },
+ {
+  "uid": "u025",
+  "word": "to",
+  "start": 333.693,
+  "end": 333.898
+ },
+ {
+  "uid": "u025",
+  "word": "write",
+  "start": 333.898,
+  "end": 334.308
+ },
+ {
+  "uid": "u025",
+  "word": "messages,",
+  "start": 334.308,
+  "end": 334.923
+ },
+ {
+  "uid": "u025",
+  "word": "examine",
+  "start": 335.128,
+  "end": 335.675
+ },
+ {
+  "uid": "u025",
+  "word": "data,",
+  "start": 335.675,
+  "end": 336.017
+ },
+ {
+  "uid": "u025",
+  "word": "find",
+  "start": 336.222,
+  "end": 336.564
+ },
+ {
+  "uid": "u025",
+  "word": "access",
+  "start": 336.564,
+  "end": 337.042
+ },
+ {
+  "uid": "u025",
+  "word": "routes",
+  "start": 337.042,
+  "end": 337.521
+ },
+ {
+  "uid": "u025",
+  "word": "or",
+  "start": 337.521,
+  "end": 337.726
+ },
+ {
+  "uid": "u025",
+  "word": "simply",
+  "start": 337.726,
+  "end": 338.204
+ },
+ {
+  "uid": "u025",
+  "word": "to",
+  "start": 338.204,
+  "end": 338.409
+ },
+ {
+  "uid": "u025",
+  "word": "speed",
+  "start": 338.409,
+  "end": 338.819
+ },
+ {
+  "uid": "u025",
+  "word": "up",
+  "start": 338.819,
+  "end": 339.024
+ },
+ {
+  "uid": "u025",
+  "word": "other",
+  "start": 339.024,
+  "end": 339.434
+ },
+ {
+  "uid": "u025",
+  "word": "work.",
+  "start": 339.434,
+  "end": 339.776
+ },
+ {
+  "uid": "u025",
+  "word": "Without",
+  "start": 340.186,
+  "end": 340.733
+ },
+ {
+  "uid": "u025",
+  "word": "that",
+  "start": 340.733,
+  "end": 341.074
+ },
+ {
+  "uid": "u025",
+  "word": "evidence,",
+  "start": 341.074,
+  "end": 341.689
+ },
+ {
+  "uid": "u025",
+  "word": "we",
+  "start": 341.894,
+  "end": 342.1
+ },
+ {
+  "uid": "u025",
+  "word": "cannot",
+  "start": 342.1,
+  "end": 342.578
+ },
+ {
+  "uid": "u025",
+  "word": "measure",
+  "start": 342.578,
+  "end": 343.125
+ },
+ {
+  "uid": "u025",
+  "word": "how",
+  "start": 343.125,
+  "end": 343.398
+ },
+ {
+  "uid": "u025",
+  "word": "decisive",
+  "start": 343.398,
+  "end": 344.013
+ },
+ {
+  "uid": "u025",
+  "word": "it",
+  "start": 344.013,
+  "end": 344.218
+ },
+ {
+  "uid": "u025",
+  "word": "was.",
+  "start": 344.218,
+  "end": 344.492
+ },
+ {
+  "uid": "u026",
+  "word": "What",
+  "start": 344.492,
+  "end": 344.838
+ },
+ {
+  "uid": "u026",
+  "word": "we",
+  "start": 344.838,
+  "end": 345.046
+ },
+ {
+  "uid": "u026",
+  "word": "can",
+  "start": 345.046,
+  "end": 345.323
+ },
+ {
+  "uid": "u026",
+  "word": "measure",
+  "start": 345.323,
+  "end": 345.877
+ },
+ {
+  "uid": "u026",
+  "word": "is",
+  "start": 345.877,
+  "end": 346.085
+ },
+ {
+  "uid": "u026",
+  "word": "the",
+  "start": 346.085,
+  "end": 346.362
+ },
+ {
+  "uid": "u026",
+  "word": "exposure.",
+  "start": 346.362,
+  "end": 346.985
+ },
+ {
+  "uid": "u026",
+  "word": "When",
+  "start": 347.401,
+  "end": 347.747
+ },
+ {
+  "uid": "u026",
+  "word": "government",
+  "start": 347.747,
+  "end": 348.509
+ },
+ {
+  "uid": "u026",
+  "word": "teams",
+  "start": 348.509,
+  "end": 348.924
+ },
+ {
+  "uid": "u026",
+  "word": "temporarily",
+  "start": 348.924,
+  "end": 349.756
+ },
+ {
+  "uid": "u026",
+  "word": "withdraw",
+  "start": 349.756,
+  "end": 350.379
+ },
+ {
+  "uid": "u026",
+  "word": "services",
+  "start": 350.379,
+  "end": 351.002
+ },
+ {
+  "uid": "u026",
+  "word": "and",
+  "start": 351.002,
+  "end": 351.279
+ },
+ {
+  "uid": "u026",
+  "word": "install",
+  "start": 351.279,
+  "end": 351.833
+ },
+ {
+  "uid": "u026",
+  "word": "fixes,",
+  "start": 351.833,
+  "end": 352.249
+ },
+ {
+  "uid": "u026",
+  "word": "they",
+  "start": 352.457,
+  "end": 352.803
+ },
+ {
+  "uid": "u026",
+  "word": "try",
+  "start": 352.803,
+  "end": 353.08
+ },
+ {
+  "uid": "u026",
+  "word": "to",
+  "start": 353.08,
+  "end": 353.288
+ },
+ {
+  "uid": "u026",
+  "word": "reduce",
+  "start": 353.288,
+  "end": 353.773
+ },
+ {
+  "uid": "u026",
+  "word": "the",
+  "start": 353.773,
+  "end": 354.05
+ },
+ {
+  "uid": "u026",
+  "word": "intruder's",
+  "start": 354.05,
+  "end": 354.812
+ },
+ {
+  "uid": "u026",
+  "word": "room",
+  "start": 354.812,
+  "end": 355.158
+ },
+ {
+  "uid": "u026",
+  "word": "to",
+  "start": 355.158,
+  "end": 355.366
+ },
+ {
+  "uid": "u026",
+  "word": "move",
+  "start": 355.366,
+  "end": 355.712
+ },
+ {
+  "uid": "u026",
+  "word": "and",
+  "start": 355.712,
+  "end": 355.989
+ },
+ {
+  "uid": "u026",
+  "word": "bring",
+  "start": 355.989,
+  "end": 356.405
+ },
+ {
+  "uid": "u026",
+  "word": "the",
+  "start": 356.405,
+  "end": 356.682
+ },
+ {
+  "uid": "u026",
+  "word": "systems",
+  "start": 356.682,
+  "end": 357.236
+ },
+ {
+  "uid": "u026",
+  "word": "back",
+  "start": 357.236,
+  "end": 357.582
+ },
+ {
+  "uid": "u026",
+  "word": "on",
+  "start": 357.582,
+  "end": 357.79
+ },
+ {
+  "uid": "u026",
+  "word": "a",
+  "start": 357.79,
+  "end": 357.929
+ },
+ {
+  "uid": "u026",
+  "word": "safer",
+  "start": 357.929,
+  "end": 358.344
+ },
+ {
+  "uid": "u026",
+  "word": "footing.",
+  "start": 358.344,
+  "end": 358.898
+ },
+ {
+  "uid": "u027",
+  "word": "The",
+  "start": 358.898,
+  "end": 359.183
+ },
+ {
+  "uid": "u027",
+  "word": "response",
+  "start": 359.183,
+  "end": 359.823
+ },
+ {
+  "uid": "u027",
+  "word": "begins",
+  "start": 359.823,
+  "end": 360.322
+ },
+ {
+  "uid": "u027",
+  "word": "with",
+  "start": 360.322,
+  "end": 360.677
+ },
+ {
+  "uid": "u027",
+  "word": "isolating",
+  "start": 360.677,
+  "end": 361.389
+ },
+ {
+  "uid": "u027",
+  "word": "the",
+  "start": 361.389,
+  "end": 361.674
+ },
+ {
+  "uid": "u027",
+  "word": "systems",
+  "start": 361.674,
+  "end": 362.243
+ },
+ {
+  "uid": "u027",
+  "word": "that",
+  "start": 362.243,
+  "end": 362.599
+ },
+ {
+  "uid": "u027",
+  "word": "may",
+  "start": 362.599,
+  "end": 362.883
+ },
+ {
+  "uid": "u027",
+  "word": "have",
+  "start": 362.883,
+  "end": 363.239
+ },
+ {
+  "uid": "u027",
+  "word": "been",
+  "start": 363.239,
+  "end": 363.595
+ },
+ {
+  "uid": "u027",
+  "word": "affected",
+  "start": 363.595,
+  "end": 364.235
+ },
+ {
+  "uid": "u027",
+  "word": "and",
+  "start": 364.235,
+  "end": 364.52
+ },
+ {
+  "uid": "u027",
+  "word": "preserving",
+  "start": 364.52,
+  "end": 365.303
+ },
+ {
+  "uid": "u027",
+  "word": "the",
+  "start": 365.303,
+  "end": 365.587
+ },
+ {
+  "uid": "u027",
+  "word": "log",
+  "start": 365.587,
+  "end": 365.872
+ },
+ {
+  "uid": "u027",
+  "word": "files.",
+  "start": 365.872,
+  "end": 366.299
+ },
+ {
+  "uid": "u027",
+  "word": "The",
+  "start": 366.726,
+  "end": 367.011
+ },
+ {
+  "uid": "u027",
+  "word": "teams",
+  "start": 367.011,
+  "end": 367.438
+ },
+ {
+  "uid": "u027",
+  "word": "check",
+  "start": 367.438,
+  "end": 367.865
+ },
+ {
+  "uid": "u027",
+  "word": "whether",
+  "start": 367.865,
+  "end": 368.434
+ },
+ {
+  "uid": "u027",
+  "word": "the",
+  "start": 368.434,
+  "end": 368.718
+ },
+ {
+  "uid": "u027",
+  "word": "same",
+  "start": 368.718,
+  "end": 369.074
+ },
+ {
+  "uid": "u027",
+  "word": "access",
+  "start": 369.074,
+  "end": 369.572
+ },
+ {
+  "uid": "u027",
+  "word": "method",
+  "start": 369.572,
+  "end": 370.071
+ },
+ {
+  "uid": "u027",
+  "word": "shows",
+  "start": 370.071,
+  "end": 370.497
+ },
+ {
+  "uid": "u027",
+  "word": "up",
+  "start": 370.497,
+  "end": 370.711
+ },
+ {
+  "uid": "u027",
+  "word": "elsewhere,",
+  "start": 370.711,
+  "end": 371.423
+ },
+ {
+  "uid": "u027",
+  "word": "but",
+  "start": 371.636,
+  "end": 371.921
+ },
+ {
+  "uid": "u027",
+  "word": "they",
+  "start": 371.921,
+  "end": 372.276
+ },
+ {
+  "uid": "u027",
+  "word": "take",
+  "start": 372.276,
+  "end": 372.632
+ },
+ {
+  "uid": "u027",
+  "word": "care",
+  "start": 372.632,
+  "end": 372.988
+ },
+ {
+  "uid": "u027",
+  "word": "not",
+  "start": 372.988,
+  "end": 373.273
+ },
+ {
+  "uid": "u027",
+  "word": "to",
+  "start": 373.273,
+  "end": 373.486
+ },
+ {
+  "uid": "u027",
+  "word": "erase",
+  "start": 373.486,
+  "end": 373.913
+ },
+ {
+  "uid": "u027",
+  "word": "the",
+  "start": 373.913,
+  "end": 374.198
+ },
+ {
+  "uid": "u027",
+  "word": "traces",
+  "start": 374.198,
+  "end": 374.696
+ },
+ {
+  "uid": "u027",
+  "word": "before",
+  "start": 374.696,
+  "end": 375.194
+ },
+ {
+  "uid": "u027",
+  "word": "learning",
+  "start": 375.194,
+  "end": 375.835
+ },
+ {
+  "uid": "u027",
+  "word": "how",
+  "start": 375.835,
+  "end": 376.119
+ },
+ {
+  "uid": "u027",
+  "word": "the",
+  "start": 376.119,
+  "end": 376.404
+ },
+ {
+  "uid": "u027",
+  "word": "attacker",
+  "start": 376.404,
+  "end": 377.044
+ },
+ {
+  "uid": "u027",
+  "word": "got",
+  "start": 377.044,
+  "end": 377.329
+ },
+ {
+  "uid": "u027",
+  "word": "in.",
+  "start": 377.329,
+  "end": 377.542
+ },
+ {
+  "uid": "u028",
+  "word": "Then",
+  "start": 377.542,
+  "end": 377.879
+ },
+ {
+  "uid": "u028",
+  "word": "they",
+  "start": 377.879,
+  "end": 378.216
+ },
+ {
+  "uid": "u028",
+  "word": "change",
+  "start": 378.216,
+  "end": 378.688
+ },
+ {
+  "uid": "u028",
+  "word": "passwords",
+  "start": 378.688,
+  "end": 379.362
+ },
+ {
+  "uid": "u028",
+  "word": "and",
+  "start": 379.362,
+  "end": 379.632
+ },
+ {
+  "uid": "u028",
+  "word": "access",
+  "start": 379.632,
+  "end": 380.104
+ },
+ {
+  "uid": "u028",
+  "word": "keys,",
+  "start": 380.104,
+  "end": 380.441
+ },
+ {
+  "uid": "u028",
+  "word": "fix",
+  "start": 380.643,
+  "end": 380.913
+ },
+ {
+  "uid": "u028",
+  "word": "the",
+  "start": 380.913,
+  "end": 381.183
+ },
+ {
+  "uid": "u028",
+  "word": "vulnerabilities,",
+  "start": 381.183,
+  "end": 382.261
+ },
+ {
+  "uid": "u028",
+  "word": "check",
+  "start": 382.463,
+  "end": 382.868
+ },
+ {
+  "uid": "u028",
+  "word": "the",
+  "start": 382.868,
+  "end": 383.138
+ },
+ {
+  "uid": "u028",
+  "word": "backups",
+  "start": 383.138,
+  "end": 383.677
+ },
+ {
+  "uid": "u028",
+  "word": "and",
+  "start": 383.677,
+  "end": 383.946
+ },
+ {
+  "uid": "u028",
+  "word": "restore",
+  "start": 383.946,
+  "end": 384.486
+ },
+ {
+  "uid": "u028",
+  "word": "the",
+  "start": 384.486,
+  "end": 384.755
+ },
+ {
+  "uid": "u028",
+  "word": "services",
+  "start": 384.755,
+  "end": 385.362
+ },
+ {
+  "uid": "u028",
+  "word": "gradually.",
+  "start": 385.362,
+  "end": 386.036
+ },
+ {
+  "uid": "u028",
+  "word": "One",
+  "start": 386.441,
+  "end": 386.71
+ },
+ {
+  "uid": "u028",
+  "word": "patch",
+  "start": 386.71,
+  "end": 387.115
+ },
+ {
+  "uid": "u028",
+  "word": "is",
+  "start": 387.115,
+  "end": 387.317
+ },
+ {
+  "uid": "u028",
+  "word": "not",
+  "start": 387.317,
+  "end": 387.587
+ },
+ {
+  "uid": "u028",
+  "word": "enough",
+  "start": 387.587,
+  "end": 388.059
+ },
+ {
+  "uid": "u028",
+  "word": "if",
+  "start": 388.059,
+  "end": 388.261
+ },
+ {
+  "uid": "u028",
+  "word": "a",
+  "start": 388.261,
+  "end": 388.396
+ },
+ {
+  "uid": "u028",
+  "word": "second",
+  "start": 388.396,
+  "end": 388.867
+ },
+ {
+  "uid": "u028",
+  "word": "account",
+  "start": 388.867,
+  "end": 389.407
+ },
+ {
+  "uid": "u028",
+  "word": "is",
+  "start": 389.407,
+  "end": 389.609
+ },
+ {
+  "uid": "u028",
+  "word": "still",
+  "start": 389.609,
+  "end": 390.013
+ },
+ {
+  "uid": "u028",
+  "word": "active",
+  "start": 390.013,
+  "end": 390.485
+ },
+ {
+  "uid": "u028",
+  "word": "or",
+  "start": 390.485,
+  "end": 390.688
+ },
+ {
+  "uid": "u028",
+  "word": "another",
+  "start": 390.688,
+  "end": 391.227
+ },
+ {
+  "uid": "u028",
+  "word": "way",
+  "start": 391.227,
+  "end": 391.497
+ },
+ {
+  "uid": "u028",
+  "word": "back",
+  "start": 391.497,
+  "end": 391.834
+ },
+ {
+  "uid": "u028",
+  "word": "remains.",
+  "start": 391.834,
+  "end": 392.373
+ },
+ {
+  "uid": "u029",
+  "word": "For",
+  "start": 392.373,
+  "end": 392.623
+ },
+ {
+  "uid": "u029",
+  "word": "an",
+  "start": 392.623,
+  "end": 392.81
+ },
+ {
+  "uid": "u029",
+  "word": "organization,",
+  "start": 392.81,
+  "end": 393.622
+ },
+ {
+  "uid": "u029",
+  "word": "defense",
+  "start": 393.81,
+  "end": 394.309
+ },
+ {
+  "uid": "u029",
+  "word": "begins",
+  "start": 394.309,
+  "end": 394.746
+ },
+ {
+  "uid": "u029",
+  "word": "before",
+  "start": 394.746,
+  "end": 395.184
+ },
+ {
+  "uid": "u029",
+  "word": "a",
+  "start": 395.184,
+  "end": 395.309
+ },
+ {
+  "uid": "u029",
+  "word": "new",
+  "start": 395.309,
+  "end": 395.558
+ },
+ {
+  "uid": "u029",
+  "word": "model",
+  "start": 395.558,
+  "end": 395.933
+ },
+ {
+  "uid": "u029",
+  "word": "appears.",
+  "start": 395.933,
+  "end": 396.433
+ },
+ {
+  "uid": "u029",
+  "word": "It",
+  "start": 396.808,
+  "end": 396.995
+ },
+ {
+  "uid": "u029",
+  "word": "needs",
+  "start": 396.995,
+  "end": 397.37
+ },
+ {
+  "uid": "u029",
+  "word": "an",
+  "start": 397.37,
+  "end": 397.557
+ },
+ {
+  "uid": "u029",
+  "word": "inventory",
+  "start": 397.557,
+  "end": 398.182
+ },
+ {
+  "uid": "u029",
+  "word": "of",
+  "start": 398.182,
+  "end": 398.369
+ },
+ {
+  "uid": "u029",
+  "word": "the",
+  "start": 398.369,
+  "end": 398.619
+ },
+ {
+  "uid": "u029",
+  "word": "systems",
+  "start": 398.619,
+  "end": 399.119
+ },
+ {
+  "uid": "u029",
+  "word": "reachable",
+  "start": 399.119,
+  "end": 399.743
+ },
+ {
+  "uid": "u029",
+  "word": "from",
+  "start": 399.743,
+  "end": 400.056
+ },
+ {
+  "uid": "u029",
+  "word": "the",
+  "start": 400.056,
+  "end": 400.306
+ },
+ {
+  "uid": "u029",
+  "word": "internet,",
+  "start": 400.306,
+  "end": 400.868
+ },
+ {
+  "uid": "u029",
+  "word": "fast",
+  "start": 401.055,
+  "end": 401.367
+ },
+ {
+  "uid": "u029",
+  "word": "installation",
+  "start": 401.367,
+  "end": 402.179
+ },
+ {
+  "uid": "u029",
+  "word": "of",
+  "start": 402.179,
+  "end": 402.367
+ },
+ {
+  "uid": "u029",
+  "word": "critical",
+  "start": 402.367,
+  "end": 402.929
+ },
+ {
+  "uid": "u029",
+  "word": "updates,",
+  "start": 402.929,
+  "end": 403.429
+ },
+ {
+  "uid": "u029",
+  "word": "strong",
+  "start": 403.616,
+  "end": 404.053
+ },
+ {
+  "uid": "u029",
+  "word": "identity",
+  "start": 404.053,
+  "end": 404.615
+ },
+ {
+  "uid": "u029",
+  "word": "verification",
+  "start": 404.615,
+  "end": 405.427
+ },
+ {
+  "uid": "u029",
+  "word": "and",
+  "start": 405.427,
+  "end": 405.677
+ },
+ {
+  "uid": "u029",
+  "word": "limits",
+  "start": 405.677,
+  "end": 406.115
+ },
+ {
+  "uid": "u029",
+  "word": "on",
+  "start": 406.115,
+  "end": 406.302
+ },
+ {
+  "uid": "u029",
+  "word": "the",
+  "start": 406.302,
+  "end": 406.552
+ },
+ {
+  "uid": "u029",
+  "word": "rights",
+  "start": 406.552,
+  "end": 406.989
+ },
+ {
+  "uid": "u029",
+  "word": "of",
+  "start": 406.989,
+  "end": 407.176
+ },
+ {
+  "uid": "u029",
+  "word": "every",
+  "start": 407.176,
+  "end": 407.551
+ },
+ {
+  "uid": "u029",
+  "word": "account.",
+  "start": 407.551,
+  "end": 408.051
+ },
+ {
+  "uid": "u030",
+  "word": "It",
+  "start": 408.051,
+  "end": 408.271
+ },
+ {
+  "uid": "u030",
+  "word": "also",
+  "start": 408.271,
+  "end": 408.639
+ },
+ {
+  "uid": "u030",
+  "word": "needs",
+  "start": 408.639,
+  "end": 409.08
+ },
+ {
+  "uid": "u030",
+  "word": "to",
+  "start": 409.08,
+  "end": 409.3
+ },
+ {
+  "uid": "u030",
+  "word": "split",
+  "start": 409.3,
+  "end": 409.741
+ },
+ {
+  "uid": "u030",
+  "word": "the",
+  "start": 409.741,
+  "end": 410.035
+ },
+ {
+  "uid": "u030",
+  "word": "network",
+  "start": 410.035,
+  "end": 410.623
+ },
+ {
+  "uid": "u030",
+  "word": "into",
+  "start": 410.623,
+  "end": 410.99
+ },
+ {
+  "uid": "u030",
+  "word": "segments.",
+  "start": 410.99,
+  "end": 411.651
+ },
+ {
+  "uid": "u030",
+  "word": "If",
+  "start": 412.092,
+  "end": 412.313
+ },
+ {
+  "uid": "u030",
+  "word": "one",
+  "start": 412.313,
+  "end": 412.607
+ },
+ {
+  "uid": "u030",
+  "word": "account",
+  "start": 412.607,
+  "end": 413.194
+ },
+ {
+  "uid": "u030",
+  "word": "or",
+  "start": 413.194,
+  "end": 413.415
+ },
+ {
+  "uid": "u030",
+  "word": "one",
+  "start": 413.415,
+  "end": 413.709
+ },
+ {
+  "uid": "u030",
+  "word": "computer",
+  "start": 413.709,
+  "end": 414.37
+ },
+ {
+  "uid": "u030",
+  "word": "is",
+  "start": 414.37,
+  "end": 414.59
+ },
+ {
+  "uid": "u030",
+  "word": "breached,",
+  "start": 414.59,
+  "end": 415.252
+ },
+ {
+  "uid": "u030",
+  "word": "the",
+  "start": 415.472,
+  "end": 415.766
+ },
+ {
+  "uid": "u030",
+  "word": "intruder",
+  "start": 415.766,
+  "end": 416.427
+ },
+ {
+  "uid": "u030",
+  "word": "must",
+  "start": 416.427,
+  "end": 416.795
+ },
+ {
+  "uid": "u030",
+  "word": "not",
+  "start": 416.795,
+  "end": 417.089
+ },
+ {
+  "uid": "u030",
+  "word": "be",
+  "start": 417.089,
+  "end": 417.309
+ },
+ {
+  "uid": "u030",
+  "word": "able",
+  "start": 417.309,
+  "end": 417.677
+ },
+ {
+  "uid": "u030",
+  "word": "to",
+  "start": 417.677,
+  "end": 417.897
+ },
+ {
+  "uid": "u030",
+  "word": "move",
+  "start": 417.897,
+  "end": 418.264
+ },
+ {
+  "uid": "u030",
+  "word": "straight",
+  "start": 418.264,
+  "end": 418.926
+ },
+ {
+  "uid": "u030",
+  "word": "into",
+  "start": 418.926,
+  "end": 419.293
+ },
+ {
+  "uid": "u030",
+  "word": "every",
+  "start": 419.293,
+  "end": 419.734
+ },
+ {
+  "uid": "u030",
+  "word": "other",
+  "start": 419.734,
+  "end": 420.175
+ },
+ {
+  "uid": "u030",
+  "word": "service.",
+  "start": 420.175,
+  "end": 420.763
+ },
+ {
+  "uid": "u031",
+  "word": "And",
+  "start": 420.763,
+  "end": 421.029
+ },
+ {
+  "uid": "u031",
+  "word": "when",
+  "start": 421.029,
+  "end": 421.361
+ },
+ {
+  "uid": "u031",
+  "word": "suspicious",
+  "start": 421.361,
+  "end": 422.093
+ },
+ {
+  "uid": "u031",
+  "word": "activity",
+  "start": 422.093,
+  "end": 422.692
+ },
+ {
+  "uid": "u031",
+  "word": "appears,",
+  "start": 422.692,
+  "end": 423.224
+ },
+ {
+  "uid": "u031",
+  "word": "teams",
+  "start": 423.423,
+  "end": 423.822
+ },
+ {
+  "uid": "u031",
+  "word": "must",
+  "start": 423.822,
+  "end": 424.155
+ },
+ {
+  "uid": "u031",
+  "word": "be",
+  "start": 424.155,
+  "end": 424.355
+ },
+ {
+  "uid": "u031",
+  "word": "able",
+  "start": 424.355,
+  "end": 424.687
+ },
+ {
+  "uid": "u031",
+  "word": "to",
+  "start": 424.687,
+  "end": 424.887
+ },
+ {
+  "uid": "u031",
+  "word": "isolate",
+  "start": 424.887,
+  "end": 425.419
+ },
+ {
+  "uid": "u031",
+  "word": "the",
+  "start": 425.419,
+  "end": 425.685
+ },
+ {
+  "uid": "u031",
+  "word": "affected",
+  "start": 425.685,
+  "end": 426.284
+ },
+ {
+  "uid": "u031",
+  "word": "computer",
+  "start": 426.284,
+  "end": 426.882
+ },
+ {
+  "uid": "u031",
+  "word": "quickly,",
+  "start": 426.882,
+  "end": 427.414
+ },
+ {
+  "uid": "u031",
+  "word": "preserve",
+  "start": 427.614,
+  "end": 428.212
+ },
+ {
+  "uid": "u031",
+  "word": "the",
+  "start": 428.212,
+  "end": 428.479
+ },
+ {
+  "uid": "u031",
+  "word": "log",
+  "start": 428.479,
+  "end": 428.745
+ },
+ {
+  "uid": "u031",
+  "word": "files",
+  "start": 428.745,
+  "end": 429.144
+ },
+ {
+  "uid": "u031",
+  "word": "and",
+  "start": 429.144,
+  "end": 429.41
+ },
+ {
+  "uid": "u031",
+  "word": "know",
+  "start": 429.41,
+  "end": 429.742
+ },
+ {
+  "uid": "u031",
+  "word": "who",
+  "start": 429.742,
+  "end": 430.008
+ },
+ {
+  "uid": "u031",
+  "word": "is",
+  "start": 430.008,
+  "end": 430.208
+ },
+ {
+  "uid": "u031",
+  "word": "responsible",
+  "start": 430.208,
+  "end": 431.006
+ },
+ {
+  "uid": "u031",
+  "word": "for",
+  "start": 431.006,
+  "end": 431.272
+ },
+ {
+  "uid": "u031",
+  "word": "each",
+  "start": 431.272,
+  "end": 431.605
+ },
+ {
+  "uid": "u031",
+  "word": "decision.",
+  "start": 431.605,
+  "end": 432.203
+ },
+ {
+  "uid": "u032",
+  "word": "AI",
+  "start": 432.203,
+  "end": 432.429
+ },
+ {
+  "uid": "u032",
+  "word": "did",
+  "start": 432.429,
+  "end": 432.73
+ },
+ {
+  "uid": "u032",
+  "word": "not",
+  "start": 432.73,
+  "end": 433.03
+ },
+ {
+  "uid": "u032",
+  "word": "change",
+  "start": 433.03,
+  "end": 433.557
+ },
+ {
+  "uid": "u032",
+  "word": "the",
+  "start": 433.557,
+  "end": 433.857
+ },
+ {
+  "uid": "u032",
+  "word": "basic",
+  "start": 433.857,
+  "end": 434.308
+ },
+ {
+  "uid": "u032",
+  "word": "goal",
+  "start": 434.308,
+  "end": 434.684
+ },
+ {
+  "uid": "u032",
+  "word": "of",
+  "start": 434.684,
+  "end": 434.91
+ },
+ {
+  "uid": "u032",
+  "word": "a",
+  "start": 434.91,
+  "end": 435.06
+ },
+ {
+  "uid": "u032",
+  "word": "cyberattack:",
+  "start": 435.06,
+  "end": 435.962
+ },
+ {
+  "uid": "u032",
+  "word": "to",
+  "start": 436.263,
+  "end": 436.489
+ },
+ {
+  "uid": "u032",
+  "word": "find",
+  "start": 436.489,
+  "end": 436.864
+ },
+ {
+  "uid": "u032",
+  "word": "a",
+  "start": 436.864,
+  "end": 437.015
+ },
+ {
+  "uid": "u032",
+  "word": "weakness",
+  "start": 437.015,
+  "end": 437.691
+ },
+ {
+  "uid": "u032",
+  "word": "before",
+  "start": 437.691,
+  "end": 438.218
+ },
+ {
+  "uid": "u032",
+  "word": "the",
+  "start": 438.218,
+  "end": 438.518
+ },
+ {
+  "uid": "u032",
+  "word": "organization",
+  "start": 438.518,
+  "end": 439.496
+ },
+ {
+  "uid": "u032",
+  "word": "fixes",
+  "start": 439.496,
+  "end": 439.947
+ },
+ {
+  "uid": "u032",
+  "word": "it.",
+  "start": 439.947,
+  "end": 440.172
+ },
+ {
+  "uid": "u032",
+  "word": "But",
+  "start": 440.623,
+  "end": 440.924
+ },
+ {
+  "uid": "u032",
+  "word": "it",
+  "start": 440.924,
+  "end": 441.15
+ },
+ {
+  "uid": "u032",
+  "word": "can",
+  "start": 441.15,
+  "end": 441.45
+ },
+ {
+  "uid": "u032",
+  "word": "reduce",
+  "start": 441.45,
+  "end": 441.976
+ },
+ {
+  "uid": "u032",
+  "word": "the",
+  "start": 441.976,
+  "end": 442.277
+ },
+ {
+  "uid": "u032",
+  "word": "time",
+  "start": 442.277,
+  "end": 442.653
+ },
+ {
+  "uid": "u032",
+  "word": "an",
+  "start": 442.653,
+  "end": 442.879
+ },
+ {
+  "uid": "u032",
+  "word": "attacker",
+  "start": 442.879,
+  "end": 443.555
+ },
+ {
+  "uid": "u032",
+  "word": "needs",
+  "start": 443.555,
+  "end": 444.006
+ },
+ {
+  "uid": "u032",
+  "word": "to",
+  "start": 444.006,
+  "end": 444.232
+ },
+ {
+  "uid": "u032",
+  "word": "search,",
+  "start": 444.232,
+  "end": 444.758
+ },
+ {
+  "uid": "u032",
+  "word": "test",
+  "start": 444.984,
+  "end": 445.359
+ },
+ {
+  "uid": "u032",
+  "word": "and",
+  "start": 445.359,
+  "end": 445.66
+ },
+ {
+  "uid": "u032",
+  "word": "repeat.",
+  "start": 445.66,
+  "end": 446.186
+ },
+ {
+  "uid": "u033",
+  "word": "In",
+  "start": 446.186,
+  "end": 446.399
+ },
+ {
+  "uid": "u033",
+  "word": "Canada,",
+  "start": 446.399,
+  "end": 446.895
+ },
+ {
+  "uid": "u033",
+  "word": "the",
+  "start": 447.108,
+  "end": 447.392
+ },
+ {
+  "uid": "u033",
+  "word": "authorities",
+  "start": 447.392,
+  "end": 448.242
+ },
+ {
+  "uid": "u033",
+  "word": "link",
+  "start": 448.242,
+  "end": 448.597
+ },
+ {
+  "uid": "u033",
+  "word": "AI",
+  "start": 448.597,
+  "end": 448.809
+ },
+ {
+  "uid": "u033",
+  "word": "tools",
+  "start": 448.809,
+  "end": 449.235
+ },
+ {
+  "uid": "u033",
+  "word": "to",
+  "start": 449.235,
+  "end": 449.447
+ },
+ {
+  "uid": "u033",
+  "word": "a",
+  "start": 449.447,
+  "end": 449.589
+ },
+ {
+  "uid": "u033",
+  "word": "real",
+  "start": 449.589,
+  "end": 449.944
+ },
+ {
+  "uid": "u033",
+  "word": "breach",
+  "start": 449.944,
+  "end": 450.44
+ },
+ {
+  "uid": "u033",
+  "word": "of",
+  "start": 450.44,
+  "end": 450.653
+ },
+ {
+  "uid": "u033",
+  "word": "a",
+  "start": 450.653,
+  "end": 450.794
+ },
+ {
+  "uid": "u033",
+  "word": "government",
+  "start": 450.794,
+  "end": 451.574
+ },
+ {
+  "uid": "u033",
+  "word": "system,",
+  "start": 451.574,
+  "end": 452.07
+ },
+ {
+  "uid": "u033",
+  "word": "which",
+  "start": 452.283,
+  "end": 452.708
+ },
+ {
+  "uid": "u033",
+  "word": "affected",
+  "start": 452.708,
+  "end": 453.346
+ },
+ {
+  "uid": "u033",
+  "word": "one",
+  "start": 453.346,
+  "end": 453.63
+ },
+ {
+  "uid": "u033",
+  "word": "hundred",
+  "start": 453.63,
+  "end": 454.197
+ },
+ {
+  "uid": "u033",
+  "word": "twenty-five",
+  "start": 454.197,
+  "end": 454.977
+ },
+ {
+  "uid": "u033",
+  "word": "thousand",
+  "start": 454.977,
+  "end": 455.615
+ },
+ {
+  "uid": "u033",
+  "word": "documents.",
+  "start": 455.615,
+  "end": 456.324
+ },
+ {
+  "uid": "u033",
+  "word": "The",
+  "start": 456.749,
+  "end": 457.033
+ },
+ {
+  "uid": "u033",
+  "word": "public",
+  "start": 457.033,
+  "end": 457.529
+ },
+ {
+  "uid": "u033",
+  "word": "record",
+  "start": 457.529,
+  "end": 458.025
+ },
+ {
+  "uid": "u033",
+  "word": "is",
+  "start": 458.025,
+  "end": 458.238
+ },
+ {
+  "uid": "u033",
+  "word": "not",
+  "start": 458.238,
+  "end": 458.521
+ },
+ {
+  "uid": "u033",
+  "word": "yet",
+  "start": 458.521,
+  "end": 458.805
+ },
+ {
+  "uid": "u033",
+  "word": "enough",
+  "start": 458.805,
+  "end": 459.301
+ },
+ {
+  "uid": "u033",
+  "word": "to",
+  "start": 459.301,
+  "end": 459.514
+ },
+ {
+  "uid": "u033",
+  "word": "say",
+  "start": 459.514,
+  "end": 459.797
+ },
+ {
+  "uid": "u033",
+  "word": "which",
+  "start": 459.797,
+  "end": 460.223
+ },
+ {
+  "uid": "u033",
+  "word": "part",
+  "start": 460.223,
+  "end": 460.577
+ },
+ {
+  "uid": "u033",
+  "word": "of",
+  "start": 460.577,
+  "end": 460.79
+ },
+ {
+  "uid": "u033",
+  "word": "the",
+  "start": 460.79,
+  "end": 461.073
+ },
+ {
+  "uid": "u033",
+  "word": "attack",
+  "start": 461.073,
+  "end": 461.57
+ },
+ {
+  "uid": "u033",
+  "word": "the",
+  "start": 461.57,
+  "end": 461.853
+ },
+ {
+  "uid": "u033",
+  "word": "AI",
+  "start": 461.853,
+  "end": 462.066
+ },
+ {
+  "uid": "u033",
+  "word": "did,",
+  "start": 462.066,
+  "end": 462.349
+ },
+ {
+  "uid": "u033",
+  "word": "or",
+  "start": 462.562,
+  "end": 462.775
+ },
+ {
+  "uid": "u033",
+  "word": "how",
+  "start": 462.775,
+  "end": 463.058
+ },
+ {
+  "uid": "u033",
+  "word": "autonomously",
+  "start": 463.058,
+  "end": 463.98
+ },
+ {
+  "uid": "u033",
+  "word": "it",
+  "start": 463.98,
+  "end": 464.192
+ },
+ {
+  "uid": "u033",
+  "word": "operated.",
+  "start": 464.192,
+  "end": 464.831
+ },
+ {
+  "uid": "u034",
+  "word": "And",
+  "start": 464.831,
+  "end": 465.125
+ },
+ {
+  "uid": "u034",
+  "word": "that",
+  "start": 465.125,
+  "end": 465.492
+ },
+ {
+  "uid": "u034",
+  "word": "is",
+  "start": 465.492,
+  "end": 465.713
+ },
+ {
+  "uid": "u034",
+  "word": "the",
+  "start": 465.713,
+  "end": 466.007
+ },
+ {
+  "uid": "u034",
+  "word": "point:",
+  "start": 466.007,
+  "end": 466.448
+ },
+ {
+  "uid": "u034",
+  "word": "the",
+  "start": 466.742,
+  "end": 467.036
+ },
+ {
+  "uid": "u034",
+  "word": "question",
+  "start": 467.036,
+  "end": 467.698
+ },
+ {
+  "uid": "u034",
+  "word": "is",
+  "start": 467.698,
+  "end": 467.919
+ },
+ {
+  "uid": "u034",
+  "word": "not",
+  "start": 467.919,
+  "end": 468.213
+ },
+ {
+  "uid": "u034",
+  "word": "whether",
+  "start": 468.213,
+  "end": 468.801
+ },
+ {
+  "uid": "u034",
+  "word": "an",
+  "start": 468.801,
+  "end": 469.021
+ },
+ {
+  "uid": "u034",
+  "word": "artificial",
+  "start": 469.021,
+  "end": 469.83
+ },
+ {
+  "uid": "u034",
+  "word": "intelligence",
+  "start": 469.83,
+  "end": 470.786
+ },
+ {
+  "uid": "u034",
+  "word": "can",
+  "start": 470.786,
+  "end": 471.08
+ },
+ {
+  "uid": "u034",
+  "word": "\"hack",
+  "start": 471.08,
+  "end": 471.448
+ },
+ {
+  "uid": "u034",
+  "word": "a",
+  "start": 471.448,
+  "end": 471.595
+ },
+ {
+  "uid": "u034",
+  "word": "country\"",
+  "start": 471.595,
+  "end": 472.183
+ },
+ {
+  "uid": "u034",
+  "word": "on",
+  "start": 472.183,
+  "end": 472.403
+ },
+ {
+  "uid": "u034",
+  "word": "its",
+  "start": 472.403,
+  "end": 472.698
+ },
+ {
+  "uid": "u034",
+  "word": "own.",
+  "start": 472.698,
+  "end": 472.992
+ },
+ {
+  "uid": "u034",
+  "word": "It",
+  "start": 473.433,
+  "end": 473.653
+ },
+ {
+  "uid": "u034",
+  "word": "is",
+  "start": 473.653,
+  "end": 473.874
+ },
+ {
+  "uid": "u034",
+  "word": "whether",
+  "start": 473.874,
+  "end": 474.462
+ },
+ {
+  "uid": "u034",
+  "word": "attackers",
+  "start": 474.462,
+  "end": 475.197
+ },
+ {
+  "uid": "u034",
+  "word": "can",
+  "start": 475.197,
+  "end": 475.491
+ },
+ {
+  "uid": "u034",
+  "word": "use",
+  "start": 475.491,
+  "end": 475.786
+ },
+ {
+  "uid": "u034",
+  "word": "AI",
+  "start": 475.786,
+  "end": 476.006
+ },
+ {
+  "uid": "u034",
+  "word": "to",
+  "start": 476.006,
+  "end": 476.227
+ },
+ {
+  "uid": "u034",
+  "word": "try",
+  "start": 476.227,
+  "end": 476.521
+ },
+ {
+  "uid": "u034",
+  "word": "more",
+  "start": 476.521,
+  "end": 476.888
+ },
+ {
+  "uid": "u034",
+  "word": "doors,",
+  "start": 476.888,
+  "end": 477.33
+ },
+ {
+  "uid": "u034",
+  "word": "faster,",
+  "start": 477.55,
+  "end": 478.065
+ },
+ {
+  "uid": "u034",
+  "word": "than",
+  "start": 478.285,
+  "end": 478.653
+ },
+ {
+  "uid": "u034",
+  "word": "defenders",
+  "start": 478.653,
+  "end": 479.388
+ },
+ {
+  "uid": "u034",
+  "word": "can",
+  "start": 479.388,
+  "end": 479.682
+ },
+ {
+  "uid": "u034",
+  "word": "manage",
+  "start": 479.682,
+  "end": 480.197
+ },
+ {
+  "uid": "u034",
+  "word": "to",
+  "start": 480.197,
+  "end": 480.418
+ },
+ {
+  "uid": "u034",
+  "word": "secure.",
+  "start": 480.418,
+  "end": 480.932
+ }
+]

@@ -368,7 +368,296 @@ def make_scene_card(entry, output_path, duration_s=10.0):
     return output_path
 
 
-def generate_cards(episode, manifest, shot_map):
+# The twelve animation principles (Disney's, via the Instagram review), as a checklist for
+# card and title motion. The documentary tone stays subtle: squash is a bar settling, not a
+# cartoon bounce; exaggeration is a clear beat, not a gag. Each principle names what to look
+# for in the frames, not a number to hit.
+ANIMATION_PRINCIPLES = [
+    {"name": "squash and stretch", "note": "a bar or element settles with a slight give, never a rigid stop"},
+    {"name": "anticipation", "note": "a small move precedes the main one, so the viewer is ready for it"},
+    {"name": "staging", "note": "one idea is on screen at a time; the frame never competes with itself"},
+    {"name": "straight ahead and pose to pose", "note": "key states are planned first, the in-between is eased"},
+    {"name": "follow through and overlapping action", "note": "parts stop at slightly different times, like the sweep leaving after the content"},
+    {"name": "slow in and slow out", "note": "every move eases at both ends; nothing starts or stops dead"},
+    {"name": "arcs", "note": "a travelling element follows a curved path where a straight one would read as mechanical"},
+    {"name": "secondary action", "note": "a small supporting move (the sweep, the tint) backs the main reveal"},
+    {"name": "timing", "note": "the reveal lands on the word that names it, not before or after"},
+    {"name": "exaggeration", "note": "the important change is clear enough to read at a glance, and no clearer"},
+    {"name": "solid drawing", "note": "the settled frame is a clean, legible composition on its own"},
+    {"name": "appeal", "note": "the card is worth looking at: one focal point, room to breathe"},
+]
+
+
+def _frame_pixels(entry, t, duration_s):
+    """One card frame as a float array, for measuring motion instead of claiming it."""
+    return np.asarray(card_frame(entry, t, duration_s), dtype=np.float64)
+
+
+def _changed_share(frame):
+    """Share of pixels that differ from the background colour by more than a hair."""
+    bg = np.asarray(BG_COLOR, dtype=np.float64)
+    return float((np.abs(frame - bg).max(axis=2) > 10).mean())
+
+
+def motion_checklist(entry, duration_s):
+    """Motion-carry checks for one animated card, measured on its own frames.
+
+    Motion carries, it does not cut: an element grows from its origin and returns to it, and
+    nothing just appears. Returns {"principles": [the twelve names], "checks": {name: bool},
+    "passed": bool}. The checks are:
+      starts_from_rest: the first frame is the bare background, no content at full strength
+      grows_from_origin: content arrives in stages, more of the frame is lit mid-clip than early
+      eases_not_snaps: a frame halfway through the reveal is between the start and the settled frame
+      returns_and_settles: the last half second is the settled frame, the sweep has left
+    """
+    if duration_s <= 0:
+        raise ValueError("a card needs a positive duration")
+    first = _frame_pixels(entry, 0.0, duration_s)
+    early = _frame_pixels(entry, min(1.0, duration_s * 0.1), duration_s)
+    mid = _frame_pixels(entry, duration_s * 0.5, duration_s)
+    settled = _frame_pixels(entry, duration_s, duration_s)
+    late = _frame_pixels(entry, max(0.0, duration_s - 0.5), duration_s)
+    checks = {
+        "starts_from_rest": bool(np.abs(first - np.asarray(BG_COLOR)).max() == 0),
+        "grows_from_origin": _changed_share(mid) > _changed_share(early),
+        "eases_not_snaps": bool(np.abs(mid - first).mean() > 0 and np.abs(mid - settled).mean() > 0),
+        "returns_and_settles": bool(np.array_equal(late, settled)),
+    }
+    return {"principles": [p["name"] for p in ANIMATION_PRINCIPLES], "checks": checks,
+            "passed": all(checks.values())}
+
+
+# ---------------------------------------------------------------- motion carry
+
+# A cut carries motion when the motion on one side of it continues, or starts, on the other:
+# the incoming shot is travelling, the beat is a montage (the view change is the motion),
+# or an action, a label or a cast move lands within a second after the cut. A cut with none
+# of those is a dead cut: two still frames with narration over them, the slideshow the film
+# sounded like before the sound design existed. A travel beat has no internal cuts at all —
+# one continuous move is the motion — and a beat's opening carries when the beat starts with
+# a travelling shot, a montage, or an action, label or cast move in its first 1.5 s.
+MOTION_CARRY_WINDOW_S = 1.0
+MOTION_CARRY_OPENING_S = 1.5
+
+
+def _beat_shots(spec, seconds, catalog, words):
+    """The resolved shots of one beat: its explicit shots, else the house default for its cut."""
+    from workflow import storyboard as timing
+    shots = spec.get("shots")
+    if shots:
+        return timing.shot_starts(shots, seconds, list(words))
+    scene = (catalog or {}).get(spec.get("scene"), {})
+    return timing.shot_starts(
+        timing.default_shots(scene.get("views") or ["wide", "close"], scene.get("anchors", []),
+                             seconds, spec.get("cut", "travel")),
+        seconds, list(words))
+
+
+def _cast_window(cast, seconds, words, spans):
+    """(start, end) seconds a cast member is on screen, the way the builder places them:
+    its `span`, its `shot`'s bounds, else the first shot's bounds. An act outside that
+    window is keyframed but never seen, so it must not count as motion."""
+    from workflow import storyboard as timing
+    if "span" in cast:
+        try:
+            t0 = timing.when(cast["span"][0], seconds, list(words), default=0.0)
+            t1 = timing.when(cast["span"][1], seconds, list(words), default=seconds)
+        except ValueError:
+            return (0.0, seconds)
+        return (max(0.0, t0), min(seconds, t1))
+    if "shot" in cast and spans:
+        return spans[min(int(cast["shot"]), len(spans) - 1)]
+    if spans:
+        return spans[0]
+    return (0.0, seconds)
+
+
+def _motion_at(spec, seconds, words, t, window, spans, speaking=None):
+    """True when motion lands at or just after `t`: an action, a label or a cast act
+    (a moment), or motion that is already running at `t` — a cast member walking or
+    hopping across its visible window, or an on-screen speaker mid-line (its mouth moves
+    for the whole line). A cast act counts only inside the cast member's on-screen window:
+    the builder shows an actor only during its shot or span, so an act keyframed while the
+    actor is hidden is motion nobody sees. Blinks do not count: the builder blinks every
+    actor by default, so counting them would make every cast beat pass for free."""
+    from workflow import storyboard as timing
+    moments = []
+    intervals = [tuple(iv) for iv in (speaking or [])]
+    for item in list(spec.get("actions") or []) + list(spec.get("labels") or []):
+        try:
+            at = timing.when(item.get("at"), seconds, list(words), default=None)
+        except ValueError:
+            at = None
+        if at is not None:
+            moments.append(at)
+    for cast in spec.get("cast") or []:
+        lo, hi = _cast_window(cast, seconds, words, spans)
+        if cast.get("walk") or cast.get("hop"):
+            intervals.append((lo, hi))
+        for act in cast.get("acts") or []:
+            try:
+                at = timing.when(act.get("at"), seconds, list(words), default=None)
+            except ValueError:
+                at = None
+            if at is not None and lo - 1e-6 <= at <= hi + 1e-6:
+                moments.append(at)
+    if any(t - 1e-6 <= m <= t + window for m in moments):
+        return True
+    return any(lo - 1e-6 <= t <= hi + 1e-6 or t - 1e-6 <= lo <= t + window
+               for lo, hi in intervals)
+
+
+def _shot_moves(shot, duration):
+    """True when the camera itself moves during this resolved shot, the way the builder
+    moves it (`camera_plan.drift_amount`): a travel always moves; a held shot moves only
+    on a deliberate push or pull of at least 2.5 s. The house drift is ambient breathing,
+    not motion that carries a cut — it restarts at every shot and would make every held
+    cut pass for free — and a locked or sub-2.5 s shot does not move at all."""
+    if "to" in shot:
+        return True
+    return shot.get("move") in ("push", "pull") and duration >= 2.5
+
+
+def motion_carry_findings(board, lengths, words_by_beat=None, mouths_by_beat=None):
+    """Motion-carry findings for a storyboard: one entry per internal cut and per beat opening.
+
+    -> [{"beat", "cut_at", "carried", "reason"}]. `cut_at` is None for a beat with no internal
+    cut (one continuous travel) and 0.0 for a beat opening. A finding with carried False is a
+    dead cut: the picture stops moving there. The gate is honest because it can fail — a steady
+    beat whose cuts land on nothing, or a travel beat that opens on a held view, both fail it.
+    A cast act counts as motion only while its actor is on screen (its span, its shot, else
+    the first shot), the way the builder places cast: an act keyframed while the actor is
+    hidden is motion nobody sees. Motion that runs rather than lands — a cast member walking
+    or hopping across its visible window, an on-screen speaker mid-line (mouth_timing.json,
+    `mouths_by_beat`) — carries any cut it covers. Voiceover does not count: a line only
+    counts when its speaker is on screen in that beat.
+    """
+    from workflow import storyboard as timing
+    catalog = timing.load_catalog()
+    beats = (board.get("beats") or {}) if isinstance(board, dict) else {}
+    words_by_beat = words_by_beat or {}
+    mouths_by_beat = mouths_by_beat or {}
+    findings = []
+    for name, spec in beats.items():
+        seconds = float(lengths.get(name) or 0)
+        if seconds <= 0:
+            continue
+        words = words_by_beat.get(name, [])
+        shots = _beat_shots(spec, seconds, catalog, words)
+        cut = spec.get("cut", "travel")
+        starts = [s["start"] for s in shots]
+        spans = list(zip(starts, starts[1:] + [seconds]))
+        on_screen = {c.get("speaker") for c in spec.get("cast") or [] if c.get("speaker")}
+        speaking = [(float(l["start"]), float(l["end"]))
+                    for l in mouths_by_beat.get(name, [])
+                    if l.get("speaker") in on_screen and l.get("start") is not None
+                    and l.get("end") is not None]
+        if len(shots) <= 1 and not (shots and "to" in shots[0]):
+            # One held shot for the whole beat: it is alive only if the camera moves in it
+            # (a push or pull) or the beat declares motion in it (an action, a label, a cast
+            # move, a speaking mouth). A held shot with nothing declared is a still with
+            # narration over it — the defect this gate exists for. The house drift does not
+            # count: it is ambient breathing, not motion that carries.
+            alive = (_shot_moves(shots[0], seconds)
+                     if shots else False) or _motion_at(spec, seconds, words, 0.0, seconds, spans, speaking)
+            findings.append({"beat": name, "cut_at": None, "carried": alive,
+                             "reason": ("a held shot, but an action, label or cast move lands "
+                                        "in it" if alive else
+                                        "a held shot with no travel, no action and no cut: "
+                                        "the picture does not move for the whole beat")})
+            continue
+        if len(shots) == 1:
+            findings.append({"beat": name, "cut_at": None, "carried": True,
+                             "reason": "one continuous travelling move, no internal cut"})
+        for i, shot in enumerate(shots):
+            if i == 0:
+                continue
+            t = starts[i]
+            carried, reason = False, ""
+            if cut == "montage" and shot.get("view") != shots[i - 1].get("view"):
+                carried, reason = True, "montage cut: the view changes, the change is the motion"
+            elif _shot_moves(shot, spans[i][1] - spans[i][0]):
+                carried, reason = True, ("the incoming shot is travelling" if "to" in shot else
+                                         "the incoming shot pushes or pulls")
+            elif _motion_at(spec, seconds, words, t, MOTION_CARRY_WINDOW_S, spans, speaking):
+                carried, reason = True, "an action, label or cast move lands within a second after the cut"
+            else:
+                reason = ("dead cut: the incoming shot holds still and nothing lands within "
+                          f"{MOTION_CARRY_WINDOW_S:.0f} s after it")
+            findings.append({"beat": name, "cut_at": round(t, 3), "carried": carried, "reason": reason})
+        opening = (cut == "montage" or (shots and _shot_moves(shots[0], spans[0][1] - spans[0][0]))
+                   or _motion_at(spec, seconds, words, 0.0, MOTION_CARRY_OPENING_S, spans, speaking))
+        findings.append({"beat": name, "cut_at": 0.0,
+                         "carried": bool(opening),
+                         "reason": ("the beat opens with motion" if opening else
+                                    "dead opening: the beat starts on a held view and nothing "
+                                    f"moves in its first 1.5 s")})
+    return findings
+
+
+def motion_carry_report(board, lengths, words_by_beat=None, mouths_by_beat=None):
+    """-> {"beats", "cuts", "dead_cuts": [...], "passed"}: the motion-carry gate, as a verdict."""
+    findings = motion_carry_findings(board, lengths, words_by_beat, mouths_by_beat)
+    dead = [f for f in findings if not f["carried"]]
+    return {"beats": len((board.get("beats") or {}) if isinstance(board, dict) else {}),
+            "cuts": len([f for f in findings if f["cut_at"]]),
+            "dead_cuts": dead, "passed": not dead}
+
+
+def motion_carry_from_cut(cut, words_by_beat=None, board=None, mouths_by_beat=None):
+    """The motion-carry gate for a cut-list (v6) episode, read off its resolved cut.
+
+    A cut-list episode's storyboard.json is legacy data: the cut is what the assembler
+    reads, so the gate reads it too. Beat shots come from `cutlist.beat_shots` (the
+    renderer's own per-beat shots, on the beat's clock) and beat lengths from
+    `cutlist.beat_spans`. The cut a beat is read with is inferred the way
+    `workflow/storyboard.py:cut_of` infers it for a hand-cut board — several short shots
+    with changing views read as a montage, a travel covering most of the beat reads as
+    travel — because a cut carries no cut key of its own. Overlays arriving on a beat
+    count as labels arriving: something appearing is motion. Actions and labels from a
+    storyboard, when one is given, are read alongside the overlays. `mouths_by_beat` is
+    keyed by the cut's beat names (map storyboard mouth timing onto the cut's beats by
+    their shared lines first — the two name the beats differently).
+    Returns the same report shape as `motion_carry_report`.
+    """
+    from edit import cutlist
+    from workflow import storyboard as timing
+    spans = cutlist.beat_spans(cut)
+    shots = cutlist.beat_shots(cut)
+    words_by_beat = words_by_beat or {}
+    board_beats = (board.get("beats") or {}) if isinstance(board, dict) else {}
+    synth = {"beats": {}}
+    for name, entries in shots.items():
+        span = spans.get(name) or {}
+        seconds = float((span.get("end") or 0) - (span.get("origin") or 0))
+        if seconds <= 0:
+            continue
+        starts = [e["start"] for e in entries]
+        ends = starts[1:] + [seconds]
+        held = max((e - s for s, e, e2 in zip(starts, ends, entries) if "to" in e2), default=0.0)
+        ordered = sorted(e - s for s, e in zip(starts, ends))
+        if len(ordered) >= 4 and ordered[len(ordered) // 2] <= max(timing.MONTAGE_LENGTHS):
+            cut_kind = "montage"
+        elif held >= 0.6 * seconds:
+            cut_kind = "travel"
+        else:
+            cut_kind = "travel"
+        labels = []
+        for s in cut["shots"]:
+            if s["source"].get("kind") != "3d" or s["source"].get("name") != name:
+                continue
+            origin = span.get("origin") or 0.0
+            for o in s.get("overlays", []):
+                labels.append({"text": str(o.get("graphic", "overlay")), "anchor": "centre",
+                               "at": max(0.0, float(o["start"]) - origin)})
+        spec = {"scene": "document", "cut": cut_kind, "shots": entries,
+                "labels": labels + list((board_beats.get(name) or {}).get("labels") or []),
+                "actions": list((board_beats.get(name) or {}).get("actions") or []),
+                "cast": list((board_beats.get(name) or {}).get("cast") or [])}
+        synth["beats"][name] = spec
+    lengths = {name: float((spans[name]["end"] - spans[name]["origin"]))
+               for name in synth["beats"] if name in spans}
+    return motion_carry_report(synth, lengths, words_by_beat, mouths_by_beat)
     """Render every card as a clip sized to the utterance it plays under."""
     print("Generating scene cards...", flush=True)
     cards_dir = render_dir(episode, "cards", CONTRACT)

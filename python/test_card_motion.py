@@ -75,5 +75,27 @@ class AnimatedCardTests(unittest.TestCase):
                          Image.open(out).convert("RGB").tobytes())
 
 
+class MotionCarryTests(unittest.TestCase):
+    def test_all_twelve_animation_principles_are_listed(self):
+        names = [p["name"] for p in A.ANIMATION_PRINCIPLES]
+        self.assertEqual(len(names), 12)
+        for expected in ("squash and stretch", "anticipation", "staging", "slow in and slow out",
+                         "arcs", "secondary action", "timing", "appeal"):
+            self.assertIn(expected, names)
+
+    def test_the_motion_carry_checklist_passes_for_both_card_kinds(self):
+        for entry, dur in ((BAR, 14.6), (PROCESS, 16.9)):
+            with self.subTest(kind=entry[1]):
+                result = A.motion_checklist(entry, dur)
+                self.assertTrue(result["passed"], result["checks"])
+                self.assertEqual(result["checks"], {"starts_from_rest": True, "grows_from_origin": True,
+                                                    "eases_not_snaps": True, "returns_and_settles": True})
+                self.assertEqual(len(result["principles"]), 12)
+
+    def test_a_card_kind_with_no_animation_has_no_checklist(self):
+        with self.assertRaises(ValueError):
+            A.motion_checklist(("card", "comparison", "T", "S"), 10.0)
+
+
 if __name__ == "__main__":
     unittest.main()

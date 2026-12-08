@@ -4,6 +4,7 @@ No network and no credits: the SDK client and the model's answers are replaced.
 """
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -100,6 +101,14 @@ class ApiPlanner(unittest.TestCase):
         self.assertNotIn("BEATS (", system)
         self.assertTrue(user.startswith("BEATS ("))
 
+    def test_the_video_system_leads_the_cached_system_block(self):
+        seen = []
+        ask = P.api_ask(lambda system, user: seen.append((system, user)) or '{"beats": {}}')
+        ask("RULES\n\nSCENE CATALOG\nx\n\nBEATS (name, seconds on screen, narration)\n- a (5 s): hi")
+        system, _ = seen[0]
+        self.assertIn("VIDEO SYSTEM", system)
+        self.assertLess(system.index("VIDEO SYSTEM"), system.index("SCENE CATALOG"))
+
     def test_the_real_prompt_splits_before_the_beats(self):
         beats = [{"name": "a", "seconds": 5.0, "text": "x"}]
         prompt = P.build_prompt(beats, {}, ["one error"], {"beats": {}})
@@ -113,6 +122,64 @@ class ApiPlanner(unittest.TestCase):
         with self.assertRaises(SystemExit) as caught:
             P.api_ask(broken)("x\n\nBEATS (y")
         self.assertIn("key was refused", str(caught.exception))
+
+
+class ModelRouting(unittest.TestCase):
+    def setUp(self):
+        self.saved = os.environ.pop(CC.ROUTING_ENV, None)
+
+    def tearDown(self):
+        if self.saved is None:
+            os.environ.pop(CC.ROUTING_ENV, None)
+        else:
+            os.environ[CC.ROUTING_ENV] = self.saved
+
+    def test_routing_is_off_by_default_and_changes_nothing(self):
+        self.assertEqual(CC.model_for("plan"), CC.MODEL)
+        self.assertEqual(CC.model_for("execute"), CC.MODEL)
+        self.assertEqual(CC.model_for("search"), CC.MODEL)
+        self.assertEqual(CC.model_for("qc"), CC.MODEL)
+
+    def test_routing_opt_in_routes_by_role_but_never_qc_to_the_cheapest(self):
+        os.environ[CC.ROUTING_ENV] = "1"
+        self.assertEqual(CC.model_for("plan"), "claude-opus-5-5")
+        self.assertEqual(CC.model_for("execute"), "claude-sonnet-5-5")
+        self.assertEqual(CC.model_for("search"), "claude-haiku-5-5")
+        self.assertEqual(CC.model_for("qc"), CC.MODEL)
+
+    def test_an_unknown_role_falls_back_to_the_default_model(self):
+        os.environ[CC.ROUTING_ENV] = "1"
+        self.assertEqual(CC.model_for("something-else"), CC.MODEL)
+
+    def test_the_model_actually_sent_follows_the_call_role(self):
+        # The routing used to be dead: model_for() answered correctly while _call always sent
+        # MODEL. This test pins the wire, not the lookup. The SDK is stubbed in sys.modules so
+        # the test runs on a machine without the anthropic package installed.
+        import sys
+        from types import ModuleType
+        stub = ModuleType("anthropic")
+        for name in ("AuthenticationError", "RateLimitError", "APIStatusError",
+                     "APIConnectionError"):
+            setattr(stub, name, type(name, (Exception,), {}))
+        saved = sys.modules.get("anthropic")
+        sys.modules["anthropic"] = stub
+        self.addCleanup(lambda: sys.modules.__setitem__("anthropic", saved)
+                        if saved is not None else sys.modules.pop("anthropic", None))
+        os.environ[CC.ROUTING_ENV] = "1"
+        planner = FakeAPI("hello")
+        CC.ask_text("S", "U", api=planner)
+        self.assertEqual(planner.calls[0]["model"], "claude-opus-5-5")
+        critic = FakeAPI('{"verdict": "pass"}')
+        CC.ask_json("S", "U", {"type": "object"}, api=critic)
+        self.assertEqual(critic.calls[0]["model"], CC.MODEL)
+        worker = FakeAPI("hello")
+        CC.ask_text("S", "U", api=worker, role="execute")
+        self.assertEqual(worker.calls[0]["model"], "claude-sonnet-5-5")
+
+    def test_the_routing_config_is_marked_unverified(self):
+        config = CC.load_model_routing()
+        self.assertIn("UNVERIFIED", config["status"])
+        self.assertIn("verification_step", config)
 
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg is not installed")

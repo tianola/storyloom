@@ -181,5 +181,30 @@ class RolloutPlanSeededTests(unittest.TestCase):
         self.assertIn("baseline", message)
 
 
+class InitWithoutQoderTests(unittest.TestCase):
+    """init_episode on a machine that never had the agent skills.
+
+    Deliberately no require_skills() setUpClass: on this machine the skill map cannot be
+    checked, and that used to refuse the episode outright. The episode is still created,
+    the preflight still runs (against the healthy fake host), and no workflow file is
+    seeded into the episode — workflow/ is the single source.
+    """
+
+    def test_an_episode_is_created_without_the_skills_installed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            episode = init_episode(Path(tmp), "episode-carrington", "The Carrington Event",
+                                   host=healthy_host(ROOT))
+            self.assertTrue((episode / "episode.json").is_file())
+            self.assertTrue((episode / "script" / "narration.md").is_file())
+
+    def test_no_workflow_file_is_copied_into_the_episode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            episode = init_episode(Path(tmp), "episode-carrington", "The Carrington Event",
+                                   host=healthy_host(ROOT))
+            for name in ("patterns.json", "skills.json", "capabilities.json"):
+                self.assertFalse((episode / name).exists(),
+                                 f"{name} was copied into the episode but no tool reads it there")
+
+
 if __name__ == "__main__":
     unittest.main()

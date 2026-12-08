@@ -1,6 +1,6 @@
 # Storyloom
 
-Turns a topic into a long-form documentary: researched script, narration, a living 3D world with people, archive footage, graphics, sound and a final edit. The current episode is Semmelweis (`work/semmelweis-10min/`).
+Turns a topic into a long-form documentary: researched script, narration, a living 3D world with people, archive footage, graphics, sound and a final edit. The current episode is canada-ai-cyber (`work/canada-ai-cyber/`).
 
 It is built for one Windows PC (Ryzen 7 5700X, RX 580, Blender 4.5 LTS, ffmpeg). Rendering, ElevenLabs voices and Blender run there. The portable part (planning, edit logic, QC, graphics, tests) runs anywhere, and CI runs it on every push.
 
@@ -56,4 +56,4 @@ Tests that need Blender, Manim, Tesseract or downloaded assets skip off the PC (
 - Everything must be free: open-source tools, CC0 or CC-BY assets, open weights, free tiers. Nothing paid or uploaded without the owner's approval.
 - Keys live in the environment or the git-ignored `.env.local`. Never print or commit them.
 - Never run two Blender or `make_episode` runs at once.
-- Do not loosen QC gates to get a render through.
+- QC gates are not sacred: when a gate blocks a new need, redesign the gate so it covers that need (see `docs/qc-gates-replan.md`). Never silently loosen or delete a check to get a render through.

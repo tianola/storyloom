@@ -1,6 +1,7 @@
 """Word timings and captions, derived from the narration that was actually synthesised.
 
     python tools/captions.py --episode work/X                    # words.json, word_timing.json, captions.srt/.vtt
+    python tools/captions.py --episode work/X --lang en         # words-en.json, word_timing-en.json, captions-en.srt/.vtt
     python tools/captions.py --episode work/X --attach MASTER --out OUT [--burn]
 
 Word times come from `vo/word_marks.json` (tools/word_marks.py: the voice model's own phoneme
@@ -9,6 +10,10 @@ marks, each word is placed inside its utterance by the length of the word (plus 
 punctuation), across the span where the utterance is actually voiced. That estimate was measured
 on ask-chatgpt at 0.09 s median and 0.28 s at the 90th percentile off the exact times, which is
 too loose for `word:` cues that fire an action on screen.
+
+With --lang en the manifest is vo/manifest-en.json and every output takes the -en suffix; the
+Greek files are untouched. The soft-stream language tag follows the language (ell for Greek,
+eng for English): it used to say eng for every episode, including Greek ones.
 
 Outputs, under `<episode>/vo/` unless noted:
   words.json          [{"uid", "word", "start", "end"}] in film seconds
@@ -78,10 +83,11 @@ def place_words(text, start, end):
     return out
 
 
-def exact_marks(episode, u):
-    """[(word, start, end)] from vo/word_marks.json (tools/word_marks.py) when they were read from
+def exact_marks(episode, u, lang="el"):
+    """[(word, start, end)] from vo/word_marks[-en].json (tools/word_marks.py) when they were read from
     exactly this wav and this text; None otherwise, and the estimate is used."""
-    path = Path(episode) / "vo" / "word_marks.json"
+    suffix = "-en" if lang == "en" else ""
+    path = Path(episode) / "vo" / f"word_marks{suffix}.json"
     if not path.exists():
         return None
     entry = json.loads(path.read_text(encoding="utf-8")).get(u["id"])
@@ -93,15 +99,20 @@ def exact_marks(episode, u):
     return [tuple(w) for w in entry["words"]]
 
 
-def word_timings(episode, manifest=None):
+def word_timings(episode, manifest=None, lang="el"):
     """Every word in film seconds: exact marks from the voice model where they match the audio,
     else spread by length across the voiced span."""
     episode = Path(episode)
-    manifest = manifest or json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
+    suffix = "-en" if lang == "en" else ""
+    manifest_path = episode / "vo" / f"manifest{suffix}.json"
+    if manifest is None and not manifest_path.exists():
+        raise SystemExit(f"no vo/manifest{suffix}.json; synthesise the {lang} narration first "
+                         f"(tools/narrate_piper.py --episode {episode.name} --lang {lang} on the PC)")
+    manifest = manifest or json.loads(manifest_path.read_text(encoding="utf-8"))
     words = []
     for u in manifest["utterances"]:
         offset = u["startSample"] / manifest["sampleRate"]
-        placed = exact_marks(episode, u)
+        placed = exact_marks(episode, u, lang)
         if placed is None:
             rate, samples = read_wav(episode / "vo" / u["file"])
             a, b = voiced_span(samples, rate)
@@ -197,21 +208,32 @@ def write_vtt(cue_list, path):
     Path(path).write_text(body, encoding="utf-8")
 
 
-def write_all(episode, manifest=None):
+def write_all(episode, manifest=None, lang="el"):
     """Write every caption artefact for an episode; returns the .srt path."""
     episode = Path(episode)
-    words = word_timings(episode, manifest)
+    suffix = "-en" if lang == "en" else ""
+    words = word_timings(episode, manifest, lang)
     vo = episode / "vo"
-    (vo / "words.json").write_text(json.dumps(words, indent=1), encoding="utf-8")
+    (vo / f"words{suffix}.json").write_text(json.dumps(words, indent=1), encoding="utf-8")
     if (episode / "shots.json").exists() or (episode / "cut.json").exists():
-        (episode / "word_timing.json").write_text(json.dumps(beat_word_timing(episode, words), indent=1), encoding="utf-8")
+        (episode / f"word_timing{suffix}.json").write_text(json.dumps(beat_word_timing(episode, words), indent=1), encoding="utf-8")
     cue_list = cues(words)
-    write_srt(cue_list, vo / "captions.srt")
-    write_vtt(cue_list, vo / "captions.vtt")
-    return vo / "captions.srt"
+    write_srt(cue_list, vo / f"captions{suffix}.srt")
+    write_vtt(cue_list, vo / f"captions{suffix}.vtt")
+    return vo / f"captions{suffix}.srt"
 
 
-def attach(master, srt, output, burn=False):
+def caption_language_tag(lang):
+    """ISO 639-2 tag for the soft subtitle stream (ell for Greek, eng for English)."""
+    path = ROOT / "workflow" / "language.json"
+    if path.exists():
+        tag = json.loads(path.read_text(encoding="utf-8")).get("caption_language_tag", {}).get(lang)
+        if tag:
+            return tag
+    return {"el": "ell", "en": "eng"}.get(lang, "eng")
+
+
+def attach(master, srt, output, burn=False, lang="el"):
     """Copy `master` to `output` with the captions as a soft stream, or burned into the picture."""
     master, srt, output = Path(master), Path(srt), Path(output)
     if burn:
@@ -226,24 +248,26 @@ def attach(master, srt, output, burn=False):
         return output
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(master), "-i", str(srt),
                     "-map", "0:v", "-map", "0:a", "-map", "1:0", "-c", "copy", "-c:s", "mov_text",
-                    "-metadata:s:s:0", "language=eng", "-movflags", "+faststart", str(output)], check=True)
+                    "-metadata:s:s:0", f"language={caption_language_tag(lang)}", "-movflags", "+faststart", str(output)], check=True)
     return output
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=Path, required=True)
+    ap.add_argument("--lang", choices=["el", "en"], default="el",
+                    help="language variant to caption (default el)")
     ap.add_argument("--attach", type=Path, help="a master to copy with captions added")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--burn", action="store_true")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
-    srt = write_all(episode)
+    srt = write_all(episode, lang=args.lang)
     print(f"captions -> {srt}")
     if args.attach:
         if not args.out:
             raise SystemExit("--attach needs --out")
-        print(f"master with captions -> {attach(args.attach, srt, args.out, args.burn)}")
+        print(f"master with captions -> {attach(args.attach, srt, args.out, args.burn, args.lang)}")
     return 0
 
 

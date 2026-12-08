@@ -5,18 +5,17 @@ from pathlib import Path
 
 from workflow.archive import paths as archive_paths
 from workflow.capabilities import (
-    CAPABILITIES_FILENAME, format_findings, preflight, required_failures,
+    format_findings, preflight, required_failures,
 )
 from workflow.config import (
-    EPISODE_PHASES, PATTERNS_FILENAME, pattern_library, style_contract,
+    EPISODE_PHASES, pattern_library, style_contract,
 )
 from workflow.episode import rollout_seed
-from workflow.skills import SKILLS_MAP_FILENAME, skills_map
+from workflow.skills import skills_home, skills_map
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 PHASES = EPISODE_PHASES
 TEMPLATES = {"sources.md": "research", "beat-sheet.md": "story", "narration.md": "script"}
-COPIED = (PATTERNS_FILENAME, SKILLS_MAP_FILENAME, CAPABILITIES_FILENAME)
 
 
 def init_episode(root: Path, slug: str, title: str, *, host=None) -> Path:
@@ -26,10 +25,18 @@ def init_episode(root: Path, slug: str, title: str, *, host=None) -> Path:
         raise ValueError("title is required")
     repo_root = Path(__file__).resolve().parents[1]
     # Validated before the directory exists: an episode built against a half-written
-    # pattern library or a skill map naming tools that are not installed would carry
-    # the gap into every beat brief made from it.
+    # pattern library would carry the gap into every beat brief made from it.
     pattern_library(repo_root)
-    skills_map(repo_root)
+    # The skill map is checked only where the skills exist to check against. The Qoder skills
+    # live on the production PC; a machine without ~/.qoder never had them, and refusing to
+    # create an episode there would make the pipeline unusable off the PC for a check that
+    # has nothing to do with producing a film. A machine that *has* the root but whose map is
+    # broken still refuses — absent is not broken, and the two must not be confused.
+    if skills_home() is None:
+        print("warning: no agent skills installed on this machine (~/.qoder/skills); "
+              "the skill map was not checked", flush=True)
+    else:
+        skills_map(repo_root)
     # The archival layer is seeded from the contract's own paths, so a renamed archival file
     # moves the seed with it instead of leaving the validator reading a name nobody wrote.
     archival = archive_paths(style_contract(repo_root))
@@ -45,8 +52,11 @@ def init_episode(root: Path, slug: str, title: str, *, host=None) -> Path:
     episode.mkdir(parents=True, exist_ok=False)
     for phase in PHASES:
         (episode / phase).mkdir()
-    for filename in COPIED:
-        shutil.copyfile(repo_root / "workflow" / filename, episode / filename)
+    # No workflow copies are seeded into the episode. patterns.json, skills.json and
+    # capabilities.json used to be copied here, but no tool reads the episode-local copies —
+    # they were stale snapshots from birth, and a renamed workflow file would leave the
+    # validator reading a name nobody wrote. workflow/ is the single source; the episode
+    # carries only its own authoring.
     (episode / "episode.json").write_text(json.dumps({
         "slug": slug, "title": title.strip(), "language": "English",
         "workflow_version": 3, "duration_target_seconds": [600, 900],
