@@ -116,7 +116,7 @@ def _is_kokoro_voice(voice):
     return re.fullmatch(r"[ab][fm]_[a-z0-9_]+", voice or "") is not None
 
 
-def build(episode, model_path, voices_path, log=print, lang="el"):
+def build(episode, model_path, voices_path, log=print, lang="en"):
     """Write vo/word_marks[-en].json for every line whose re-synthesis matches its wav."""
     episode = Path(episode)
     suffix = "-en" if lang == "en" else ""
@@ -186,8 +186,8 @@ def compare(episode, marks):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=Path, required=True)
-    ap.add_argument("--lang", choices=["el", "en"], default="el",
-                    help="language variant to mark (default el)")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to mark (default en)")
     ap.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     ap.add_argument("--voices", type=Path, default=None)
     args = ap.parse_args(argv)

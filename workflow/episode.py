@@ -75,46 +75,97 @@ def document(episode) -> dict:
     return body
 
 
+def lang_suffix(lang: str) -> str:
+    """The filename suffix of a language variant: "" for Greek, "-en" for English.
+
+    One language per render, and no Greek file is ever overwritten by an English run:
+    every per-language artefact takes this suffix in exactly the place
+    `workflow/language.json` already uses for the narration artefacts.
+    """
+    if lang == "el":
+        return ""
+    if lang == "en":
+        return "-en"
+    raise ValueError(f"unknown language {lang!r}; expected 'el' or 'en'")
+
+
 def vo_dir(episode) -> Path:
     return Path(episode) / "vo"
 
 
-def segments_dir(episode) -> Path:
-    return Path(episode) / "segments"
+def manifest_path(episode, lang="en") -> Path:
+    return vo_dir(episode) / f"manifest{lang_suffix(lang)}.json"
 
 
-def shots_path(episode) -> Path:
-    return Path(episode) / SHOTS_FILENAME
+def storyboard_path(episode, lang="en") -> Path:
+    return Path(episode) / f"storyboard{lang_suffix(lang)}.json"
 
 
-def shot_lengths_path(episode) -> Path:
-    return Path(episode) / "shot_lengths.json"
+def segments_dir(episode, lang="en") -> Path:
+    return Path(episode) / f"segments{lang_suffix(lang)}"
 
 
-def cut_path(episode) -> Path:
+def shots_path(episode, lang="en") -> Path:
+    return Path(episode) / f"shots{lang_suffix(lang)}.json"
+
+
+def shot_lengths_path(episode, lang="en") -> Path:
+    return Path(episode) / f"shot_lengths{lang_suffix(lang)}.json"
+
+
+def word_timing_path(episode, lang="en") -> Path:
+    return Path(episode) / f"word_timing{lang_suffix(lang)}.json"
+
+
+def mouth_timing_path(episode, lang="en") -> Path:
+    return Path(episode) / f"mouth_timing{lang_suffix(lang)}.json"
+
+
+def cut_path(episode, lang="en") -> Path:
     """The authored cut list (`tools/edit/cutlist.py`). An episode without one is cut from shots.json."""
-    return Path(episode) / "cut.json"
+    return Path(episode) / f"cut{lang_suffix(lang)}.json"
 
 
-def resolved_cut_path(episode) -> Path:
+def resolved_cut_path(episode, lang="en") -> Path:
     """The cut as the assembler resolved it against the voice on disk: what the film was cut to."""
-    return Path(episode) / "cut.resolved.json"
+    return Path(episode) / f"cut{lang_suffix(lang)}.resolved.json"
 
 
-def resolved_cut(episode):
+def resolved_cut(episode, lang="en"):
     """The published resolved cut, or None for an episode cut the old way.
 
     The gate, the sound design and the voice finish read this rather than resolving the cut
     themselves, for the reason `load_timeline` reads shots.json: they judge what was published.
     """
-    path = resolved_cut_path(episode)
-    if not cut_path(episode).is_file() or not path.is_file():
+    path = resolved_cut_path(episode, lang)
+    if not cut_path(episode, lang).is_file() or not path.is_file():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def graded_path(episode) -> Path:
-    return Path(episode) / "video-graded.mp4"
+def graded_path(episode, lang="en") -> Path:
+    return Path(episode) / f"video-graded{lang_suffix(lang)}.mp4"
+
+
+def video_system_spec_path(episode, lang="en") -> Path:
+    """The generated video-system spec for a language's storyboard (provenance: the storyboard digest)."""
+    return Path(episode) / f"video-system-spec{lang_suffix(lang)}.json"
+
+
+def full_audio_path(episode, lang="en") -> Path:
+    return vo_dir(episode) / f"full-audio{lang_suffix(lang)}.wav"
+
+
+def full_audio_with_bed_path(episode, lang="en") -> Path:
+    return vo_dir(episode) / f"full-audio-with-bed{lang_suffix(lang)}.wav"
+
+
+def levelling_path(episode, lang="en") -> Path:
+    return vo_dir(episode) / f"levelling{lang_suffix(lang)}.json"
+
+
+def qc_report_path(episode, lang="en") -> Path:
+    return qc_dir(episode) / f"qc-report{lang_suffix(lang)}.json"
 
 
 def qc_dir(episode) -> Path:
@@ -126,21 +177,22 @@ def music_bed_path(episode) -> Path:
     return Path(episode) / "music" / "bed.wav"
 
 
-def master(episode) -> Path:
+def master(episode, lang="en") -> Path:
     """The finished film, named for the directory that holds it.
 
     Deriving the name is what keeps `dist` honest: the publish step already copies
     `<episode dir>-broadcast.mp4`, so a master named anything else is a deliverable describing a
-    different film.
+    different film. English is the default language: the default master is `<episode>-en.mp4`,
+    and `--lang el` builds the Greek `<episode>.mp4`.
     """
     episode = Path(episode)
-    return episode / f"{episode.name}.mp4"
+    return episode / f"{episode.name}{lang_suffix(lang)}.mp4"
 
 
-def dist_path(episode) -> Path:
+def dist_path(episode, lang="en") -> Path:
     """The upload artifact — the gated master copied byte for byte, never re-encoded."""
     episode = Path(episode)
-    return episode / "dist" / f"{episode.name}-broadcast.mp4"
+    return episode / "dist" / f"{episode.name}{lang_suffix(lang)}-broadcast.mp4"
 
 
 def _relative_posix(value: str, name: str, base: str = "episode") -> str:
@@ -157,12 +209,17 @@ def layers(contract: dict) -> list:
     return list(contract["archive"]["episode_profile"]["mix"]["layers"])
 
 
-def render_dir(episode, kind: str, contract: dict) -> Path:
+def render_dir(episode, kind: str, contract: dict, lang="en") -> Path:
     """Where one layer's rendered clips live inside an episode.
 
     The archival layer is the exception the contract already declares: its directory is style data
     carrying a `why`, so a rename moves the render, the ingest and this reader together. The
     layers the contract does not name a directory for follow the `renders/<layer>` convention.
+
+    Only the 3D layer takes the language suffix (`renders/3d-en`): the storyboard bakes labels
+    into the frames, and the English storyboard carries English labels, so an English render
+    that overwrote `renders/3d/` would corrupt the Greek master. Archive footage is
+    language-independent and stays shared.
     """
     declared = layers(contract)
     if kind not in declared:
@@ -172,10 +229,12 @@ def render_dir(episode, kind: str, contract: dict) -> Path:
         relative = _relative_posix(contract["archive"]["paths"]["render_dir"],
                                    "archive.paths.render_dir")
         return Path(episode) / PurePosixPath(relative)
+    if kind == "3d":
+        return Path(episode) / "renders" / f"3d{lang_suffix(lang)}"
     return Path(episode) / "renders" / kind
 
 
-def shots(episode, contract: dict) -> dict:
+def shots(episode, contract: dict, lang="en") -> dict:
     """`{(utterance id, kind, name, title, subtitle)}` for every shot in the film.
 
     Tuples rather than the JSON's dicts because the drawing code already consumes that shape
@@ -187,9 +246,9 @@ def shots(episode, contract: dict) -> dict:
     print `WARNING: no visual for u0NN, using black` and carry on, which is how a hole in the film
     reaches a master with a correct total duration.
     """
-    if cut_path(episode).is_file():
-        return cut_shots(episode)
-    path = shots_path(episode)
+    if cut_path(episode, lang).is_file():
+        return cut_shots(episode, lang)
+    path = shots_path(episode, lang)
     if not path.is_file():
         raise ValueError(f"{path} is missing, so nothing says what is on screen in this episode")
     table = json.loads(path.read_text(encoding="utf-8"))
@@ -221,7 +280,7 @@ def shots(episode, contract: dict) -> dict:
     return shot_map
 
 
-def cut_shots(episode) -> dict:
+def cut_shots(episode, lang="en") -> dict:
     """`{shot id: (kind, name)}` from an episode's cut list, in the shape `shots()` returns.
 
     A cut list puts several shots under one line and one shot across several, so its table is keyed
@@ -229,7 +288,7 @@ def cut_shots(episode) -> dict:
     the render queue's beat list, the archive ingest — gets the same answer either way; only the
     legacy segment cutter ever needed one entry per utterance, and a cut episode does not use it.
     """
-    path = cut_path(episode)
+    path = cut_path(episode, lang)
     body = json.loads(path.read_text(encoding="utf-8"))
     table = {}
     for i, s in enumerate(body.get("shots", [])):
@@ -242,7 +301,7 @@ def cut_shots(episode) -> dict:
     return table
 
 
-def archive_sources(episode, contract: dict) -> dict:
+def archive_sources(episode, contract: dict, lang="en") -> dict:
     """What each declared archival shot is cut from, and where its finished clip lands.
 
     `{shot name: {"record", "licence", "source", "clip"}}`, `source` and `clip` as `Path`s. The
@@ -267,7 +326,7 @@ def archive_sources(episode, contract: dict) -> dict:
     records_name = archive_paths(contract)["records_filename"]
 
     wanted: dict[str, list] = {}
-    for uid, entry in shots(episode, contract).items():
+    for uid, entry in shots(episode, contract, lang).items():
         if entry[0] == "archive":
             wanted.setdefault(entry[1], []).append(uid)
 
@@ -276,7 +335,7 @@ def archive_sources(episode, contract: dict) -> dict:
         record = declared.get(name)
         if record is None:
             problems.append(
-                f"shot {name} ({', '.join(uids)}) is declared `archive` in {shots_path(episode).name} "
+                f"shot {name} ({', '.join(uids)}) is declared `archive` in {shots_path(episode, lang).name} "
                 f"but has no record in {records_name}")
             continue
         source = Path(episode) / PurePosixPath(record["asset"])
@@ -375,24 +434,25 @@ def has_characters(episode):
     return (Path(episode) / "script" / "cast.json").is_file()
 
 
-def shot_table(episode):
-    """The file that says what is on screen: cut.json for a cut-list episode, else shots.json."""
-    return "cut.json" if (Path(episode) / "cut.json").is_file() else "shots.json"
+def shot_table(episode, lang="en"):
+    """The file that says what is on screen: cut[-en].json for a cut-list episode, else shots[-en].json."""
+    suffix = lang_suffix(lang)
+    return f"cut{suffix}.json" if (Path(episode) / f"cut{suffix}.json").is_file() else f"shots{suffix}.json"
 
 
-def beat_renders(episode):
-    """renders/3d/<beat>.mp4 for every 3D beat in the shot table: what the render stage owes the edit."""
+def beat_renders(episode, lang="en"):
+    """renders/3d[-en]/<beat>.mp4 for every 3D beat in the shot table: what the render stage owes the edit."""
     episode = Path(episode)
-    path = episode / shot_table(episode)
+    path = episode / shot_table(episode, lang)
     if not path.is_file():
         return []
     body = json.loads(path.read_text(encoding="utf-8"))
-    records = [s["source"] for s in body.get("shots", [])] if path.name == "cut.json" else body.values()
+    records = [s["source"] for s in body.get("shots", [])] if path.name.startswith("cut") else body.values()
     beats = {s["name"] for s in records if s.get("kind") == "3d"}
-    return [f"renders/3d/{b}.mp4" for b in sorted(beats)]
+    return [f"renders/3d{lang_suffix(lang)}/{b}.mp4" for b in sorted(beats)]
 
 
-def require_coverage(episode, shot_map: dict, utterance_ids) -> None:
+def require_coverage(episode, shot_map: dict, utterance_ids, lang="en") -> None:
     """Refuse a film whose shots and words do not describe the same timeline.
 
     Checked before the first ffmpeg call, not during the segment build: an uncovered utterance is
@@ -406,8 +466,8 @@ def require_coverage(episode, shot_map: dict, utterance_ids) -> None:
     when the assembler wrote one, else resolved on the spot from the cut list and the voice.
     """
     episode = Path(episode)
-    if cut_path(episode).is_file():
-        cut = resolved_cut(episode)
+    if cut_path(episode, lang).is_file():
+        cut = resolved_cut(episode, lang)
         if cut is None:
             # Function-level import, and tools/ on the path for it: workflow/ is imported by
             # tools/, never the reverse, so this stays a local dependency rather than a cycle.
@@ -416,7 +476,7 @@ def require_coverage(episode, shot_map: dict, utterance_ids) -> None:
             if tools_dir not in sys.path:
                 sys.path.insert(0, tools_dir)
             from edit import cutlist
-            cut = cutlist.episode_cut(episode)
+            cut = cutlist.episode_cut(episode, lang)
         covered = {line for shot in cut["shots"] for line in shot.get("lines", [])}
         ids = list(utterance_ids)
         missing = [uid for uid in ids if uid not in covered]
@@ -428,7 +488,7 @@ def require_coverage(episode, shot_map: dict, utterance_ids) -> None:
         if orphans:
             problems.append(f"{len(orphans)} shot(s) play over no utterance: {', '.join(orphans)}")
         if problems:
-            raise ValueError(f"{cut_path(episode)} and the narration manifest disagree for "
+            raise ValueError(f"{cut_path(episode, lang)} and the narration manifest disagree for "
                              f"{episode.name}: " + "; ".join(problems))
         return
     ids = list(utterance_ids)
@@ -440,5 +500,5 @@ def require_coverage(episode, shot_map: dict, utterance_ids) -> None:
     if orphans:
         problems.append(f"{len(orphans)} shot(s) no utterance speaks over: {', '.join(orphans)}")
     if problems:
-        raise ValueError(f"{shots_path(episode)} and the narration manifest disagree for "
+        raise ValueError(f"{shots_path(episode, lang)} and the narration manifest disagree for "
                          f"{Path(episode).name}: " + "; ".join(problems))

@@ -83,7 +83,7 @@ def place_words(text, start, end):
     return out
 
 
-def exact_marks(episode, u, lang="el"):
+def exact_marks(episode, u, lang="en"):
     """[(word, start, end)] from vo/word_marks[-en].json (tools/word_marks.py) when they were read from
     exactly this wav and this text; None otherwise, and the estimate is used."""
     suffix = "-en" if lang == "en" else ""
@@ -99,7 +99,7 @@ def exact_marks(episode, u, lang="el"):
     return [tuple(w) for w in entry["words"]]
 
 
-def word_timings(episode, manifest=None, lang="el"):
+def word_timings(episode, manifest=None, lang="en"):
     """Every word in film seconds: exact marks from the voice model where they match the audio,
     else spread by length across the voiced span."""
     episode = Path(episode)
@@ -122,21 +122,27 @@ def word_timings(episode, manifest=None, lang="el"):
     return words
 
 
-def beat_word_timing(episode, words):
+def beat_word_timing(episode, words, lang="en"):
     """{beat: [{"word", "start"}]} with starts relative to the first word of the beat's utterances.
 
     For a cut-list episode a beat's clock starts at its frame 0 (`cutlist.beat_spans` origin), and
     its words are those spoken while it is on screen — a line can now span several beats.
+    The shot table is keyed by utterance ids shared across languages, so when the requested
+    language has no table yet the Greek one stands in, exactly as `qc_script.beat_texts` does.
     """
     from edit import cutlist
-    cut = cutlist.episode_cut(episode)
+    from workflow.episode import shots_path
+    cut = cutlist.episode_cut(episode, lang)
     if cut is not None:
         out = {}
         for name, span in cutlist.beat_spans(cut).items():
             out[name] = [{"word": w["word"], "start": round(w["start"] - span["origin"], 3)}
                          for w in words if span["start"] - 0.05 <= w["start"] < span["end"]]
         return out
-    shots = json.loads((Path(episode) / "shots.json").read_text(encoding="utf-8"))
+    table = shots_path(episode, lang)
+    if not table.exists() and lang != "el":
+        table = shots_path(episode, "el")
+    shots = json.loads(table.read_text(encoding="utf-8"))
     out, origin = {}, {}
     for w in words:
         name = shots[w["uid"]]["name"]
@@ -208,15 +214,19 @@ def write_vtt(cue_list, path):
     Path(path).write_text(body, encoding="utf-8")
 
 
-def write_all(episode, manifest=None, lang="el"):
+def write_all(episode, manifest=None, lang="en"):
     """Write every caption artefact for an episode; returns the .srt path."""
     episode = Path(episode)
     suffix = "-en" if lang == "en" else ""
     words = word_timings(episode, manifest, lang)
     vo = episode / "vo"
     (vo / f"words{suffix}.json").write_text(json.dumps(words, indent=1), encoding="utf-8")
-    if (episode / "shots.json").exists() or (episode / "cut.json").exists():
-        (episode / f"word_timing{suffix}.json").write_text(json.dumps(beat_word_timing(episode, words), indent=1), encoding="utf-8")
+    from workflow.episode import cut_path, shots_path
+    has_table = (shots_path(episode, lang).exists() or cut_path(episode, lang).exists()
+                 or shots_path(episode, "el").exists() or cut_path(episode, "el").exists())
+    if has_table:
+        (episode / f"word_timing{suffix}.json").write_text(
+            json.dumps(beat_word_timing(episode, words, lang), indent=1), encoding="utf-8")
     cue_list = cues(words)
     write_srt(cue_list, vo / f"captions{suffix}.srt")
     write_vtt(cue_list, vo / f"captions{suffix}.vtt")
@@ -233,7 +243,7 @@ def caption_language_tag(lang):
     return {"el": "ell", "en": "eng"}.get(lang, "eng")
 
 
-def attach(master, srt, output, burn=False, lang="el"):
+def attach(master, srt, output, burn=False, lang="en"):
     """Copy `master` to `output` with the captions as a soft stream, or burned into the picture."""
     master, srt, output = Path(master), Path(srt), Path(output)
     if burn:
@@ -255,8 +265,8 @@ def attach(master, srt, output, burn=False, lang="el"):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=Path, required=True)
-    ap.add_argument("--lang", choices=["el", "en"], default="el",
-                    help="language variant to caption (default el)")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to caption (default en)")
     ap.add_argument("--attach", type=Path, help="a master to copy with captions added")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--burn", action="store_true")

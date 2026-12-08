@@ -496,17 +496,20 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def episode_cut(episode):
-    """An episode's cut.json resolved against its voice on disk, or None without a cut list.
+def episode_cut(episode, lang="en"):
+    """An episode's cut[-en].json resolved against its voice on disk, or None without a cut list.
 
-    For the stages that run before the assembler publishes `cut.resolved.json` (captions, mouths,
+    For the stages that run before the assembler publishes `cut[-en].resolved.json` (captions, mouths,
     the storyboard check) and need to know where each beat sits on the film clock now.
     """
     episode = Path(episode)
-    if not (episode / "cut.json").is_file():
+    # Function-level import: workflow/ is imported by tools/, never the reverse at module
+    # level, so this stays a local dependency rather than a cycle.
+    from workflow.episode import cut_path, manifest_path
+    if not cut_path(episode, lang).is_file():
         return None
-    manifest = load(episode / "vo" / "manifest.json")
-    return resolve(load(episode / "cut.json"), line_clock(manifest, episode / "vo"))
+    manifest = load(manifest_path(episode, lang))
+    return resolve(load(cut_path(episode, lang)), line_clock(manifest, episode / "vo"))
 
 
 def beat_spans(cut):

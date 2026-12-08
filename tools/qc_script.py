@@ -9,7 +9,8 @@ optionally:
   script/claims.json     {"u005": ["c3", "c4"], "u001": "framing", ...}
   research/sources.md    the evidence table; a claim id counts only as a row whose status is verified
 
-`--lang` selects the language variant (default `el`): the English run reads `narration-en.md`,
+`--lang` selects the language variant (default: detect from the script; English is preferred
+when the episode has `narration-en.md`): the English run reads `narration-en.md`,
 `chapters-en.json` and `story-en.json` instead, measures the story with the English word lists in
 `workflow/language.json`, and checks the English voice, manifest and captions alongside the
 script. The Greek run is unchanged in what it reads, except that the story metrics now use the
@@ -104,7 +105,7 @@ DIRECTION = re.compile(r"\{([^{}]{1,60})\}\s*")
 NARRATOR = "narrator"
 
 
-def read_lines(episode, lang="el"):
+def read_lines(episode, lang="en"):
     """{uid: {"speaker", "mode", "text", "directed"}}. A line may open with `[name]` (that character
     speaks on screen) or `[name:thought]` (inner voice); an untagged line is the narrator's.
     `{softly}`, `{desperate}` ... anywhere in a line are directions for an expressive voice: they are
@@ -123,12 +124,12 @@ def read_lines(episode, lang="el"):
     return out
 
 
-def read_script(episode, lang="el"):
+def read_script(episode, lang="en"):
     """{uid: spoken text}, speaker tags removed (every measure counts only the words heard)."""
     return {uid: line["text"] for uid, line in read_lines(episode, lang).items()}
 
 
-def script_file(episode, name, lang="el"):
+def script_file(episode, name, lang="en"):
     """`script/<name>` for Greek, `script/<name>-en` for English (claims.json is shared)."""
     stem, dot, ext = name.partition(".")
     return Path(episode) / "script" / (f"{stem}-en.{ext}" if lang == "en" and dot else name)
@@ -208,7 +209,7 @@ def episode_target(episode, cfg):
     return low, high
 
 
-def story_shape(script, cfg, lang="el"):
+def story_shape(script, cfg, lang="en"):
     """Measured the same way the reference films were: numbers, turns and questions per sentence/minute."""
     rule = cfg["story"]
     turn = turn_re(lang, rule)
@@ -244,21 +245,34 @@ def story_shape(script, cfg, lang="el"):
 # Greek signals: an announcement or a confirmation ("ανακοίνωσε", "επιβεβαίωσε") is proof
 # from a real source, a breach or an attack ("παραβίαση", "επίθεση") is risk, and the citizens
 # ("πολίτες") are the character at stake when nobody is named.
+# English signals are the direct translations of the Greek ones, so the gate is as sensitive
+# in English as in Greek: an announcement or a confirmation is proof, a breach or an attack
+# is risk, citizens are the character at stake, and "before" is urgency exactly as "πριν" is.
+# Without them the English narration of canada-ai-cyber scored 9 staked beats against the
+# Greek 17 — the same film, the same beats, only the word lists were thinner.
 NOVELTY_SIGNALS = {
     "new reveal": ["new", "first", "never before", "revealed", "discovered", "hidden",
                    "νέο", "νέα", "νέος", "νέας", "νέων", "καινούργιο", "καινούργια",
                    "πρώτη φορά", "αποκαλύπτει", "ανακάλυψε", "κρυφό", "άγνωστο"],
     "contrast vs viewer belief": ["but", "however", "yet", "instead", "wrong", "actually",
                                   "αλλά", "όμως", "ωστόσο", "αντίθετα", "αντίστροφα"],
-    "urgency": ["now", "urgent", "running out", "too late", "τώρα", "άμεσα", "επείγον", "πριν"],
-    "proof": ["measured", "counted", "record shows", "μετρήθηκε", "μετρήσαμε", "μέτρηση", "στοιχεία",
+    "urgency": ["now", "urgent", "running out", "too late", "before",
+                "τώρα", "άμεσα", "επείγον", "πριν"],
+    "proof": ["measured", "counted", "record shows", "announced", "announcement", "confirmed",
+              "confirm", "warns", "warned", "warning",
+              "μετρήθηκε", "μετρήσαμε", "μέτρηση", "στοιχεία",
               "αποδεικνύει", "έδειξε", "επιβεβαίωσε", "επιβεβαιώθηκε", "επιβεβαιώνουν", "επιβεβαίωση",
               "ανακοίνωσε", "ανακοίνωση", "προειδοποιεί", "προειδοποίησε", "προειδοποίηση",
               "μετρήσουμε", "μετρήσει"],
 }
 STAKES_SIGNALS = {
-    "character": ["we ", "our ", "εμείς", "μας", "εμάς", "πολίτες", "πολίτης", "πολίτη"],
-    "risk": ["risk", "danger", "fail", "lose", "lost", "cost", "κίνδυνος", "κινδυνεύει",
+    "character": ["we ", "our ", "citizens", "citizen",
+                  "εμείς", "μας", "εμάς", "πολίτες", "πολίτης", "πολίτη"],
+    "risk": ["risk", "danger", "fail", "lose", "lost", "cost",
+             "breach", "breached", "attack", "attacks", "attacked", "attacker", "attackers",
+             "intruder", "intruders", "vulnerability", "vulnerabilities", "vulnerable",
+             "weakness", "weaknesses", "gap", "gaps",
+             "κίνδυνος", "κινδυνεύει",
              "αποτυχία", "χάνω", "χάνει", "κόστος", "παραβίαση", "παραβιάστηκε", "παραβιάστηκαν",
              "επίθεση", "επίθεσης", "εισβολέας", "εισβολείς", "εισβολέα", "ευπάθεια", "ευπάθειες",
              "ευάλωτο", "ευάλωτη", "κενό", "κενά"],
@@ -291,7 +305,7 @@ def chapter_texts(script, chapters):
     return [(ids[a], " ".join(script[u] for u in ids[a:b])) for a, b in zip(bounds, bounds[1:])]
 
 
-def _unit_signals(text, people, lang="el"):
+def _unit_signals(text, people, lang="en"):
     """(missing novelty, missing stakes) for one unit of attention: a chapter or a beat.
 
     A unit carries novelty when it has at least one of the four signals (a number in the text
@@ -320,7 +334,7 @@ def _unit_signals(text, people, lang="el"):
     return missing_novelty, missing_stakes
 
 
-def _warn_unit(first, text, people, add, label, unit="beat", strict=True, lang="el"):
+def _warn_unit(first, text, people, add, label, unit="beat", strict=True, lang="en"):
     """The novelty and stakes warnings for one unit, named `label` in the message.
 
     Returns (warned, has_novelty, has_stakes). A chapter (`strict`) warns on any missing
@@ -364,7 +378,7 @@ def _story_people(story):
     return out
 
 
-def novelty_warnings(script, chapters, story, add, lang="el"):
+def novelty_warnings(script, chapters, story, add, lang="en"):
     """Per-chapter novelty and stakes warnings. Warnings only: this never adds an error.
 
     Returns the number of warnings added. Kept for episodes that have chapters but no
@@ -377,28 +391,30 @@ def novelty_warnings(script, chapters, story, add, lang="el"):
     return count
 
 
-def beat_texts(script, episode):
+def beat_texts(script, episode, lang="en"):
     """[(beat name, first line id, joined text)] for each 3D beat, in film order.
 
     The beats come from the cut when the episode has one — the cut is what the film was
     cut to, and a cut-list episode's shots.json is legacy data naming beats the cut no
-    longer uses — resolved live from cut.json when no published cut.resolved.json exists
-    yet. shots.json is the fallback for episodes cut the old way, and when the cut fails
-    to resolve (no voice on disk yet, a broken cut): the gate reads what exists rather
-    than failing. Empty when the episode has neither a cut nor shots.json, or no 3D beat:
-    the caller falls back to chapters.
+    longer uses — resolved live from cut[-en].json when no published cut[-en].resolved.json
+    exists yet. shots[-en].json is the fallback for episodes cut the old way, and when the
+    cut fails to resolve (no voice on disk yet, a broken cut): the gate reads what exists
+    rather than failing. The shot table is keyed by utterance ids shared across languages,
+    so when the requested language has no table yet the Greek one stands in — an episode
+    whose shots were authored once still gates in English. Empty when the episode has
+    neither a cut nor a shots table, or no 3D beat: the caller falls back to chapters.
     """
     episode = Path(episode)
     cut = None
     try:
         from workflow.episode import resolved_cut
-        cut = resolved_cut(episode)
+        cut = resolved_cut(episode, lang)
     except (OSError, ValueError):
         cut = None
     if cut is None:
         try:
             from edit import cutlist
-            cut = cutlist.episode_cut(episode)
+            cut = cutlist.episode_cut(episode, lang)
         except (OSError, ValueError):
             cut = None
     if cut is not None:
@@ -411,7 +427,10 @@ def beat_texts(script, episode):
                 out.append((name, uids[0], " ".join(script[u] for u in uids)))
         if out:
             return out
-    path = episode / "shots.json"
+    from workflow.episode import shots_path
+    path = shots_path(episode, lang)
+    if not path.exists() and lang != "el":
+        path = shots_path(episode, "el")
     if not path.exists():
         return []
     shots = json.loads(path.read_text(encoding="utf-8"))
@@ -426,7 +445,7 @@ def beat_texts(script, episode):
             for name, uids in beats.items() if uids]
 
 
-def beat_novelty_warnings(script, beats, story, add, lang="el"):
+def beat_novelty_warnings(script, beats, story, add, lang="en"):
     """Per-beat novelty and stakes warnings. Warnings only: this never adds an error.
 
     Returns (warnings, beats_with_novelty, beats_with_stakes). A beat is one unit of
@@ -447,7 +466,7 @@ def beat_novelty_warnings(script, beats, story, add, lang="el"):
     return count, with_novelty, with_stakes
 
 
-def check_story(episode, script, chapters, cfg, add, lang="el", file_lang=None):
+def check_story(episode, script, chapters, cfg, add, lang="en", file_lang=None):
     """A film is a story the viewer follows, not a list of facts (`script.story` in style.json)."""
     file_lang = file_lang if file_lang in ("el", "en") else lang
     rule = cfg["story"]
@@ -519,7 +538,7 @@ def check_story(episode, script, chapters, cfg, add, lang="el", file_lang=None):
     return shape
 
 
-def check_hook(episode, story, script, ids, at, rule, add, lang="el"):
+def check_hook(episode, story, script, ids, at, rule, add, lang="en"):
     """The opening has to grab: declared as a shock, a mystery, a contradiction or stakes, with
     the picture it opens on; no soft opener; a gap (a question or a contrast) opened within
     `hook.gap_by_seconds`; and a shocking fact has to be a sourced one."""
@@ -549,7 +568,7 @@ def check_hook(episode, story, script, ids, at, rule, add, lang="el"):
             add("error", "hook", first, "a shocking opening has to be true: the first line cites no verified claim")
 
 
-def check_turn(story, script, ids, rule, add, lang="el"):
+def check_turn(story, script, ids, rule, add, lang="en"):
     """The film sets up the guess a viewer would make and later breaks it, instead of handing
     over the answer at the start: `guess` names the line that states the plausible wrong
     explanation, `reversal` the line that overturns it."""
@@ -755,7 +774,13 @@ def check(episode, contract=None, lang=None):
     --lang explicitly; detection only keeps direct calls and the older English episodes honest.
     """
     episode = Path(episode)
-    file_lang = lang if lang in ("el", "en") else "el"
+    if lang in ("el", "en"):
+        file_lang = lang
+    else:
+        # Detection reads a script file; English is preferred when the episode has one,
+        # Greek otherwise. The pipeline always passes --lang explicitly; detection only
+        # keeps direct calls and the older episodes honest.
+        file_lang = "en" if (episode / "script" / "narration-en.md").is_file() else "el"
     try:
         script = read_script(episode, file_lang)
     except FileNotFoundError:
@@ -871,7 +896,7 @@ def check(episode, contract=None, lang=None):
     story_stats = check_story(episode, script, chapters, cfg, add, lang, file_lang)
     story_path = script_file(episode, Path(cfg["story"]["story_file"]).name, file_lang)
     story = json.loads(story_path.read_text(encoding="utf-8")) if story_path.exists() else {}
-    beats = beat_texts(script, episode)
+    beats = beat_texts(script, episode, lang)
     if beats:
         novelty_count, with_novelty, with_stakes = beat_novelty_warnings(script, beats, story, add, lang)
         beat_coverage = {"novelty_beats_checked": len(beats),
@@ -898,13 +923,15 @@ def main(argv=None):
     ap.add_argument("--episode", type=Path, required=True)
     ap.add_argument("--lang", choices=["el", "en"], default=None,
                     help="language variant to gate; en reads narration-en.md and friends, "
-                         "default detects the language from the script")
+                         "default detects the language from the script (English preferred)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     report = check(episode, lang=args.lang)
     out = episode / "qc"
     out.mkdir(exist_ok=True)
-    name = "script-qc-en.json" if args.lang == "en" else "script-qc.json"
+    # the filename follows the language actually gated, not the flag: detection may
+    # resolve to English even when --lang was left out.
+    name = "script-qc-en.json" if report["stats"]["language"] == "en" else "script-qc.json"
     (out / name).write_text(json.dumps(report, indent=1), encoding="utf-8")
     errors = [f for f in report["findings"] if f["severity"] == "error"]
     for f in report["findings"]:

@@ -95,10 +95,25 @@ class Lint(unittest.TestCase):
             (ep / "storyboard.json").write_text(json.dumps(board()), encoding="utf-8")
             (ep / "shot_lengths.json").write_text(
                 json.dumps({"beat-01": 12.0, "beat-02": 9.0, "beat-03": 15.0}), encoding="utf-8")
-            self.assertEqual(V.main(["--episode", str(ep), "--check"]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--lang", "el", "--check"]), 0)
             out = ep / "spec.json"
-            self.assertEqual(V.main(["--episode", str(ep), "--out", str(out)]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--lang", "el", "--out", str(out)]), 0)
             self.assertEqual(len(json.loads(out.read_text(encoding="utf-8"))["beats"]), 3)
+
+    def test_check_validates_the_english_board_by_default(self):
+        """The storyboard-en.json checker gap: a default run validates storyboard-en.json,
+        not storyboard.json — a broken Greek board must not fail the English check."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            ep.mkdir()
+            (ep / "storyboard-en.json").write_text(json.dumps(board()), encoding="utf-8")
+            (ep / "shot_lengths-en.json").write_text(
+                json.dumps({"beat-01": 12.0, "beat-02": 9.0, "beat-03": 15.0}), encoding="utf-8")
+            (ep / "storyboard.json").write_text('{"beats": {"beat-01": {"scene": "nope"}}}',
+                                                encoding="utf-8")
+            self.assertEqual(V.main(["--episode", str(ep), "--check"]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--out"]), 0)
+            self.assertTrue((ep / "video-system-spec-en.json").is_file())
 
 
 class ResolveSystem(unittest.TestCase):
@@ -163,7 +178,7 @@ class SpecProvenance(unittest.TestCase):
             (ep / "storyboard.json").write_text(json.dumps(board()), encoding="utf-8")
             (ep / "shot_lengths.json").write_text(
                 json.dumps({"beat-01": 12.0, "beat-02": 9.0, "beat-03": 15.0}), encoding="utf-8")
-            self.assertEqual(V.main(["--episode", str(ep), "--out"]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--lang", "el", "--out"]), 0)
             self.assertTrue((ep / "video-system-spec.json").is_file())
 
 

@@ -228,8 +228,8 @@ class CliTests(unittest.TestCase):
         code, _, stdout = self._run(["--input", str(req), "--output", str(out),
                                      "--model", str(self.model), "--voices", str(self.voices)])
         self.assertEqual(code, 0)
-        self.assertEqual(stdout.strip(), str(out / "manifest.json"))
-        manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(stdout.strip(), str(out / "manifest-en.json"))
+        manifest = json.loads((out / "manifest-en.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["utterances"][0]["samples"], 4800)
 
     def test_cli_exits_nonzero_for_invalid_request_without_manifest(self):

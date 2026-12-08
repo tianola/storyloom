@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 
 from edit import cutlist, legacy  # noqa: E402
+from workflow.episode import cut_path, lang_suffix, manifest_path, shots_path  # noqa: E402
 
 SUPPORTED = {"3d", "archive", "graphic", "black"}
 
@@ -75,13 +76,14 @@ def findings(authored, manifest, vo_dir, contract):
     return cutlist.validate(cutlist.resolve(authored, cutlist.line_clock(manifest, vo_dir)), contract)
 
 
-def convert(episode, *, fps, install=False, contract=None):
+def convert(episode, *, fps, install=False, contract=None, lang="en"):
     episode = Path(episode)
-    if (episode / "cut.json").is_file():
-        raise ValueError(f"{episode / 'cut.json'} exists: this episode is already cut from a cut list")
-    table = json.loads((episode / "shots.json").read_text(encoding="utf-8"))
+    suffix = lang_suffix(lang)
+    if cut_path(episode, lang).is_file():
+        raise ValueError(f"{cut_path(episode, lang)} exists: this episode is already cut from a cut list")
+    table = json.loads(shots_path(episode, lang).read_text(encoding="utf-8"))
     shot_map = {uid: (r["kind"], r["name"]) for uid, r in table.items()}
-    manifest = json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
     authored = authored_from_shots(shot_map, manifest, fps=fps)
     diff = differences(authored, shot_map, manifest, episode / "vo")
     if diff:
@@ -91,7 +93,7 @@ def convert(episode, *, fps, install=False, contract=None):
     if install and found:
         raise ValueError("frame-identical, but the old cut breaks rules the cut list enforces; not installed:\n  "
                          + "\n  ".join(f"[{f['code']}] {f['shot']}: {f['message']}" for f in found))
-    out = episode / ("cut.json" if install else "cut.from-shots.json")
+    out = episode / (f"cut{suffix}.json" if install else f"cut{suffix}.from-shots.json")
     out.write_text(json.dumps(authored, indent=1) + "\n", encoding="utf-8")
     return out, found
 
@@ -100,12 +102,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--episode", type=Path, required=True)
     ap.add_argument("--install", action="store_true", help="write cut.json, which switches the episode to the cut list")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to convert (default en: shots-en.json and "
+                         "manifest-en.json -> cut-en.from-shots.json / cut-en.json)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     from workflow.config import style_contract
     contract = style_contract(ROOT)
     try:
-        out, found = convert(episode, fps=int(contract["canvas"]["fps"]), install=args.install, contract=contract)
+        out, found = convert(episode, fps=int(contract["canvas"]["fps"]), install=args.install,
+                             contract=contract, lang=args.lang)
     except (ValueError, OSError) as exc:
         print(f"to_cut: {exc}", file=sys.stderr)
         return 1

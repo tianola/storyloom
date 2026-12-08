@@ -65,11 +65,11 @@ class CaptionsUseMarks(unittest.TestCase):
             marks = {"u001": {"wav": W.wav_print(ep / "vo" / "u001.wav"), "text": u["text"],
                               "words": [["Two", 0.1, 0.4], ["words.", 0.45, 0.9]]}}
             (ep / "vo" / "word_marks.json").write_text(json.dumps(marks), encoding="utf-8")
-            self.assertEqual(captions.exact_marks(ep, u), [("Two", 0.1, 0.4), ("words.", 0.45, 0.9)])
-            self.assertIsNone(captions.exact_marks(ep, {**u, "text": "Other words."}))
+            self.assertEqual(captions.exact_marks(ep, u, "el"), [("Two", 0.1, 0.4), ("words.", 0.45, 0.9)])
+            self.assertIsNone(captions.exact_marks(ep, {**u, "text": "Other words."}, "el"))
             marks["u001"]["wav"] = "stale"
             (ep / "vo" / "word_marks.json").write_text(json.dumps(marks), encoding="utf-8")
-            self.assertIsNone(captions.exact_marks(ep, u))
+            self.assertIsNone(captions.exact_marks(ep, u, "el"))
 
 
 if __name__ == "__main__":

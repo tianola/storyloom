@@ -1,12 +1,16 @@
 """One command from a written script to a quality-checked master.
 
     python tools/make_episode.py --episode work/X --dry-run     # what each stage would do
-    python tools/make_episode.py --episode work/X                # run every stage that is not done
+    python tools/make_episode.py --episode work/X                # run every stage that is not done (English)
     python tools/make_episode.py --episode work/X --from render  # start at a stage
     python tools/make_episode.py --episode work/X --only qc      # just these (comma separated)
-    python tools/make_episode.py --episode work/X --lang en      # the English variant (narration-en.md, -en artefacts)
+    python tools/make_episode.py --episode work/X --lang el      # the Greek variant (narration.md, plain artefacts)
     python tools/make_episode.py --episode work/X --ask-cmd "<cmd>"   # planner: prompt on stdin, JSON out
     python tools/make_episode.py --episode work/X --ask-api           # planner: Claude through the Anthropic API
+
+One run builds ONE master in the requested language: English by default
+(`<episode>-en.mp4`), Greek only with `--lang el` (`<episode>.mp4`). No run
+builds both languages and no run emits two masters.
 
 Stages, in order (each is an existing tool; this file only sequences them):
   script     tools/qc_script.py          the script gate; nothing is synthesised for a script that fails
@@ -54,9 +58,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 from workflow import stage_contract as SC  # noqa: E402
 from workflow.episode import (  # noqa: E402
     beat_renders,
+    cut_path as _cut_path,
     has_characters,
+    master as _master,
     narration_spec as _narration_spec,
+    qc_report_path as _qc_report_path,
     shot_table,
+    storyboard_path as _storyboard_path,
 )
 
 PY = sys.executable
@@ -93,7 +101,7 @@ def lang_voice(lang):
     return json.loads(path.read_text(encoding="utf-8")).get("voices", {}).get(lang, {}).get("name")
 
 
-def inputs_of(stage, episode, lang="el"):
+def inputs_of(stage, episode, lang="en"):
     """Files whose content decides whether a finished stage is still valid."""
     try:
         return SC.inputs_of(stage, episode, ROOT, lang)
@@ -101,7 +109,7 @@ def inputs_of(stage, episode, lang="el"):
         raise SystemExit(str(exc)) from None
 
 
-def outputs_exist(stage, episode, lang="el"):
+def outputs_exist(stage, episode, lang="en"):
     return SC.outputs_exist(stage, episode, lang)
 
 
@@ -124,10 +132,10 @@ def digest(paths):
 
 
 
-def narration_request(episode, lang="el"):
+def narration_request(episode, lang="en"):
     """The request for the script: one utterance per line (ids as the script gate numbers them).
 
-    --lang en reads narration-en.md and writes narration-request-en.json with u001-en.wav files.
+    --lang en (default) reads narration-en.md and writes narration-request-en.json with u001-en.wav files.
     A Piper episode's narrator voice is the episode's declared voice, else the language's
     configured Piper voice: the old default (the previous request's voice, else af_heart) wrote
     af_heart metadata for a Greek Piper episode, and narrate_piper now refuses a request whose
@@ -185,7 +193,7 @@ def commands(stage, episode, args):
     """[argv] for a stage, or raises Blocked with the reason it cannot run yet."""
     ep = str(episode)
     tools = ROOT / "tools"
-    lang = getattr(args, "lang", "el") or "el"
+    lang = getattr(args, "lang", "en") or "en"
     suffix = "-en" if lang == "en" else ""
     if stage == "script":
         return [[PY, str(tools / "qc_script.py"), "--episode", ep, "--lang", lang]]
@@ -194,42 +202,42 @@ def commands(stage, episode, args):
         if spec:
             return [[str(spec["interpreter"]), str(spec["script"]), "--episode", ep, "--lang", lang]]
         models = Path(args.models)
-        # Kokoro writes manifest.json whatever the request is named: a Kokoro episode cannot
-        # yet hold both languages' manifests side by side the way a Piper episode can.
+        # One run writes one manifest, in the requested language's name; a Kokoro episode
+        # never holds two manifests at once because no run builds two languages.
         return [[PY, str(ROOT / "python" / "narrate.py"), "--input", str(episode / "script" / f"narration-request{suffix}.json"),
-                 "--output", str(episode / "vo"), "--model", str(models / "kokoro-v1.0.onnx"),
+                 "--output", str(episode / "vo"), "--lang", lang, "--model", str(models / "kokoro-v1.0.onnx"),
                  "--voices", str(models / "voices-v1.0.bin")]]
     if stage == "shots":
-        if (episode / "cut.json").is_file():
+        if _cut_path(episode, lang).is_file():
             # the cut list is authored, not planned; it is checked against the voice at `lengths`
-            return [[PY, "-c", "print('cut.json is the shot table; nothing to plan')"]]
-        return [[PY, str(tools / "plan_shots.py"), "--episode", ep]]
+            return [[PY, "-c", "print('cut list is the shot table; nothing to plan')"]]
+        return [[PY, str(tools / "plan_shots.py"), "--episode", ep, "--lang", lang]]
     if stage == "captions":
         # exact word times from the voice model first (skipped with a note when onnx is missing),
         # then captions and word_timing.json, which use them wherever they match the wav
         return [[PY, str(tools / "word_marks.py"), "--episode", ep, "--lang", lang, "--model", str(Path(args.models) / "kokoro-v1.0.onnx")],
                 [PY, str(tools / "captions.py"), "--episode", ep, "--lang", lang]] + (
                # mouths for characters who speak on screen (an episode with only the narrator has none)
-               [[PY, str(tools / "lip_sync.py"), "--episode", ep]] if has_characters(episode) else [])
+               [[PY, str(tools / "lip_sync.py"), "--episode", ep, "--lang", lang]] if has_characters(episode) else [])
     if stage == "lengths":
-        return [[PY, str(tools / "assemble_episode.py"), "--episode", ep, "--shot-lengths-only"]]
+        return [[PY, str(tools / "assemble_episode.py"), "--episode", ep, "--shot-lengths-only", "--lang", lang]]
     if stage == "plan":
-        if (episode / "storyboard.json").is_file() and not args.replan:
-            return [[PY, str(tools / "plan_storyboard.py"), "--episode", ep, "--check"]]
+        if _storyboard_path(episode, lang).is_file() and not args.replan:
+            return [[PY, str(tools / "plan_storyboard.py"), "--episode", ep, "--check", "--lang", lang]]
         if getattr(args, "ask_api", False):
-            return [[PY, str(tools / "plan_storyboard.py"), "--episode", ep, "--ask-api"]]
+            return [[PY, str(tools / "plan_storyboard.py"), "--episode", ep, "--ask-api", "--lang", lang]]
         if args.ask_cmd:
-            return [[PY, str(tools / "plan_storyboard.py"), "--episode", ep, "--ask-cmd", args.ask_cmd]]
-        return [[PY, str(tools / "plan_storyboard.py"), "--episode", ep, "--brief"], "BLOCK:"
-                "no storyboard.json and no --ask-cmd/--ask-api: the brief is written to storyboard-brief.md; "
-                "give a planner command or write storyboard.json from it, then re-run"]
+            return [[PY, str(tools / "plan_storyboard.py"), "--episode", ep, "--ask-cmd", args.ask_cmd, "--lang", lang]]
+        return [[PY, str(tools / "plan_storyboard.py"), "--episode", ep, "--brief", "--lang", lang], "BLOCK:"
+                "no storyboard for this language and no --ask-cmd/--ask-api: the brief is written to storyboard-brief.md; "
+                "give a planner command or write the storyboard from it, then re-run"]
     if stage in ("ingest", "render"):
-        return [[PY, str(tools / "rollout_render.py"), "--episode", ep, stage]]
+        return [[PY, str(tools / "rollout_render.py"), "--episode", ep, "--lang", lang, stage]]
     if stage == "assemble":
-        return [[PY, str(tools / "assemble_episode.py"), "--episode", ep]]
+        return [[PY, str(tools / "assemble_episode.py"), "--episode", ep, "--lang", lang]]
     if stage == "qc":
-        return [[PY, str(tools / "qc_episode.py"), "--episode", ep, "--master", str(episode / f"{episode.name}.mp4"),
-                 "--json", str(episode / "qc" / "qc-report.json")]]
+        return [[PY, str(tools / "qc_episode.py"), "--episode", ep, "--lang", lang, "--master", str(_master(episode, lang)),
+                 "--json", str(_qc_report_path(episode, lang))]]
     raise KeyError(stage)
 
 
@@ -246,13 +254,30 @@ def save_state(episode, state):
     os.replace(partial, path)
 
 
-def status(stage, episode, state, force, lang="el"):
+def record_key(stage, lang):
+    """The state key of a stage's record in `qc/make-episode.json`: one per language.
+
+    A run builds one language only, so a Greek record must never mark the English stage done
+    (or the reverse). Records written before per-language keys exist carry the bare stage name
+    and count as the Greek record."""
+    return f"{stage}:{lang}"
+
+
+def record_for(stage, state, lang):
+    """The stored record of a stage's run in this language, or None."""
+    record = state.get(record_key(stage, lang))
+    if record is None and lang == "el":
+        record = state.get(stage)  # written before records were keyed per language
+    return record
+
+
+def status(stage, episode, state, force, lang="en"):
     """'done' | 'run' (with a reason)."""
     try:
         now = digest(inputs_of(stage, episode, lang))
     except (OSError, ValueError) as exc:
         return "run", f"inputs unreadable ({exc})"
-    record = state.get(stage)
+    record = record_for(stage, state, lang)
     if force:
         return "run", "forced"
     if not record:
@@ -270,22 +295,21 @@ def status(stage, episode, state, force, lang="el"):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--episode", type=Path, required=True)
-    ap.add_argument("--lang", choices=["el", "en"], default="el",
-                    help="language variant to build (default el); en reads narration-en.md and writes -en artefacts")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to build (default en); el reads narration.md and writes plain artefacts")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--from", dest="first", choices=STAGES)
     ap.add_argument("--only", help="comma-separated stages")
     ap.add_argument("--force", action="store_true", help="run the selected stages even if they are done")
     ap.add_argument("--ask-cmd", help="planner command (see plan_storyboard.py)")
     ap.add_argument("--ask-api", action="store_true", help="plan the storyboard with Claude through the Anthropic API")
-    ap.add_argument("--replan", action="store_true", help="plan again even though storyboard.json exists")
+    ap.add_argument("--replan", action="store_true", help="plan again even though the storyboard exists")
     ap.add_argument("--models", default=str(ROOT / "models" / "kokoro"))
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
-    if not (episode / "script" / "narration.md").is_file():
-        raise SystemExit(f"{episode}: no script/narration.md; write the script first")
-    if args.lang == "en" and not (episode / "script" / "narration-en.md").is_file():
-        raise SystemExit(f"{episode}: --lang en needs script/narration-en.md; write the English script first")
+    lang_suffix = "-en" if args.lang == "en" else ""
+    if not (episode / "script" / f"narration{lang_suffix}.md").is_file():
+        raise SystemExit(f"{episode}: no script/narration{lang_suffix}.md; write the {args.lang} script first")
 
     selected = STAGES
     if args.only:
@@ -305,7 +329,7 @@ def main(argv=None):
             state_now, why = "run", "an earlier stage re-runs"
         if state_now == "done":
             print(f"[{stage:9}] done     {why}")
-            note = code_note(stage, state.get(stage), episode=episode)
+            note = code_note(stage, record_for(stage, state, args.lang), episode=episode)
             if note:
                 print(f"            note: {note}")
             continue
@@ -336,8 +360,11 @@ def main(argv=None):
         if blocked:
             print(f"\nstopped at '{stage}': {blocked}", file=sys.stderr)
             return 2
-        state[stage] = {"inputs": digest(inputs_of(stage, episode, args.lang)), "code": code_digest(stage, episode=episode),
-                        "finished": datetime.now().isoformat(timespec="seconds")}
+        record = {"inputs": digest(inputs_of(stage, episode, args.lang)), "code": code_digest(stage, episode=episode),
+                  "finished": datetime.now().isoformat(timespec="seconds")}
+        state[record_key(stage, args.lang)] = record
+        if args.lang == "el":
+            state[stage] = record  # the old bare key is the Greek record; keep it current
         save_state(episode, state)
     print("\nall selected stages are finished" if not args.dry_run else "\n(dry run: nothing was changed)")
     return 0

@@ -50,26 +50,26 @@ class Tags(unittest.TestCase):
     def test_tags_are_parsed_and_stripped(self):
         tmp, ep = episode()
         with tmp:
-            lines = Q.read_lines(ep)
+            lines = Q.read_lines(ep, "el")
             self.assertEqual({k: lines["u001"][k] for k in ("speaker", "mode", "text")},
                              {"speaker": "narrator", "mode": "say", "text": LINES[0]})
             self.assertEqual(lines["u002"]["speaker"], "semmelweis")
             self.assertEqual(lines["u003"]["mode"], "thought")
-            script = Q.read_script(ep)
+            script = Q.read_script(ep, "el")
             self.assertFalse(any("[" in t for t in script.values()))
             self.assertEqual(script["u003"], "Why here, and not there?")
 
     def test_directions_are_not_words(self):
         tmp, ep = episode(["[semmelweis] {frustrated} But they breathe the same air! {quietly} So it cannot be."])
         with tmp:
-            line = Q.read_lines(ep)["u001"]
+            line = Q.read_lines(ep, "el")["u001"]
             self.assertEqual(line["text"], "But they breathe the same air! So it cannot be.")
             self.assertEqual(line["directed"], "[frustrated] But they breathe the same air! [quietly] So it cannot be.")
 
     def test_bracket_that_is_not_a_tag_stays_text(self):
         tmp, ep = episode(["[Applause] is not a speaker."])
         with tmp:
-            self.assertEqual(Q.read_lines(ep)["u001"]["speaker"], "narrator")
+            self.assertEqual(Q.read_lines(ep, "el")["u001"]["speaker"], "narrator")
 
 
 class CastGate(unittest.TestCase):
@@ -104,7 +104,7 @@ class Request(unittest.TestCase):
     def test_voices_follow_the_cast_and_narrator_is_default(self):
         tmp, ep = episode(cast=CAST, pronounce={"Vienna": "Veeyenna"})
         with tmp:
-            req = make_episode.narration_request(ep)
+            req = make_episode.narration_request(ep, "el")
             self.assertEqual(req["voice"], "af_heart")
             u1, u2, u3, _ = req["utterances"]
             self.assertNotIn("voice", u1)
@@ -168,7 +168,7 @@ class Cloud(unittest.TestCase):
         bodies = []
         tmp, ep = episode(cast=dict(CAST, narrator={"voice": "eleven:EXAVITQu4vr4xnSDxMaL", "speed": 1.15}))
         with tmp:
-            req = make_episode.narration_request(ep)
+            req = make_episode.narration_request(ep, "el")
             narrate.validate_request(req)
             self.assertEqual(req["utterances"][0]["speed"], 1.15)
             self.assertNotIn("speed", req["utterances"][1])

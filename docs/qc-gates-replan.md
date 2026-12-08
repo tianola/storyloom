@@ -268,30 +268,33 @@ English variant at all.
   need a verified source.
 - The script gate still runs before synthesis and still exits 1 on any error.
 
-## Downstream stages still to thread (boundary, not done here)
+## Downstream stages threaded (english-master, 2026-12-08)
 
-The `--lang` interface now exists end to end for script, narration and captions, but the stages
-after captions still read the Greek paths literally. An English master cannot be assembled until
-they learn `--lang` too. This is recorded here so the next workstream does not rediscover it by
-trial; the files belong to other workstreams and were not edited.
+The `--lang` interface now exists end to end: one run builds one master in the requested
+language, English by default, Greek with `--lang el`. Every stage after captions resolves
+its paths for that language — assemble, audio finish, cutlist, to_cut, lip_sync, plan_shots,
+plan_storyboard, qc_episode, qc_montage, sound_design, asr_wer, storyboard_beats, rollout_render,
+qc_render_spec, video_system, video_system_apply, qc_shot_continuity — and the stage contract
+declares the per-language inputs and outputs for all ten stages. What this section used to
+list as not done is done; what is left is recorded in `docs/english-master.md`.
 
-- `tools/assemble_episode.py:104` (`load_manifest`), `:684` (soft-stream `language=eng`),
-  `tools/audio_finish.py:257`, `tools/edit/cutlist.py:508`, `tools/edit/to_cut.py:84`,
-  `tools/lip_sync.py:110,114`, `tools/plan_shots.py:112`, `tools/plan_storyboard.py:34,70,88`,
-  `tools/qc_episode.py:213,230,919`, `tools/qc_montage.py`, `tools/sound_design.py:83,136,139`,
-  `tools/asr_wer.py:95`, `tools/blender/storyboard_beats.py:1167` all read
-  `vo/manifest.json` / `vo/word_marks.json` / `word_timing.json` with no language suffix.
-  `tools/plan_storyboard.py` also reads `vo/manifest.json` to time the storyboard, so the
-  English storyboard (`storyboard-en.json`) is not yet what the planner times.
-- `python/narrate.py` (Kokoro) writes `manifest.json` whatever the request is named, so a
-  Kokoro episode cannot yet hold both languages' manifests side by side the way a Piper episode
-  can; `tools/make_episode.py` passes the `-en` request in and documents the limit.
-- `tools/video_system.py --check` validates `storyboard.json` only; `storyboard-en.json` has no
-  checker yet. The English labels were derived mechanically from the current storyboard (map in
+- `python/narrate.py` (Kokoro) writes `manifest[-en].json` for the requested language: one run
+  writes one manifest, so the old collision is gone — no dual-manifest machinery was built.
+- `tools/video_system.py --check` validates `storyboard[-en].json` for the requested language.
+  The English labels were derived mechanically from the current storyboard (map in
   `workflow/language.json` under `storyboard_labels_en`) and must be re-derived after the
   storyboard replan lands.
-- `workflow/init_episode.py` scaffolds a monolingual episode (`narration.md`, `language:
-  English`); it does not scaffold the `-en` files or a second language.
+- `workflow/init_episode.py` scaffolds the episode in the requested language only
+  (`script/narration-en.md` by default, `script/narration.md` with `--lang el`); it does not
+  duplicate the episode into two languages.
+- The pixel reference stills are per language now (`qc/render-spec-reference[-en]/`), so an
+  English approval never overwrites the Greek one.
+- The novelty/stakes word lists are English–Greek translations of each other now: the English
+  lists were missing the direct equivalents of the Greek signals (citizens, breach, attack,
+  intruder, vulnerability, gap, announcement, confirmation, warning, "before" for "πριν"), and
+  the English narration of canada-ai-cyber scored 9 staked beats against the Greek 17 for the
+  same film. With the translations it scores 18. The lists are heuristics over the words on
+  the page, in both languages, and they never fail the gate.
 - `tools/qc_script.py:check_cast` still requires an English Kokoro voice (`af_/am_/bf_/bm_`) or
   an ElevenLabs id for every speaking character. A Greek episode whose characters speak in
   Piper voices would fail that gate; the character system is ElevenLabs v3 by design and no

@@ -15,10 +15,10 @@
     spec it was never told about — the rollout queue always passes --video-system.
 
 Inputs, both under the episode folder:
-  storyboard.json    {"beats": {name: {scene, params, shots, labels, actions, hud, counter}}}
-  shot_lengths.json  {name: seconds}
-  video-system-spec.json  the generated spec (tools/video_system.py --out), when --video-system is used
-Optional: word_timing.json {name: [{"word": "...", "start": seconds}]} resolves `word:<text>` times.
+  storyboard[-en].json    {"beats": {name: {scene, params, shots, labels, actions, hud, counter}}}
+  shot_lengths[-en].json  {name: seconds}
+  video-system-spec[-en].json  the generated spec (tools/video_system.py --out), when --video-system is used
+Optional: word_timing[-en].json {name: [{"word": "...", "start": seconds}]} resolves `word:<text>` times.
 
 Times (`at`, `start`, `until`) are a fraction of the beat when <= 1.0 (and a float), seconds when
 larger, or the string `word:<text>`. Validation lives in workflow/storyboard.py; this file trusts it
@@ -59,6 +59,8 @@ from kit import FPS  # noqa: E402
 
 from workflow import storyboard as timing  # noqa: E402  (kit put the project root on sys.path)
 from workflow import render_profiles  # noqa: E402
+from workflow.episode import (mouth_timing_path, render_dir, shot_lengths_path,  # noqa: E402
+                              storyboard_path, word_timing_path)
 
 MOUTHS = {}          # mouth_timing.json of the episode: {beat: [{"uid", "speaker", "mode", "visemes"}]}
 BEAT = {"name": None}
@@ -1282,6 +1284,9 @@ def main():
     ap.add_argument("--frames", type=int, default=None,
                     help="render only the first N frames (a probe knob: measure the "
                          "per-frame cost without paying for the whole beat)")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to render (default en: storyboard-en.json, "
+                         "shot_lengths-en.json, word_timing-en.json, renders/3d-en/)")
     args = ap.parse_args(argv)
 
     # The effective profile: the named profile, with the probe knobs applied.
@@ -1306,11 +1311,11 @@ def main():
         return
     episode = args.episode if args.episode.is_absolute() else PROJECT_ROOT / args.episode
     HUMAN3D["dir"] = episode / "human3d"
-    board = json.loads((episode / "storyboard.json").read_text(encoding="utf-8"))["beats"]
-    lengths = json.loads((episode / "shot_lengths.json").read_text(encoding="utf-8"))
-    timing_path = episode / "word_timing.json"
+    board = json.loads(storyboard_path(episode, args.lang).read_text(encoding="utf-8"))["beats"]
+    lengths = json.loads(shot_lengths_path(episode, args.lang).read_text(encoding="utf-8"))
+    timing_path = word_timing_path(episode, args.lang)
     timing = json.loads(timing_path.read_text(encoding="utf-8")) if timing_path.exists() else {}
-    mouth_path = episode / "mouth_timing.json"
+    mouth_path = mouth_timing_path(episode, args.lang)
     MOUTHS.update(json.loads(mouth_path.read_text(encoding="utf-8")) if mouth_path.exists() else {})
     cast_path = episode / "script" / "cast.json"
     cast = json.loads(cast_path.read_text(encoding="utf-8")) if cast_path.exists() else None
@@ -1336,9 +1341,9 @@ def main():
     else:
         try:
             render_plan = vsa.check_spec(episode, contract_canvas=kit.STYLE["canvas"],
-                                         spec_path=args.video_system)
+                                         spec_path=args.video_system, lang=args.lang)
         except vsa.SpecError as exc:
-            if args.video_system is None and not vsa.spec_path_for(episode).is_file():
+            if args.video_system is None and not vsa.spec_path_for(episode, args.lang).is_file():
                 print(f"VIDEO SYSTEM: no spec for this episode; rendering the old look.\n"
                       f"  Generate one: python tools/video_system.py --episode {episode} --out\n"
                       f"  or pass --no-video-system to silence this.")
@@ -1346,7 +1351,8 @@ def main():
                 print(f"VIDEO SYSTEM WARNING: rendering from a stale spec "
                       f"(--allow-stale-spec):\n  {exc}", file=sys.stderr)
                 render_plan = vsa.check_spec(episode, contract_canvas=kit.STYLE["canvas"],
-                                             spec_path=args.video_system, strict=False)
+                                             spec_path=args.video_system, strict=False,
+                                             lang=args.lang)
             else:
                 raise SystemExit(f"video-system refused: {exc}")
 
@@ -1359,7 +1365,7 @@ def main():
         contract canvas — the gate reads the profile to tell a preview from a
         master, instead of failing it on a dozen mismatched fields."""
         if render_plan is None:
-            record = vsa.legacy_record()
+            record = vsa.legacy_record(lang=args.lang)
         else:
             plan_beat = render_plan["beats"].get(name) if render_plan else None
             if plan_beat is None:
@@ -1380,7 +1386,7 @@ def main():
     unknown = [n for n in names if n not in board]
     if unknown:
         raise SystemExit(f"not in storyboard: {', '.join(unknown)}")
-    out_dir = args.out or (episode / "renders" / "3d")
+    out_dir = args.out or render_dir(episode, "3d", kit.STYLE, args.lang)
     if not out_dir.is_absolute():
         out_dir = PROJECT_ROOT / out_dir
     out_dir.mkdir(parents=True, exist_ok=True)

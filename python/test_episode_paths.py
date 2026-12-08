@@ -163,18 +163,18 @@ class LayoutTests(unittest.TestCase):
         """`jensen-huang.mp4` inside `work/jensen-huang` — the existing convention,
         derived instead of typed. A deliverable whose name disagrees with its directory is how a
         `dist` publish copies the previous episode."""
-        self.assertEqual(E.master(ARTEMIS), ARTEMIS / "jensen-huang.mp4")
+        self.assertEqual(E.master(ARTEMIS, "el"), ARTEMIS / "jensen-huang.mp4")
 
     def test_the_derivation_works_for_a_name_that_is_not_artemis(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             ep = seeded(Path(tmp), "episode-vostok")
-            self.assertEqual(E.master(ep).name, "episode-vostok.mp4")
+            self.assertEqual(E.master(ep).name, "episode-vostok-en.mp4")
 
     def test_every_layer_renders_under_the_episode(self):
-        self.assertEqual(E.render_dir(ARTEMIS, "3d", CONTRACT), ARTEMIS / "renders" / "3d")
-        self.assertEqual(E.render_dir(ARTEMIS, "manim", CONTRACT), ARTEMIS / "renders" / "manim")
-        self.assertEqual(E.render_dir(ARTEMIS, "cards", CONTRACT), ARTEMIS / "renders" / "cards")
+        self.assertEqual(E.render_dir(ARTEMIS, "3d", CONTRACT, "el"), ARTEMIS / "renders" / "3d")
+        self.assertEqual(E.render_dir(ARTEMIS, "manim", CONTRACT, "el"), ARTEMIS / "renders" / "manim")
+        self.assertEqual(E.render_dir(ARTEMIS, "cards", CONTRACT, "el"), ARTEMIS / "renders" / "cards")
 
     def test_the_archive_render_directory_comes_from_the_contract(self):
         """The archival layer's path is style data with a `why` arguing for it; retyping it here
@@ -199,10 +199,10 @@ class LayoutTests(unittest.TestCase):
 
     def test_the_supporting_files_are_named_in_one_place(self):
         self.assertEqual(E.vo_dir(ARTEMIS), ARTEMIS / "vo")
-        self.assertEqual(E.segments_dir(ARTEMIS), ARTEMIS / "segments")
-        self.assertEqual(E.shots_path(ARTEMIS), ARTEMIS / "shots.json")
-        self.assertEqual(E.shot_lengths_path(ARTEMIS), ARTEMIS / "shot_lengths.json")
-        self.assertEqual(E.graded_path(ARTEMIS), ARTEMIS / "video-graded.mp4")
+        self.assertEqual(E.segments_dir(ARTEMIS, "el"), ARTEMIS / "segments")
+        self.assertEqual(E.shots_path(ARTEMIS, "el"), ARTEMIS / "shots.json")
+        self.assertEqual(E.shot_lengths_path(ARTEMIS, "el"), ARTEMIS / "shot_lengths.json")
+        self.assertEqual(E.graded_path(ARTEMIS, "el"), ARTEMIS / "video-graded.mp4")
         self.assertEqual(E.music_bed_path(ARTEMIS), ARTEMIS / "music" / "bed.wav")
 
 
@@ -215,14 +215,14 @@ class ShotMapTests(unittest.TestCase):
     """
 
     def test_the_real_episode_table_reads_as_the_shape_the_assembler_used(self):
-        shots = E.shots(ARTEMIS, CONTRACT)
+        shots = E.shots(ARTEMIS, CONTRACT, "el")
         self.assertEqual(shots["u001"], ("3d", "denny-den", "", ""))
         self.assertEqual(shots["u004"], ("archive", "boarding-school_part1", "", ""))
 
     def test_the_table_is_total_over_the_episode(self):
         """The old literal and the published file were measured identical before the literal was
         deleted; if a future edit moves one, this is where it surfaces."""
-        shots = E.shots(ARTEMIS, CONTRACT)
+        shots = E.shots(ARTEMIS, CONTRACT, "el")
         self.assertEqual(len(shots), 19)
         self.assertEqual(shots["u019"][0], "3d")
 
@@ -232,7 +232,7 @@ class ShotMapTests(unittest.TestCase):
             ep = seeded(Path(tmp))
             self._write(ep, {"u001": {"kind": "cards", "name": "bar-chart",
                                       "title": "T", "subtitle": "S"}})
-            self.assertEqual(E.shots(ep, CONTRACT)["u001"],
+            self.assertEqual(E.shots(ep, CONTRACT, "el")["u001"],
                              ("cards", "bar-chart", "T", "S"))
 
     def test_a_record_without_a_title_still_loads_as_a_short_tuple(self):
@@ -242,7 +242,7 @@ class ShotMapTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ep = seeded(Path(tmp))
             self._write(ep, {"u001": {"kind": "3d", "name": "launch"}})
-            self.assertEqual(E.shots(ep, CONTRACT)["u001"], ("3d", "launch"))
+            self.assertEqual(E.shots(ep, CONTRACT, "el")["u001"], ("3d", "launch"))
 
     def test_a_kind_outside_the_contract_taxonomy_is_refused(self):
         import tempfile
@@ -250,7 +250,7 @@ class ShotMapTests(unittest.TestCase):
             ep = seeded(Path(tmp))
             self._write(ep, {"u001": {"kind": "stock", "name": "clip"}})
             with self.assertRaises(ValueError) as caught:
-                E.shots(ep, CONTRACT)
+                E.shots(ep, CONTRACT, "el")
         message = str(caught.exception)
         self.assertIn("stock", message)
         for layer in CONTRACT["archive"]["episode_profile"]["mix"]["layers"]:
@@ -262,7 +262,7 @@ class ShotMapTests(unittest.TestCase):
             ep = seeded(Path(tmp))
             self._write(ep, {"u001": {"kind": "3d"}})
             with self.assertRaises(ValueError) as caught:
-                E.shots(ep, CONTRACT)
+                E.shots(ep, CONTRACT, "el")
         self.assertIn("u001", str(caught.exception))
 
     def test_an_empty_table_is_refused_rather_than_assembled_as_black(self):
@@ -273,7 +273,7 @@ class ShotMapTests(unittest.TestCase):
             ep = seeded(Path(tmp))
             self._write(ep, {})
             with self.assertRaises(ValueError) as caught:
-                E.shots(ep, CONTRACT)
+                E.shots(ep, CONTRACT, "el")
         self.assertIn("shots.json", str(caught.exception))
 
     def test_a_missing_table_is_refused_naming_the_file(self):
@@ -281,12 +281,12 @@ class ShotMapTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ep = seeded(Path(tmp))
             with self.assertRaises(ValueError) as caught:
-                E.shots(ep, CONTRACT)
+                E.shots(ep, CONTRACT, "el")
         self.assertIn("shots.json", str(caught.exception))
 
     @staticmethod
     def _write(ep, table):
-        E.shots_path(ep).write_text(json.dumps(table, indent=1), encoding="utf-8")
+        E.shots_path(ep, "el").write_text(json.dumps(table, indent=1), encoding="utf-8")
 
 
 class CoverageTests(unittest.TestCase):
@@ -323,9 +323,9 @@ class CoverageTests(unittest.TestCase):
     def test_the_real_episode_covers_its_own_manifest(self):
         """The integration half of "identical to the literal": the published table must cover the
         published narration, or the episode that ships is the one with holes in it."""
-        shots = E.shots(ARTEMIS, CONTRACT)
+        shots = E.shots(ARTEMIS, CONTRACT, "el")
         manifest = json.loads((E.vo_dir(ARTEMIS) / "manifest.json").read_text(encoding="utf-8"))
-        E.require_coverage(ARTEMIS, shots, [u["id"] for u in manifest["utterances"]])
+        E.require_coverage(ARTEMIS, shots, [u["id"] for u in manifest["utterances"]], "el")
 
 
 class AssemblerReadsItsEpisodeTests(unittest.TestCase):
@@ -347,7 +347,7 @@ class AssemblerReadsItsEpisodeTests(unittest.TestCase):
             ep = seeded(Path(tmp))
             (ep / "renders" / "3d").mkdir(parents=True)
             (ep / "renders" / "3d" / "launch.mp4").write_bytes(b"x")
-            self.assertEqual(self.A.visual_for(ep, "u001", ("3d", "launch"), CONTRACT),
+            self.assertEqual(self.A.visual_for(ep, "u001", ("3d", "launch"), CONTRACT, "el"),
                              ep / "renders" / "3d" / "launch.mp4")
 
     def test_an_archival_shot_is_sliced_from_the_contract_render_directory(self):

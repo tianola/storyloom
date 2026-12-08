@@ -51,8 +51,8 @@ def voice_for(lang):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--episode", type=Path, required=True)
-    ap.add_argument("--lang", choices=["el", "en"], default="el",
-                    help="language variant to synthesise (default el)")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to synthesise (default en)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     suffix = "-en" if args.lang == "en" else ""

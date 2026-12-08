@@ -183,7 +183,7 @@ class FramingReports(unittest.TestCase):
             (r / "beat-01.mp4").write_bytes(b"x")
             (r / "beat-01.framing.json").write_text(json.dumps(["shot 2 (1.2-3.1s): the frame edge cuts through text 'Why does my cat sound like'"]))
             (r / "beat-02.framing.json").write_text(json.dumps(["stale: no render beside it"]))
-            findings = qc_episode.check_framing_reports(Path(tmp))
+            findings = qc_episode.check_framing_reports(Path(tmp), lang="el")
         self.assertEqual([(f.code, f.subject, f.severity) for f in findings], [("framing", "beat-01", "warn")])
 
 
@@ -312,7 +312,7 @@ class ShotMapArtefact(unittest.TestCase):
 
     def test_the_timeline_loader_reads_manifest_and_shot_map_together(self):
         episode = ROOT / "work/jensen-huang"
-        shots = qc_episode.load_timeline(episode)
+        shots = qc_episode.load_timeline(episode, lang="el")
         self.assertEqual(len(shots), 19)
         self.assertEqual(shots[0].id, "u001")
         self.assertGreater(shots[0].duration, 1.0)
@@ -400,7 +400,7 @@ class MusicBedOnRealAudio(unittest.TestCase):
         cls.narration = narration_fixture(cls.episode / "vo/full-audio.wav")
         cls.with_bed = cls._delivered(work / "delivered-with-bed.wav", bed=True)
         cls.no_bed = cls._delivered(work / "delivered-no-bed.wav", bed=False)
-        cls.narration_floor = qc_episode.narration_floor(cls.episode, CONTRACT)
+        cls.narration_floor = qc_episode.narration_floor(cls.episode, CONTRACT, lang="el")
 
     @classmethod
     def _delivered(cls, dst, bed):
@@ -487,7 +487,7 @@ class MeasurementOnRealPixels(unittest.TestCase):
         (episode / "assets").mkdir()
         (episode / "assets/license-manifest.json").write_text("[]", encoding="utf-8")
 
-        report = qc_episode.run(episode=episode, master=self.clip)
+        report = qc_episode.run(episode=episode, master=self.clip, lang="el")
         codes = {f.code for f in report}
         self.assertIn("static_hold", codes, sorted(codes))
         self.assertIn("loudness_off_target", codes)
@@ -509,11 +509,11 @@ class StaleMasterAndMissingManifest(unittest.TestCase):
             manifest.write_text("{}", encoding="utf-8")
             old = time.time() - 100
             os.utime(master, (old, old))
-            found = qc_episode.check_stale_master(ep, master)
+            found = qc_episode.check_stale_master(ep, master, lang="el")
             self.assertEqual([f.code for f in found], ["master_stale"])
             self.assertEqual(found[0].severity, "error")
             os.utime(master, None)  # a fresh master is not stale
-            self.assertEqual(qc_episode.check_stale_master(ep, master), [])
+            self.assertEqual(qc_episode.check_stale_master(ep, master, lang="el"), [])
 
     def test_a_missing_manifest_is_a_finding_not_a_traceback(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -523,7 +523,7 @@ class StaleMasterAndMissingManifest(unittest.TestCase):
             master.write_bytes(b"fake")
             (ep / "shots.json").write_text(
                 json.dumps({"u001": {"kind": "3d", "name": "beat-01"}}), encoding="utf-8")
-            found = qc_episode.run(ep, master, measure=False)
+            found = qc_episode.run(ep, master, measure=False, lang="el")
             self.assertEqual([f.code for f in found], ["manifest_missing"])
             self.assertEqual(found[0].severity, "error")
 
@@ -537,7 +537,7 @@ class StaleMasterAndMissingManifest(unittest.TestCase):
                 json.dumps({"u001": {"kind": "3d", "name": "beat-01"}}), encoding="utf-8")
             (ep / "vo").mkdir()
             (ep / "vo" / "manifest.json").write_text("{not json", encoding="utf-8")
-            found = qc_episode.run(ep, master, measure=False)
+            found = qc_episode.run(ep, master, measure=False, lang="el")
             self.assertEqual([f.code for f in found], ["manifest_missing"])
 
 

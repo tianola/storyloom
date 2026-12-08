@@ -43,8 +43,9 @@ from workflow import archive  # noqa: E402
 from workflow.capabilities import REFUSED, stage_report  # noqa: E402
 from workflow.config import style_contract  # noqa: E402
 from workflow.episode import (  # noqa: E402
-    resolved_cut,
-    EPISODE_DOCUMENT, document as read_episode_document, graded_path,
+    EPISODE_DOCUMENT, cut_path, document as read_episode_document, full_audio_path,
+    graded_path, lang_suffix, manifest_path, render_dir, resolved_cut, resolved_cut_path,
+    shot_table, shots_path, storyboard_path,
 )
 from loudness import loudnorm_filter, measure as delivery_measure  # noqa: E402
 
@@ -139,7 +140,7 @@ def momentary_floor(path: Path) -> float | None:
     return float(np.percentile(values, MUSIC_FLOOR_PERCENTILE))
 
 
-def narration_floor(episode: Path, contract: dict) -> float | None:
+def narration_floor(episode: Path, contract: dict, lang="en") -> float | None:
     """The bare narration's floor, pushed to the delivery target so the master's is comparable.
 
     The stem sits ~11 LU under the target, and a floor read at one level is not the same number as
@@ -148,7 +149,7 @@ def narration_floor(episode: Path, contract: dict) -> float | None:
     mode moves a deep floor by more than the average gain — 1.1 dB on the Artemis II narration —
     and this check is about a 4 dB gap.
     """
-    stem = Path(episode) / "vo/full-audio.wav"
+    stem = full_audio_path(episode, lang)
     if not stem.is_file():
         return None
     audio = contract["audio"]
@@ -196,23 +197,23 @@ def measure_motions(master: Path, shots: list[Shot], span: float = MOTION_SPAN) 
 
 # ---------------------------------------------------------------- timeline
 
-def load_timeline(episode: Path) -> list[Shot]:
+def load_timeline(episode: Path, lang="en") -> list[Shot]:
     """The shot list as it was actually published: narration timing plus the assembler's map.
 
-    `vo/manifest.json` owns the clock (startSample/samples at the TTS sample rate) and
-    `shots.json` owns what is on screen. Keeping the map in a file rather than importing it from
+    `vo/manifest[-en].json` owns the clock (startSample/samples at the TTS sample rate) and
+    the lang shot table owns what is on screen. Keeping the map in a file rather than importing it from
     the assembler is what makes this gate usable for the next episode, whose assembler will not
     be `assemble_episode.py`.
     """
-    cut = resolved_cut(episode)
+    cut = resolved_cut(episode, lang)
     if cut is not None:
         # A cut-list episode publishes the cut it was made to; its shots are the timeline.
         return [Shot(id=s["id"], kind=s["source"]["kind"], name=s["source"]["name"],
                      start=s["start"], duration=s["end"] - s["start"], lines=tuple(s.get("lines", ())))
                 for s in cut["shots"]]
-    manifest = json.loads((episode / "vo/manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
     sample_rate = manifest["sampleRate"]
-    shot_map = json.loads((episode / "shots.json").read_text(encoding="utf-8"))
+    shot_map = json.loads((Path(episode) / shot_table(episode, lang)).read_text(encoding="utf-8"))
     shots = []
     for u in sorted(manifest["utterances"], key=lambda x: x["startSample"]):
         entry = shot_map.get(u["id"], {})
@@ -226,8 +227,8 @@ def load_timeline(episode: Path) -> list[Shot]:
     return shots
 
 
-def manifest_ids(episode: Path) -> list[str]:
-    manifest = json.loads((episode / "vo/manifest.json").read_text(encoding="utf-8"))
+def manifest_ids(episode: Path, lang="en") -> list[str]:
+    manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
     return [u["id"] for u in manifest["utterances"]]
 
 
@@ -314,7 +315,7 @@ def check_music_bed(master_floor, stem_floor, contract) -> list[Finding]:
     """
     audio = contract["audio"]
     if master_floor is None or stem_floor is None:
-        missing = "master" if master_floor is None else "narration stem in vo/full-audio.wav"
+        missing = "master" if master_floor is None else "narration stem in vo/full-audio[-en].wav"
         return [error("music_bed_unmeasurable", "audio",
                       f"no momentary loudness floor could be read from the {missing}, so the bed "
                       "cannot be judged; an unmeasured bed is not a verified one")]
@@ -364,7 +365,7 @@ def check_canvas(width, height, fps, contract) -> list[Finding]:
     return findings
 
 
-def check_stale_master(episode: Path, master: Path) -> list[Finding]:
+def check_stale_master(episode: Path, master: Path, lang="en") -> list[Finding]:
     """Is the master newer than the artefacts it was cut from?
 
     A master that predates its narration manifest, its shot table or its storyboard was not
@@ -374,9 +375,10 @@ def check_stale_master(episode: Path, master: Path) -> list[Finding]:
     that was never rebuilt at all — a restored backup, a copied master, a clock skew.
     """
     episode, master = Path(episode), Path(master)
-    inputs = [episode / "vo" / "manifest.json",
-              episode / ("cut.resolved.json" if (episode / "cut.json").is_file() else "shots.json"),
-              episode / "storyboard.json"]
+    inputs = [manifest_path(episode, lang),
+              resolved_cut_path(episode, lang) if cut_path(episode, lang).is_file()
+              else shots_path(episode, lang),
+              storyboard_path(episode, lang)]
     present = [p for p in inputs if p.is_file()]
     if not present:
         return []
@@ -837,17 +839,17 @@ def check_cut_rhythm(cuts: list[float], duration: float, contract: dict) -> list
     return findings
 
 
-def known_cuts(episode: Path) -> list[float] | None:
+def known_cuts(episode: Path, lang="en") -> list[float] | None:
     """The cuts the edit was built with (beat changes and every planned shot change), read off
     the storyboard by tools/sound_design.py; None when the episode has no storyboard.
     A cut-list episode's cuts are its shots' starts, exactly as the cut was resolved."""
-    cut = resolved_cut(episode)
+    cut = resolved_cut(episode, lang)
     if cut is not None:
         return [s["start"] for s in cut["shots"][1:]]
-    if not (Path(episode) / "storyboard.json").exists():
+    if not storyboard_path(episode, lang).exists():
         return None
     import sound_design
-    return [t for t, _ in sound_design.plan_events(episode)["cuts"]]
+    return [t for t, _ in sound_design.plan_events(episode, lang)["cuts"]]
 
 
 def check_cut_detection(detected: list[float], known: list[float] | None, duration: float,
@@ -918,12 +920,14 @@ def check_empty_shots(frames, contract) -> list[Finding]:
     return findings
 
 
-def check_framing_reports(episode: Path) -> list[Finding]:
-    """What the builder could not frame (renders/3d/<beat>.framing.json, written beside each
+def check_framing_reports(episode: Path, contract: dict | None = None, lang="en") -> list[Finding]:
+    """What the builder could not frame (renders/3d[-en]/<beat>.framing.json, written beside each
     render): labels whose part is off screen, text the frame edge cuts through. The builder knows
     the geometry exactly, so these are facts about the picture, reported here so they are read."""
     findings = []
-    for path in sorted((Path(episode) / "renders" / "3d").glob("*.framing.json")):
+    renders = (render_dir(episode, "3d", contract, lang) if contract is not None
+               else Path(episode) / "renders" / f"3d{lang_suffix(lang)}")
+    for path in sorted(renders.glob("*.framing.json")):
         beat = path.name[:-len(".framing.json")]
         if not (path.with_name(f"{beat}.mp4")).exists():
             continue
@@ -933,7 +937,7 @@ def check_framing_reports(episode: Path) -> list[Finding]:
 
 
 def run(episode: Path, master: Path, contract: dict | None = None,
-        motions: dict[str, float] | None = None, measure: bool = True) -> list[Finding]:
+        motions: dict[str, float] | None = None, measure: bool = True, lang="en") -> list[Finding]:
     """Every check, in the order an operator would want to read the failures."""
     contract = contract or style_contract(ROOT)
     episode = Path(episode)
@@ -941,27 +945,29 @@ def run(episode: Path, master: Path, contract: dict | None = None,
     if not master.is_file():
         return [error("master_missing", str(master), "no such file — nothing to judge")]
 
-    shots_path = episode / ("cut.resolved.json" if (episode / "cut.json").is_file() else "shots.json")
-    if not shots_path.is_file():
-        return [error("shot_map_missing", str(shots_path),
+    # the published shot map: the resolved cut when the episode has one, else the shot table
+    shot_map_path = (resolved_cut_path(episode, lang) if cut_path(episode, lang).is_file()
+                     else shots_path(episode, lang))
+    if not shot_map_path.is_file():
+        return [error("shot_map_missing", str(shot_map_path),
                       "the assembler has not published a shot map, so no scene can be judged")]
     try:
-        manifest = json.loads((episode / "vo/manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         # A gate reports, it does not traceback: an episode with no narration manifest has
         # nothing to judge against, and the operator needs that sentence, not a stack trace.
-        return [error("manifest_missing", str(episode / "vo" / "manifest.json"),
+        return [error("manifest_missing", str(manifest_path(episode, lang)),
                       f"the narration manifest cannot be read ({exc}), so no timeline can be "
                       "judged — the narration stage did not finish, or its output was deleted")]
     expected = manifest["totalSamples"] / manifest["sampleRate"]
 
     streams = probe(master)
-    shots = load_timeline(episode)
+    shots = load_timeline(episode, lang)
     document = read_episode_document(episode) if (episode / EPISODE_DOCUMENT).is_file() else {}
 
     findings = []
-    findings += check_stale_master(episode, master)
-    findings += check_coverage(shots, manifest_ids(episode), contract)
+    findings += check_stale_master(episode, master, lang)
+    findings += check_coverage(shots, manifest_ids(episode, lang), contract)
     findings += check_canvas(streams["width"], streams["height"], streams["fps"], contract)
     findings += check_streams(streams, contract)
     findings += check_duration(streams["duration"], expected, contract)
@@ -972,14 +978,14 @@ def run(episode: Path, master: Path, contract: dict | None = None,
     findings += check_archive_metadata(episode, contract, document, shots)
     findings += check_archive_mix(shots, contract, document)
     findings += check_archival_rhythm(shots, contract)
-    findings += check_shared_finish(episode, graded_path(episode), contract)
-    findings += check_framing_reports(episode)
+    findings += check_shared_finish(episode, graded_path(episode, lang), contract)
+    findings += check_framing_reports(episode, contract, lang)
 
     if streams["audio_streams"]:
         integrated, peak, lra = loudness(master)
         findings += check_loudness(integrated, peak, contract)
         findings += check_music_bed(momentary_floor(master),
-                                    narration_floor(episode, contract), contract)
+                                    narration_floor(episode, contract, lang), contract)
 
     if measure:
         motions = measure_motions(master, shots)
@@ -987,7 +993,7 @@ def run(episode: Path, master: Path, contract: dict | None = None,
         findings += check_slow_shots(shots, motions, contract)
         detected = measure_cuts(master)
         findings += check_cut_rhythm(detected, streams["duration"], contract)
-        known = known_cuts(episode)
+        known = known_cuts(episode, lang)
         findings += check_cut_detection(detected, known, streams["duration"], contract)
         findings += check_empty_shots(shot_frames(master, known or detected, streams["duration"]), contract)
         hook_window = contract["rhythm"]["hook_max_seconds"]
@@ -1034,6 +1040,9 @@ def main(argv=None, host=None) -> int:
     parser.add_argument("--no-motion", action="store_true",
                         help="skip the pixel measurements (fast, but the rhythm rule goes unjudged)")
     parser.add_argument("--strict", action="store_true", help="treat warnings as failures")
+    parser.add_argument("--lang", choices=["el", "en"], default="en",
+                        help="language variant to judge (default en: manifest-en.json, "
+                             "shots-en.json, storyboard-en.json, master <episode>-en.mp4)")
     args = parser.parse_args(argv)
 
     # A verdict this gate cannot complete is not a pass, so the qc stage refuses on a machine that
@@ -1044,7 +1053,8 @@ def main(argv=None, host=None) -> int:
         print(f"qc_episode: {refusal}", file=sys.stderr)
         return REFUSED
 
-    findings = run(episode=args.episode, master=args.master, measure=not args.no_motion)
+    findings = run(episode=args.episode, master=args.master, measure=not args.no_motion,
+                   lang=args.lang)
     print(render(findings), flush=True)
 
     if args.json:

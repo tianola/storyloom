@@ -47,7 +47,7 @@ class Events(unittest.TestCase):
                        "actions": [{"name": "open", "at": 0.5}]},
                  "b": {"scene": "heat-loop", "cut": "montage"}}
         with tempfile.TemporaryDirectory() as tmp:
-            ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u004"}))
+            ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u004"}), lang="el")
         kinds = dict((round(t, 2), k) for t, k in ev["cuts"])
         self.assertEqual(kinds[1.2], "hit")
         self.assertEqual(kinds[3.1], "hit")
@@ -62,7 +62,7 @@ class Events(unittest.TestCase):
     def test_the_track_is_reproducible_and_bounded(self):
         board = {"a": {"scene": "fiber-trip"}, "b": {"scene": "document"}}
         with tempfile.TemporaryDirectory() as tmp:
-            ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u002"}))
+            ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u002"}), lang="el")
         one = S.design_track(8000, 40 * 8000, ev, 0.08)
         two = S.design_track(8000, 40 * 8000, ev, 0.08)
         self.assertTrue(np.array_equal(one, two))

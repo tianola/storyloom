@@ -111,7 +111,7 @@ class CloudOnlyNarration(unittest.TestCase):
                     contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
                 code = narrate.main(["--input", str(req), "--output", str(Path(tmp) / "vo")],
                                     engine_factory=lambda *a: loaded.append(a), host=host)
-            wrote = (Path(tmp) / "vo" / "manifest.json").is_file()
+            wrote = (Path(tmp) / "vo" / "manifest-en.json").is_file()
         return code, loaded, wrote, err.getvalue()
 
     def test_no_weights_and_no_kokoro_module_still_narrate(self):

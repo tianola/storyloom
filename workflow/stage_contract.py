@@ -36,8 +36,11 @@ from pathlib import Path
 from workflow.episode import (  # noqa: E402
     beat_renders as _beat_renders,
     has_characters as _has_characters,
+    lang_suffix as _lang_suffix,
+    master as _master,
     narration_spec as _narration_spec,
     shot_table as _shot_table,
+    video_system_spec_path as _spec_path,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,13 +58,16 @@ def _optional(episode, *names):
     return [episode / n for n in names if (episode / n).is_file()]
 
 
-def video_system_files(episode, root=ROOT):
+def video_system_files(episode, root=ROOT, lang="en"):
     """The video-system files a stage's inputs include: the episode's generated spec, the
     default system, and the episode's own system file when it has one. A change to any
     of them re-runs the stages that render from them — a look change that left the
-    render stage marked done would ship the old look under a new spec."""
+    render stage marked done would ship the old look under a new spec.
+
+    The spec is per language: it carries the digest of the storyboard it was generated
+    from, and the English storyboard is a different film from the Greek one."""
     episode = Path(episode)
-    files = [episode / "video-system-spec.json", Path(root) / "workflow" / "video_system.json"]
+    files = [_spec_path(episode, lang), Path(root) / "workflow" / "video_system.json"]
     own = Path(root) / "workflow" / f"video_system_{episode.name.replace('-', '_')}.json"
     if own.is_file():
         files.append(own)
@@ -71,19 +77,20 @@ def video_system_files(episode, root=ROOT):
     return files
 
 
-def inputs_of(stage, episode, root=ROOT, lang="el"):
+def inputs_of(stage, episode, root=ROOT, lang="en"):
     """Files whose content decides whether a finished stage is still valid.
 
-    ``lang`` selects the language variant: ``"en"`` reads the ``-en`` suffixed
-    script/manifest files, ``"el"`` (default) the plain ones. The language
+    ``lang`` selects the language variant: ``"en"`` (default) reads the ``-en`` suffixed
+    script/manifest files, ``"el"`` the plain ones. The language
     config itself is an input of the script and narration stages, so editing
-    `workflow/language.json` re-runs them."""
+    `workflow/language.json` re-runs them. One run builds one language only:
+    a Greek run never reads an English input and an English run never reads a Greek one."""
     episode = Path(episode)
     style = Path(root) / "workflow" / "style.json"
     language = Path(root) / "workflow" / "language.json"
     narration = _narration_spec(episode, root)
-    shots = _shot_table(episode)
-    suffix = "-en" if lang == "en" else ""
+    shots = _shot_table(episode, lang)
+    suffix = _lang_suffix(lang)
     manifest = f"vo/manifest{suffix}.json"
     table = {
         "script": _files(episode, f"script/narration{suffix}.md", f"script/chapters{suffix}.json",
@@ -95,44 +102,44 @@ def inputs_of(stage, episode, root=ROOT, lang="el"):
         "shots": _files(episode, manifest, "archive.json", "script/shots-hint.json"),
         "captions": _files(episode, manifest, shots),
         "lengths": _files(episode, manifest, shots),
-        "plan": _files(episode, "shot_lengths.json", shots, "vo/manifest.json") + [Path(root) / "workflow" / "scenes.json"] + video_system_files(episode, root),
+        "plan": _files(episode, f"shot_lengths{suffix}.json", shots, manifest) + [Path(root) / "workflow" / "scenes.json"] + video_system_files(episode, root, lang),
         "ingest": _files(episode, "archive.json", shots),
-        "render": _files(episode, "storyboard.json", "shot_lengths.json", "word_timing.json")
-        + _optional(episode, "mouth_timing.json") + video_system_files(episode, root),
+        "render": _files(episode, f"storyboard{suffix}.json", f"shot_lengths{suffix}.json", f"word_timing{suffix}.json")
+        + _optional(episode, f"mouth_timing{suffix}.json") + video_system_files(episode, root, lang),
         # a re-rendered beat changes the film, so the renders themselves are inputs of the edit
-        "assemble": _files(episode, "vo/manifest.json", shots, "shot_lengths.json", "storyboard.json",
-                           *_beat_renders(episode)),
-        "qc": [episode / f"{episode.name}.mp4"],
+        "assemble": _files(episode, manifest, shots, f"shot_lengths{suffix}.json", f"storyboard{suffix}.json",
+                           *_beat_renders(episode, lang)),
+        "qc": [_master(episode, lang)],
     }
     return table[stage]
 
 
-def outputs_of(stage, episode, lang="el"):
+def outputs_of(stage, episode, lang="en"):
     """Files whose existence proves the stage ran. A stage with no files of its own (ingest
     writes clips the assemble stage owns) declares none — its proof is the next stage's inputs."""
     episode = Path(episode)
-    suffix = "-en" if lang == "en" else ""
+    suffix = _lang_suffix(lang)
     return {
         "script": [f"qc/script-qc{suffix}.json"],
         "narration": [f"vo/manifest{suffix}.json"],
-        "shots": [_shot_table(episode)],
+        "shots": [_shot_table(episode, lang)],
         "captions": [f"vo/captions{suffix}.srt", f"word_timing{suffix}.json"]
-                    + (["mouth_timing.json"] if _has_characters(episode) else []),
-        "lengths": ["shot_lengths.json"],
-        "plan": ["storyboard.json"],
+                    + ([f"mouth_timing{suffix}.json"] if _has_characters(episode) else []),
+        "lengths": [f"shot_lengths{suffix}.json"],
+        "plan": [f"storyboard{suffix}.json"],
         "ingest": [],
         # a beat deleted to be redrawn is a missing output, not a finished stage
-        "render": _beat_renders(episode),
-        "assemble": [f"{episode.name}.mp4"],
-        "qc": ["qc/qc-report.json"],
+        "render": _beat_renders(episode, lang),
+        "assemble": [_master(episode, lang).name],
+        "qc": [f"qc/qc-report{suffix}.json"],
     }[stage]
 
 
-def outputs_exist(stage, episode, lang="el"):
+def outputs_exist(stage, episode, lang="en"):
     return all((Path(episode) / o).is_file() for o in outputs_of(stage, episode, lang))
 
 
-def outputs_older_than_inputs(stage, episode, root=ROOT, lang="el"):
+def outputs_older_than_inputs(stage, episode, root=ROOT, lang="en"):
     """(input, output) when the stage's newest output predates its newest input, else None.
 
     The digest says the inputs' content is unchanged; this says the outputs were
@@ -242,33 +249,33 @@ def contract(stage):
     the human-readable half."""
     return {
         "script": {"reads": "script, chapters, claims, sources, style contract",
-                   "writes": "qc/script-qc.json",
+                   "writes": "qc/script-qc[-en].json",
                    "gates": ["script-gate"]},
         "narration": {"reads": "script, episode.json, narration adapter (Kokoro or the episode's Piper script)",
-                      "writes": "vo/manifest.json + wav files",
+                      "writes": "vo/manifest[-en].json + wav files",
                       "gates": ["narration-manifest"]},
-        "shots": {"reads": "vo/manifest.json, archive.json, script/shots-hint.json",
-                  "writes": "shots.json (kept if the author wrote one)",
+        "shots": {"reads": "vo/manifest[-en].json, archive.json, script/shots-hint.json",
+                  "writes": "shots[-en].json (kept if the author wrote one)",
                   "gates": ["shot-coverage", "archive-evidence"]},
-        "captions": {"reads": "vo/manifest.json, shot table",
-                     "writes": "vo/captions.srt, word_timing.json, mouth_timing.json (cast episodes)",
+        "captions": {"reads": "vo/manifest[-en].json, shot table",
+                     "writes": "vo/captions[-en].srt, word_timing[-en].json, mouth_timing[-en].json (cast episodes)",
                      "gates": ["caption-coverage"]},
-        "lengths": {"reads": "vo/manifest.json, shot table",
-                    "writes": "shot_lengths.json",
+        "lengths": {"reads": "vo/manifest[-en].json, shot table",
+                    "writes": "shot_lengths[-en].json",
                     "gates": ["lengths-match"]},
-        "plan": {"reads": "shot_lengths.json, shot table, vo/manifest.json, scenes.json",
-                 "writes": "storyboard.json (or storyboard-brief.md, then the stage blocks)",
+        "plan": {"reads": "shot_lengths[-en].json, shot table, vo/manifest[-en].json, scenes.json",
+                 "writes": "storyboard[-en].json (or storyboard-brief.md, then the stage blocks)",
                  "gates": ["storyboard-valid", "archive-mix"]},
         "ingest": {"reads": "archive.json, shot table",
                    "writes": "renders/archive/<shot>.mp4",
                    "gates": ["archive-rights", "archive-ingest"]},
-        "render": {"reads": "storyboard.json, shot_lengths.json, word_timing.json, mouth_timing.json",
-                   "writes": "renders/3d/<beat>.mp4 for every 3D beat",
+        "render": {"reads": "storyboard[-en].json, shot_lengths[-en].json, word_timing[-en].json, mouth_timing[-en].json",
+                   "writes": "renders/3d[-en]/<beat>.mp4 for every 3D beat",
                    "gates": ["beat-renders-present", "framing-reports"]},
-        "assemble": {"reads": "vo/manifest.json, shot table, shot_lengths.json, storyboard.json, beat renders",
-                     "writes": "<episode>.mp4",
+        "assemble": {"reads": "vo/manifest[-en].json, shot table, shot_lengths[-en].json, storyboard[-en].json, beat renders",
+                     "writes": "<episode>[-en].mp4",
                      "gates": ["assemble-complete"]},
-        "qc": {"reads": "<episode>.mp4 and every artefact the gates measure",
-               "writes": "qc/qc-report.json",
+        "qc": {"reads": "<episode>[-en].mp4 and every artefact the gates measure",
+               "writes": "qc/qc-report[-en].json",
                "gates": ["episode-qc"]},
     }[stage]

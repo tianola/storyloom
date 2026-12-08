@@ -7,8 +7,8 @@ which only looks right for its first frame.
 
 This used to live in `work/episode-artemis-ii/qc/` and import that episode's directory, sample
 rate and visual map from the assembler — so it could describe one film and no other. The two facts
-it labels with are now read off the episode: which shot is on screen (`shots.json`) and how long
-the narration over it runs (`vo/manifest.json` and the `sampleRate` the narration declares).
+it labels with are now read off the episode: which shot is on screen (`shots[-en].json`) and how long
+the narration over it runs (`vo/manifest[-en].json` and the `sampleRate` the narration declares).
 
 Usage:
     python tools/qc_montage.py --episode work/episode-artemis-ii
@@ -28,7 +28,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from assemble_episode import load_manifest, narration_rate  # noqa: E402
 from workflow.config import style_contract  # noqa: E402
-from workflow.episode import (master, qc_dir, require_coverage,  # noqa: E402
+from workflow.episode import (lang_suffix, master, qc_dir, require_coverage,  # noqa: E402
                               resolve, shots)
 
 CONTRACT = style_contract(PROJECT_ROOT)
@@ -99,16 +99,19 @@ def main(argv=None, root=PROJECT_ROOT):
     parser.add_argument("--episode", required=True,
                         help="episode directory or slug under work/ (required: this tool has no "
                              "current episode of its own)")
+    parser.add_argument("--lang", choices=["el", "en"], default="en",
+                        help="language variant to tile (default en: manifest-en.json, "
+                             "shots-en.json, master <episode>-en.mp4, montage-en.png)")
     args = parser.parse_args(argv)
 
     episode = resolve(root, args.episode)
-    manifest = load_manifest(episode)
-    shot_map = shots(episode, CONTRACT)
+    manifest = load_manifest(episode, args.lang)
+    shot_map = shots(episode, CONTRACT, args.lang)
     # A montage over a hole in the timeline is a frame standing in for a sentence that has no shot,
     # and it looks like a picture. Refuse, the way the assembler does.
-    require_coverage(episode, shot_map, [u["id"] for u in manifest["utterances"]])
+    require_coverage(episode, shot_map, [u["id"] for u in manifest["utterances"]], args.lang)
 
-    film, out = master(episode), qc_dir(episode) / "montage.png"
+    film, out = master(episode, args.lang), qc_dir(episode) / f"montage{lang_suffix(args.lang)}.png"
     page = sheet(cells(manifest, shot_map, narration_rate(manifest)), film, out)
     print(f"{len(manifest['utterances'])} cells -> {out} {page.size[0]}x{page.size[1]}", flush=True)
     return 0

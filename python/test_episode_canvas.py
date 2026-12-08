@@ -51,10 +51,13 @@ class TestEpisodeCanvas(unittest.TestCase):
         """Cost evidence labelled with a resolution it did not render is worthless later."""
         src = (ROOT / "tools" / "rollout_render.py").read_text(encoding="utf-8").splitlines()
         stale = [f"{i}: {line.strip()}" for i, line in enumerate(src, 1)
-                 if re.search(r"720p|720", line) and "_pre-720-stash" not in line]
+                 if re.search(r"720p|720", line) and "_pre-720-stash" not in line
+                 and "draft" not in line]
         self.assertEqual(stale, [],
                          "these labels still claim a canvas the rollout no longer renders; "
-                         "the stash path is exempt because it names the era its evidence came from")
+                         "the stash path is exempt because it names the era its evidence came from, "
+                         "and the draft profile is exempt because it really does render 1280x720 "
+                         "(workflow/render_profiles.py)")
 
     def test_the_scene_card_ink_scales_with_the_canvas(self):
         """A card drawn larger than its design canvas must not lose relative ink."""

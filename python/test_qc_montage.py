@@ -8,8 +8,8 @@ unimportable: the evidence the look pass is judged on could only ever be regener
 which is how a house style quietly stops being one.
 
 So it moved to `tools/` and takes `--episode`. The two facts it labels with are the two the episode
-now owns: which shot is on screen (`shots.json`) and how long the narration over it runs
-(`manifest.json` and its own `sampleRate`).
+now owns: which shot is on screen (`shots[-en].json`) and how long the narration over it runs
+(`manifest[-en].json` and its own `sampleRate`).
 """
 import json
 import sys
@@ -93,7 +93,7 @@ class RunTests(unittest.TestCase):
             original = Q.grab
             Q.grab = fake_grab
             try:
-                rc = Q.main(["--episode", str(ep)])
+                rc = Q.main(["--episode", str(ep), "--lang", "el"])
             finally:
                 Q.grab = original
             sheet = ep / "qc" / "montage.png"
@@ -118,8 +118,34 @@ class RunTests(unittest.TestCase):
                 {"u001": {"kind": "3d", "name": "launch"},
                  "u099": {"kind": "3d", "name": "orphan"}}), encoding="utf-8")
             with self.assertRaises(ValueError) as caught:
-                Q.main(["--episode", str(ep)])
+                Q.main(["--episode", str(ep), "--lang", "el"])
         self.assertIn("u002", str(caught.exception))
+
+    def test_the_english_run_films_the_en_master_and_names_the_sheet_for_it(self):
+        """No --lang is the English run: the -en shot table and manifest are read, the
+        <slug>-en.mp4 master is filmed, and the sheet is qc/montage-en.png."""
+        import tempfile
+        grabbed = []
+
+        def fake_grab(master, when, png):
+            grabbed.append((master, round(when, 3)))
+            _white(png)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = seeded(Path(tmp), "episode-vostok")
+            (ep / "shots.json").rename(ep / "shots-en.json")
+            (ep / "vo" / "manifest.json").rename(ep / "vo" / "manifest-en.json")
+            (ep / "episode-vostok-en.mp4").write_bytes(b"\0")
+            original = Q.grab
+            Q.grab = fake_grab
+            try:
+                rc = Q.main(["--episode", str(ep)])
+            finally:
+                Q.grab = original
+            self.assertEqual(rc, 0)
+            self.assertEqual(grabbed[0][0], ep / "episode-vostok-en.mp4")
+            self.assertTrue((ep / "qc" / "montage-en.png").is_file())
+            self.assertFalse((ep / "qc" / "montage.png").exists())
 
 
 def _white(png):

@@ -4,13 +4,18 @@ Transcribes each utterance wav with faster-whisper (CPU, int8) and reports the
 word error rate against the text the script asked for. base.en is a small model, so
 a low WER here is a floor on intelligibility, not a measurement of it.
 
+`--lang` (el/en, default en) selects WHICH manifest's utterances to check
+(vo/manifest-en.json by default, vo/manifest.json for --lang el). The ASR model
+itself always runs with language="en": that is the model's language, not the
+manifest's, and it does not change with the flag.
+
 Spelled-out numbers are not counted as errors: the script text is what the TTS must
 *speak* ("eight point eight million") and Whisper writes what it *hears* as digits
 ("8.8 million"), so `normalise` collapses each run of numeric material to one token on
 both sides. A figure the narrator skipped still shows up as a missing run; whether a
 figure is arithmetically right is the claims ledger's job, not this tool's.
 
-Run: python tools/asr_wer.py work/episode-artemis-ii [--limit 6]
+Run: python tools/asr_wer.py work/episode-artemis-ii [--limit 6] [--lang el]
 """
 
 import json
@@ -87,12 +92,29 @@ def narration_dir(job: Path) -> Path | None:
 def main(argv: list[str]) -> int:
     from faster_whisper import WhisperModel
 
-    args = [a for a in argv if not a.startswith("--")]
+    # The valued flags take their value from the next argument, so a bare
+    # "not startswith('--')" filter would read "--lang"'s "el" as the job.
+    args, skip_next = [], False
+    for a in argv:
+        if skip_next:
+            skip_next = False
+            continue
+        if a in ("--lang", "--limit"):
+            skip_next = True
+            continue
+        if not a.startswith("--"):
+            args.append(a)
+    lang = "en"
+    if "--lang" in argv:
+        lang = argv[argv.index("--lang") + 1]
+        if lang not in ("el", "en"):
+            sys.exit(f"--lang {lang!r} is not el or en")
     job = Path(args[0]) if args else ROOT / "work/episode-artemis-ii"
     narration = narration_dir(job)
     if narration is None:
         sys.exit(f"no vo/ or narration/ directory under {job}")
-    manifest = json.loads((narration / "manifest.json").read_text(encoding="utf-8"))
+    suffix = "-en" if lang == "en" else ""
+    manifest = json.loads((narration / f"manifest{suffix}.json").read_text(encoding="utf-8"))
     items = manifest["utterances"]
     if "--limit" in argv:
         items = items[:int(argv[argv.index("--limit") + 1])]

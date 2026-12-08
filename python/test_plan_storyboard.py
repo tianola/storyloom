@@ -30,7 +30,7 @@ def scripted(*answers):
 
 class Planner(unittest.TestCase):
     def test_beats_come_from_the_episode(self):
-        beats = P.beats_of(ROOT / "work" / "jensen-huang")
+        beats = P.beats_of(ROOT / "work" / "jensen-huang", lang="el")
         self.assertEqual([b["name"] for b in beats][:2], ["denny-den", "valuation"])
         self.assertIn("Denny", beats[0]["text"])
 
@@ -79,7 +79,7 @@ class Planner(unittest.TestCase):
         """The regression fixture predates the story rules: every name in it is valid, and the shape
         check names what makes it a slide deck (text rate, no montage, no held moves)."""
         board = json.loads((ROOT / "work" / "jensen-huang" / "storyboard.json").read_text(encoding="utf-8"))
-        beats = P.beats_of(ROOT / "work" / "jensen-huang")
+        beats = P.beats_of(ROOT / "work" / "jensen-huang", lang="el")
         lengths = {b["name"]: b["seconds"] for b in beats}
         shape = P.shape_problems(board, lengths)
         self.assertEqual([e for e in P.problems(board, beats, CATALOG) if e not in shape], [])
@@ -124,7 +124,7 @@ class Planner(unittest.TestCase):
     def test_archive_share_is_checked_at_planning_time(self):
         contract = json.loads((ROOT / "workflow" / "style.json").read_text(encoding="utf-8"))
         contract["archive"]["episode_profile"]["mix"]["min_share"]["archive"] = 0.20   # shipped floor is 0
-        found = P.archive_mix(ROOT / "work" / "jensen-huang", contract)   # the fixture is short of archive
+        found = P.archive_mix(ROOT / "work" / "jensen-huang", contract, lang="el")   # the fixture is short of archive
         self.assertEqual([code for code, _ in found], ["archive_share_low"])
 
     def test_a_rejected_plan_never_replaces_storyboard_json(self):
@@ -136,7 +136,7 @@ class Planner(unittest.TestCase):
             (ep / "vo" / "manifest.json").write_text(
                 (ROOT / "work" / "jensen-huang" / "vo" / "manifest.json").read_text(encoding="utf-8"), encoding="utf-8")
             (ep / "storyboard.json").write_text('{"keep": "me"}', encoding="utf-8")
-            code = P.main(["--episode", str(ep), "--ask-cmd", f'"{sys.executable}" -c "print(\'{{}}\')"', "--repairs", "0"])
+            code = P.main(["--episode", str(ep), "--lang", "el", "--ask-cmd", f'"{sys.executable}" -c "print(\'{{}}\')"', "--repairs", "0"])
             self.assertEqual(code, 1)
             self.assertEqual(json.loads((ep / "storyboard.json").read_text(encoding="utf-8")), {"keep": "me"})
             self.assertTrue((ep / "storyboard-rejected.json").exists())
@@ -159,7 +159,7 @@ class BuilderGate(unittest.TestCase):
             (ep / "storyboard.json").write_text('{"beats": {"a": {"scene": "nope"}}}', encoding="utf-8")
             run = subprocess.run([str(blender_executable(ROOT)), "-b", "--factory-startup", "--python-exit-code", "3",
                                   "-P", str(ROOT / "tools" / "blender" / "storyboard_beats.py"), "--",
-                                  "--episode", str(ep), "--out", str(ep / "out")],
+                                  "--episode", str(ep), "--lang", "el", "--out", str(ep / "out")],
                                  capture_output=True, text=True)
             self.assertNotEqual(run.returncode, 0)
             self.assertIn("refused before any scene was built", run.stdout + run.stderr)
@@ -188,14 +188,14 @@ class EffectiveCutsAndSpec(unittest.TestCase):
 
     def test_the_canada_shape_check_no_longer_reports_no_montage(self):
         board = json.loads((ROOT / "work" / "canada-ai-cyber" / "storyboard.json").read_text(encoding="utf-8"))
-        beats = P.beats_of(ROOT / "work" / "canada-ai-cyber")
+        beats = P.beats_of(ROOT / "work" / "canada-ai-cyber", lang="el")
         lengths = {b["name"]: b["seconds"] for b in beats}
         found = " ".join(P.shape_problems(board, lengths,
                                           cuts=P.effective_cuts(ROOT / "work" / "canada-ai-cyber", board)))
         self.assertNotIn("montage", found)
 
     def test_spec_check_passes_on_a_fresh_spec(self):
-        errors, advice = P.spec_check(ROOT / "work" / "canada-ai-cyber")
+        errors, advice = P.spec_check(ROOT / "work" / "canada-ai-cyber", lang="el")
         self.assertEqual(errors, [])
         self.assertEqual(advice, [])
 
@@ -211,15 +211,15 @@ class EffectiveCutsAndSpec(unittest.TestCase):
             (ep / "storyboard.json").write_text(
                 (ROOT / "work" / "jensen-huang" / "storyboard.json").read_text(encoding="utf-8"), encoding="utf-8")
             import video_system as V
-            self.assertEqual(V.main(["--episode", str(ep), "--out"]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--lang", "el", "--out"]), 0)
             board = json.loads((ep / "storyboard.json").read_text(encoding="utf-8"))
             board["beats"]["new-beat"] = {"scene": "wafer"}
             (ep / "storyboard.json").write_text(json.dumps(board), encoding="utf-8")
-            errors, _ = P.spec_check(ep)
+            errors, _ = P.spec_check(ep, lang="el")
             self.assertTrue(any("stale" in e for e in errors), errors)
 
     def test_spec_check_is_advice_only_for_an_episode_without_its_own_system(self):
-        errors, advice = P.spec_check(ROOT / "work" / "jensen-huang")
+        errors, advice = P.spec_check(ROOT / "work" / "jensen-huang", lang="el")
         self.assertEqual(errors, [])
         self.assertTrue(any("no video-system spec yet" in w for w in advice), advice)
 

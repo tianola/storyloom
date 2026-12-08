@@ -29,7 +29,7 @@ class JensenHuangArchiveAuthoring(unittest.TestCase):
 @unittest.skipUnless(MASTER.is_file(), "Jensen Huang master is not present")
 class JensenHuangMotionRegression(unittest.TestCase):
     def test_3d_beats_that_hold_longer_than_ten_seconds_are_moving(self):
-        shots = qc_episode.load_timeline(EPISODE)
+        shots = qc_episode.load_timeline(EPISODE, lang="el")
         motions = qc_episode.measure_motions(MASTER, shots)
         threshold = CONTRACT["rhythm"]["motion_static_max"]
 

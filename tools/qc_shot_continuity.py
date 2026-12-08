@@ -125,15 +125,18 @@ def main(argv=None, root=None):
     parser.add_argument("--segments", default=None,
                         help="a segment directory other than the episode's live one, e.g. an "
                              "archived pre-fix build used to calibrate the bounds")
+    parser.add_argument("--lang", choices=["el", "en"], default="en",
+                        help="language variant to check (default en: manifest-en.json, "
+                             "shots-en.json, segments-en/)")
     args = parser.parse_args(argv)
 
     episode = resolve(root, args.episode)
-    seg_dir = Path(args.segments).resolve() if args.segments else segments_dir(episode)
-    manifest = load_manifest(episode)
-    shot_map = shots(episode, CONTRACT)
+    seg_dir = Path(args.segments).resolve() if args.segments else segments_dir(episode, args.lang)
+    manifest = load_manifest(episode, args.lang)
+    shot_map = shots(episode, CONTRACT, args.lang)
     # The groups this tool judges are utterances that share a beat, so a shot table describing a
     # different narration timeline than the manifest is not a warning here — it is a different film.
-    require_coverage(episode, shot_map, [u["id"] for u in manifest["utterances"]])
+    require_coverage(episode, shot_map, [u["id"] for u in manifest["utterances"]], args.lang)
     print(f"=== Shot continuity QC ({seg_dir}) ===\n", flush=True)
     failures, notes = check(shot_map, seg_dir)
     for n in notes:

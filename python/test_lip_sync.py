@@ -59,7 +59,7 @@ class Build(unittest.TestCase):
             marks = {"u002": {"wav": wav_print(ep / "vo" / "u002.wav"), "text": "Mama.", "words": [["Mama.", 0.25, 0.65]],
                               "phones": [["m", 0.25, 0.35], ["a", 0.35, 0.45], ["m", 0.45, 0.55], ["a", 0.55, 0.65]]}}
             (ep / "vo" / "word_marks.json").write_text(json.dumps(marks), encoding="utf-8")
-            out = L.build(ep, log=lambda *_: None)
+            out = L.build(ep, log=lambda *_: None, lang="el")
             self.assertEqual(out["b1"][0]["speaker"], "narrator")      # untagged lines are the guide's
             line = out["b1"][1]
             self.assertEqual(line["start"], 1.0)
@@ -76,7 +76,7 @@ class Build(unittest.TestCase):
                  "speaker": "semmelweis", "mode": "thought"}]}
             (ep / "vo" / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
             (ep / "shots.json").write_text(json.dumps({"u001": {"name": "b1"}}), encoding="utf-8")
-            out = L.build(ep, log=lambda *_: None)
+            out = L.build(ep, log=lambda *_: None, lang="el")
             self.assertEqual(out["b1"][0]["visemes"], [])
             self.assertEqual(out["b1"][0]["mode"], "thought")
 

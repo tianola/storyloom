@@ -1,7 +1,9 @@
 """Offline English narration through local Kokoro ONNX.
 
 Validates a data-only request, synthesizes one 24 kHz mono PCM WAV per
-utterance, and writes manifest.json whose timings come from the audio arrays.
+utterance, and writes manifest[-en].json whose timings come from the audio arrays.
+One run narrates one language: English is the default (`--lang en` writes
+vo/manifest-en.json), `--lang el` the Greek manifest (vo/manifest.json).
 """
 
 import argparse
@@ -21,12 +23,14 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from workflow.capabilities import REFUSED, stage_report  # noqa: E402
+from workflow.episode import lang_suffix  # noqa: E402
 
 
 SAMPLE_RATE = 24000
 SAMPLE_WIDTH = 2
 MAX_TEXT_CHARS = 5000
 SAFE_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
+SAFE_WAV = re.compile(r"[A-Za-z0-9_-]{1,64}\.wav")
 RESERVED_ID = re.compile(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", re.IGNORECASE)
 ENGLISH_VOICE = re.compile(r"[ab][fm]_[a-z0-9_]{1,31}|eleven:[A-Za-z0-9]{16,32}")   # Kokoro English, or ElevenLabs
 
@@ -63,6 +67,12 @@ def validate_request(value: dict) -> dict:
         text = utterance.get("text")
         if not isinstance(text, str) or not text.strip() or len(text) > MAX_TEXT_CHARS:
             raise ValueError(f"Utterance text must contain 1 to {MAX_TEXT_CHARS} characters")
+        # The orchestrator names the wav file per language (u001-en.wav for English,
+        # u001.wav for Greek); honour it so one language's run never overwrites the
+        # other's wav. Without it the id names the file, as before.
+        filename = utterance.get("file")
+        if filename is not None and (not isinstance(filename, str) or not SAFE_WAV.fullmatch(filename)):
+            raise ValueError(f"Utterance {identity!r}: file must be a plain <id>.wav filename")
         if any(ord(char) < 32 and char not in "\t\n\r" for char in text):
             raise ValueError("Utterance text contains control characters")
         # optional per-line voice (a character speaking), speaker and a respelt text for synthesis only
@@ -157,7 +167,7 @@ def synthesize(request: dict, output_dir, engine) -> dict:
             raise EngineError(f"Utterance {identity!r} returned {sample_rate} Hz, expected {SAMPLE_RATE} Hz")
         if len(audio) == 0:
             raise EngineError(f"Utterance {identity!r} returned an empty waveform")
-        filename = f"{identity}.wav"
+        filename = utterance.get("file") or f"{identity}.wav"
         samples = write_wav(output_dir / filename, audio)
         align = output_dir / f"{identity}.align.json"
         if speaker is cloud and cloud is not None and cloud.last_alignment:
@@ -219,6 +229,13 @@ def write_manifest(manifest: dict, path: Path) -> Path:
     return path
 
 
+def manifest_path(output_dir, lang="en") -> Path:
+    """Where one run's manifest lands: vo/manifest-en.json by default (English),
+    vo/manifest.json for `--lang el`. One run writes one manifest, under the name
+    of the language it narrated."""
+    return Path(output_dir) / f"manifest{lang_suffix(lang)}.json"
+
+
 def load_engine(model_path: Path, voices_path: Path):
     from kokoro_onnx import Kokoro
 
@@ -236,6 +253,9 @@ def main(argv=None, engine_factory=load_engine, host=None) -> int:
     parser = argparse.ArgumentParser(description="Synthesize English narration with local Kokoro ONNX.")
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--lang", choices=["el", "en"], default="en",
+                        help="language variant to narrate: English is the default "
+                             "(writes vo/manifest-en.json); el writes the Greek vo/manifest.json")
     parser.add_argument("--model", type=Path, help="Kokoro weights; needed unless every line is an ElevenLabs voice")
     parser.add_argument("--voices", type=Path, help="Kokoro voices; needed unless every line is an ElevenLabs voice")
     args = parser.parse_args(argv)
@@ -297,7 +317,7 @@ def main(argv=None, engine_factory=load_engine, host=None) -> int:
         print(f"narrate: synthesis failed: {error}", file=sys.stderr)
         return 1
 
-    path = write_manifest(manifest, output / "manifest.json")
+    path = write_manifest(manifest, manifest_path(output, args.lang))
     audio_seconds = manifest["totalSamples"] / SAMPLE_RATE
     print(
         f"narrate: wrote {len(manifest['utterances'])} utterances, "

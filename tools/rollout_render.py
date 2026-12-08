@@ -59,9 +59,13 @@ from workflow.config import blender_executable, style_contract  # noqa: E402
 from workflow.console import ensure_utf8_stdout  # noqa: E402
 from workflow import render_profiles  # noqa: E402
 from workflow.episode import (dist_path, master, qc_dir, render_dir, rollout_plan,  # noqa: E402
-                              resolve, segments_dir, shot_lengths_path, shots)
+                              resolve, segments_dir, shot_lengths_path, shots,
+                              video_system_spec_path)
 
 import assemble_episode  # noqa: E402
+
+# --lang, set by main(): the language variant this rollout renders (English by default).
+LANG = "en"
 
 # --force-render-without-spec, set by main(): render even when the spec is missing or stale.
 # Loud, and recorded in the rollout state, so a forced render is visible rather than quiet.
@@ -96,12 +100,12 @@ def spec_staleness():
     if Path(str(SCRIPT)).name != "storyboard_beats.py":
         return None
     import video_system as vs
-    spec = vs.load_spec(EPISODE)
+    spec = vs.load_spec(EPISODE, LANG)
     if spec is None:
-        return [f"no video-system spec at {vs.spec_path_for(EPISODE)}; generate it:\n"
+        return [f"no video-system spec at {vs.spec_path_for(EPISODE, LANG)}; generate it:\n"
                 f"  python tools/video_system.py --episode {EPISODE} --out"]
     try:
-        board, _lengths = vs.load_board(EPISODE)
+        board, _lengths = vs.load_board(EPISODE, LANG)
         system, system_path = vs.resolve_system(EPISODE)
     except (OSError, ValueError) as exc:
         return [f"cannot load the storyboard or system: {exc}"]
@@ -153,26 +157,27 @@ FINISH_BEATS = ()
 BLENDER = str(blender_executable(ROOT))
 
 
-def select_episode(spec, root=ROOT):
+def select_episode(spec, root=ROOT, lang="en"):
     """Point the driver at one episode; every path above is then read off that directory.
 
     `_pre-720-stash` keeps its era-named slug: it holds the pre-1080p frames the before/after
     sheet is built from, so renaming it would orphan the only "before" the comparison has.
     """
     global EPISODE, BEATS, ARCHIVE, SEGMENTS, QC, STASH, MASTER, DIST, STATE, SHOT_LENGTHS
-    global SCRIPT, BASELINE, FINISH_BEATS
+    global SCRIPT, BASELINE, FINISH_BEATS, LANG
     episode = resolve(root, spec)
     plan = rollout_plan(episode, root)
+    LANG = lang
     EPISODE = episode
-    BEATS = render_dir(episode, "3d", CONTRACT)
+    BEATS = render_dir(episode, "3d", CONTRACT, lang)
     ARCHIVE = render_dir(episode, "archive", CONTRACT)
-    SEGMENTS = segments_dir(episode)
+    SEGMENTS = segments_dir(episode, lang)
     QC = qc_dir(episode)
     STASH = episode / "_pre-720-stash"
-    MASTER = master(episode)
-    DIST = dist_path(episode)
+    MASTER = master(episode, lang)
+    DIST = dist_path(episode, lang)
     STATE = QC / "rollout-render.json"
-    SHOT_LENGTHS = shot_lengths_path(episode)
+    SHOT_LENGTHS = shot_lengths_path(episode, lang)
     SCRIPT = plan["builder"]
     BASELINE = plan["baseline"]
     FINISH_BEATS = plan["finish_beats"]
@@ -180,7 +185,7 @@ def select_episode(spec, root=ROOT):
 
 
 def shot_map():
-    return shots(EPISODE, CONTRACT)
+    return shots(EPISODE, CONTRACT, LANG)
 
 
 def beat_names():
@@ -246,10 +251,10 @@ def builder_args(args):
     args = list(args)
     if Path(str(SCRIPT)).name == "storyboard_beats.py":
         args = ["--", "--episode", str(EPISODE)] + [("--beat" if a == "--only" else a) for a in args]
-        spec = Path(EPISODE) / "video-system-spec.json" if EPISODE is not None else None
+        spec = video_system_spec_path(EPISODE, LANG) if EPISODE is not None else None
         if spec is not None:
             args += ["--video-system", str(spec)]
-        args += ["--profile", PROFILE]
+        args += ["--lang", LANG, "--profile", PROFILE]
     return args
 
 
@@ -480,7 +485,7 @@ def ingest():
               flush=True)
         print(refusal, flush=True)
         return REFUSED
-    manifest = assemble_episode.load_manifest(EPISODE)
+    manifest = assemble_episode.load_manifest(EPISODE, LANG)
     map_ = shot_map()
     made = assemble_episode.ingest_archive(EPISODE, manifest, map_, CONTRACT, root=ROOT)
     # The declared total comes from the shot table rather than from the assembler's own source
@@ -531,7 +536,7 @@ def render(poll=30, limit=6 * 3600):
     if EPISODE is not None:
         try:
             import video_system as _vs
-            _spec = _vs.load_spec(EPISODE)
+            _spec = _vs.load_spec(EPISODE, LANG)
             spec_sha = _spec.get("system_sha1") if _spec else None
         except (OSError, ValueError):
             spec_sha = None
@@ -634,7 +639,7 @@ def qc():
     # cannot say the frame was rendered from the current spec. A beat rendered from the
     # old look has a perfectly fine luma and fails here, which is the point.
     import qc_render_spec
-    findings, report = qc_render_spec.check_episode(EPISODE)
+    findings, report = qc_render_spec.check_episode(EPISODE, lang=LANG)
     for f in findings:
         print(f"RENDER-SPEC {f['severity'].upper():5} {f['beat'] or 'episode':8} "
               f"{f['code']:16} {f['message']}")
@@ -645,7 +650,7 @@ def qc():
 
 def assemble():
     cmd = [sys.executable, str(ROOT / "tools/assemble_episode.py"),
-           "--episode", str(EPISODE)]
+           "--episode", str(EPISODE), "--lang", LANG]
     log = QC / f"assemble-{CANVAS_TAG}.log"
     with open(log, "w", encoding="utf-8") as fh:
         proc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT)
@@ -671,7 +676,7 @@ def gate():
     out = QC / "qc-episode.json"
     log = QC / f"gate-{CANVAS_TAG}.log"
     cmd = [sys.executable, str(ROOT / "tools/qc_episode.py"),
-           "--episode", str(EPISODE), "--master", str(MASTER), "--json", str(out)]
+           "--episode", str(EPISODE), "--lang", LANG, "--master", str(MASTER), "--json", str(out)]
     with open(log, "w", encoding="utf-8") as fh:
         proc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT)
     print(f"GATE_EXIT={proc.returncode} — findings {out}, log {log}", flush=True)
@@ -832,7 +837,7 @@ def plan():
     or missing spec fails here with the reason, not with a render of the old look."""
     from blender import video_system_apply as vsa
     try:
-        render_plan = vsa.check_spec(EPISODE, contract_canvas=CANVAS)
+        render_plan = vsa.check_spec(EPISODE, contract_canvas=CANVAS, lang=LANG)
     except vsa.SpecError as exc:
         print(f"VIDEO SYSTEM: {exc}", flush=True)
         return 1
@@ -877,6 +882,9 @@ def main(argv=None, root=ROOT):
                              "contract render (default), draft is the fast preview "
                              "(1280x720, lite grade, no ray tracing) — the draft is not "
                              "gate-eligible, and its cost file is named for its own canvas")
+    parser.add_argument("--lang", choices=["el", "en"], default="en",
+                        help="language variant to roll out (default en: manifest-en.json, "
+                             "shots-en.json, renders/3d-en/, master <episode>-en.mp4)")
     parser.add_argument("stage", nargs="?", default="report",
                         help="one of " + ", ".join(sorted(set(STAGES) | {"cost"}))
                              + " (default: report)")
@@ -887,7 +895,7 @@ def main(argv=None, root=ROOT):
     global FORCE_WITHOUT_SPEC, PROFILE
     FORCE_WITHOUT_SPEC = args.force_render_without_spec
     PROFILE = args.profile
-    select_episode(args.episode, root)
+    select_episode(args.episode, root, lang=args.lang)
 
     if args.stage == "cost":
         if not args.rest:

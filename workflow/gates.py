@@ -33,7 +33,7 @@ GATES = {
                     "checks": "the script gate (tools/qc_script.py) must pass before any synthesis",
                     "proven_by": "python/test_qc_script.py"},
     "narration-manifest": {"stage": "narration", "severity": "error", "status": "kept",
-                           "checks": "vo/manifest.json exists and its utterances match the script lines",
+                           "checks": "vo/manifest[-en].json exists and its utterances match the script lines",
                            "proven_by": "python/test_make_episode.py"},
     "shot-coverage": {"stage": "shots", "severity": "error", "status": "changed",
                       "checks": "every utterance has a shot and every shot is spoken over — now cut-aware: "
@@ -45,13 +45,13 @@ GATES = {
                                    "only plays under a line that names it (tools/plan_shots.py)",
                          "proven_by": "python/test_plan_shots.py"},
     "caption-coverage": {"stage": "captions", "severity": "error", "status": "kept",
-                         "checks": "captions.srt and word_timing.json exist and cover the manifest",
+                         "checks": "captions[-en].srt and word_timing[-en].json exist and cover the manifest",
                          "proven_by": "python/test_captions.py"},
     "lengths-match": {"stage": "lengths", "severity": "error", "status": "kept",
-                      "checks": "shot_lengths.json exists and its beats sum to the narration",
+                      "checks": "shot_lengths[-en].json exists and its beats sum to the narration",
                       "proven_by": "python/test_make_episode.py"},
     "storyboard-valid": {"stage": "plan", "severity": "error", "status": "kept",
-                         "checks": "storyboard.json validates against workflow/scenes.json",
+                         "checks": "storyboard[-en].json validates against workflow/scenes.json",
                          "proven_by": "python/test_storyboard.py"},
     "archive-mix": {"stage": "plan", "severity": "rung", "status": "changed",
                     "checks": "the archival mix is judged by the profile ladder; the 20% share floor is "
@@ -67,11 +67,11 @@ GATES = {
                                  "over readable text, with its credit plate (tools/archive_ingest.py)",
                        "proven_by": "python/test_archive_ingest.py"},
     "beat-renders-present": {"stage": "render", "severity": "error", "status": "kept",
-                             "checks": "renders/3d/<beat>.mp4 exists for every 3D beat in the shot table; "
+                             "checks": "renders/3d[-en]/<beat>.mp4 exists for every 3D beat in the shot table; "
                                        "a deleted beat reopens the stage",
                              "proven_by": "python/test_make_episode.py"},
     "framing-reports": {"stage": "render", "severity": "warn", "status": "kept",
-                        "checks": "renders/3d/<beat>.framing.json reports are read as framing warnings",
+                        "checks": "renders/3d[-en]/<beat>.framing.json reports are read as framing warnings",
                         "proven_by": "python/test_qc_episode.py"},
     "assemble-complete": {"stage": "assemble", "severity": "error", "status": "kept",
                           "checks": "the master exists, is the full narration length, and carries audio",
@@ -86,7 +86,7 @@ GATES = {
                                "tools/make_episode.py:status)",
                      "proven_by": "python/test_stage_contract.py"},
     "master_stale": {"stage": "qc", "severity": "error", "status": "added",
-                     "checks": "the master predates vo/manifest.json, the shot table or storyboard.json — "
+                     "checks": "the master predates vo/manifest[-en].json, the shot table or storyboard[-en].json — "
                                "it was not built from the artefacts on disk now (tools/qc_episode.py)",
                      "proven_by": "python/test_qc_episode.py"},
     "manifest_missing": {"stage": "qc", "severity": "error", "status": "added",
@@ -104,7 +104,7 @@ GATES = {
     "master_missing": {"stage": "qc", "severity": "error", "status": "kept",
                        "checks": "no master file, nothing to judge", "proven_by": ""},
     "shot_map_missing": {"stage": "qc", "severity": "error", "status": "kept",
-                         "checks": "no published shot map (shots.json / cut.resolved.json)",
+                         "checks": "no published shot map (shots[-en].json / cut[-en].resolved.json)",
                          "proven_by": ""},
     "motion_unmeasured": {"stage": "qc", "severity": "error", "status": "kept",
                           "checks": "a shot with no motion measurement cannot be judged for static hold",

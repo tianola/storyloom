@@ -306,7 +306,7 @@ class ProjectWide(unittest.TestCase):
     def test_the_gate_reads_a_cut_list_episode_off_its_cut(self):
         from edit import cutlist
         ep = ROOT / "work" / "semmelweis-pilot"
-        cut = cutlist.episode_cut(ep)
+        cut = cutlist.episode_cut(ep, lang="el")
         self.assertIsNotNone(cut)
         spans = cutlist.beat_spans(cut)
         shots = json.loads((ep / "shots.json").read_text(encoding="utf-8"))
@@ -333,8 +333,8 @@ class ProjectWide(unittest.TestCase):
 
     def test_beat_texts_prefers_the_cut_when_an_episode_has_one(self):
         pilot = ROOT / "work" / "semmelweis-pilot"
-        script = QS.read_script(pilot)
-        beats = QS.beat_texts(script, pilot)
+        script = QS.read_script(pilot, "el")
+        beats = QS.beat_texts(script, pilot, "el")
         self.assertEqual(len(beats), 21)
         self.assertTrue(all(name.startswith("v6-") for name, _, _ in beats))
         beats = QS.beat_texts(QS.read_script(EP), EP)

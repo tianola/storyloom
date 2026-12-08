@@ -77,8 +77,8 @@ def load_spec_file(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-def spec_path_for(episode):
-    return Path(episode) / SPEC_FILENAME
+def spec_path_for(episode, lang="en"):
+    return vs.spec_path_for(episode, lang)
 
 
 def resolve_font(path):
@@ -155,7 +155,7 @@ def beat_plan(name, beat_spec, board_beat, fps=None):
 
 
 def render_plan(episode, board=None, lengths=None, spec=None, system=None, spec_path=None,
-                strict=True):
+                strict=True, lang="en"):
     """-> {"beats": {name: beat_plan}, ...} for the episode, from its generated spec.
 
     Raises SpecError when the spec is missing or stale, when a beat's grade is unknown,
@@ -164,12 +164,12 @@ def render_plan(episode, board=None, lengths=None, spec=None, system=None, spec_
     spec anyway, after printing the reasons: the render is visibly out of date rather
     than silently so."""
     episode = Path(episode)
-    board, lengths = (board, lengths) if board is not None else vs.load_board(episode)
+    board, lengths = (board, lengths) if board is not None else vs.load_board(episode, lang)
     system_path = None
     if system is None:
         system, system_path = vs.resolve_system(episode)
     if spec is None:
-        path = Path(spec_path) if spec_path else spec_path_for(episode)
+        path = Path(spec_path) if spec_path else spec_path_for(episode, lang)
         if not path.is_file():
             raise SpecError(f"no video-system spec at {path}; generate it first:\n"
                             f"  python tools/video_system.py --episode {episode} --out")
@@ -201,6 +201,7 @@ def render_plan(episode, board=None, lengths=None, spec=None, system=None, spec_
         raise SpecError("video-system fonts missing on disk: " +
                         ", ".join(f"{b} {r} {p}" for b, r, p in missing))
     return {"episode": episode.name,
+            "lang": lang,
             "system": spec.get("system"),
             "system_file": spec.get("system_file"),
             "system_sha1": spec.get("system_sha1"),
@@ -209,12 +210,12 @@ def render_plan(episode, board=None, lengths=None, spec=None, system=None, spec_
             "beats": plans}
 
 
-def check_spec(episode, contract_canvas=None, spec_path=None, strict=True):
+def check_spec(episode, contract_canvas=None, spec_path=None, strict=True, lang="en"):
     """-> the render plan, or raises SpecError. `contract_canvas` (workflow/style.json) is
     the canvas the render actually uses: a spec for another canvas is stale by definition,
     however fresh its digests are. In lax mode a canvas mismatch is a warning, like any
     other staleness."""
-    plan = render_plan(episode, spec_path=spec_path, strict=strict)
+    plan = render_plan(episode, spec_path=spec_path, strict=strict, lang=lang)
     if contract_canvas is not None:
         canvas = plan.get("canvas") or {}
         mismatch = [k for k in ("width", "height", "fps")
@@ -331,6 +332,7 @@ def apply_record(plan, plan_beat, applied):
         "mode": applied.get("mode", "render"),
         "beat": plan_beat["beat"],
         "episode": plan["episode"],
+        "lang": plan.get("lang", "en"),
         "system": plan["system"],
         "system_file": plan["system_file"],
         "system_sha1": plan["system_sha1"],
@@ -352,10 +354,10 @@ def apply_record(plan, plan_beat, applied):
     }
 
 
-def legacy_record(plan_beat=None):
+def legacy_record(plan_beat=None, lang="en"):
     """The sidecar for a render that explicitly opted out of the video system: the QC
     gate flags it, so opting out is visible rather than silent."""
-    return {"mode": "render", "legacy": True,
+    return {"mode": "render", "legacy": True, "lang": lang,
             "note": "rendered with --no-video-system: no spec was applied"}
 
 
@@ -370,10 +372,13 @@ def main(argv=None):
     ap.add_argument("--print", action="store_true", help="print the per-beat render plan, no Blender")
     ap.add_argument("--check", action="store_true", help="refuse when the spec is missing or stale")
     ap.add_argument("--out", type=Path, help="write the printed plan here as well")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to plan for (default en: storyboard-en.json, "
+                         "video-system-spec-en.json)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     try:
-        plan = check_spec(episode)
+        plan = check_spec(episode, lang=args.lang)
     except (SpecError, OSError, ValueError) as exc:
         print(f"video-system: {exc}", file=sys.stderr)
         return 1

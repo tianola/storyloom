@@ -28,7 +28,7 @@ class InitEpisodeTests(unittest.TestCase):
             self.assertEqual(json.loads((episode / "episode.json").read_text())["language"], "English")
             self.assertTrue((episode / "research/sources.md").is_file())
             self.assertTrue((episode / "story/beat-sheet.md").is_file())
-            self.assertTrue((episode / "script/narration.md").is_file())
+            self.assertTrue((episode / "script/narration-en.md").is_file())
 
     def test_rejects_unsafe_slug_and_existing_episode(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -195,7 +195,7 @@ class InitWithoutQoderTests(unittest.TestCase):
             episode = init_episode(Path(tmp), "episode-carrington", "The Carrington Event",
                                    host=healthy_host(ROOT))
             self.assertTrue((episode / "episode.json").is_file())
-            self.assertTrue((episode / "script" / "narration.md").is_file())
+            self.assertTrue((episode / "script" / "narration-en.md").is_file())
 
     def test_no_workflow_file_is_copied_into_the_episode(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -6,7 +6,7 @@
 
 Two checks, both per beat, both against the spec — not against a file's existence:
 
-1. Application: renders/3d/<beat>.mp4 must have a <beat>.video-system.json sidecar, the
+1. Application: renders/3d[-en]/<beat>.mp4 must have a <beat>.video-system.json sidecar, the
    sidecar must not be legacy, its spec digests must match the current spec, and everything
    it records as applied (cut, camera move, palette, fonts, label/HUD sizes, grade, canvas,
    frames) must equal what the spec says for that beat. A render from before the spec
@@ -15,13 +15,15 @@ Two checks, both per beat, both against the spec — not against a file's existe
    the previous look; this one cannot, because the sidecar is written by the builder
    while the beat builds.
 
-2. Pixels: renders/3d/<beat>-mid.png must match the approved reference still for that
-   beat (qc/render-spec-reference/<beat>.png) within the frame-diff threshold, when the
+2. Pixels: renders/3d[-en]/<beat>-mid.png must match the approved reference still for that
+   beat (qc/render-spec-reference[-en]/<beat>.png) within the frame-diff threshold, when the
    spec digest is the one the reference was approved under. --approve records the
    current stills as the reference, with the spec digest: an intentional look change is
    approved explicitly, and an unapproved drift — a re-render with different code
    producing different frames under the same spec — fails. A spec change invalidates
-   the approval, so the new look is looked at before it ships.
+   the approval, so the new look is looked at before it ships. The reference stills are
+   per language: an English approval lives under render-spec-reference-en and never
+   overwrites the Greek one.
 
 The gate never renders anything and never approves its own output: --approve is a human
 decision, recorded with the spec digest it was approved under. It runs inside the
@@ -41,6 +43,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import video_system as vs  # noqa: E402
 import qc_frame_diff as fd  # noqa: E402
 from blender import video_system_apply as vsa  # noqa: E402
+from workflow.config import style_contract  # noqa: E402
+from workflow.episode import render_dir  # noqa: E402
 
 REFERENCE_DIRNAME = "render-spec-reference"
 MANIFEST = "reference.json"
@@ -60,10 +64,10 @@ def _close(a, b, tol=1e-9):
     return abs(float(a) - float(b)) <= tol
 
 
-def check_application(episode, spec, board, lengths):
+def check_application(episode, spec, board, lengths, lang="en", renders=None):
     """Findings for every rendered beat whose sidecar does not prove the current spec."""
     findings = []
-    renders = Path(episode) / "renders" / "3d"
+    renders = renders if renders is not None else render_dir(episode, "3d", style_contract(ROOT), lang)
     canvas = spec.get("canvas") or {}
     for name, beat_spec in (spec.get("beats") or {}).items():
         mp4 = renders / f"{name}.mp4"
@@ -138,25 +142,28 @@ def check_application(episode, spec, board, lengths):
     return findings
 
 
-def reference_dir(episode):
-    return Path(episode) / "qc" / REFERENCE_DIRNAME
+def reference_dir(episode, lang="en"):
+    """The approved reference stills for one language: Greek keeps the historic
+    `qc/render-spec-reference/`, English gets `qc/render-spec-reference-en/`."""
+    suffix = "-en" if lang == "en" else ""
+    return Path(episode) / "qc" / f"{REFERENCE_DIRNAME}{suffix}"
 
 
-def load_manifest(episode):
-    path = reference_dir(episode) / MANIFEST
+def load_manifest(episode, lang="en"):
+    path = reference_dir(episode, lang) / MANIFEST
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
-def check_pixels(episode, spec, threshold=fd.DEFAULT_THRESHOLD):
+def check_pixels(episode, spec, threshold=fd.DEFAULT_THRESHOLD, lang="en", renders=None):
     """Findings for rendered stills that differ from the approved reference stills."""
     findings = []
-    renders = Path(episode) / "renders" / "3d"
-    refdir = reference_dir(episode)
-    manifest = load_manifest(episode)
+    renders = renders if renders is not None else render_dir(episode, "3d", style_contract(ROOT), lang)
+    refdir = reference_dir(episode, lang)
+    manifest = load_manifest(episode, lang)
     stills = sorted(p for p in renders.glob("*-mid.png"))
     if not stills:
         return [_warn(None, "no_stills",
-                      "no mid stills under renders/3d: the render owes one per beat "
+                      f"no mid stills under {renders}: the render owes one per beat "
                       "(-mid.png, written by the builder beside the mp4); the pixel "
                       "check has nothing to compare")]
     if manifest is None:
@@ -192,24 +199,24 @@ def check_pixels(episode, spec, threshold=fd.DEFAULT_THRESHOLD):
     return findings
 
 
-def check_episode(episode, threshold=fd.DEFAULT_THRESHOLD):
+def check_episode(episode, threshold=fd.DEFAULT_THRESHOLD, lang="en"):
     """-> (findings, report). The spec must exist and be fresh, or the gate refuses
     before checking any beat: a gate that checks renders against a stale spec would
     bless the old look."""
     episode = Path(episode)
-    spec = vs.load_spec(episode)
+    spec = vs.load_spec(episode, lang)
     if spec is None:
         findings = [_error(None, "no_spec",
-                           f"no video-system spec at {vs.spec_path_for(episode)}: generate it "
+                           f"no video-system spec at {vs.spec_path_for(episode, lang)}: generate it "
                            "with tools/video_system.py --out before gating the render")]
-        return findings, {"episode": episode.name, "spec": None, "errors": len(findings),
+        return findings, {"episode": episode.name, "lang": lang, "spec": None, "errors": len(findings),
                           "warnings": 0, "findings": findings}
     try:
-        board, lengths = vs.load_board(episode)
+        board, lengths = vs.load_board(episode, lang)
         system, system_path = vs.resolve_system(episode)
     except (OSError, ValueError) as exc:
         findings = [_error(None, "unreadable", f"cannot load the storyboard or system: {exc}")]
-        return findings, {"episode": episode.name, "spec": spec.get("system"),
+        return findings, {"episode": episode.name, "lang": lang, "spec": spec.get("system"),
                           "errors": len(findings), "warnings": 0, "findings": findings}
     try:
         system_file = str(system_path.relative_to(ROOT))
@@ -221,11 +228,12 @@ def check_episode(episode, threshold=fd.DEFAULT_THRESHOLD):
         findings = [_error(None, "stale_spec",
                            "the spec is stale: " + "; ".join(stale) +
                            " — regenerate it before gating the render")]
-        return findings, {"episode": episode.name, "spec": spec.get("system"),
+        return findings, {"episode": episode.name, "lang": lang, "spec": spec.get("system"),
                           "errors": len(findings), "warnings": 0, "findings": findings}
-    findings = check_application(episode, spec, board, lengths)
-    findings += check_pixels(episode, spec, threshold)
-    report = {"episode": episode.name, "system": spec.get("system"),
+    renders = render_dir(episode, "3d", style_contract(ROOT), lang)
+    findings = check_application(episode, spec, board, lengths, lang, renders)
+    findings += check_pixels(episode, spec, threshold, lang, renders)
+    report = {"episode": episode.name, "lang": lang, "system": spec.get("system"),
               "system_sha1": spec.get("system_sha1"),
               "storyboard_sha1": spec.get("storyboard_sha1"),
               "errors": sum(1 for f in findings if f["severity"] == "error"),
@@ -234,17 +242,17 @@ def check_episode(episode, threshold=fd.DEFAULT_THRESHOLD):
     return findings, report
 
 
-def approve(episode):
+def approve(episode, lang="en"):
     """Record the current mid stills as the approved reference, under the current spec.
 
     Refuses when there are no stills, or when the spec is stale: approving a look under
     a spec that does not describe the storyboard would bless frames the spec never asked
     for. Approval is a human decision after looking at the stills; this only records it."""
     episode = Path(episode)
-    spec = vs.load_spec(episode)
+    spec = vs.load_spec(episode, lang)
     if spec is None:
-        raise SystemExit(f"no video-system spec at {vs.spec_path_for(episode)}; generate it first")
-    board, _lengths = vs.load_board(episode)
+        raise SystemExit(f"no video-system spec at {vs.spec_path_for(episode, lang)}; generate it first")
+    board, _lengths = vs.load_board(episode, lang)
     system, system_path = vs.resolve_system(episode)
     try:
         system_file = str(system_path.relative_to(ROOT))
@@ -255,18 +263,18 @@ def approve(episode):
     if stale:
         raise SystemExit("the spec is stale: " + "; ".join(stale) +
                          " — regenerate it before approving any stills")
-    renders = episode / "renders" / "3d"
+    renders = render_dir(episode, "3d", style_contract(ROOT), lang)
     stills = sorted(p for p in renders.glob("*-mid.png"))
     if not stills:
         raise SystemExit(f"no mid stills under {renders}: nothing to approve — render first")
-    refdir = reference_dir(episode)
+    refdir = reference_dir(episode, lang)
     refdir.mkdir(parents=True, exist_ok=True)
     approved = []
     for still in stills:
         shutil.copyfile(still, refdir / still.name)
         approved.append(still.name[: -len("-mid.png")])
     manifest = {"system": spec.get("system"), "system_sha1": spec.get("system_sha1"),
-                "storyboard_sha1": spec.get("storyboard_sha1"),
+                "storyboard_sha1": spec.get("storyboard_sha1"), "lang": lang,
                 "approved": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "beats": approved}
     (refdir / MANIFEST).write_text(json.dumps(manifest, indent=1), encoding="utf-8")
@@ -282,11 +290,14 @@ def main(argv=None):
                     help="record the current mid stills as the approved reference")
     ap.add_argument("--threshold", type=float, default=fd.DEFAULT_THRESHOLD)
     ap.add_argument("--out", type=Path, help="write the JSON report here as well as printing it")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to gate (default en: storyboard-en.json, "
+                         "video-system-spec-en.json, renders/3d-en/)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     if args.approve:
-        return approve(episode)
-    findings, report = check_episode(episode, args.threshold)
+        return approve(episode, args.lang)
+    findings, report = check_episode(episode, args.threshold, args.lang)
     for f in findings:
         print(f"{f['severity'].upper():5} {f['beat'] or 'episode':8} {f['code']:16} {f['message']}")
     print(f"{report.get('errors', 0)} error(s), {report.get('warnings', 0)} warning(s)")

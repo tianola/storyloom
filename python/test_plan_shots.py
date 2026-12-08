@@ -76,7 +76,7 @@ class PlanShots(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ep = Path(tmp)
             (ep / "shots.json").write_text("{}", encoding="utf-8")
-            self.assertEqual(P.main(["--episode", str(ep)]), 0)
+            self.assertEqual(P.main(["--episode", str(ep), "--lang", "el"]), 0)
             self.assertEqual((ep / "shots.json").read_text(encoding="utf-8"), "{}")
 
     def test_generated_file_for_a_manifest(self):
@@ -85,9 +85,43 @@ class PlanShots(unittest.TestCase):
             (ep / "vo").mkdir()
             (ep / "vo" / "manifest.json").write_text(json.dumps({"sampleRate": 100, "utterances": [
                 {"id": f"u{i:03d}", "samples": 800, "text": "x"} for i in range(1, 7)]}), encoding="utf-8")
-            self.assertEqual(P.main(["--episode", str(ep)]), 0)
+            self.assertEqual(P.main(["--episode", str(ep), "--lang", "el"]), 0)
             shots = json.loads((ep / "shots.json").read_text(encoding="utf-8"))
             self.assertEqual(len(shots), 6)
+
+    def test_the_english_run_writes_shots_en_from_narration_en(self):
+        """--lang en (the default) reads narration-en.md and manifest-en.json and
+        writes shots-en.json, leaving the Greek files alone."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp)
+            (ep / "vo").mkdir()
+            (ep / "script").mkdir()
+            (ep / "script" / "narration-en.md").write_text(
+                "\n".join(f"line {i} about nothing" for i in range(1, 4)), encoding="utf-8")
+            (ep / "vo" / "manifest-en.json").write_text(json.dumps({"sampleRate": 100, "utterances": [
+                {"id": f"u{i:03d}", "samples": 800, "text": "x"} for i in range(1, 4)]}), encoding="utf-8")
+            self.assertEqual(P.main(["--episode", str(ep)]), 0)
+            shots = json.loads((ep / "shots-en.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(shots), 3)
+            self.assertFalse((ep / "shots.json").exists())
+
+    def test_the_script_text_is_what_archive_matching_reads(self):
+        """The narration file, not the manifest's tagged text, decides whether a line
+        names what an archive record shows."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp)
+            (ep / "vo").mkdir()
+            (ep / "script").mkdir()
+            (ep / "script" / "narration.md").write_text(
+                "[narrator] Charles Kao measured the loss\nsecond line\n", encoding="utf-8")
+            (ep / "vo" / "manifest.json").write_text(json.dumps({"sampleRate": 100, "utterances": [
+                {"id": "u001", "samples": 800, "text": "[narrator] Charles Kao measured the loss"},
+                {"id": "u002", "samples": 800, "text": "second line"}]}), encoding="utf-8")
+            (ep / "archive.json").write_text(json.dumps({"a": {"depicts": ["Charles Kao"]}}),
+                                             encoding="utf-8")
+            self.assertEqual(P.main(["--episode", str(ep), "--lang", "el"]), 0)
+            shots = json.loads((ep / "shots.json").read_text(encoding="utf-8"))
+            self.assertEqual(shots["u001"]["kind"], "archive")
 
 
 if __name__ == "__main__":

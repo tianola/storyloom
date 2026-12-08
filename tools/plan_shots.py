@@ -1,8 +1,8 @@
-"""Shot list: which narration line plays over which beat or archive shot -> `<episode>/shots.json`.
+"""Shot list: which narration line plays over which beat or archive shot -> `<episode>/shots[-en].json`.
 
     python tools/plan_shots.py --episode work/X [--beat-seconds 14] [--force]
 
-Needs `script/narration.md` and `vo/manifest.json` (for the length of each line). Optional author input:
+Needs `script/narration[-en].md` and `vo/manifest[-en].json` (for the length of each line). Optional author input:
   script/shots-hint.json   {"u004": "boarding-school_part1", ...}   a line that must play over an archive record
 `archive.json` lists the archive records an episode has. Archive is evidence, not texture
 (`archive.evidence` in workflow/style.json): every record says in `depicts` which specific named thing
@@ -12,7 +12,7 @@ line that names it; a record no line names is left out and reported. There is no
 All other lines are grouped into 3D beats of about --beat-seconds each (consecutive lines share a beat
 name `beat-01`, `beat-02`, ...). A line already on an archive record never joins a 3D beat. The result
 passes `workflow.episode` coverage (every utterance has a shot) by construction. An existing
-shots.json is kept unless --force, so a hand-authored one is never overwritten.
+shots[-en].json is kept unless --force, so a hand-authored one is never overwritten.
 """
 import argparse
 import json
@@ -22,6 +22,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import qc_script  # noqa: E402
+from workflow.episode import manifest_path, shots_path  # noqa: E402
 
 
 def load_evidence_rule():
@@ -103,15 +107,26 @@ def main(argv=None):
     ap.add_argument("--episode", type=Path, required=True)
     ap.add_argument("--beat-seconds", type=float, default=14.0)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to plan (default en: narration-en.md, "
+                         "manifest-en.json, shots-en.json)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
-    out = episode / "shots.json"
+    out = shots_path(episode, args.lang)
     if out.exists() and not args.force:
         print(f"{out} exists; kept (use --force to replace)")
         return 0
-    manifest = json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path(episode, args.lang).read_text(encoding="utf-8"))
     rate = manifest["sampleRate"]
-    utterances = [{"id": u["id"], "seconds": u["samples"] / rate, "text": u.get("text", "")}
+    # The script is the source of truth for what a line says (the manifest's text may
+    # carry speaker tags and directions); the manifest owns the timing. A missing script
+    # falls back to the manifest's text, so a bare manifest still plans.
+    try:
+        lines = qc_script.read_lines(episode, args.lang)
+    except OSError:
+        lines = {}
+    utterances = [{"id": u["id"], "seconds": u["samples"] / rate,
+                   "text": lines.get(u["id"], {}).get("text") or u.get("text", "")}
                   for u in manifest["utterances"]]
     archive_path = episode / "archive.json"
     records = json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() else {}
@@ -124,7 +139,7 @@ def main(argv=None):
         return 1
     out.write_text(json.dumps(shots, indent=2), encoding="utf-8")
     beats = len({s["name"] for s in shots.values() if s["kind"] == "3d"})
-    print(f"shots.json: {len(shots)} lines, {beats} 3D beats, archive share {share:.0%}")
+    print(f"{out.name}: {len(shots)} lines, {beats} 3D beats, archive share {share:.0%}")
     if unused:
         print(f"not placed (no line names what they show): {', '.join(unused)}")
     return 0

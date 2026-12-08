@@ -23,22 +23,25 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(1, str(ROOT / "tools"))
 from workflow import storyboard as sb  # noqa: E402
+from workflow.episode import (lang_suffix, manifest_path, mouth_timing_path,  # noqa: E402
+                              shot_lengths_path, shots_path, storyboard_path,
+                              word_timing_path)
 
 MAX_LABELS = 4
 
 
-def beats_of(episode):
+def beats_of(episode, lang="en"):
     """The 3D beats an episode needs a storyboard for: [{name, text, seconds}] in film order."""
     episode = Path(episode)
-    lengths = json.loads((episode / "shot_lengths.json").read_text(encoding="utf-8"))
-    manifest = json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
+    lengths = json.loads(shot_lengths_path(episode, lang).read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
     said = {u["id"]: u["text"] for u in manifest["utterances"]}
     from edit import cutlist
-    cut = cutlist.episode_cut(episode)
+    cut = cutlist.episode_cut(episode, lang)
     if cut is not None:
         return [{"name": name, "text": " ".join(said.get(l, "") for l in span["lines"]),
                  "seconds": lengths.get(name)} for name, span in cutlist.beat_spans(cut).items()]
-    shots = json.loads((episode / "shots.json").read_text(encoding="utf-8"))
+    shots = json.loads(shots_path(episode, lang).read_text(encoding="utf-8"))
     beats = {}
     for uid, shot in shots.items():
         if shot["kind"] != "3d":
@@ -48,10 +51,10 @@ def beats_of(episode):
     return [{**b, "text": " ".join(b["text"])} for b in beats.values()]
 
 
-def archive_mix(episode, contract=None):
+def archive_mix(episode, contract=None, lang="en"):
     """Planning-time share check: findings when the shot list gives archive too little screen time.
 
-    Same numbers the QC gate uses (`workflow.archive.mix_findings`), applied to `shots.json` before
+    Same numbers the QC gate uses (`workflow.archive.mix_findings`), applied to `shots[-en].json` before
     anything is rendered, so a film that cannot meet the floor is refused at planning.
     Returns [(code, message)]; empty when the share and per-act floors are met."""
     from workflow import archive
@@ -61,13 +64,13 @@ def archive_mix(episode, contract=None):
         return []          # an episode that declares itself 3D-only owes no archive share
     contract = contract or json.loads((ROOT / "workflow" / "style.json").read_text(encoding="utf-8"))
     from edit import cutlist
-    cut = cutlist.episode_cut(episode)
+    cut = cutlist.episode_cut(episode, lang)
     if cut is not None:
         timeline = [{"layer": s["source"]["kind"], "start": s["start"], "seconds": s["end"] - s["start"]}
                     for s in cut["shots"]]
         return [(f.code, f.message) for f in archive.mix_findings(timeline, contract, mode="warn")]
-    shots = json.loads((episode / "shots.json").read_text(encoding="utf-8"))
-    manifest = json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
+    shots = json.loads(shots_path(episode, lang).read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
     rate = manifest["sampleRate"]
     timeline = [{"layer": shots[u["id"]]["kind"], "start": u["startSample"] / rate,
                  "seconds": (u["endSample"] - u["startSample"]) / rate}
@@ -75,26 +78,26 @@ def archive_mix(episode, contract=None):
     return [(f.code, f.message) for f in archive.mix_findings(timeline, contract, mode="warn")]
 
 
-def archive_evidence(episode):
+def archive_evidence(episode, lang="en"):
     """Errors for archive shots that are texture rather than evidence (`archive.evidence`).
 
-    Applies to any shots.json, hand-written or planned: the record must name a specific thing in
+    Applies to any shots[-en].json, hand-written or planned: the record must name a specific thing in
     `depicts`, and every line it plays under must say that name."""
     sys.path.insert(0, str(ROOT / "tools"))
     import plan_shots
     episode = Path(episode)
     path = episode / "archive.json"
     records = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    manifest = json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
     said = {u["id"]: u.get("text", "") for u in manifest["utterances"]}
     from edit import cutlist
-    cut = cutlist.episode_cut(episode)
+    cut = cutlist.episode_cut(episode, lang)
     if cut is not None:
         # a cut-list shot plays under the lines it spans; it is evidence if any of them names it
         said = {s["id"]: " ".join(said.get(l, "") for l in s.get("lines", [])) for s in cut["shots"]}
         shots = {s["id"]: {"kind": s["source"]["kind"], "name": s["source"]["name"]} for s in cut["shots"]}
     else:
-        shots = json.loads((episode / "shots.json").read_text(encoding="utf-8"))
+        shots = json.loads(shots_path(episode, lang).read_text(encoding="utf-8"))
     rule = plan_shots.load_evidence_rule()
     errors, seen = [], set()
     for uid, shot in shots.items():
@@ -226,16 +229,15 @@ def shape_problems(board, lengths, contract=None, cuts=None):
     return errors
 
 
-def staging_advice_for(episode, board):
+def staging_advice_for(episode, board, lang="en"):
     """Advice (never errors) from the episode's line timing: who is in frame when they speak, shot-length
-    floors, the narrator's spot. Needs mouth_timing.json and shot_lengths.json; quiet without them."""
-    def load(name):
-        path = Path(episode) / name
+    floors, the narrator's spot. Needs mouth_timing[-en].json and shot_lengths[-en].json; quiet without them."""
+    def load(path):
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    lines, lengths = load("mouth_timing.json"), load("shot_lengths.json")
+    lines, lengths = load(mouth_timing_path(episode, lang)), load(shot_lengths_path(episode, lang))
     if lengths is None:
         return []
-    return sb.staging_advice(board, lines or {}, lengths, load("word_timing.json") or {})
+    return sb.staging_advice(board, lines or {}, lengths, load(word_timing_path(episode, lang)) or {})
 
 
 def effective_cuts(episode, board):
@@ -252,7 +254,7 @@ def effective_cuts(episode, board):
             for n, b in (board.get("beats") or {}).items()}
 
 
-def spec_check(episode):
+def spec_check(episode, lang="en"):
     """(errors, advice) for the episode's generated video-system spec.
 
     The spec is what the render applies, so a storyboard that passes planning but has no
@@ -266,16 +268,16 @@ def spec_check(episode):
         system, system_path = video_system.resolve_system(episode)
     except (OSError, ValueError) as exc:
         return [f"video system unreadable: {exc}"], []
-    spec = video_system.load_spec(episode)
+    spec = video_system.load_spec(episode, lang)
     if spec is None:
         if video_system.episode_system_path(episode) is not None:
-            return ([f"no video-system spec at {video_system.spec_path_for(episode)}: this "
+            return ([f"no video-system spec at {video_system.spec_path_for(episode, lang)}: this "
                      f"episode has its own system file ({system_path.name}), so a spec is owed "
                      "— generate it: python tools/video_system.py --episode <episode> --out"], [])
         return [], ["no video-system spec yet; generate one before rendering: "
                     "python tools/video_system.py --episode <episode> --out"]
     try:
-        board, _lengths = video_system.load_board(episode)
+        board, _lengths = video_system.load_board(episode, lang)
     except (OSError, ValueError) as exc:
         return [f"cannot load the storyboard to check the spec: {exc}"], []
     try:
@@ -367,44 +369,49 @@ def main(argv=None):
     ap.add_argument("--ask-cmd", help="planner command: prompt on stdin, answer on stdout")
     ap.add_argument("--ask-api", action="store_true", help="plan with Claude through the Anthropic API")
     ap.add_argument("--repairs", type=int, default=3)
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to plan (default en: storyboard-en.json, "
+                         "manifest-en.json, shot_lengths-en.json)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     catalog = sb.load_catalog()
-    beats = beats_of(episode)
+    beats = beats_of(episode, args.lang)
+    board_path = storyboard_path(episode, args.lang)
 
     if args.check:
-        board = json.loads((episode / "storyboard.json").read_text(encoding="utf-8"))
+        board = json.loads(board_path.read_text(encoding="utf-8"))
         errors = problems(board, beats, catalog, cuts=effective_cuts(episode, board))
-        mix = archive_mix(episode)
+        mix = archive_mix(episode, lang=args.lang)
         errors += [f"archive mix: {message}" for code, message in mix]
-        errors += [f"archive evidence: {e}" for e in archive_evidence(episode)]
-        spec_errors, spec_advice = spec_check(episode)
+        errors += [f"archive evidence: {e}" for e in archive_evidence(episode, args.lang)]
+        spec_errors, spec_advice = spec_check(episode, args.lang)
         errors += spec_errors
-        advice = [f"advice: {w}" for w in staging_advice_for(episode, board)] + \
+        advice = [f"advice: {w}" for w in staging_advice_for(episode, board, args.lang)] + \
                  [f"advice: {w}" for w in spec_advice]
         print("\n".join(errors + advice) or f"storyboard OK ({len(beats)} beats)")
         if advice and not errors:
             print(f"storyboard OK ({len(beats)} beats), {len(advice)} piece(s) of advice")
         return 1 if errors else 0
     if args.brief or not (args.ask_cmd or args.ask_api):
-        path = episode / "storyboard-brief.md"
-        path.write_text(build_prompt(beats, catalog) + f"\n\nWrite the answer to {episode / 'storyboard.json'}, "
-                        f"then run: python tools/plan_storyboard.py --episode {args.episode} --check\n", encoding="utf-8")
+        path = episode / f"storyboard{lang_suffix(args.lang)}-brief.md"
+        path.write_text(build_prompt(beats, catalog) + f"\n\nWrite the answer to {board_path}, "
+                        f"then run: python tools/plan_storyboard.py --episode {args.episode} --check "
+                        f"--lang {args.lang}\n", encoding="utf-8")
         print(f"brief for {len(beats)} beats -> {path}")
         return 0
 
     ask = api_ask(episode=episode) if args.ask_api else command_ask(args.ask_cmd)
     board, errors = plan(beats, catalog, ask, args.repairs)
     if errors:
-        (episode / "storyboard-rejected.json").write_text(
+        (episode / f"storyboard{lang_suffix(args.lang)}-rejected.json").write_text(
             json.dumps({"errors": errors, "board": board}, indent=1), encoding="utf-8")
         print(f"storyboard rejected after {args.repairs} repairs; see storyboard-rejected.json\n" +
               "\n".join(errors[:20]))
         return 1
-    tmp = episode / "storyboard.json.part"
+    tmp = episode / f"storyboard{lang_suffix(args.lang)}.json.part"
     tmp.write_text(json.dumps(board, indent=1), encoding="utf-8")
-    tmp.replace(episode / "storyboard.json")
-    print(f"storyboard.json written ({len(beats)} beats)")
+    tmp.replace(board_path)
+    print(f"{board_path.name} written ({len(beats)} beats)")
     return 0
 
 

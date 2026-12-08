@@ -44,6 +44,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from workflow.episode import (shot_lengths_path, storyboard_path,  # noqa: E402
+                              video_system_spec_path)
+
 DEFAULT_SYSTEM = ROOT / "workflow" / "video_system.json"
 SPEC_FILENAME = "video-system-spec.json"
 
@@ -461,22 +464,22 @@ def lint_storyboard(board, system, lengths=None, contract=None):
     return lint_spec(spec) + palette_drift(system, contract)
 
 
-def load_board(episode):
+def load_board(episode, lang="en"):
     episode = Path(episode)
-    board = json.loads((episode / "storyboard.json").read_text(encoding="utf-8"))
-    lengths_path = episode / "shot_lengths.json"
+    board = json.loads(storyboard_path(episode, lang).read_text(encoding="utf-8"))
+    lengths_path = shot_lengths_path(episode, lang)
     lengths = json.loads(lengths_path.read_text(encoding="utf-8")) if lengths_path.exists() else {}
     return board, lengths
 
 
-def spec_path_for(episode):
-    """Where the episode's generated spec lives: <episode>/video-system-spec.json."""
-    return Path(episode) / SPEC_FILENAME
+def spec_path_for(episode, lang="en"):
+    """Where the episode's generated spec lives: <episode>/video-system-spec[-en].json."""
+    return video_system_spec_path(episode, lang)
 
 
-def load_spec(episode):
+def load_spec(episode, lang="en"):
     """The episode's generated spec dict, or None when it has never been generated."""
-    path = spec_path_for(episode)
+    path = spec_path_for(episode, lang)
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
@@ -489,11 +492,14 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="lint the storyboard against the system, no output file")
     ap.add_argument("--out", type=Path, nargs="?", const="DEFAULT",
                     help="write the generated per-beat spec here (bare --out: "
-                         "<episode>/video-system-spec.json)")
+                         "<episode>/video-system-spec[-en].json)")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to check / generate for (default en: "
+                         "storyboard-en.json, video-system-spec-en.json)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     system, system_path = resolve_system(episode, args.system)
-    board, lengths = load_board(episode)
+    board, lengths = load_board(episode, args.lang)
     if args.check:
         findings = lint_storyboard(board, system, lengths)
         for f in findings:
@@ -513,7 +519,7 @@ def main(argv=None):
         print(f"{f['severity'].upper():5} {f['beat'] or 'system':8} {f['field']:14} {f['message']}")
     if errors:
         return 1
-    out = spec_path_for(episode) if args.out is None or str(args.out) == "DEFAULT" else args.out
+    out = spec_path_for(episode, args.lang) if args.out is None or str(args.out) == "DEFAULT" else args.out
     out = out if out.is_absolute() else ROOT / out
     out.write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"video system spec for {len(spec['beats'])} beat(s) -> {out}")

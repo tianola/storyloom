@@ -1,13 +1,13 @@
 """Cut an episode from its cut list: frame-exact shots, centred transitions, overlays on top.
 
-`assemble_episode.py` calls this when an episode has a `cut.json`; an episode without one is cut
+`assemble_episode.py` calls this when an episode has a `cut[-en].json`; an episode without one is cut
 by `build_segments` exactly as before. The steps:
 
 1. **resolve** the authored cut against the voice on disk (`cutlist.resolve`), refuse it if
-   `cutlist.validate` finds anything, and publish `cut.resolved.json` — the cut the film was made
+   `cutlist.validate` finds anything, and publish `cut[-en].resolved.json` — the cut the film was made
    to, which the gate, the sound design and the voice finish then read;
-2. **lengths**: publish `shot_lengths.json` from `cutlist.source_seconds_needed` (handles
-   included) and write each 3D beat's shot timings into `storyboard.json`, so the renderer's camera
+2. **lengths**: publish `shot_lengths[-en].json` from `cutlist.source_seconds_needed` (handles
+   included) and write each 3D beat's shot timings into `storyboard[-en].json`, so the renderer's camera
    changes land on the cut's frames;
 3. **sources**: draw the generated layers at exactly the length the cut reads them — full-frame
    graphics, black, an archival still on its mat — and every overlay as an alpha clip;
@@ -23,55 +23,55 @@ import subprocess
 from pathlib import Path
 
 from edit import cutlist
-from workflow.episode import (archive_sources, render_dir, resolved_cut_path, segments_dir,
-                              shot_lengths_path, vo_dir)
+from workflow.episode import (archive_sources, cut_path, render_dir, resolved_cut_path, segments_dir,
+                              shot_lengths_path, storyboard_path, vo_dir)
 
 GENERATED = ("graphic", "black")
-STORYBOARD = "storyboard.json"
 
 
 # --- resolve and publish -----------------------------------------------------------------------
 
-def resolve_episode(episode, manifest, contract):
+def resolve_episode(episode, manifest, contract, lang="en"):
     """The authored cut placed on this voice, validated; raises with every finding if it is not clean."""
-    authored = cutlist.load(Path(episode) / "cut.json")
+    path = cut_path(episode, lang)
+    authored = cutlist.load(path)
     if int(authored["fps"]) != int(contract["canvas"]["fps"]):
-        raise ValueError(f"cut.json is cut at {authored['fps']} fps, the contract delivers "
+        raise ValueError(f"{path.name} is cut at {authored['fps']} fps, the contract delivers "
                          f"{contract['canvas']['fps']}")
     lines = cutlist.line_clock(manifest, vo_dir(episode))
     resolved = cutlist.resolve(authored, lines)
     findings = cutlist.validate(resolved, contract)
     if findings:
-        raise ValueError("cut.json does not resolve cleanly against this voice:\n  "
+        raise ValueError(f"{path.name} does not resolve cleanly against this voice:\n  "
                          + "\n  ".join(f"[{f['code']}] {f['shot'] or 'film'}: {f['message']}"
                                        for f in findings))
     return resolved
 
 
-def publish(episode, resolved):
-    path = resolved_cut_path(episode)
+def publish(episode, resolved, lang="en"):
+    path = resolved_cut_path(episode, lang)
     path.write_text(json.dumps(resolved, indent=1, ensure_ascii=False), encoding="utf-8")
     return path
 
 
-def write_lengths(episode, resolved):
-    """shot_lengths.json (whole seconds, rounded up, handles in) and the beats' shot timings."""
+def write_lengths(episode, resolved, lang="en"):
+    """shot_lengths[-en].json (whole seconds, rounded up, handles in) and the beats' shot timings."""
     need = cutlist.source_seconds_needed(resolved)
     kinds = {s["source"]["name"]: s["source"]["kind"] for s in resolved["shots"]}
     lengths = {name: int(math.ceil(sec - 1e-6)) for name, sec in need.items()
                if kinds[name] not in GENERATED}
-    shot_lengths_path(episode).write_text(json.dumps(lengths, indent=1), encoding="utf-8")
-    sync_storyboard(episode, resolved)
+    shot_lengths_path(episode, lang).write_text(json.dumps(lengths, indent=1), encoding="utf-8")
+    sync_storyboard(episode, resolved, lang)
     return lengths
 
 
-def sync_storyboard(episode, resolved):
-    """Write the cut's shot timings into each 3D beat of storyboard.json, keeping everything else.
+def sync_storyboard(episode, resolved, lang="en"):
+    """Write the cut's shot timings into each 3D beat of storyboard[-en].json, keeping everything else.
 
     The renderer reads its camera changes off the beat's `shots`; the cut owns when they happen.
     A beat the cut names but the storyboard lacks is an error: the renderer has nothing to build.
     """
-    path = Path(episode) / STORYBOARD
+    path = storyboard_path(episode, lang)
     board = json.loads(path.read_text(encoding="utf-8"))
     beats = cutlist.beat_shots(resolved)
     missing = sorted(set(beats) - set(board.get("beats", {})))

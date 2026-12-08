@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 
 import loudness  # noqa: E402
 from captions import read_wav  # noqa: E402
+from workflow.episode import levelling_path, manifest_path, shots_path, storyboard_path  # noqa: E402
 
 MAX_GAIN_DB = 9.0
 PEAK_CEILING = 0.89           # about -1 dBFS
@@ -209,7 +210,7 @@ def ride_cuts(voice, rate, cuts, bound, iterations=4, reach=1.6, limit_db=8.0):
     return current, deltas
 
 
-def finish_voice(episode, manifest, shots=None, sound=True):
+def finish_voice(episode, manifest, shots=None, sound=True, lang="en"):
     """Level every sentence, lay transition sounds under the cuts, write one file for the mix.
 
     Returns (path, report). The result has exactly the samples of the original concatenation.
@@ -229,10 +230,10 @@ def finish_voice(episode, manifest, shots=None, sound=True):
         voice = mixed.copy()
     if sound and shots:
         rms = float(np.sqrt((voice ** 2).mean())) or 0.05
-        if (episode / "storyboard.json").exists() or isinstance(shots.get("shots"), list):
+        if storyboard_path(episode, lang).exists() or isinstance(shots.get("shots"), list):
             # the full design: hits on every cut, air on moves, actions, rooms, the reversal
             import sound_design
-            events = sound_design.plan_events(episode)
+            events = sound_design.plan_events(episode, lang)
             mixed = mixed + sound_design.design_track(rate, len(voice), events, rms)
             report["_sound"] = {"cuts": len(events["cuts"]), "travels": len(events["travels"]),
                                 "actions": len(events["actions"]), "reversal": events["reversal"],
@@ -244,7 +245,7 @@ def finish_voice(episode, manifest, shots=None, sound=True):
             mixed *= PEAK_CEILING / peak
     path = episode / "vo" / "full-audio-finished.wav"
     write_wav(path, rate, mixed)
-    (episode / "vo" / "levelling.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    levelling_path(episode, lang).write_text(json.dumps(report, indent=1), encoding="utf-8")
     return path, report
 
 
@@ -252,11 +253,21 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=Path, required=True)
     ap.add_argument("--no-sound", action="store_true")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to finish (default en: manifest-en.json, "
+                         "storyboard-en.json, levelling-en.json)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
-    manifest = json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
-    shots = json.loads((episode / "shots.json").read_text(encoding="utf-8"))
-    path, report = finish_voice(episode, manifest, shots, sound=not args.no_sound)
+    manifest = json.loads(manifest_path(episode, args.lang).read_text(encoding="utf-8"))
+    table_path = shots_path(episode, args.lang)
+    if table_path.is_file():
+        shots = json.loads(table_path.read_text(encoding="utf-8"))
+    else:
+        from workflow.episode import resolved_cut
+        shots = resolved_cut(episode, args.lang)
+        if shots is None:
+            raise SystemExit(f"no {table_path.name} and no resolved cut for --lang {args.lang}")
+    path, report = finish_voice(episode, manifest, shots, sound=not args.no_sound, lang=args.lang)
     spread = [r["before_lufs"] for k, r in report.items() if not k.startswith("_")]
     print(f"levelled {len(spread)} utterances (before: {min(spread):.1f}..{max(spread):.1f} LUFS) -> {path}")
     return 0

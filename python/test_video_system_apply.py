@@ -43,7 +43,7 @@ class PlanHarness:
         self.spec_path.write_text(json.dumps(spec, indent=1), encoding="utf-8")
 
     def plan(self, **kw):
-        return A.render_plan(self.ep, **kw)
+        return A.render_plan(self.ep, lang="el", **kw)
 
 
 class RenderPlan(unittest.TestCase):
@@ -81,7 +81,7 @@ class RenderPlan(unittest.TestCase):
             (ep / "storyboard.json").write_text(json.dumps(BOARD), encoding="utf-8")
             (ep / "shot_lengths.json").write_text(json.dumps(LENGTHS), encoding="utf-8")
             with self.assertRaises(A.SpecError) as caught:
-                A.render_plan(ep)
+                A.render_plan(ep, lang="el")
             self.assertIn("video_system.py", str(caught.exception))
             self.assertIn("--out", str(caught.exception))
 
@@ -132,10 +132,12 @@ class RenderPlan(unittest.TestCase):
     def test_a_spec_for_another_canvas_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             h = PlanHarness(tmp)
-            plan = A.check_spec(h.ep, contract_canvas={"width": 1920, "height": 1080, "fps": 30})
+            plan = A.check_spec(h.ep, contract_canvas={"width": 1920, "height": 1080, "fps": 30},
+                                lang="el")
             self.assertEqual(plan["canvas"]["width"], 1920)
             with self.assertRaises(A.SpecError):
-                A.check_spec(h.ep, contract_canvas={"width": 1280, "height": 720, "fps": 30})
+                A.check_spec(h.ep, contract_canvas={"width": 1280, "height": 720, "fps": 30},
+                             lang="el")
 
     def test_the_print_names_look_font_palette_motion_and_camera_per_beat(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -157,6 +159,26 @@ class RenderPlan(unittest.TestCase):
             plan = PlanHarness(tmp, board=board).plan()
             self.assertTrue(plan["beats"]["a"]["has_explicit_shots"])
             self.assertFalse(plan["beats"]["b"]["has_explicit_shots"])
+
+    def test_the_english_plan_reads_the_en_board_and_spec_and_says_so(self):
+        """No lang is the English run: storyboard-en.json and video-system-spec-en.json
+        are read, and the plan and its sidecar record carry "lang": "en"."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep-en"
+            ep.mkdir(parents=True)
+            (ep / "storyboard-en.json").write_text(json.dumps(BOARD), encoding="utf-8")
+            (ep / "shot_lengths-en.json").write_text(json.dumps(LENGTHS), encoding="utf-8")
+            spec = V.generate_spec(BOARD, V.load_system(), LENGTHS)
+            spec["episode"] = ep.name
+            spec["system_file"] = "workflow/video_system.json"
+            (ep / "video-system-spec-en.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
+            plan = A.render_plan(ep)
+            self.assertEqual(plan["lang"], "en")
+            self.assertEqual(sorted(plan["beats"]), ["a", "b"])
+            record = A.apply_record(plan, plan["beats"]["a"],
+                                    {"mode": "render", "cut_applied": "montage",
+                                     "camera_move_applied": None, "governed_travels": []})
+            self.assertEqual(record["lang"], "en")
 
 
 class Colours(unittest.TestCase):
@@ -198,6 +220,7 @@ class Sidecar(unittest.TestCase):
     def test_a_legacy_record_says_so(self):
         record = A.legacy_record()
         self.assertTrue(record["legacy"])
+        self.assertEqual(record["lang"], "en")
 
 
 if __name__ == "__main__":

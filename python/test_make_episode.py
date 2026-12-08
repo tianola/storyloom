@@ -23,7 +23,7 @@ def run(argv):
 class MakeEpisode(unittest.TestCase):
     def test_dry_run_lists_every_stage_in_order_and_changes_nothing(self):
         before = (ROOT / "work" / "jensen-huang" / "qc" / "make-episode.json").exists()
-        code, text = run(["--episode", "work/jensen-huang", "--dry-run"])
+        code, text = run(["--episode", "work/jensen-huang", "--lang", "el", "--dry-run"])
         self.assertEqual(code, 0)
         positions = [text.index(f"[{s:9}]") for s in M.STAGES]
         self.assertEqual(positions, sorted(positions))
@@ -38,11 +38,11 @@ class MakeEpisode(unittest.TestCase):
             (ep / "qc").mkdir()
             (ep / "script" / "narration.md").write_text("One line.\n", encoding="utf-8")
             (ep / "qc" / "script-qc.json").write_text("{}", encoding="utf-8")
-            state = {"script": {"inputs": M.digest(M.inputs_of("script", ep)), "finished": "now"}}
-            self.assertEqual(M.status("script", ep, state, False)[0], "done")
+            state = {"script": {"inputs": M.digest(M.inputs_of("script", ep, "el")), "finished": "now"}}
+            self.assertEqual(M.status("script", ep, state, False, "el")[0], "done")
             (ep / "script" / "narration.md").write_text("Another line.\n", encoding="utf-8")
-            self.assertEqual(M.status("script", ep, state, False)[0], "run")
-            self.assertEqual(M.status("script", ep, state, True)[1], "forced")
+            self.assertEqual(M.status("script", ep, state, False, "el")[0], "run")
+            self.assertEqual(M.status("script", ep, state, True, "el")[1], "forced")
 
     def test_a_deleted_beat_render_reopens_render_and_assemble(self):
         """Deleting a beat's mp4 is how a beat is sent back to Blender; the stage must notice.
@@ -59,12 +59,12 @@ class MakeEpisode(unittest.TestCase):
             (ep / "shots.json").write_text(json.dumps(shots), encoding="utf-8")
             for b in ("b01", "b02"):
                 (ep / "renders" / "3d" / f"{b}.mp4").write_bytes(b"old " + b.encode())
-            state = {s: {"inputs": M.digest(M.inputs_of(s, ep)), "finished": "now"} for s in ("render", "assemble")}
-            self.assertEqual(M.status("render", ep, state, False)[0], "done")
+            state = {s: {"inputs": M.digest(M.inputs_of(s, ep, "el")), "finished": "now"} for s in ("render", "assemble")}
+            self.assertEqual(M.status("render", ep, state, False, "el")[0], "done")
             (ep / "renders" / "3d" / "b02.mp4").unlink()
-            self.assertEqual(M.status("render", ep, state, False), ("run", "outputs missing"))
+            self.assertEqual(M.status("render", ep, state, False, "el"), ("run", "outputs missing"))
             (ep / "renders" / "3d" / "b02.mp4").write_bytes(b"redrawn")
-            self.assertEqual(M.status("assemble", ep, state, False)[0], "run")
+            self.assertEqual(M.status("assemble", ep, state, False, "el")[0], "run")
 
     def test_a_stage_built_with_older_code_is_named_but_not_rerun(self):
         """A code change is flagged, not acted on: re-rendering hours of beats is the author's call."""
@@ -111,7 +111,7 @@ class MakeEpisode(unittest.TestCase):
             run(["--episode", "work/jensen-huang", "--only", "nope"])
 
     def test_narration_request_numbers_lines_like_the_script_gate(self):
-        req = M.narration_request(ROOT / "work" / "jensen-huang")
+        req = M.narration_request(ROOT / "work" / "jensen-huang", "el")
         self.assertEqual(req["utterances"][0]["id"], "u001")
         self.assertEqual(req["voice"], "af_heart")
 

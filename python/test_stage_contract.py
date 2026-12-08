@@ -98,25 +98,25 @@ class StaleOutputs(unittest.TestCase):
             _touch(ep / "qc" / "script-qc.json", "{}")
             old = time.time() - 100
             os.utime(ep / "qc" / "script-qc.json", (old, old))
-            self.assertIsNotNone(SC.outputs_older_than_inputs("script", ep, ROOT))
-            state = {"script": {"inputs": M.digest(M.inputs_of("script", ep)),
+            self.assertIsNotNone(SC.outputs_older_than_inputs("script", ep, ROOT, lang="el"))
+            state = {"script": {"inputs": M.digest(M.inputs_of("script", ep, "el")),
                                 "finished": "now"}}
-            self.assertEqual(M.status("script", ep, state, False)[0], "run")
-            self.assertIn("older than inputs", M.status("script", ep, state, False)[1])
+            self.assertEqual(M.status("script", ep, state, False, "el")[0], "run")
+            self.assertIn("older than inputs", M.status("script", ep, state, False, "el")[1])
 
     def test_a_fresh_output_stays_done(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = _episode(tmp)
             _touch(ep / "qc" / "script-qc.json", "{}")
-            state = {"script": {"inputs": M.digest(M.inputs_of("script", ep)),
+            state = {"script": {"inputs": M.digest(M.inputs_of("script", ep, "el")),
                                 "finished": "now"}}
-            self.assertEqual(M.status("script", ep, state, False)[0], "done")
+            self.assertEqual(M.status("script", ep, state, False, "el")[0], "done")
 
     def test_a_record_without_a_digest_is_not_trusted(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = _episode(tmp)
             _touch(ep / "qc" / "script-qc.json", "{}")
-            self.assertEqual(M.status("script", ep, {"script": {"finished": "then"}}, False),
+            self.assertEqual(M.status("script", ep, {"script": {"finished": "then"}}, False, "el"),
                              ("run", "no recorded digest"))
 
 
@@ -124,15 +124,15 @@ class Coverage(unittest.TestCase):
     def test_a_cut_episode_is_judged_on_its_shots_lines_not_on_shot_ids(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = _episode(tmp, cut=True)
-            shot_map = EP.cut_shots(ep)
+            shot_map = EP.cut_shots(ep, "el")
             self.assertEqual(set(shot_map), {"s01", "s02"})  # keys are shot ids, not utterances
-            EP.require_coverage(ep, shot_map, ["u001", "u002"])  # must not raise
+            EP.require_coverage(ep, shot_map, ["u001", "u002"], "el")  # must not raise
 
     def test_a_cut_episode_with_an_uncovered_utterance_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = _episode(tmp, cut=True)
             with self.assertRaises(ValueError) as caught:
-                EP.require_coverage(ep, EP.cut_shots(ep), ["u001", "u002", "u003"])
+                EP.require_coverage(ep, EP.cut_shots(ep, "el"), ["u001", "u002", "u003"], "el")
             self.assertIn("u003", str(caught.exception))
 
     def test_a_cut_shot_playing_over_no_line_is_an_orphan(self):
@@ -146,16 +146,16 @@ class Coverage(unittest.TestCase):
                 {"id": "s02", "start": 0.5, "end": 1.0,
                  "source": {"kind": "3d", "name": "beat-01"}, "lines": []}]}))
             with self.assertRaises(ValueError) as caught:
-                EP.require_coverage(ep, EP.cut_shots(ep), ["u001", "u002"])
+                EP.require_coverage(ep, EP.cut_shots(ep, "el"), ["u001", "u002"], "el")
             self.assertIn("s02", str(caught.exception))
 
     def test_a_legacy_episode_is_judged_exactly_as_before(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = _episode(tmp)
-            EP.require_coverage(ep, EP.shots(ep, json.loads((ROOT / "workflow" / "style.json").read_text(encoding="utf-8"))),
-                                ["u001", "u002"])
+            EP.require_coverage(ep, EP.shots(ep, json.loads((ROOT / "workflow" / "style.json").read_text(encoding="utf-8")), "el"),
+                                ["u001", "u002"], "el")
             with self.assertRaises(ValueError):
-                EP.require_coverage(ep, {"u001": ("3d", "beat-01")}, ["u001", "u002"])
+                EP.require_coverage(ep, {"u001": ("3d", "beat-01")}, ["u001", "u002"], "el")
 
 
 class ContractCompleteness(unittest.TestCase):
