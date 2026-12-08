@@ -1,0 +1,176 @@
+{
+ "voice": "en_US-lessac-medium",
+ "speed": 1.0,
+ "utterances": [
+  {
+   "id": "u001",
+   "file": "u001-en.wav",
+   "text": "A breach of a Canadian government system affected about one hundred twenty-five thousand documents. The authorities say the activity on state networks appeared to involve artificial intelligence tools."
+  },
+  {
+   "id": "u002",
+   "file": "u002-en.wav",
+   "text": "About four thousand six hundred people and organizations were notified. But that does not mean an AI \"hacked\" a country all by itself. The real question is what the tool did inside the attack — and how quickly it helped the intruders."
+  },
+  {
+   "id": "u003",
+   "file": "u003-en.wav",
+   "text": "To see what happened, we need to separate three things: what Canada confirmed, what artificial intelligence can do in a cyberattack, and what remains unknown."
+  },
+  {
+   "id": "u004",
+   "file": "u004-en.wav",
+   "text": "In late November, the Office of the Chief Information Officer of the Canadian government announced that it had detected unauthorized activity on its networks."
+  },
+  {
+   "id": "u005",
+   "file": "u005-en.wav",
+   "text": "The activity, it wrote, had unfolded over several weeks. The first announcement named no attacker and did not confirm that any data had been taken."
+  },
+  {
+   "id": "u006",
+   "file": "u006-en.wav",
+   "text": "Officials then confirmed that NEXCOL had been breached, Global Affairs Canada's portal for export permit applications. On December second, the government announced that about one hundred twenty-five thousand documents had been affected and that about four thousand six hundred people and organizations had been notified."
+  },
+  {
+   "id": "u007",
+   "file": "u007-en.wav",
+   "text": "The word \"affected\" matters: the update does not explain publicly exactly which documents were exposed or what they contained. So now we know it was not only suspicious activity on a network; we also know the scale of the impact on NEXCOL."
+  },
+  {
+   "id": "u008",
+   "file": "u008-en.wav",
+   "text": "The government warned that some public websites and services might temporarily go out of service while technical teams installed security updates."
+  },
+  {
+   "id": "u009",
+   "file": "u009-en.wav",
+   "text": "That move looks like closing a road to repair a bridge. Citizens temporarily lose access, but isolating a system can stop someone from continuing to move inside the network."
+  },
+  {
+   "id": "u010",
+   "file": "u010-en.wav",
+   "text": "The word \"AI\" appeared in the official description, but with careful wording: the activity appeared to come from malicious actors using tools with artificial intelligence capabilities."
+  },
+  {
+   "id": "u011",
+   "file": "u011-en.wav",
+   "text": "It did not say that a model made the decision to attack on its own. It did not say that artificial intelligence broke encryption or discovered some unknown security gap. Those are much bigger claims, and they do not follow from the announcement."
+  },
+  {
+   "id": "u012",
+   "file": "u012-en.wav",
+   "text": "So what does artificial intelligence change? Let us look at an attack as a chain of tasks. First the attacker looks for whom to target. Then it maps the systems, finds weak points, tries access routes and attempts to keep control."
+  },
+  {
+   "id": "u013",
+   "file": "u013-en.wav",
+   "text": "Many of these steps are repetitive. A person can search public information, read technical manuals, compare software versions and write tailored messages for different organizations."
+  },
+  {
+   "id": "u014",
+   "file": "u014-en.wav",
+   "text": "A model can help with summarizing documents, translation, creating code or organizing findings. A software agent can also run commands in sequence and return results for the next cycle."
+  },
+  {
+   "id": "u015",
+   "file": "u015-en.wav",
+   "text": "That does not remove the need for human judgment. The tools make mistakes, misread outputs, suggest irrelevant actions and need access to real systems to have any effect."
+  },
+  {
+   "id": "u016",
+   "file": "u016-en.wav",
+   "text": "The dangerous change is pace and scale. If the same team can automate part of the search and repeat the same steps against many targets, defenders have less time to find and close a gap."
+  },
+  {
+   "id": "u017",
+   "file": "u017-en.wav",
+   "text": "The Canadian Centre for Cyber Security warns about exactly this capability: tools that link and repeat many stages of an attack against different targets, accelerating the exploitation of already known weaknesses."
+  },
+  {
+   "id": "u018",
+   "file": "u018-en.wav",
+   "text": "The phrase \"known gaps\" is critical. Many attacks do not need some magical new technique. It is enough for a system to be unpatched, a password to have leaked, or a service to be exposed to the internet."
+  },
+  {
+   "id": "u019",
+   "file": "u019-en.wav",
+   "text": "A tool can search public addresses, compare services against known problems and repeat tests. The results, though, can be wrong: a software version alone does not prove that the specific system is vulnerable."
+  },
+  {
+   "id": "u020",
+   "file": "u020-en.wav",
+   "text": "Think of it as a door whose lock is already broken. Artificial intelligence does not need to invent a new key. It can help the intruder check many doors faster and keep notes on which ones opened."
+  },
+  {
+   "id": "u021",
+   "file": "u021-en.wav",
+   "text": "For defense, the same speed can work in reverse. Security systems can triage alerts, spot unusual behavior and help analysts examine a large volume of logs."
+  },
+  {
+   "id": "u022",
+   "file": "u022-en.wav",
+   "text": "A network log shows which account connected, from where and to which service. Machine learning tools can pick out patterns that diverge from ordinary traffic and bring them to the analyst's screen first."
+  },
+  {
+   "id": "u023",
+   "file": "u023-en.wav",
+   "text": "But automation without oversight can cause false alarms or hide important findings in noise. Security teams need procedures that confirm what happened, not just an algorithm that gives a risk score."
+  },
+  {
+   "id": "u024",
+   "file": "u024-en.wav",
+   "text": "This is where the Canadian case gets difficult. The government confirmed the breach and gave the number of affected documents. But it did not publish a technical report with a timeline, code samples or proof of exactly which step was automated."
+  },
+  {
+   "id": "u025",
+   "file": "u025-en.wav",
+   "text": "So we do not know whether artificial intelligence was used to write messages, examine data, find access routes or simply to speed up other work. Without that evidence, we cannot measure how decisive it was."
+  },
+  {
+   "id": "u026",
+   "file": "u026-en.wav",
+   "text": "What we can measure is the exposure. When government teams temporarily withdraw services and install fixes, they try to reduce the intruder's room to move and bring the systems back on a safer footing."
+  },
+  {
+   "id": "u027",
+   "file": "u027-en.wav",
+   "text": "The response begins with isolating the systems that may have been affected and preserving the log files. The teams check whether the same access method shows up elsewhere, but they take care not to erase the traces before learning how the attacker got in."
+  },
+  {
+   "id": "u028",
+   "file": "u028-en.wav",
+   "text": "Then they change passwords and access keys, fix the vulnerabilities, check the backups and restore the services gradually. One patch is not enough if a second account is still active or another way back remains."
+  },
+  {
+   "id": "u029",
+   "file": "u029-en.wav",
+   "text": "For an organization, defense begins before a new model appears. It needs an inventory of the systems reachable from the internet, fast installation of critical updates, strong identity verification and limits on the rights of every account."
+  },
+  {
+   "id": "u030",
+   "file": "u030-en.wav",
+   "text": "It also needs to split the network into segments. If one account or one computer is breached, the intruder must not be able to move straight into every other service."
+  },
+  {
+   "id": "u031",
+   "file": "u031-en.wav",
+   "text": "And when suspicious activity appears, teams must be able to isolate the affected computer quickly, preserve the log files and know who is responsible for each decision."
+  },
+  {
+   "id": "u032",
+   "file": "u032-en.wav",
+   "text": "AI did not change the basic goal of a cyberattack: to find a weakness before the organization fixes it. But it can reduce the time an attacker needs to search, test and repeat."
+  },
+  {
+   "id": "u033",
+   "file": "u033-en.wav",
+   "text": "In Canada, the authorities link AI tools to a real breach of a government system, which affected one hundred twenty-five thousand documents. The public record is not yet enough to say which part of the attack the AI did, or how autonomously it operated."
+  },
+  {
+   "id": "u034",
+   "file": "u034-en.wav",
+   "text": "And that is the point: the question is not whether an artificial intelligence can \"hack a country\" on its own. It is whether attackers can use AI to try more doors, faster, than defenders can manage to secure."
+  }
+ ]
+}

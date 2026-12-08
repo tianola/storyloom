@@ -168,5 +168,61 @@ class BuilderGate(unittest.TestCase):
             self.assertFalse(list((ep / "out").glob("*")) if (ep / "out").exists() else [])
 
 
+class EffectiveCutsAndSpec(unittest.TestCase):
+    def test_a_system_override_montage_counts_in_the_shape_check(self):
+        lengths = {n: 15 for n in "abcd"}
+        board = {"beats": {n: {"scene": "wafer"} for n in "abcd"}}
+        # no beat names a cut in the storyboard: without the system the hook is a travel
+        self.assertIn("montage", " ".join(P.shape_problems(board, lengths)))
+        cuts = {"a": "montage", "b": "travel", "c": "travel", "d": "travel"}
+        self.assertEqual(P.shape_problems(board, lengths, cuts=cuts), [])
+
+    def test_effective_cuts_come_from_the_episode_system_file(self):
+        board = json.loads((ROOT / "work" / "canada-ai-cyber" / "storyboard.json").read_text(encoding="utf-8"))
+        cuts = P.effective_cuts(ROOT / "work" / "canada-ai-cyber", board)
+        self.assertEqual(cuts["beat-01"], "montage")
+        # beat-04 was "steady" in the pre-replan system file; the replan changed it to a
+        # single slow push-in, and the storyboard now says "travel" with one shot to match.
+        self.assertEqual(cuts["beat-04"], "travel")
+        self.assertEqual(cuts["beat-02"], "travel")
+
+    def test_the_canada_shape_check_no_longer_reports_no_montage(self):
+        board = json.loads((ROOT / "work" / "canada-ai-cyber" / "storyboard.json").read_text(encoding="utf-8"))
+        beats = P.beats_of(ROOT / "work" / "canada-ai-cyber")
+        lengths = {b["name"]: b["seconds"] for b in beats}
+        found = " ".join(P.shape_problems(board, lengths,
+                                          cuts=P.effective_cuts(ROOT / "work" / "canada-ai-cyber", board)))
+        self.assertNotIn("montage", found)
+
+    def test_spec_check_passes_on_a_fresh_spec(self):
+        errors, advice = P.spec_check(ROOT / "work" / "canada-ai-cyber")
+        self.assertEqual(errors, [])
+        self.assertEqual(advice, [])
+
+    def test_spec_check_is_an_error_when_the_spec_is_stale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            ep.mkdir()
+            for name in ("shots.json", "shot_lengths.json"):
+                (ep / name).write_text((ROOT / "work" / "jensen-huang" / name).read_text(encoding="utf-8"), encoding="utf-8")
+            (ep / "vo").mkdir()
+            (ep / "vo" / "manifest.json").write_text(
+                (ROOT / "work" / "jensen-huang" / "vo" / "manifest.json").read_text(encoding="utf-8"), encoding="utf-8")
+            (ep / "storyboard.json").write_text(
+                (ROOT / "work" / "jensen-huang" / "storyboard.json").read_text(encoding="utf-8"), encoding="utf-8")
+            import video_system as V
+            self.assertEqual(V.main(["--episode", str(ep), "--out"]), 0)
+            board = json.loads((ep / "storyboard.json").read_text(encoding="utf-8"))
+            board["beats"]["new-beat"] = {"scene": "wafer"}
+            (ep / "storyboard.json").write_text(json.dumps(board), encoding="utf-8")
+            errors, _ = P.spec_check(ep)
+            self.assertTrue(any("stale" in e for e in errors), errors)
+
+    def test_spec_check_is_advice_only_for_an_episode_without_its_own_system(self):
+        errors, advice = P.spec_check(ROOT / "work" / "jensen-huang")
+        self.assertEqual(errors, [])
+        self.assertTrue(any("no video-system spec yet" in w for w in advice), advice)
+
+
 if __name__ == "__main__":
     unittest.main()

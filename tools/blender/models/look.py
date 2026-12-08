@@ -6,8 +6,15 @@ instead of a black void, an evenly glossy concrete floor that reflects what glow
 an overhead softbox sized to the whole set, emissive accents with bloom, and shallow depth
 of field. Motion comes from the mechanism itself: signals running along traces, parts
 lighting as they work. Tags (`auto_tag`) take a free slot at the frame's edge.
+
+The look's colours are the video system's when a beat carries one (tools/blender/
+video_system_apply.py sets them before the beat builds): WARM/COOL come from the spec's
+palette, the tone from its paper, the text faces from its fonts. With no spec the
+defaults below are the look as it always was, so an un-spec'd beat renders unchanged.
 """
 import math
+from contextlib import contextmanager
+from pathlib import Path
 
 import bmesh
 import bpy
@@ -21,6 +28,48 @@ WARM = (1.0, 0.36, 0.045)
 COOL = (0.20, 0.72, 1.0)
 
 
+def set_palette(warm, cool):
+    """The look's warm and cool, from the video-system palette (linear RGB).
+
+    The pill hairlines, the HUD glow and the light rig read these at call time, so
+    setting them before a beat builds is enough. Module state, reset by the next beat's
+    call; a beat with no spec never calls this and keeps the defaults above."""
+    global WARM, COOL
+    if warm is not None:
+        WARM = tuple(warm)
+    if cool is not None:
+        COOL = tuple(cool)
+
+
+@contextmanager
+def _font(path):
+    """Render text in `path` instead of the kit default, for the duration of the block.
+
+    kit.flat_text reads kit.FONT_PATH at call time, so the swap is contained here and
+    restored even when the build fails halfway through a label."""
+    if not path:
+        yield
+        return
+    old = kit.FONT_PATH
+    kit.FONT_PATH = Path(path)
+    try:
+        yield
+    finally:
+        kit.FONT_PATH = old
+
+
+def _settle(ob, settle):
+    """The scale-in's easing, from the video system's settle: "back_out" overshoots the
+    full size slightly and comes back, instead of easing to a dead stop. The
+    interpolation belongs to the keyframe that starts the segment, so it is the first
+    scale key that carries it."""
+    if settle != "back_out" or not ob.animation_data or not ob.animation_data.action:
+        return
+    for fc in ob.animation_data.action.fcurves:
+        if fc.data_path == "scale" and len(fc.keyframe_points) > 1:
+            fc.keyframe_points[0].interpolation = "BACK"
+
+
 def _keys_linear(id_data):
     if id_data.animation_data and id_data.animation_data.action:
         for fc in id_data.animation_data.action.fcurves:
@@ -28,19 +77,27 @@ def _keys_linear(id_data):
                 kp.interpolation = "LINEAR"
 
 
-def open_set(seconds, res=None):
+def open_set(seconds, res=None, *, tone=None, exposure=None):
     """An empty set under the haze sky, ready for objects. Returns the frame count.
 
     Split from the camera so a scene can be built first and then asked which views it
     offers: `shoot()` places the camera afterwards.
-    """
+
+    `tone` is {"base": (r, g, b), "accent_glow": float} from the video system's paper:
+    with no spec the set keeps the grey it always had, so an un-spec'd beat renders
+    unchanged; a spec passes its paper and the set reads as the system. `exposure`
+    likewise defaults to the look's 0.25."""
     frames = int(round(seconds * FPS))
     kit.common.wipe()
     kit.reset_materials()
     del bpy.app.handlers.frame_change_pre[:]
     # the off-white parts drop back and the gold accent glows faintly: in this look the
     # brightest thing in frame should be whatever is doing the work
-    kit.TONE.update(base=(0.36, 0.37, 0.40), accent_glow=0.55)
+    if tone is None:
+        kit.TONE.update(base=(0.36, 0.37, 0.40), accent_glow=0.55)
+    else:
+        kit.TONE.update(base=tone.get("base", (0.36, 0.37, 0.40)),
+                        accent_glow=tone.get("accent_glow", 0.55))
     canvas = kit.STYLE["canvas"]
     w, h = res or (canvas["width"], canvas["height"])
     kit.common.setup_scene(FPS, 1, frames, w, h)
@@ -52,7 +109,7 @@ def open_set(seconds, res=None):
         scene.eevee.ray_tracing_method = "SCREEN"
     if hasattr(scene.eevee, "use_fast_gi"):
         scene.eevee.use_fast_gi = True
-    scene.view_settings.exposure = 0.25
+    scene.view_settings.exposure = 0.25 if exposure is None else exposure
     # the default shadow pool, so a beat that needs more pages sets its own (see world.ward)
     scene.eevee.shadow_pool_size = "512"
     scene.world = haze_world()
@@ -288,13 +345,14 @@ def signal_material(name, frames, *, axis="X", color=COOL, rest=0.12, peak=9.0, 
     return m
 
 
-def pill(st, text, anchor, screen, *, start, until=None, size=0.040, follow=None):
+def pill(st, text, anchor, screen, *, start, until=None, size=0.040, follow=None,
+         font=None, settle=None):
     """A small rounded tag with a hairline to the part it names, on screen for a window.
 
     `start` / `until` are seconds. The tag rides on the camera at half the distance to
     its anchor (measured over the window, at the closest the camera gets), so it stays
-    in front of the subject through a dive.
-    """
+    in front of the subject through a dive. `font` is the video system's face for the
+    label; `settle` is its settle easing for the scale-in."""
     f0 = max(1, round(start * FPS))
     f1 = round(until * FPS) if until else st.frames
     cam, scene = st.cam, bpy.context.scene
@@ -311,7 +369,8 @@ def pill(st, text, anchor, screen, *, start, until=None, size=0.040, follow=None
     local = per_depth * depth
 
     ink = kit.mat("look-pill-ink", (0.95, 0.95, 0.93), emission=1.3)
-    txt = kit.flat_text(f"pill-{text}", text, local, cap, ink, extrude=0.0)
+    with _font(font):
+        txt = kit.flat_text(f"pill-{text}", text, local, cap, ink, extrude=0.0)
     txt.parent = st.rig
     half_w = len(text) * cap * 0.255 + cap * 0.75
     plate_mat = kit.mat("look-pill-plate", (0.035, 0.04, 0.05), roughness=0.9, emission=0.25,
@@ -375,17 +434,21 @@ def pill(st, text, anchor, screen, *, start, until=None, size=0.040, follow=None
         ob.keyframe_insert("scale", frame=f0)
         ob.scale = full
         ob.keyframe_insert("scale", frame=f0 + 7)
+        _settle(ob, settle)
     return txt
 
 
-def hud_text(st, text, screen, *, size=0.05, start=0.0, until=None, color=(0.95, 0.95, 0.93), strength=1.6):
-    """Text fixed to the screen: headings, counters, equations."""
+def hud_text(st, text, screen, *, size=0.05, start=0.0, until=None, color=(0.95, 0.95, 0.93), strength=1.6,
+             font=None):
+    """Text fixed to the screen: headings, counters, equations. `font` is the video
+    system's face for the HUD (regular); with none it keeps the kit default."""
     cam = st.cam
     u, v = screen
     cap = size * 2 * 18.0 / cam.data.lens * 9 / 16
     local = Vector(((2 * u - 1) * 18.0 / cam.data.lens, (2 * v - 1) * 18.0 / cam.data.lens * 9 / 16, -1.0))
     material = kit.mat(f"look-hud-{color}", color, emission=strength)
-    txt = kit.flat_text(f"hud-{text}", text, local, cap, material, extrude=0.0)
+    with _font(font):
+        txt = kit.flat_text(f"hud-{text}", text, local, cap, material, extrude=0.0)
     txt.parent = st.rig
     f0 = max(1, round(start * FPS))
     txt.hide_render = True
@@ -520,14 +583,15 @@ def _free(st, rect, f0, f1):
     return True
 
 
-def auto_tag(st, text, pin, *, start, until=None, size=0.052):
+def auto_tag(st, text, pin, *, start, until=None, size=0.052, font=None, settle=None):
     """A tag whose place on screen is chosen, not typed.
 
     The anchor is projected at the middle of the tag's window; of the edge slots that
     keep the pill inside the frame and clear of every other tag and counter, the one
     nearest the anchor wins, with a penalty for slots whose leader would cross the
     middle of the picture. An anchor that is not on screen gets no tag at all: a leader
-    pointing out of frame reads as a mistake, and the report says so.
+    pointing out of frame reads as a mistake, and the report says so. `font` and
+    `settle` are the video system's face and settle easing for the tag.
     """
     from bpy_extras.object_utils import world_to_camera_view
     scene = bpy.context.scene
@@ -564,4 +628,4 @@ def auto_tag(st, text, pin, *, start, until=None, size=0.052):
         return None
     u, v, rect = best
     reserve(st, rect, f0, f1)
-    return pill(st, text, pin, (u, v), start=start, until=until, size=size)
+    return pill(st, text, pin, (u, v), start=start, until=until, size=size, font=font, settle=settle)

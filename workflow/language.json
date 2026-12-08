@@ -1,0 +1,338 @@
+{
+ "_note": "Bilingual episodes: one language per render, Greek by default. Every stage that reads words takes --lang el|en (default el) and reads the matching files: script/narration[-en].md, script/chapters[-en].json, script/story[-en].json, script/narration-request[-en].json, vo/manifest[-en].json, vo/captions[-en].srt/.vtt, vo/words[-en].json. Claims (script/claims.json) and research/sources.md are language-independent and shared. No Greek file is ever overwritten by an English run.",
+ "caption_language_tag": {
+  "el": "ell",
+  "en": "eng"
+ },
+ "default": "el",
+ "files": {
+  "captions_srt": "vo/captions.srt",
+  "captions_srt_en": "vo/captions-en.srt",
+  "captions_vtt": "vo/captions.vtt",
+  "captions_vtt_en": "vo/captions-en.vtt",
+  "chapters": "script/chapters.json",
+  "chapters_en": "script/chapters-en.json",
+  "manifest": "vo/manifest.json",
+  "manifest_en": "vo/manifest-en.json",
+  "narration": "script/narration.md",
+  "narration_en": "script/narration-en.md",
+  "narration_request": "script/narration-request.json",
+  "narration_request_en": "script/narration-request-en.json",
+  "script_qc": "qc/script-qc.json",
+  "script_qc_en": "qc/script-qc-en.json",
+  "story": "script/story.json",
+  "story_en": "script/story-en.json",
+  "word_marks": "vo/word_marks.json",
+  "word_marks_en": "vo/word_marks-en.json",
+  "word_timing": "word_timing.json",
+  "word_timing_en": "word_timing-en.json",
+  "words": "vo/words.json",
+  "words_en": "vo/words-en.json"
+ },
+ "gap_words": {
+  "el": [
+   "αλλά",
+   "όμως",
+   "ακόμα",
+   "κανείς",
+   "κανένας",
+   "ποτέ",
+   "παρόλο",
+   "αδύνατο"
+  ],
+  "en": [
+   "but",
+   "yet",
+   "still",
+   "nobody",
+   "no one",
+   "never",
+   "even though",
+   "and yet",
+   "impossible"
+  ]
+ },
+ "languages": [
+  "el",
+  "en"
+ ],
+ "loanwords": {
+  "el": [
+   "AI",
+   "NEXCOL",
+   "patch"
+  ],
+  "en": []
+ },
+ "number_words": {
+  "el": [
+   "εκατόν",
+   "εκατό",
+   "χιλιάδες",
+   "χιλιάδων",
+   "χιλιάδα",
+   "χίλια",
+   "εκατομμύρια",
+   "εκατομμυρίων",
+   "δισεκατομμύρια",
+   "δύο",
+   "δυο",
+   "τρία",
+   "τρεις",
+   "τέσσερις",
+   "τέσσερα",
+   "πέντε",
+   "έξι",
+   "εφτά",
+   "επτά",
+   "οκτώ",
+   "εννέα",
+   "εννιά",
+   "δέκα",
+   "έντεκα",
+   "δώδεκα",
+   "είκοσι",
+   "τριάντα",
+   "σαράντα",
+   "πενήντα",
+   "εξήντα",
+   "εβδομήντα",
+   "ογδόντα",
+   "ενενήντα",
+   "εξακόσια",
+   "εξακόσιες",
+   "εξακόσιοι",
+   "πρώτη",
+   "πρώτος",
+   "πρώτο",
+   "δεύτερη",
+   "δεύτερος",
+   "μισό",
+   "μισή",
+   "τέταρτο",
+   "δεκάδες",
+   "εκατοντάδες",
+   "τοις εκατό",
+   "δεκάδες χιλιάδες"
+  ],
+  "en": [
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten",
+   "eleven",
+   "twelve",
+   "twenty",
+   "thirty",
+   "forty",
+   "fifty",
+   "sixty",
+   "seventy",
+   "eighty",
+   "ninety",
+   "hundred",
+   "thousand",
+   "million",
+   "billion",
+   "trillion",
+   "percent",
+   "half",
+   "third",
+   "quarter",
+   "dozens"
+  ]
+ },
+ "question_marks": {
+  "el": [
+   "?",
+   ";",
+   ";"
+  ],
+  "en": [
+   "?"
+  ]
+ },
+ "question_words": {
+  "el": [
+   "γιατί",
+   "πώς",
+   "τι"
+  ],
+  "en": [
+   "why",
+   "how",
+   "what"
+  ]
+ },
+ "sensitive_terms": {
+  "el": [
+   "γάμος",
+   "διαζύγιο",
+   "προσωπική ζωή",
+   "σκάνδαλο",
+   "μήνυση",
+   "σύλληψη",
+   "υγεία",
+   "ασθένεια",
+   "θάνατος",
+   "ερωτική ζωή"
+  ],
+  "en": [
+   "marriage",
+   "divorce",
+   "personal life",
+   "affair",
+   "lawsuit",
+   "arrest",
+   "health",
+   "illness",
+   "death",
+   "scandal"
+  ]
+ },
+ "sentence_terminators": {
+  "el": ".!?;;",
+  "en": ".!?"
+ },
+ "soft_openers": {
+  "el": [
+   "σε αυτό το βίντεο",
+   "σήμερα",
+   "έχετε αναρωτηθεί",
+   "αναρωτηθήκατε",
+   "γεια",
+   "καλώς ήρθατε",
+   "ας μιλήσουμε",
+   "λοιπόν",
+   "σήμερα θα"
+  ],
+  "en": [
+   "in this video",
+   "today",
+   "have you ever",
+   "ever wondered",
+   "welcome",
+   "hi",
+   "hello",
+   "let's talk",
+   "let us talk",
+   "let's take a look",
+   "so"
+  ]
+ },
+ "storyboard_labels_en": {
+  "125.000 έγγραφα": "125,000 documents",
+  "2 Δεκεμβρίου": "December 2",
+  "4.600 άτομα": "4,600 people",
+  "NEXCOL": "NEXCOL",
+  "Άγνωστο": "Unknown",
+  "Έλεγχος": "Control",
+  "Αδυναμίες": "Weak points",
+  "Αναζήτηση": "Search",
+  "Ανακοίνωση": "Announcement",
+  "Απογραφή": "Inventory",
+  "Απομόνωση": "Isolation",
+  "Απόσυρση υπηρεσιών": "Withdrawing services",
+  "Ασυνήθιστη κίνηση": "Unusual traffic",
+  "Γνωστά κενά": "Known gaps",
+  "Δεν αποδεικνύει ευπάθεια": "Does not prove a vulnerability",
+  "Δημόσιο υλικό ελλιπές": "Public record incomplete",
+  "Δικαιώματα": "Permissions",
+  "Διορθώσεις": "Fixes",
+  "Διόρθωση": "Fix",
+  "Δοκιμές": "Tests",
+  "Δυνατότητα AI": "AI capability",
+  "Εκτεθειμένη υπηρεσία": "Exposed service",
+  "Ενημερώσεις": "Updates",
+  "Εντολές": "Commands",
+  "Επαναφορά": "Restore",
+  "Επηρεάστηκαν": "Affected",
+  "Επιβεβαίωση": "Confirmed",
+  "Η επίσημη διατύπωση": "The official wording",
+  "Καταγραφές": "Logs",
+  "Καταγραφή δικτύου": "Network log",
+  "Κώδικας": "Code",
+  "Περισσότερες πόρτες": "More doors",
+  "Ποια έγγραφα;": "Which documents?",
+  "Πολλές πόρτες": "Many doors",
+  "Προσωρινή διακοπή": "Temporary outage",
+  "Πρόσβαση": "Access",
+  "Στόχος": "Target",
+  "Σύνοψη": "Summary",
+  "Ταυτότητα": "Identity",
+  "Ταχύτητα × κλίμακα": "Speed × scale",
+  "Τμηματοποίηση": "Segmentation",
+  "Χαρτογράφηση": "Mapping",
+  "Χωρίς τεχνική έκθεση": "No technical report",
+  "Ψευδείς συναγερμοί": "False alarms",
+  "τι έκανε το εργαλείο;": "what did the tool do?"
+ },
+ "turn_words": {
+  "el": [
+   "αλλά",
+   "όμως",
+   "ωστόσο",
+   "αντίθετα",
+   "πρόβλημα",
+   "αντί",
+   "τελικά",
+   "λάθος",
+   "στην πραγματικότητα",
+   "μέχρι",
+   "δυστυχώς",
+   "αδύνατο",
+   "απέτυχε",
+   "αποτυχία",
+   "δεν είπε"
+  ],
+  "en": [
+   "but",
+   "yet",
+   "though",
+   "however",
+   "except",
+   "problem",
+   "instead",
+   "turns out",
+   "wrong",
+   "actually",
+   "until",
+   "unfortunately",
+   "impossible",
+   "failed",
+   "fail",
+   "did not say"
+  ]
+ },
+ "voices": {
+  "el": {
+   "engine": "piper",
+   "model_dir": "models/piper/el_GR-rapunzelina-medium",
+   "name": "el_GR-rapunzelina-medium",
+   "sample_rate": 22050,
+   "words_per_second": 2.39,
+   "words_per_second_basis": "measured on canada-ai-cyber: 1122 words in 469.84 s of Piper synthesis (length_scale 1.21)",
+   "install": "On the PC (PowerShell, from the repo root): curl.exe -L -o models/piper/el_GR-rapunzelina-medium/el_GR-rapunzelina-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx ; curl.exe -L -o models/piper/el_GR-rapunzelina-medium/el_GR-rapunzelina-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx.json -- free MIT-licensed Piper voice, no key, no payment. The PC already has this model; this is only for reinstalling it."
+  },
+  "en": {
+   "engine": "piper",
+   "install": "On the PC (PowerShell, from the repo root): curl.exe -L -o models/piper/en_US-lessac-medium/en_US-lessac-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx ; curl.exe -L -o models/piper/en_US-lessac-medium/en_US-lessac-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json -- free MIT-licensed Piper voice (Lessac, US English), no key, no payment. Do NOT download it in this VM: models/ is git-ignored and the VM has no voice to test with.",
+   "model_dir": "models/piper/en_US-lessac-medium",
+   "name": "en_US-lessac-medium",
+   "sample_rate": 22050,
+   "words_per_second": 2.36,
+   "words_per_second_basis": "PROVISIONAL: house Kokoro rate until the first English Piper synthesis is measured; re-measure from vo/manifest-en.json and update this value"
+  }
+ },
+ "words_per_second": {
+  "el": 2.39,
+  "en": 2.36
+ },
+ "_number_words_el_note": "Greek μια/μία/ένα/ένας are also the indefinite article (a/an); counting them as numbers put 35% of sentences in the numeric bucket. They are excluded; the spelled-out thousands/hundreds still count."
+}

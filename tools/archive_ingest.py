@@ -30,7 +30,9 @@ because they are the only way to answer the rules an encode can silently ignore,
 """
 from __future__ import annotations
 
+import atexit
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -62,11 +64,14 @@ def _scratch() -> Path:
     """One temp directory for the module's life, reused by every probe.
 
     Frames are pulled constantly — each pixel assertion, each OCR read — and a `mkdtemp` per call
-    would leave hundreds of directories behind by the end of an episode run.
+    would leave hundreds of directories behind by the end of an episode run. The directory is
+    removed when the process exits: a scratch dir nobody cleans is a slow leak in the system
+    temp area, one ingest at a time.
     """
     global _scratch_dir
     if _scratch_dir is None:
         _scratch_dir = Path(tempfile.mkdtemp(prefix="archive-ingest-"))
+        atexit.register(shutil.rmtree, _scratch_dir, ignore_errors=True)
     return _scratch_dir
 
 

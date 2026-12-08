@@ -1,10 +1,75 @@
 {
- "findings": [],
+ "findings": [
+  {
+   "severity": "warn",
+   "rule": "story",
+   "line": null,
+   "message": "0.13 questions a minute (reference films at least 0.35): ask what the viewer is wondering before answering it"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u013",
+   "message": "beat beat-07 carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u013",
+   "message": "beat beat-07 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u015",
+   "message": "beat beat-08 carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u030",
+   "message": "beat beat-17 carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u034",
+   "message": "beat beat-19 carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u034",
+   "message": "beat beat-19 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "voice",
+   "line": null,
+   "message": "voice model for --lang el is not on this machine (el_GR-rapunzelina-medium.onnx missing): synthesis will fail until it is installed. On the PC (PowerShell, from the repo root): curl.exe -L -o models/piper/el_GR-rapunzelina-medium/el_GR-rapunzelina-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx ; curl.exe -L -o models/piper/el_GR-rapunzelina-medium/el_GR-rapunzelina-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx.json -- free MIT-licensed Piper voice, no key, no payment. The PC already has this model; this is only for reinstalling it."
+  },
+  {
+   "severity": "warn",
+   "rule": "captions",
+   "line": null,
+   "message": "vo/captions.srt is missing beside the .vtt"
+  }
+ ],
  "stats": {
+  "language": "el",
   "lines": 34,
   "words": 1122,
-  "estimated_seconds": 475,
+  "estimated_seconds": 469,
   "chapters": 4,
-  "verified_claims": 10
+  "verified_claims": 10,
+  "novelty_warnings": 6,
+  "novelty_beats_checked": 19,
+  "novelty_beats_with_novelty": 15,
+  "novelty_beats_with_stakes": 17,
+  "numeric_share": 0.101,
+  "numeric_run": 1,
+  "numeric_run_from": "u001",
+  "turns_per_minute": 1.41,
+  "questions_per_minute": 0.13
  }
 }

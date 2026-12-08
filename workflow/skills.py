@@ -22,6 +22,20 @@ SKILLS_ROOT = Path.home() / ".qoder" / "skills"
 VENDOR_INDEX = Path.home() / ".qoder" / "skills-vendor" / "index.json"
 
 
+def skills_home(skills_root: Path | None = None) -> Path | None:
+    """The machine's installed-skill root, or None when this machine never had one.
+
+    The skill map is a PC-local concern: the Qoder skills live on the production PC, and a
+    checkout on any other machine (a laptop, CI, a cloud session) has no `~/.qoder` at all.
+    A caller that needs the map checked asks `skills_map()`; a caller that only needs to know
+    whether the check can even run asks this first, so creating an episode does not refuse a
+    machine for lacking an agent's craft library. Absent is not broken: a root that exists but
+    fails to load is still refused by `skills_map()`.
+    """
+    root = SKILLS_ROOT if skills_root is None else Path(skills_root)
+    return root if root.is_dir() else None
+
+
 def vendor_index(path: Path) -> dict:
     if not path.is_file():
         raise ValueError(

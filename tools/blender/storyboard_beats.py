@@ -5,14 +5,34 @@
     blender -b -P tools/blender/storyboard_beats.py -- --episode work/jensen-huang --still 0.3 --still 0.8 --out qc/stills
     blender -b -P tools/blender/storyboard_beats.py -- --catalog out.json     # what the scene code really offers
 
+    The video system drives the render when a spec is given:
+    blender -b -P tools/blender/storyboard_beats.py -- --episode work/canada-ai-cyber --video-system work/canada-ai-cyber/video-system-spec.json
+    --video-system is strict: a missing or stale spec refuses the render before any scene
+    is built, instead of silently rendering the old look. --allow-stale-spec downgrades
+    that to a loud warning; --no-video-system opts out explicitly (the sidecar records
+    the render as legacy, and the render-spec gate flags it). With neither flag the
+    builder warns and renders the old look, so a direct invocation never fails on a
+    spec it was never told about — the rollout queue always passes --video-system.
+
 Inputs, both under the episode folder:
   storyboard.json    {"beats": {name: {scene, params, shots, labels, actions, hud, counter}}}
   shot_lengths.json  {name: seconds}
+  video-system-spec.json  the generated spec (tools/video_system.py --out), when --video-system is used
 Optional: word_timing.json {name: [{"word": "...", "start": seconds}]} resolves `word:<text>` times.
 
 Times (`at`, `start`, `until`) are a fraction of the beat when <= 1.0 (and a float), seconds when
 larger, or the string `word:<text>`. Validation lives in workflow/storyboard.py; this file trusts it
 but still reports (never hides) anything that does not frame.
+
+What the spec changes in a beat (tools/blender/video_system_apply.py): the palette becomes
+the look's warm/cool, the set's tone and the light colours; the fonts become the label/HUD/
+counter faces; the element sizes become the label and HUD sizes; the effective cut drives
+the shot plan for beats that name no shots; the camera move is governed by the system's
+degrees-per-second cap as well as the pan limit; the grade is the film finish. The build
+writes `<beat>.video-system.json` beside the render with everything it applied, so the
+render-spec gate can check the render against the spec instead of trusting that a spec
+file exists. A mid still (`<beat>-mid.png`) is rendered beside the mp4 for the same reason:
+the rollout QC reads it, and until now nothing ever wrote it, so that stage could not pass.
 """
 import argparse
 import json
@@ -27,12 +47,14 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "models"))
 
 import kit  # noqa: E402
 import camera_plan  # noqa: E402
 import look  # noqa: E402
 import scenes  # noqa: E402
+import video_system_apply as vsa  # noqa: E402
 from kit import FPS  # noqa: E402
 
 from workflow import storyboard as timing  # noqa: E402  (kit put the project root on sys.path)
@@ -94,13 +116,18 @@ def held_box(objects):
     return (lo + hi) / 2, (max(hi.x - lo.x, hi.y - lo.y), hi.z - lo.z)
 
 
-def view_to_shot(scene, shot, index, previous):
+def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
     """Turn a planned shot into the dict `look.shoot` takes.
 
     A held shot breathes by camera_plan.drift_amount (scaled to its length, locked under 2.5 s, one
     direction for the whole beat, `"move"` in the storyboard picks lock/push/pull/drift); a close-up
-    keeps the angle of the shot before; a travel is one eased move with a hold at both ends."""
-    move = camera_plan.check_move(shot.get("move"), f"beat '{BEAT['name']}' shot {index + 1}")
+    keeps the angle of the shot before; a travel is one eased move with a hold at both ends.
+    With a video-system beat, the shot's own "move" still wins, but a shot that names none
+    takes the system's camera move, and the travel is governed by the system's
+    degrees-per-second cap as well as the pan limit. A travel that lands short is recorded
+    in `applied`, so the sidecar says so instead of the camera silently stopping early."""
+    move = camera_plan.check_move(shot.get("move") or (plan_beat or {}).get("camera_move"),
+                                  f"beat '{BEAT['name']}' shot {index + 1}")
     sign = camera_plan.stable_sign(BEAT["name"] or "")
     duration = shot.get("end", shot["start"] + 4.0) - shot["start"]
     name = shot.get("view", "")
@@ -137,13 +164,19 @@ def view_to_shot(scene, shot, index, previous):
                  "radius": (radius, w["radius"]), "azimuth": (azimuth, az1),
                  "height": (height, w["height"]), "glide": shot.get("glide")}
         # never faster than one frame width per 7 s: a move too long for its time lands short
-        entry, f = camera_plan.govern_travel(entry, duration, scene.lens)
+        entry, f = camera_plan.govern_travel(
+            entry, duration, scene.lens,
+            max_deg_per_second=(plan_beat or {}).get("camera_max_deg_per_second"))
         if f < 1.0:
             print(f"    CAMERA {BEAT['name']}: shot {index + 1} travels {f:.0%} of the way to '{to}' "
                   f"to stay under the pan limit in {duration:.1f}s")
+            if applied is not None:
+                applied.setdefault("governed_travels", []).append({"shot": index + 1,
+                                                                   "fraction": round(f, 3)})
         return entry, {"target": entry["target_to"], "radius": entry["radius"][1],
                        "azimuth": entry["azimuth"][1], "height": entry["height"][1]}
-    d_az, factor = camera_plan.drift_amount(duration, move)
+    d_az, factor = camera_plan.drift_amount(duration, move,
+                                            max_deg_per_second=(plan_beat or {}).get("camera_max_deg_per_second"))
     return {"start": shot["start"], "target": tuple(target),
             "radius": (radius, radius * factor),
             "azimuth": (azimuth, azimuth + d_az * sign),
@@ -324,16 +357,19 @@ def _key_value(owner, attr, frame, value):
     owner.keyframe_insert(attr, frame=frame)
 
 
-def light_people(seconds):
+def light_people(seconds, colours=None):
     """Film lighting for the 3D people, shot by shot. Each person in a shot gets a warm key from high on the
     camera's left (a big soft area, so the light wraps the face), a warm rim from behind on the other side
     that outlines head and shoulders against the set, and a big cool fill from low on the camera's right
     for blue shadows; the lights are on only while that person's shot runs. The camera focuses on the
-    nearest person with a wide aperture, so the set behind falls soft."""
+    nearest person with a wide aperture, so the set behind falls soft.
+    `colours` is (key, rim, fill) from the video system's palette; with none the rig keeps
+    the colours it was tuned against."""
     if not PLACED:
         return
     total = round(seconds * FPS)
     cam = bpy.context.scene.camera
+    key_c, rim_c, fill_c = colours or ((1.0, 0.80, 0.62), (1.0, 0.72, 0.45), (0.62, 0.74, 1.0))
     for p in PLACED:
         f0, f1 = p["f0"], p["f1"]
         head = p["foot"] + Vector((0, 0, p["stature"] * 0.9))
@@ -341,9 +377,9 @@ def light_people(seconds):
         to_cam.z = 0
         to_cam.normalize()
         side = Vector((to_cam.y, -to_cam.x, 0))          # the camera's left, seen from the person
-        rigs = [("key", head + to_cam * 1.6 + side * 1.4 + Vector((0, 0, 1.0)), 90.0, (1.0, 0.80, 0.62), 1.4),
-                ("rim", head - to_cam * 1.3 - side * 0.9 + Vector((0, 0, 0.9)), 70.0, (1.0, 0.72, 0.45), 0.6),
-                ("fill", head + to_cam * 2.0 - side * 1.8 - Vector((0, 0, 0.5)), 35.0, (0.62, 0.74, 1.0), 2.5)]
+        rigs = [("key", head + to_cam * 1.6 + side * 1.4 + Vector((0, 0, 1.0)), 90.0, key_c, 1.4),
+                ("rim", head - to_cam * 1.3 - side * 0.9 + Vector((0, 0, 0.9)), 70.0, rim_c, 0.6),
+                ("fill", head + to_cam * 2.0 - side * 1.8 - Vector((0, 0, 0.5)), 35.0, fill_c, 2.5)]
         for name, pos, energy, colour, size in rigs:
             data = bpy.data.lights.new(f"p{p['n']}-{name}", "AREA")
             data.size = size
@@ -406,17 +442,24 @@ def light_people(seconds):
                     kp.interpolation = "CONSTANT"
 
 
-def film_finish():
+def film_finish(view_transform="AgX", look="AgX - Medium High Contrast", people=False):
     """A gentle film grade in the render itself: AgX with a little more contrast, and a soft bloom on what
-    glows (windows, lamps) through the compositor. Grain is added at assembly."""
+    glows (windows, lamps) through the compositor. Grain is added at assembly.
+    The grade is the video system's grade (`look`/`view_transform`); a system that names a
+    grade the finish does not know is refused at plan time, so this never silently renders
+    another grade. It runs for every beat now, not only beats with people: it used to run
+    inside `if PLACED`, so a beat with no cast — every beat of canada-ai-cyber — rendered
+    with no grade at all, and the look depended on whether a person happened to stand in
+    the shot. `people` only decides the half-stop exposure step, whose reason is the
+    people's own key light; a beat without people keeps its exposure."""
     scene = bpy.context.scene
-    scene.view_settings.view_transform = "AgX"
-    if scene.view_settings.exposure < 0.4:
+    scene.view_settings.view_transform = view_transform
+    if people and scene.view_settings.exposure < 0.4:
         # daylight sets are exposed for themselves and read washed out once the people carry their own
         # key: half a stop down lets the faces and the bright windows hold their shape
         scene.view_settings.exposure -= 0.45
     try:
-        scene.view_settings.look = "AgX - Medium High Contrast"
+        scene.view_settings.look = look
     except TypeError:
         pass
     scene.use_nodes = True
@@ -976,23 +1019,40 @@ def drop_set_extras(st):
         print(f"EXTRAS_DROPPED {len(gone)} {', '.join(gone)}", flush=True)
 
 
-def build_beat(name, spec, seconds, words, forced=()):
-    """forced: [(start_seconds, anchor)] — the shot running then becomes a close-up on that anchor."""
+def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="render"):
+    """forced: [(start_seconds, anchor)] — the shot running then becomes a close-up on that anchor.
+    `plan_beat` is the beat's video-system render plan (tools/blender/video_system_apply.py):
+    with one, the palette, fonts, sizes, effective cut, camera move and grade all come from
+    the spec; without one the beat builds exactly as before. What was applied is left on
+    `st.video_system`, so main() can write the sidecar the render-spec gate reads."""
     import characters
     import human3d
     BEAT["name"] = name
     human3d.reset()   # each beat starts a new scene; the cached templates belonged to the last one
     characters.ACTORS.clear()
     characters.EVENTS.clear()
-    frames = look.open_set(seconds)
+    applied = {"mode": mode, "governed_travels": []}
+    eff = dict(spec)
+    if plan_beat is not None and not spec.get("shots"):
+        # the system's per-beat cut drives the shot plan: beat-01 is a montage in the
+        # system and names no cut in its storyboard entry, so the storyboard alone would
+        # have rendered it as one long travel
+        eff["cut"] = plan_beat["cut"]
+        applied["cut_applied"] = plan_beat["cut"]
+    else:
+        applied["cut_applied"] = spec.get("cut") or ("explicit" if spec.get("shots") else "travel")
+    applied["camera_move_applied"] = (plan_beat or {}).get("camera_move")
+    if plan_beat is not None:
+        vsa.apply_look(plan_beat)
+    frames = look.open_set(seconds, **(vsa.open_set_kwargs(plan_beat) if plan_beat is not None else {}))
     scene = scenes.SCENES[spec["scene"]](spec.get("params") or {}, seconds)
-    plan = plan_shots(scene, spec, seconds, words)
+    plan = plan_shots(scene, eff, seconds, words)
     plan = apply_forced(plan, forced, seconds)
     for i, shot in enumerate(plan):
         shot["end"] = plan[i + 1]["start"] if i + 1 < len(plan) else seconds
     shots, previous = [], None
     for i, shot in enumerate(plan):
-        entry, previous = view_to_shot(scene, shot, i, previous)
+        entry, previous = view_to_shot(scene, shot, i, previous, plan_beat, applied)
         shots.append(entry)
     st = look.shoot(shots, lens=scene.lens, floor_z=scene.floor_z, floor_grid=scene.floor_grid, gain=scene.gain,
                     lighting=getattr(scene, "lighting", "studio"))
@@ -1006,12 +1066,20 @@ def build_beat(name, spec, seconds, words, forced=()):
     if spec.get("extras", "pixel") == "none":
         drop_set_extras(st)
     place_cast(st, scene, plan, spec, seconds, words)
+    colours = vsa.light_colours(plan_beat) if plan_beat is not None else None
     if PLACED:
-        light_people(seconds)
-        film_finish()
+        light_people(seconds, colours)
+    # the grade is the look, not a reward for having people: it used to run only inside
+    # `if PLACED`, so a beat with no cast rendered with no grade at all
+    view_transform, look_name = (plan_beat["grade_mapped"] if plan_beat is not None
+                                else ("AgX", "AgX - Medium High Contrast"))
+    film_finish(view_transform, look_name, people=bool(PLACED))
     characters.finish_actors(st.cam)
 
     bounds = [(s["start"], plan[i + 1]["start"] if i + 1 < len(plan) else seconds) for i, s in enumerate(plan)]
+    label_font = (plan_beat or {}).get("element_fonts", {}).get("label")
+    label_size = (plan_beat or {}).get("label_size") or 0.052
+    settle = (plan_beat or {}).get("timing", {}).get("settle")
     for label in spec.get("labels", []):
         start = when(label.get("at"), seconds, words, default=0.3 * seconds)
         end = next((e for s, e in bounds if s <= start < e), seconds)
@@ -1020,13 +1088,16 @@ def build_beat(name, spec, seconds, words, forced=()):
         if pin is None:
             st.problems.append(f"label '{label['text']}': scene '{spec['scene']}' has no anchor '{label['anchor']}'")
             continue
-        if look.auto_tag(st, label["text"], pin, start=start, until=until) is None and "off screen" in st.problems[-1]:
+        if look.auto_tag(st, label["text"], pin, start=start, until=until, size=label_size,
+                         font=label_font, settle=settle) is None and "off screen" in st.problems[-1]:
             st.offscreen.append((start, label["anchor"]))
 
+    hud_font = (plan_beat or {}).get("element_fonts", {}).get("lower_third")
+    hud_size = (plan_beat or {}).get("hud_size") or 0.05
     for h in spec.get("hud", []):
-        look.hud_text(st, h["text"], tuple(h["screen"]), size=h.get("size", 0.05),
+        look.hud_text(st, h["text"], tuple(h["screen"]), size=h.get("size", hud_size),
                       start=when(h.get("at"), seconds, words, default=0.0),
-                      until=when(h.get("until"), seconds, words, default=None), **ink(h))
+                      until=when(h.get("until"), seconds, words, default=None), font=hud_font, **ink(h))
         look.reserve(st, (h["screen"][0] - 0.18, h["screen"][1] - 0.06, h["screen"][0] + 0.18, h["screen"][1] + 0.06),
                      1, frames)
     c = spec.get("counter")
@@ -1034,7 +1105,8 @@ def build_beat(name, spec, seconds, words, forced=()):
         t0 = when(c.get("start"), seconds, words, default=0.0)
         t1 = when(c.get("end"), seconds, words, default=seconds)
         text = look.hud_text(st, c["template"].format(int(c["from"])), tuple(c["screen"]),
-                             size=c.get("size", 0.07), start=t0, **ink(c))
+                             size=c.get("size", 0.07), start=t0,
+                             font=(plan_beat or {}).get("element_fonts", {}).get("title"), **ink(c))
         if c.get("curve") == "exp":
             value = lambda t: c["from"] * (c["to"] / c["from"]) ** t
         else:
@@ -1045,6 +1117,7 @@ def build_beat(name, spec, seconds, words, forced=()):
     st.problems += cut_text(st, bounds, ["to" in s for s in plan])
     st.problems += speed_report(shots, bounds, scene.lens)
     st.scene_set = scene
+    st.video_system = {"plan_beat": plan_beat, "applied": applied}
     return st
 
 
@@ -1100,12 +1173,12 @@ def cut_text(st, bounds, travels=None, margin=0.005):
     return problems
 
 
-def build_beat_framed(name, spec, seconds, words):
+def build_beat_framed(name, spec, seconds, words, plan_beat=None, mode="render"):
     """Build a beat; where a label's anchor is off screen in its shot, cut to a close-up on it
     and build again (twice at most). Whatever still fails is left in `st.problems`."""
     forced = []
     for _ in range(3):
-        st = build_beat(name, spec, seconds, words, forced)
+        st = build_beat(name, spec, seconds, words, forced, plan_beat, mode)
         fresh = [f for f in st.offscreen if f not in forced]
         if not fresh:
             return st
@@ -1155,6 +1228,13 @@ def main():
     ap.add_argument("--still", type=float, action="append")
     ap.add_argument("--check", action="store_true", help="build each beat and write its framing report, render nothing")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--video-system", type=Path, default=None,
+                    help="the generated video-system spec to render with (strict: a missing or "
+                         "stale spec refuses the render; default: <episode>/video-system-spec.json)")
+    ap.add_argument("--allow-stale-spec", action="store_true",
+                    help="with --video-system: render from a stale spec anyway, with a loud warning")
+    ap.add_argument("--no-video-system", action="store_true",
+                    help="render the old look with no spec (the sidecar records this as legacy)")
     args = ap.parse_args(argv)
 
     if args.catalog:
@@ -1180,6 +1260,46 @@ def main():
     if refused:
         raise SystemExit("storyboard refused before any scene was built:\n  " + ("\n  ").join(refused))
 
+    # The video system, resolved after the storyboard is known valid: a spec complaint
+    # must never mask a storyboard refusal, and a storyboard refusal must never be
+    # blamed on the spec. --video-system is strict; with no flag at all the builder
+    # warns and renders the old look, so a direct invocation on an episode that never
+    # generated a spec (the model-library stills, a synthetic fixture) does not break.
+    render_plan = None
+    if args.no_video_system:
+        print("VIDEO SYSTEM: --no-video-system: rendering the old look with no spec. "
+              "The sidecar records this as legacy and the render-spec gate will flag it.")
+    else:
+        try:
+            render_plan = vsa.check_spec(episode, contract_canvas=kit.STYLE["canvas"],
+                                         spec_path=args.video_system)
+        except vsa.SpecError as exc:
+            if args.video_system is None and not vsa.spec_path_for(episode).is_file():
+                print(f"VIDEO SYSTEM: no spec for this episode; rendering the old look.\n"
+                      f"  Generate one: python tools/video_system.py --episode {episode} --out\n"
+                      f"  or pass --no-video-system to silence this.")
+            elif args.allow_stale_spec:
+                print(f"VIDEO SYSTEM WARNING: rendering from a stale spec "
+                      f"(--allow-stale-spec):\n  {exc}", file=sys.stderr)
+                render_plan = vsa.check_spec(episode, contract_canvas=kit.STYLE["canvas"],
+                                             spec_path=args.video_system, strict=False)
+            else:
+                raise SystemExit(f"video-system refused: {exc}")
+
+    def sidecar(name, st):
+        """The record of what the render actually applied, beside the render: the
+        evidence the render-spec gate checks, instead of trusting that a spec file
+        exists. A legacy render records that it is one."""
+        if render_plan is None:
+            return vsa.legacy_record()
+        plan_beat = render_plan["beats"].get(name) if render_plan else None
+        if plan_beat is None:
+            return {"mode": "render", "beat": name, "legacy": False,
+                    "error": "this beat has no entry in the video-system spec; the render "
+                             "was built without a look for it"}
+        applied = (st.video_system or {}).get("applied", {}) if st is not None else {}
+        return vsa.apply_record(render_plan, plan_beat, applied)
+
     names = args.beat or [n for n in board if n in lengths]
     unknown = [n for n in names if n not in board]
     if unknown:
@@ -1192,8 +1312,9 @@ def main():
     for idx, name in enumerate(names):
         seconds = lengths[name]
         t0 = time.time()
+        plan_beat = (render_plan or {}).get("beats", {}).get(name)
         if args.still:
-            st = build_beat_framed(name, board[name], seconds, timing.get(name, []))
+            st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "still")
             bpy.context.scene.render.resolution_percentage = 100 if os.environ.get("STORYLOOM_STILL_FULL") else 50
             if os.environ.get("STORYLOOM_CYCLES_STILLS"):
                 # a machine without a GPU (the cloud checks): Cycles on the CPU, a few samples, denoised
@@ -1210,10 +1331,12 @@ def main():
                       f"({bpy.context.scene.render.engine})", flush=True)
             for line in st.problems:
                 print(f"    FRAMING {name}: {line}")
+            (out_dir / f"{name}.video-system.json").write_text(
+                json.dumps(sidecar(name, st), indent=1), encoding="utf-8")
             print(f"  [{idx + 1}/{len(names)}] {name} stills in {time.time() - t0:.1f}s")
             continue
         if args.check:
-            st = build_beat_framed(name, board[name], seconds, timing.get(name, []))
+            st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "check")
             (out_dir / f"{name}.framing.json").write_text(json.dumps(st.problems, indent=0), encoding="utf-8")
             # what the camera does, so a code change can be checked for which renders it makes stale
             (out_dir / f"{name}.camera.json").write_text(json.dumps(camera_signature(st)), encoding="utf-8")
@@ -1229,13 +1352,22 @@ def main():
             print(f"  [{idx + 1}/{len(names)}] {name} already rendered, skipping")
             continue
         print(f"  [{idx + 1}/{len(names)}] {name} ({seconds}s = {seconds * FPS} frames)...")
-        st = build_beat_framed(name, board[name], seconds, timing.get(name, []))
+        st = build_beat_framed(name, board[name], seconds, timing.get(name, []), plan_beat, "render")
         for line in st.problems:
             print(f"    FRAMING {name}: {line}")
         # beside the render, so QC can report it without re-building the scene
         (out_dir / f"{name}.framing.json").write_text(json.dumps(st.problems, indent=0), encoding="utf-8")
         configure_video(bpy.context.scene, out_path)
         bpy.ops.render.render(animation=True)
+        # the mid still the rollout QC reads: nothing ever wrote it, so that stage could
+        # not pass — one frame at 16 samples beside a render of hundreds
+        mid_frame = max(1, round(seconds * FPS / 2))
+        kit.common.render_still(mid_frame, out_dir / f"{name}-mid.png", samples=16)
+        print(f"    mid still {name}-mid.png (frame {mid_frame})")
+        # after the render, not before it: the sidecar claims what the render applied,
+        # and a render that dies halfway must not leave one behind
+        (out_dir / f"{name}.video-system.json").write_text(
+            json.dumps(sidecar(name, st), indent=1), encoding="utf-8")
         print(f"    done in {time.time() - t0:.1f}s")
     print(f"{len(names)} beats -> {out_dir}")
 

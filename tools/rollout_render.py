@@ -6,6 +6,7 @@ baseline.
 Deliberately staged so the expensive part is only reached after a measured cost estimate:
 
     python tools/rollout_render.py --episode <dir> cost    <beat>   # one beat, timed, nothing else
+    python tools/rollout_render.py --episode <dir> plan            # what the video system will apply, no Blender
     python tools/rollout_render.py --episode <dir> stash            # old beat mp4s + segments aside
     python tools/rollout_render.py --episode <dir> ingest           # the archival layer's clips
     python tools/rollout_render.py --episode <dir> render           # every 3d beat, exit captured
@@ -50,6 +51,58 @@ from workflow.episode import (dist_path, master, qc_dir, render_dir, rollout_pla
                               resolve, segments_dir, shot_lengths_path, shots)
 
 import assemble_episode  # noqa: E402
+
+# --force-render-without-spec, set by main(): render even when the spec is missing or stale.
+# Loud, and recorded in the rollout state, so a forced render is visible rather than quiet.
+FORCE_WITHOUT_SPEC = False
+
+
+def spec_staleness():
+    """Reasons the episode's spec is missing or stale, or None when it is fresh.
+
+    Only the storyboard builder's spec is checked: another builder draws another layer
+    and takes no spec. Nothing is enforced when no episode was selected (a test
+    harness driving render() against faked paths): the check belongs to a real rollout."""
+    if EPISODE is None or SCRIPT is None:
+        return None
+    if Path(str(SCRIPT)).name != "storyboard_beats.py":
+        return None
+    import video_system as vs
+    spec = vs.load_spec(EPISODE)
+    if spec is None:
+        return [f"no video-system spec at {vs.spec_path_for(EPISODE)}; generate it:\n"
+                f"  python tools/video_system.py --episode {EPISODE} --out"]
+    try:
+        board, _lengths = vs.load_board(EPISODE)
+        system, system_path = vs.resolve_system(EPISODE)
+    except (OSError, ValueError) as exc:
+        return [f"cannot load the storyboard or system: {exc}"]
+    try:
+        system_file = str(system_path.relative_to(ROOT))
+    except ValueError:
+        system_file = str(system_path)
+    return vs.spec_freshness(spec, board, system, episode=EPISODE.name, system_file=system_file)
+
+
+def require_fresh_spec():
+    """Refuse to render from a missing or stale spec — unless forced, loudly.
+
+    A render is hours of GPU time; a spec that does not describe the storyboard on disk
+    would spend them rendering the previous look, and every gate downstream would pass,
+    because the frames are internally consistent with each other."""
+    reasons = spec_staleness()
+    if not reasons:
+        return
+    if FORCE_WITHOUT_SPEC:
+        print("VIDEO SYSTEM WARNING: rendering without a fresh spec (--force-render-without-spec):",
+              flush=True)
+        for reason in reasons:
+            print(f"  {reason}", flush=True)
+        return
+    raise SystemExit("video-system refused: the render would apply a spec that does not "
+                     "describe this storyboard:\n  " + "\n  ".join(reasons) +
+                     "\nregenerate it:\n  python tools/video_system.py --episode "
+                     f"{EPISODE} --out\n(or --force-render-without-spec to render anyway)")
 
 # Evidence is named for the canvas it measured. Labelling these by hand is how a cost table ended
 # up describing a render the driver no longer does; the tag is read so it cannot go stale.
@@ -159,11 +212,25 @@ def guard():
 
 def builder_args(args):
     """Arguments after the script. The generic storyboard builder is told which episode to read;
-    an episode-specific builder already knows."""
+    an episode-specific builder already knows. The storyboard builder is also told which
+    spec to render with: without it Blender would render the old look and exit 0, and
+    the queue would have no way to know."""
     args = list(args)
     if Path(str(SCRIPT)).name == "storyboard_beats.py":
         args = ["--", "--episode", str(EPISODE)] + [("--beat" if a == "--only" else a) for a in args]
+        spec = Path(EPISODE) / "video-system-spec.json" if EPISODE is not None else None
+        if spec is not None:
+            args += ["--video-system", str(spec)]
     return args
+
+
+def remaining_frames():
+    """Frames the rollout still owes: the 3d beats with no mp4 on disk. The cost estimate
+    used to price the whole episode whatever was already rendered, so a re-run after a
+    partial rollout quoted hours of work that was already paid for."""
+    table = json.loads(SHOT_LENGTHS.read_text(encoding="utf-8"))
+    rendered = {p.name[: -len(".mp4")] for p in BEATS.glob("*.mp4")} if BEATS.is_dir() else set()
+    return sum(int(round(table[n] * CANVAS["fps"])) for n in beat_names() if n not in rendered)
 
 
 def run_blender(args, log_path, timeout=None):
@@ -260,29 +327,57 @@ def mean_luma(path):
     return float(arr[::3, ::3].mean() / 255.0)
 
 
+def previous_cost():
+    """The last timed cost for this canvas, or None: the baseline a new estimate is read
+    against. It used to be a literal in this file (0.197 s/frame at 640x360), which went
+    stale the day the canvas changed and then kept describing a render nobody did."""
+    path = QC / f"cost-{CANVAS_TAG}.json"
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def cost(name):
     refusal = guard()
     if refusal:
         return refusal
+    require_fresh_spec()
     QC.mkdir(parents=True, exist_ok=True)
     log = QC / f"cost-{name}.log"
     print(f"timed {CANVAS_TAG} render of one beat: {name}", flush=True)
-    code, dt = run_blender(["--only", name], log, timeout=3600)
     table = json.loads(SHOT_LENGTHS.read_text(encoding="utf-8"))
+    if name not in table:
+        raise SystemExit(f"no shot length for beat {name!r} in {SHOT_LENGTHS}: cost cannot "
+                         f"price a beat the shot table does not know")
+    code, dt = run_blender(["--only", name], log, timeout=3600)
     frames = int(round(table[name] * CANVAS["fps"]))
     if code != 0:
         print(f"BLENDER_EXIT={code} — see {log}")
         return 1
     spf = dt / max(frames, 1)
     all_frames = total_frames()
+    remaining = remaining_frames()
     print(f"  beat {name}: {frames} frames in {dt:.1f}s -> {spf:.3f} s/frame")
     print(f"  whole episode: {all_frames} frames -> {spf * all_frames / 60:.1f} min at this rate")
-    ratio = (CANVAS["width"] * CANVAS["height"]) / (640 * 360)
-    print(f"  (baseline was 0.197 s/frame at 640x360; {ratio:.0f}x the pixels now)")
+    if remaining != all_frames:
+        done = len([n for n in beat_names() if (BEATS / f"{n}.mp4").exists()])
+        print(f"  remaining: {remaining} frames -> {spf * remaining / 60:.1f} min "
+              f"({done} of {len(beat_names())} beats already rendered)")
+    prev = previous_cost()
+    if prev and prev.get("s_per_frame"):
+        print(f"  (previous timed cost: {prev['s_per_frame']:.3f} s/frame on beat {prev.get('beat')}, "
+              f"measured {prev.get('measured')})")
+    else:
+        print("  (no previous timed cost recorded for this canvas)")
     (QC / f"cost-{CANVAS_TAG}.json").write_text(json.dumps(
         {"beat": name, "frames": frames, "seconds": round(dt, 1),
          "s_per_frame": round(spf, 4), "episode_frames": all_frames,
+         "remaining_frames": remaining,
          "episode_minutes": round(spf * all_frames / 60, 1),
+         "remaining_minutes": round(spf * remaining / 60, 1),
          "measured": datetime.now().isoformat(timespec="seconds")}, indent=1),
         encoding="utf-8")
     return 0
@@ -358,16 +453,38 @@ def render(poll=30, limit=6 * 3600):
     pid = state.get("pid")
     if state.get("status") == "running" and _alive(pid):
         print(f"attaching to the Blender already running as pid {pid}", flush=True)
+        # The render already running was spawned under the spec of that moment. A spec
+        # that changed since is not a reason to kill hours of paid frames, but the beats
+        # it renders now and the beats it rendered then will not match: the render-spec
+        # gate will flag them at qc time, and this says so while there is still time to
+        # decide.
+        stale = spec_staleness()
+        if stale:
+            print("VIDEO SYSTEM WARNING: the spec changed since this render started:",
+                  flush=True)
+            for reason in stale:
+                print(f"  {reason}", flush=True)
+            print("  beats rendered before the change and beats rendered after it will "
+                  "not match; the qc stage will flag them", flush=True)
     else:
         # The check is on the spawn, not on the attach: those frames are already paid for, and
         # walking away would skip the state write that tells the next session how it ended.
         refusal = guard()
         if refusal:
             return refusal
+        require_fresh_spec()
         pid = _spawn([], log)
         print(f"spawned detached blender pid {pid} — {len(names)} beats, "
               f"{total_frames()} frames at {CANVAS_TAG}, log {log}", flush=True)
-    write_state(status="running", pid=pid, log=str(log), beats=names,
+    spec_sha = None
+    if EPISODE is not None:
+        try:
+            import video_system as _vs
+            _spec = _vs.load_spec(EPISODE)
+            spec_sha = _spec.get("system_sha1") if _spec else None
+        except (OSError, ValueError):
+            spec_sha = None
+    write_state(status="running", pid=pid, log=str(log), beats=names, spec_sha1=spec_sha,
                 started=datetime.now().isoformat(timespec="seconds"))
     t0 = time.time()
     while _alive(pid):
@@ -462,7 +579,17 @@ def qc():
     print(f"missing stills: {absent or 'none'}")
     print(f"qc frames copied to {QC}")
     sheet()
-    return 1 if (blacks or absent) else 0
+    # The render-spec gate, beside the luma table: luma says a frame is not black, it
+    # cannot say the frame was rendered from the current spec. A beat rendered from the
+    # old look has a perfectly fine luma and fails here, which is the point.
+    import qc_render_spec
+    findings, report = qc_render_spec.check_episode(EPISODE)
+    for f in findings:
+        print(f"RENDER-SPEC {f['severity'].upper():5} {f['beat'] or 'episode':8} "
+              f"{f['code']:16} {f['message']}")
+    (QC / "render-spec.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print(f"render-spec: {report['errors']} error(s), {report['warnings']} warning(s)")
+    return 1 if (blacks or absent or report["errors"]) else 0
 
 
 def assemble():
@@ -613,6 +740,7 @@ def finish(beats=(), poll=60, stall=45 * 60, limit=24 * 3600):
     refusal = guard()
     if refusal:
         return refusal
+    require_fresh_spec()
 
     for beat in beats:
         log = QC / f"finish-{beat}.log"
@@ -645,8 +773,24 @@ def finish(beats=(), poll=60, stall=45 * 60, limit=24 * 3600):
     return rc
 
 
+def plan():
+    """Dry run: what the video system will apply to each beat, without Blender.
+
+    The table is the verification a render needs before hours of GPU time: look, fonts,
+    palette, motion and camera per beat, from the spec the render would apply. A stale
+    or missing spec fails here with the reason, not with a render of the old look."""
+    from blender import video_system_apply as vsa
+    try:
+        render_plan = vsa.check_spec(EPISODE, contract_canvas=CANVAS)
+    except vsa.SpecError as exc:
+        print(f"VIDEO SYSTEM: {exc}", flush=True)
+        return 1
+    print(vsa.print_plan(render_plan), flush=True)
+    return 0
+
+
 STAGES = {"stash": stash, "ingest": ingest, "render": render, "qc": qc, "report": qc,
-          "assemble": assemble, "gate": gate, "dist": dist, "finish": finish}
+          "assemble": assemble, "gate": gate, "dist": dist, "finish": finish, "plan": plan}
 
 
 def stage_callable(stage):
@@ -669,6 +813,9 @@ def main(argv=None, root=ROOT):
     parser.add_argument("--episode", required=True,
                         help="episode directory or slug under work/ (required: this driver has no "
                              "current episode of its own)")
+    parser.add_argument("--force-render-without-spec", action="store_true",
+                        help="render even when the video-system spec is missing or stale "
+                             "(loud warning, recorded in the rollout state)")
     parser.add_argument("stage", nargs="?", default="report",
                         help="one of " + ", ".join(sorted(set(STAGES) | {"cost"}))
                              + " (default: report)")
@@ -676,6 +823,8 @@ def main(argv=None, root=ROOT):
                         help="the beat list: the one beat to time for `cost`, the comma-separated "
                              "beats to re-cut for `finish`")
     args = parser.parse_args(argv)
+    global FORCE_WITHOUT_SPEC
+    FORCE_WITHOUT_SPEC = args.force_render_without_spec
     select_episode(args.episode, root)
 
     if args.stage == "cost":

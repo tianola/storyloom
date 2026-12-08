@@ -61,11 +61,23 @@ PLACEHOLDER_RULE = ("missing archive media is never replaced by a placeholder: a
 
 
 def _rerun_finishing_pass(out: str) -> str | None:
-    """The gate's `shared_finish_unreported` finding means the look pass left no evidence."""
+    """The gate's `shared_finish_unreported` finding means the look pass left no evidence.
+
+    The report path comes out of the gate's own finding, which prints it absolute when the
+    gate ran on an absolute episode path — but a relative path is resolved against the repo
+    root here, never against wherever this process happens to stand, so a relative report
+    cannot silently re-grade a different episode's master. And the fix is verified, not
+    claimed: the re-run only counts if the report it wrote records the digest of the graded
+    file now on disk.
+    """
+    import hashlib
+
     m = re.search(r"(?s)shared_finish_unreported.*?(\S+look-pass\.json)", out)
     if not m:
         return None
     report = Path(m.group(1))
+    if not report.is_absolute():
+        report = ROOT / report
     episode = report.parent.parent  # .../episode/qc/look-pass.json -> episode
     graded = episode / "video-graded.mp4"
     if not graded.exists():
@@ -75,6 +87,12 @@ def _rerun_finishing_pass(out: str) -> str | None:
     if not src.exists():
         return None
     look_pass.apply(src, graded)
+    if not report.is_file():
+        return None
+    recorded = json.loads(report.read_text(encoding="utf-8")).get("graded_sha256")
+    digest = hashlib.sha256(graded.read_bytes()).hexdigest()
+    if recorded != digest:
+        return None
     return f"re-ran the finishing pass and wrote its report at {report}"
 
 
@@ -91,10 +109,6 @@ AGENT_ONLY = [
     ("beat-script-source-bug", r"KeyError: .*bpy_prop_collection", "a beat script uses a Blender material input name that no longer exists - needs a source edit"),
     ("missing-tools-module", r"ModuleNotFoundError: No module named '(\w+)'", "a tools/ module failed to import - a sys.path/source issue, not a data one"),
 ]
-
-
-def _run(argv):
-    subprocess.run(argv, cwd=ROOT, capture_output=True, text=True)
 
 
 # ---------------------------------------------------------------------- running

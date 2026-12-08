@@ -1,0 +1,111 @@
+{
+ "findings": [
+  {
+   "severity": "warn",
+   "rule": "story",
+   "line": null,
+   "message": "0.12 questions a minute (reference films at least 0.35): ask what the viewer is wondering before answering it"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u013",
+   "message": "beat beat-07 carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u013",
+   "message": "beat beat-07 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u015",
+   "message": "beat beat-08 carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u015",
+   "message": "beat beat-08 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u019",
+   "message": "beat beat-10 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u024",
+   "message": "beat beat-13 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u025",
+   "message": "beat beat-14 carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u029",
+   "message": "beat beat-16 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u030",
+   "message": "beat beat-17 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u034",
+   "message": "beat beat-19 carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u034",
+   "message": "beat beat-19 is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "voice",
+   "line": null,
+   "message": "voice model for --lang en is not on this machine (en_US-lessac-medium.onnx missing): synthesis will fail until it is installed. On the PC (PowerShell, from the repo root): curl.exe -L -o models/piper/en_US-lessac-medium/en_US-lessac-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx ; curl.exe -L -o models/piper/en_US-lessac-medium/en_US-lessac-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json -- free MIT-licensed Piper voice (Lessac, US English), no key, no payment. Do NOT download it in this VM: models/ is git-ignored and the VM has no voice to test with."
+  },
+  {
+   "severity": "warn",
+   "rule": "voice",
+   "line": null,
+   "message": "no vo/manifest-en.json yet: run the narration stage for --lang en to synthesise the en narration"
+  },
+  {
+   "severity": "warn",
+   "rule": "captions",
+   "line": null,
+   "message": "vo/captions-en.vtt carries estimated timing, not timing read from audio: regenerate with tools/captions.py --lang en after synthesis"
+  }
+ ],
+ "stats": {
+  "language": "en",
+  "lines": 34,
+  "words": 1135,
+  "estimated_seconds": 481,
+  "chapters": 4,
+  "verified_claims": 10,
+  "novelty_warnings": 11,
+  "novelty_beats_checked": 19,
+  "novelty_beats_with_novelty": 15,
+  "novelty_beats_with_stakes": 12,
+  "numeric_share": 0.101,
+  "numeric_run": 1,
+  "numeric_run_from": "u001",
+  "turns_per_minute": 1.5,
+  "questions_per_minute": 0.12
+ }
+}

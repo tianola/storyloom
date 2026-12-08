@@ -1,0 +1,374 @@
+{
+ "elements": {
+  "camera": {
+   "description": "one continuous slow linear drift per explanatory beat, at most 4 degrees a second, derived from the camera axis; montage beats cut instead of moving",
+   "move": "slow-linear-drift"
+  },
+  "card": {
+   "description": "a tapped or opened card grows from the element it came from and shrinks back to it; bars grow from their baseline one by one; nothing just appears",
+   "font": "bold",
+   "move": "grow-from-origin",
+   "sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge"
+  },
+  "label": {
+   "description": "a label appears on the word that names it, fades in over half a second, and stays pinned to its anchor",
+   "font": "bold",
+   "move": "fade-in-on-word",
+   "size_fraction_of_height": 0.06
+  },
+  "lower_third": {
+   "description": "slides in from below its resting place, settles with back_out, holds, then leaves the way it came",
+   "font": "regular",
+   "move": "slide-in-settle",
+   "size_fraction_of_height": 0.06
+  },
+  "title": {
+   "description": "title fades in from the background colour while rising a short distance, eases out, then settles; it never pops in at full strength",
+   "font": "display",
+   "move": "fade-rise",
+   "size_fraction_of_height": 0.2
+  },
+  "transition": {
+   "description": "cuts land on sentence boundaries; a cut inside a beat is a hit in the sound design, a cut across a source change is a thud",
+   "move": "hard-cut"
+  }
+ },
+ "fonts": {
+  "bold": "tools/fonts/Inter-Bold.ttf",
+  "display": "tools/fonts/InterDisplay-Bold.ttf",
+  "regular": "tools/fonts/Inter-Regular.ttf",
+  "rule": "the house face on every screen; an episode look may swap palette entries and nothing else"
+ },
+ "gradients": {
+  "examples": {
+   "accent_to_warm": "linear-gradient(in oklch, #d9822b, #e0a458)",
+   "cool_to_paper": "linear-gradient(in oklch, #2f6f9f, #f4efe6)",
+   "ink_to_mat": "linear-gradient(in oklch, #14181f, #15171c)"
+  },
+  "rule": "mix gradients in OKLCH, not sRGB, so the colour survives the midpoint: linear-gradient(in oklch, <from>, <to>). Hex endpoints stay valid inside an oklch gradient; only the interpolation space changes. Applies to web and CSS graphics (dashboard, captions pages); Blender and PIL use the hex values."
+ },
+ "look": {
+  "canvas": {
+   "fps": 30,
+   "height": 1080,
+   "width": 1920
+  },
+  "grade": "AgX Medium High Contrast, matte finish, relief from raking light and real geometry, not gloss",
+  "name": "fern-minimal",
+  "rule": "one accent per shot, never as the largest area; at most three palette colours in a shot"
+ },
+ "moves_by_cut": {
+  "montage": {
+   "camera": "quick-cuts",
+   "cards": "grow-from-origin",
+   "description": "quick 1 to 2.5 second cuts between views and close-ups; the hook and moments of tension or surprise",
+   "titles": "fade-rise",
+   "transition": "hard-cut"
+  },
+  "steady": {
+   "camera": "hold-with-drift",
+   "cards": "grow-from-origin",
+   "description": "a cut every 4 to 5 seconds; used rarely",
+   "titles": "fade-rise",
+   "transition": "hard-cut"
+  },
+  "travel": {
+   "camera": "slow-linear-drift",
+   "cards": "grow-from-origin",
+   "description": "one continuous camera move through the scene views; explaining how something works",
+   "titles": "fade-rise",
+   "transition": "hard-cut"
+  }
+ },
+ "name": "canada-ai-cyber-video-system",
+ "palette": {
+  "accent": {
+   "hex": "#d9822b",
+   "oklch": "oklch(0.686 0.144 60.4)",
+   "reads_as": "Kapton gold, the only warm note"
+  },
+  "cool": {
+   "hex": "#2f6f9f",
+   "oklch": "oklch(0.523 0.100 244.2)",
+   "reads_as": "cool data blue"
+  },
+  "danger": {
+   "hex": "#b3261e",
+   "oklch": "oklch(0.501 0.178 28.7)",
+   "reads_as": "danger, used sparingly"
+  },
+  "data_b": {
+   "hex": "#b84a30",
+   "oklch": "oklch(0.551 0.148 34.6)",
+   "reads_as": "second data colour"
+  },
+  "ink": {
+   "hex": "#14181f",
+   "oklch": "oklch(0.208 0.015 261.6)",
+   "reads_as": "near-black ink for titles"
+  },
+  "mat": {
+   "hex": "#15171c",
+   "oklch": "oklch(0.205 0.010 268.2)",
+   "reads_as": "dark mat behind archive stills"
+  },
+  "paper": {
+   "hex": "#f4efe6",
+   "oklch": "oklch(0.954 0.013 82.4)",
+   "reads_as": "warm paper for cards"
+  },
+  "warm": {
+   "hex": "#e0a458",
+   "oklch": "oklch(0.761 0.117 70.9)",
+   "reads_as": "warm highlight"
+  }
+ },
+ "per_beat": {
+  "beat-01": {
+   "cut": "montage",
+   "accent": "danger",
+   "note": "hook: quick cuts, the breach stated before the explanation starts; the number grows on its word",
+   "sfx": {
+    "cue": "deep impact under '125.000', a paper tick on the mark",
+    "source": "uisfx",
+    "search": "impact",
+    "licence": "CC0 1.0",
+    "fallback": "synth boom + pop"
+   }
+  },
+  "beat-02": {
+   "cut": "travel",
+   "accent": "cool",
+   "note": "flow diagram: one continuous move through the three-way split, node by node",
+   "sfx": {
+    "cue": "three soft ticks as the three nodes light",
+    "source": "uisfx",
+    "search": "tick",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop"
+   }
+  },
+  "beat-03": {
+   "cut": "travel",
+   "accent": "cool",
+   "note": "timeline: the camera travels along the dates; the run lands on NEXCOL",
+   "sfx": {
+    "cue": "a date stamp on NEXCOL",
+    "source": "uisfx",
+    "search": "stamp",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop"
+   }
+  },
+  "beat-04": {
+   "cut": "travel",
+   "accent": "warm",
+   "note": "document: one slow push-in on a single word; the label is timed, not word-tied",
+   "sfx": {
+    "cue": "paper rustle as the mark lands on 'επηρεάστηκαν'",
+    "source": "uisfx",
+    "search": "paper",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop"
+   }
+  },
+  "beat-05": {
+   "cut": "travel",
+   "accent": "cool",
+   "note": "statement: hold on the field, no cut under the claim; the analogy is spoken",
+   "sfx": {
+    "cue": "a low rumble shift, road work heard from inside the car",
+    "source": "uisfx",
+    "search": "rumble",
+    "licence": "CC0 1.0",
+    "fallback": "room tone"
+   }
+  },
+  "beat-06": {
+   "cut": "montage",
+   "accent": "danger",
+   "note": "reversal: the denials smash the travel rhythm, one cut per 'Δεν είπε'; the guide points at the chain as it starts to run",
+   "sfx": {
+    "cue": "three denied knocks, then a whoosh into the running chain",
+    "source": "uisfx",
+    "search": "knock",
+    "licence": "CC0 1.0",
+    "fallback": "synth hit + whoosh"
+   }
+  },
+  "beat-07": {
+   "cut": "travel",
+   "accent": "cool",
+   "note": "layer stack: one unbroken descent as the slabs drop; the summary layer glows",
+   "sfx": {
+    "cue": "a soft stacked click per slab as it drops",
+    "source": "uisfx",
+    "search": "click",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop"
+   }
+  },
+  "beat-08": {
+   "cut": "travel",
+   "accent": "accent",
+   "note": "scale compare: one continuous crossing from one cube to a hundred; no label, the picture is the thesis",
+   "sfx": {
+    "cue": "rising air swell as the cubes fill",
+    "source": "uisfx",
+    "search": "swell",
+    "licence": "CC0 1.0",
+    "fallback": "synth travel air"
+   }
+  },
+  "beat-09": {
+   "cut": "montage",
+   "accent": "danger",
+   "note": "server racks: second montage — the Cyber Centre warning arrives as quick cuts down the rack hall; the drawer opens on 'γνωστών αδυναμιών'",
+   "sfx": {
+    "cue": "drawer slide and a low blip on 'γνωστά κενά'",
+    "source": "uisfx",
+    "search": "slide",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop + hit"
+   }
+  },
+  "beat-10": {
+   "cut": "travel",
+   "accent": "cool",
+   "note": "document: hold on the record while the caution is read out",
+   "sfx": {
+    "cue": "a soft error buzz on the denial",
+    "source": "uisfx",
+    "search": "error",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop"
+   }
+  },
+  "beat-11": {
+   "cut": "travel",
+   "accent": "accent",
+   "note": "scale compare: the doors; the guide stands among them and points as they fill",
+   "sfx": {
+    "cue": "door knocks in sequence, one per door that opens",
+    "source": "uisfx",
+    "search": "knock",
+    "licence": "CC0 1.0",
+    "fallback": "synth hit"
+   }
+  },
+  "beat-12": {
+   "cut": "travel",
+   "accent": "cool",
+   "note": "neural network: travel into the layers and out the analyst's screen",
+   "sfx": {
+    "cue": "sparse data ticks and shimmer over the log",
+    "source": "uisfx",
+    "search": "blip",
+    "licence": "CC0 1.0",
+    "fallback": "room data"
+   }
+  },
+  "beat-13": {
+   "cut": "montage",
+   "accent": "danger",
+   "note": "pages: quick cuts over blank pages; the cuts themselves say nothing is here to quote",
+   "sfx": {
+    "cue": "one page turn, then near-silence — the absence is the sound",
+    "source": "uisfx",
+    "search": "page",
+    "licence": "CC0 1.0",
+    "fallback": "music drop, no synth"
+   }
+  },
+  "beat-14": {
+   "cut": "travel",
+   "accent": "warm",
+   "note": "server racks: the same hall as beat-09, one slow move; exposure is measured by what gets pulled",
+   "sfx": {
+    "cue": "drawer slide and a patch click",
+    "source": "uisfx",
+    "search": "slide",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop"
+   }
+  },
+  "beat-15": {
+   "cut": "travel",
+   "accent": "cool",
+   "note": "flow diagram: the response chain travelled last-to-first, the attack chain run in reverse",
+   "sfx": {
+    "cue": "four chain clicks in reverse order",
+    "source": "uisfx",
+    "search": "click",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop"
+   }
+  },
+  "beat-16": {
+   "cut": "travel",
+   "accent": "cool",
+   "note": "layer stack: the stack returns with a different glowing layer — updates",
+   "sfx": {
+    "cue": "four layer thocks, one per defence",
+    "source": "uisfx",
+    "search": "click",
+    "licence": "CC0 1.0",
+    "fallback": "synth pop"
+   }
+  },
+  "beat-17": {
+   "cut": "travel",
+   "accent": "warm",
+   "note": "server racks: five racks, not three — the network is bigger because it is divided",
+   "sfx": {
+    "cue": "a wall thud as the segment wall lands",
+    "source": "uisfx",
+    "search": "thud",
+    "licence": "CC0 1.0",
+    "fallback": "synth thud"
+   }
+  },
+  "beat-18": {
+   "cut": "travel",
+   "accent": "danger",
+   "note": "document: the number returns on the same sheet, marked with the gap",
+   "sfx": {
+    "cue": "the beat-01 impact again, quieter — the same number, a different mark",
+    "source": "uisfx",
+    "search": "impact",
+    "licence": "CC0 1.0",
+    "fallback": "synth boom"
+   }
+  },
+  "beat-19": {
+   "cut": "travel",
+   "accent": "warm",
+   "note": "statement: hold on the closing line, the doors from beat-11 behind it, then settle",
+   "sfx": {
+    "cue": "a single bell on the closing question, then silence",
+    "source": "uisfx",
+    "search": "bell",
+    "licence": "CC0 1.0",
+    "fallback": "synth bell"
+   }
+  }
+ },
+ "status": "replanned system for work/canada-ai-cyber (storyboard-replan-creative): every beat carries a cut, a leading accent and a free SFX cue; 'steady' stays defined but is used by no beat — a steady beat's 4.5 s cuts carry no motion",
+ "timing": {
+  "camera_max_deg_per_second": 4.0,
+  "card_build_stagger_seconds": 0.08,
+  "ease_in": "cubic_in",
+  "ease_out": "cubic_out",
+  "hook_max_seconds": 10.0,
+  "label_in_seconds": 0.5,
+  "rule": "the camera may drift for the length of a sentence, never jerk; content arrives in stages, never all at once",
+  "settle": "back_out",
+  "title_in_seconds": 0.6,
+  "title_settle_seconds": 2.5,
+  "transition_rule": "hard cut on the sentence boundary; no crossfade",
+  "transition_seconds": 0.0
+ },
+ "why": "Replanned video system for the Canada AI cyber episode. The per-beat overrides now drive the replan instead of decorating it: the cut (4 montage, 15 travel, 0 steady), the one accent colour that leads the beat, and the free SFX cue (uisfx CC0, synth fallback) are read by tools/sound_design.py and checked by tools/assemble_episode.py motion-carry. --ask-api was NOT run: no LLM API key exists in the environment, so the replan is deterministic from this spec, the storyboard data and the script.",
+ "episode": "work/canada-ai-cyber",
+ "language": "Greek"
+}

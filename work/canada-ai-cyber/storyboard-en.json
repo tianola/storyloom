@@ -1,0 +1,294 @@
+{
+ "beats": {
+  "beat-01": {
+   "scene": "document",
+   "labels": [
+    {
+     "text": "125,000 documents",
+     "anchor": "title",
+     "at": 0.08
+    },
+    {
+     "text": "4,600 people",
+     "anchor": "mark",
+     "at": 0.42
+    },
+    {
+     "text": "what did the tool do?",
+     "anchor": "mark",
+     "at": 0.82
+    }
+   ]
+  },
+  "beat-02": {
+   "scene": "flow-diagram",
+   "params": {
+    "nodes": [
+     "Confirmed",
+     "AI capability",
+     "Unknown"
+    ]
+   }
+  },
+  "beat-03": {
+   "scene": "timeline",
+   "params": {
+    "events": [
+     "Announcement",
+     "NEXCOL",
+     "December 2"
+    ]
+   }
+  },
+  "beat-04": {
+   "scene": "document",
+   "labels": [
+    {
+     "text": "Affected",
+     "anchor": "title",
+     "at": 0.1
+    },
+    {
+     "text": "Which documents?",
+     "anchor": "mark",
+     "at": 0.35
+    },
+    {
+     "text": "Temporary outage",
+     "anchor": "mark",
+     "at": 0.72
+    }
+   ]
+  },
+  "beat-05": {
+   "scene": "statement",
+   "params": {
+    "mood": "cool"
+   },
+   "labels": [
+    {
+     "text": "The official wording",
+     "anchor": "centre",
+     "at": 0.4
+    }
+   ]
+  },
+  "beat-06": {
+   "scene": "flow-diagram",
+   "params": {
+    "nodes": [
+     "Target",
+     "Mapping",
+     "Weak points",
+     "Access",
+     "Control"
+    ]
+   }
+  },
+  "beat-07": {
+   "scene": "layer-stack",
+   "params": {
+    "layers": [
+     "Search",
+     "Summary",
+     "Code",
+     "Commands"
+    ],
+    "highlight": "Summary",
+    "base": "none"
+   }
+  },
+  "beat-08": {
+   "scene": "scale-compare",
+   "params": {
+    "many": 100
+   },
+   "labels": [
+    {
+     "text": "Speed × scale",
+     "anchor": "many",
+     "at": 0.55
+    }
+   ]
+  },
+  "beat-09": {
+   "scene": "server-racks",
+   "params": {
+    "count": 3,
+    "pull": 1
+   },
+   "labels": [
+    {
+     "text": "Known gaps",
+     "anchor": "drawer",
+     "at": 0.45
+    },
+    {
+     "text": "Exposed service",
+     "anchor": "racks",
+     "at": 0.75
+    }
+   ]
+  },
+  "beat-10": {
+   "scene": "document",
+   "labels": [
+    {
+     "text": "Tests",
+     "anchor": "title",
+     "at": 0.15
+    },
+    {
+     "text": "Does not prove a vulnerability",
+     "anchor": "mark",
+     "at": 0.6
+    }
+   ]
+  },
+  "beat-11": {
+   "scene": "scale-compare",
+   "params": {
+    "many": 60
+   },
+   "labels": [
+    {
+     "text": "Many doors",
+     "anchor": "many",
+     "at": 0.3
+    }
+   ]
+  },
+  "beat-12": {
+   "scene": "neural-network",
+   "params": {
+    "layers": [
+     4,
+     6,
+     6,
+     6,
+     3
+    ]
+   },
+   "labels": [
+    {
+     "text": "Network log",
+     "anchor": "input",
+     "at": 0.1
+    },
+    {
+     "text": "Unusual traffic",
+     "anchor": "output",
+     "at": 0.5
+    },
+    {
+     "text": "False alarms",
+     "anchor": "hidden",
+     "at": 0.78
+    }
+   ]
+  },
+  "beat-13": {
+   "scene": "pages",
+   "params": {
+    "count": 7
+   },
+   "labels": [
+    {
+     "text": "No technical report",
+     "anchor": "front",
+     "at": 0.55
+    }
+   ]
+  },
+  "beat-14": {
+   "scene": "server-racks",
+   "params": {
+    "count": 3,
+    "pull": 1
+   },
+   "labels": [
+    {
+     "text": "Withdrawing services",
+     "anchor": "drawer",
+     "at": 0.6
+    },
+    {
+     "text": "Fixes",
+     "anchor": "racks",
+     "at": 0.8
+    }
+   ]
+  },
+  "beat-15": {
+   "scene": "flow-diagram",
+   "params": {
+    "nodes": [
+     "Isolation",
+     "Logs",
+     "Fix",
+     "Restore"
+    ]
+   }
+  },
+  "beat-16": {
+   "scene": "layer-stack",
+   "params": {
+    "layers": [
+     "Inventory",
+     "Updates",
+     "Identity",
+     "Permissions"
+    ],
+    "highlight": "Updates",
+    "base": "none"
+   }
+  },
+  "beat-17": {
+   "scene": "server-racks",
+   "params": {
+    "count": 5,
+    "pull": 2
+   },
+   "labels": [
+    {
+     "text": "Segmentation",
+     "anchor": "racks",
+     "at": 0.2
+    },
+    {
+     "text": "Isolation",
+     "anchor": "drawer",
+     "at": 0.62
+    }
+   ]
+  },
+  "beat-18": {
+   "scene": "document",
+   "labels": [
+    {
+     "text": "125,000 documents",
+     "anchor": "title",
+     "at": 0.5
+    },
+    {
+     "text": "Public record incomplete",
+     "anchor": "mark",
+     "at": 0.8
+    }
+   ]
+  },
+  "beat-19": {
+   "scene": "statement",
+   "params": {
+    "mood": "warm"
+   },
+   "labels": [
+    {
+     "text": "More doors",
+     "anchor": "centre",
+     "at": 0.45
+    }
+   ]
+  }
+ }
+}

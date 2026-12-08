@@ -159,5 +159,25 @@ class SkillsMapTests(unittest.TestCase):
         self.assertEqual(set(self.map["phases"]), set(EPISODE_PHASES))
 
 
+class SkillsHomeTests(unittest.TestCase):
+    """Whether the check can even run: no Qoder install is absent, not broken.
+
+    This class deliberately does NOT call require_skills(): it is the behaviour on a machine
+    that never had the skills, which is exactly the machine init_episode used to refuse.
+    """
+
+    def test_a_machine_without_the_skills_root_reports_none(self):
+        from workflow.skills import skills_home
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIsNone(skills_home(Path(tmp) / "no-such-skills"))
+
+    def test_a_machine_with_the_root_reports_it(self):
+        from workflow.skills import skills_home
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "skills"
+            root.mkdir()
+            self.assertEqual(skills_home(root), root)
+
+
 if __name__ == "__main__":
     unittest.main()

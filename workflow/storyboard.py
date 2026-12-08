@@ -71,13 +71,15 @@ def when(spec, seconds, words, default=None, warn=None):
             key = spec[5:].strip().lower()
             for w in words:
                 if w["word"].strip(".,;:!?\"'").lower() == key:
-                    return min(float(w["start"]), seconds - 0.5)
+                    return min(float(w["start"]), max(0.0, seconds - 0.5))
             if warn:
                 warn(f"    WORD '{key}' not in word timing; using the default time")
             return default
         raise ValueError(f"unknown time spec {spec!r}")
     spec = float(spec)
-    return spec * seconds if spec <= 1.0 else min(spec, seconds - 0.5)
+    # A beat shorter than half a second has no room for a "later" time: clamp at zero rather
+    # than returning a negative time, which no clock downstream can place.
+    return spec * seconds if spec <= 1.0 else min(spec, max(0.0, seconds - 0.5))
 
 
 def default_shots(sequence, anchors, seconds, cut):

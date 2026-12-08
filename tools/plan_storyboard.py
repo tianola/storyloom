@@ -175,7 +175,7 @@ def extract_json(text):
         return json.loads(text[start:end + 1])
 
 
-def problems(board, beats, catalog):
+def problems(board, beats, catalog, cuts=None):
     """Validator errors plus what only the planner knows: coverage and label budget."""
     lengths = {b["name"]: b["seconds"] for b in beats}
     errors = sb.validate(board, catalog, lengths)
@@ -188,11 +188,17 @@ def problems(board, beats, catalog):
     for name, beat in ((board.get("beats") or {}).items() if isinstance(board, dict) else []):
         if len(beat.get("labels") or []) > MAX_LABELS:
             errors.append(f"beat '{name}': at most {MAX_LABELS} labels")
-    return errors + shape_problems(board, lengths)
+    return errors + shape_problems(board, lengths, cuts=cuts)
 
 
-def shape_problems(board, lengths, contract=None):
-    """What makes a storyboard a slide deck: too much text, chart beats, one uniform cut."""
+def shape_problems(board, lengths, contract=None, cuts=None):
+    """What makes a storyboard a slide deck: too much text, chart beats, one uniform cut.
+
+    `cuts` is {beat: cut} from the video system (tools/video_system.py effective_cut):
+    a beat's cut lives in the episode's system file as well as in its storyboard entry,
+    and the system override wins — a storyboard that names no cut for its hook is still
+    a montage when the system says so. Without `cuts` the storyboard alone decides,
+    as before."""
     rule = (contract or json.loads((ROOT / "workflow" / "style.json").read_text(encoding="utf-8")))["storyboard"]
     beats = (board.get("beats") or {}) if isinstance(board, dict) else {}
     if not beats:
@@ -208,12 +214,14 @@ def shape_problems(board, lengths, contract=None):
         errors.append(f"{len(charts)} chart beats ({', '.join(charts)}), at most {rule['chart_beats_max']}: "
                       "show what the number means (a scene, a comparison the cast acts out) instead of a chart")
     def cut_of(name, b):
+        if cuts is not None and name in cuts:
+            return cuts[name]
         return sb.cut_of(name, b, lengths)
-    cuts = [cut_of(n, b) for n, b in beats.items()]
-    if len(beats) >= 4 and cuts.count("montage") < rule["montage_beats_min"]:
+    cut_list = [cut_of(n, b) for n, b in beats.items()]
+    if len(beats) >= 4 and cut_list.count("montage") < rule["montage_beats_min"]:
         errors.append(f"no beat is cut as a montage (\"cut\": \"montage\"): the hook and the moments of tension need quick cuts")
-    if len(beats) >= 4 and cuts.count("travel") / len(cuts) < rule["travel_beats_min_share"]:
-        errors.append(f"{cuts.count('travel')} of {len(cuts)} beats are one continuous camera move (\"cut\": \"travel\", the default); "
+    if len(beats) >= 4 and cut_list.count("travel") / len(cut_list) < rule["travel_beats_min_share"]:
+        errors.append(f"{cut_list.count('travel')} of {len(cut_list)} beats are one continuous camera move (\"cut\": \"travel\", the default); "
                       f"at least {rule['travel_beats_min_share']:.0%} should be, so explanations hold instead of cutting every few seconds")
     return errors
 
@@ -228,6 +236,58 @@ def staging_advice_for(episode, board):
     if lengths is None:
         return []
     return sb.staging_advice(board, lines or {}, lengths, load("word_timing.json") or {})
+
+
+def effective_cuts(episode, board):
+    """{beat: cut} with the video system's per-beat overrides applied, or None when the
+    system file cannot be read: the shape check then falls back to the storyboard alone.
+    The override is the whole point of an episode system file, so a --check that never
+    looks at it reports a hook as one long travel while the render plan calls it a montage."""
+    try:
+        import video_system
+        system, _ = video_system.resolve_system(episode)
+    except (OSError, ValueError):
+        return None
+    return {n: video_system.effective_cut(n, b, system)
+            for n, b in (board.get("beats") or {}).items()}
+
+
+def spec_check(episode):
+    """(errors, advice) for the episode's generated video-system spec.
+
+    The spec is what the render applies, so a storyboard that passes planning but has no
+    fresh spec will be refused at render time — failing here, at plan time, is cheaper
+    than after the render queue has started. An episode with its own system file owes a
+    spec (error when it is missing or stale); any other episode gets advice, so a film
+    that never adopted the video system is not blocked by a gate it never signed up for."""
+    import video_system
+    episode = Path(episode)
+    try:
+        system, system_path = video_system.resolve_system(episode)
+    except (OSError, ValueError) as exc:
+        return [f"video system unreadable: {exc}"], []
+    spec = video_system.load_spec(episode)
+    if spec is None:
+        if video_system.episode_system_path(episode) is not None:
+            return ([f"no video-system spec at {video_system.spec_path_for(episode)}: this "
+                     f"episode has its own system file ({system_path.name}), so a spec is owed "
+                     "— generate it: python tools/video_system.py --episode <episode> --out"], [])
+        return [], ["no video-system spec yet; generate one before rendering: "
+                    "python tools/video_system.py --episode <episode> --out"]
+    try:
+        board, _lengths = video_system.load_board(episode)
+    except (OSError, ValueError) as exc:
+        return [f"cannot load the storyboard to check the spec: {exc}"], []
+    try:
+        system_file = str(system_path.relative_to(video_system.ROOT))
+    except ValueError:
+        system_file = str(system_path)
+    stale = video_system.spec_freshness(spec, board, system, episode=episode.name,
+                                        system_file=system_file)
+    if not stale:
+        return [], []
+    return (["video-system spec is stale: " + "; ".join(stale) +
+             " — regenerate it: python tools/video_system.py --episode <episode> --out"], [])
 
 
 def plan(beats, catalog, ask, repairs=3):
@@ -265,9 +325,15 @@ def command_ask(command):
 STABLE_END = "\n\nBEATS ("   # everything before the beat list is the same on every call of a run
 
 
-def api_ask(call=None):
+def api_ask(call=None, episode=None):
     """The planner through the Anthropic API (tools/claude_client.py). The rules and the scene catalog
-    go in a cached system block, so repair rounds pay for them once; the beats and errors follow."""
+    go in a cached system block, so repair rounds pay for them once; the beats and errors follow.
+    The named video system (tools/video_system.py) leads the system block, so the plan is drawn
+    inside one look, one set of fonts and colours, and one move per cut instead of inventing a
+    fresh style per beat. `episode` selects that film's own system file; without it the
+    default system leads, as before. A system file that cannot be read is a loud warning,
+    not a silent fallback: planning without the system is the old behaviour, and the old
+    behaviour is what produced a fresh style per beat."""
     if call is None:
         import claude_client
         call = claude_client.ask_text
@@ -278,6 +344,14 @@ def api_ask(call=None):
             stable, rest = "You plan the 3D pictures of a narrated documentary.", prompt
         else:
             rest = sep.lstrip("\n") + rest
+        try:
+            import video_system
+            system, _ = (video_system.resolve_system(episode) if episode is not None
+                         else (video_system.load_system(), video_system.DEFAULT_SYSTEM))
+            stable = video_system.system_prompt_text(system) + "\n\n" + stable
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"plan_storyboard: the video system could not be read ({exc}); planning "
+                  f"without it — the plan will invent its own style per beat", file=sys.stderr)
         try:
             return call(stable + "\n\nAnswer with the storyboard JSON object only.", rest)
         except RuntimeError as exc:       # ClaudeError: no usable answer at all
@@ -300,11 +374,14 @@ def main(argv=None):
 
     if args.check:
         board = json.loads((episode / "storyboard.json").read_text(encoding="utf-8"))
-        errors = problems(board, beats, catalog)
+        errors = problems(board, beats, catalog, cuts=effective_cuts(episode, board))
         mix = archive_mix(episode)
         errors += [f"archive mix: {message}" for code, message in mix]
         errors += [f"archive evidence: {e}" for e in archive_evidence(episode)]
-        advice = [f"advice: {w}" for w in staging_advice_for(episode, board)]
+        spec_errors, spec_advice = spec_check(episode)
+        errors += spec_errors
+        advice = [f"advice: {w}" for w in staging_advice_for(episode, board)] + \
+                 [f"advice: {w}" for w in spec_advice]
         print("\n".join(errors + advice) or f"storyboard OK ({len(beats)} beats)")
         if advice and not errors:
             print(f"storyboard OK ({len(beats)} beats), {len(advice)} piece(s) of advice")
@@ -316,7 +393,7 @@ def main(argv=None):
         print(f"brief for {len(beats)} beats -> {path}")
         return 0
 
-    ask = api_ask() if args.ask_api else command_ask(args.ask_cmd)
+    ask = api_ask(episode=episode) if args.ask_api else command_ask(args.ask_cmd)
     board, errors = plan(beats, catalog, ask, args.repairs)
     if errors:
         (episode / "storyboard-rejected.json").write_text(

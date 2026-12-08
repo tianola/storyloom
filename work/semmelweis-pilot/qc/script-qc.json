@@ -11,6 +11,66 @@
    "rule": "story",
    "line": null,
    "message": "story.json 'payoff' must name the line that answers the question"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u003",
+   "message": "beat v6-02-vienna is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u014",
+   "message": "beat v6-10-ward carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u015",
+   "message": "beat v6-11-vienna carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u015",
+   "message": "beat v6-11-vienna is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u016",
+   "message": "beat v6-12-board carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u016",
+   "message": "beat v6-12-board is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u016",
+   "message": "beat v6-13-ward is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u018",
+   "message": "beat v6-14-ward is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
+  },
+  {
+   "severity": "warn",
+   "rule": "novelty",
+   "line": "u026",
+   "message": "beat v6-20-ward carries no new reveal, contrast vs viewer belief, urgency, proof: a flat beat reads as a list of facts; give the viewer something new, a contrast with what they believe, a reason it matters now, or proof from a real source"
+  },
+  {
+   "severity": "warn",
+   "rule": "stakes",
+   "line": "u029",
+   "message": "beat v6-21-ward is missing character, risk, urgency, big question, head fake: stakes are a character, a risk and urgency, a big question in the viewer's mind, and a head fake (the guess the viewer would make, then the turn that breaks it)"
   }
  ],
  "stats": {
@@ -19,6 +79,10 @@
   "estimated_seconds": 183,
   "chapters": 3,
   "verified_claims": 27,
+  "novelty_warnings": 10,
+  "novelty_beats_checked": 21,
+  "novelty_beats_with_novelty": 17,
+  "novelty_beats_with_stakes": 15,
   "numeric_share": 0.174,
   "numeric_run": 3,
   "numeric_run_from": "u003",
