@@ -2,12 +2,16 @@
 
 Measured on the PC (Ryzen 7 5700X, RX 580, Blender 4.5.15, beat-01,
 870 frames, 1920x1080, branch storyboard-replan-en): the full render took
-1561.8 s (1.795 s/frame). Blender's own per-frame log splits a steady-state
-frame into ~0.68 s Eevee scene render, ~0.84 s compositor grade and ~0.03 s
-encode/save. The grade — the film finish the rework now runs for every beat —
-is ~53% of the frame time and almost the whole 2x slowdown against the
-797.2 s episode-techniques render, which ran no grade at all (its
-film_finish only ran for beats with people, and canada-ai-cyber has none).
+1561.8 s (1.795 s/frame). Blender's per-frame log for a steady-state frame
+(frame 30: scene render 1.49 s, compositor stamp 0.06 s, whole frame 2.55 s)
+shows the scene render is the biggest stamped cost; the grade's cost does
+not show up in the compositor stamp but in the ~1 s/frame after it (GPU
+compositor drain, video encode, per-frame overhead), and it is real — the
+60-frame probes (docs/fast-render-profile.md) put grade off at 1.24x faster
+than full and lite at 1.62x. The 2x slowdown against the 797.2 s
+episode-techniques render, which ran no grade at all (its film_finish only
+ran for beats with people, and canada-ai-cyber has none), is the grade plus
+the heavier opening frames of the replanned storyboard.
 The replanned storyboard (beat-01 went from one long travel to 15 explicit
 shots) costs ~nothing per frame: shots change camera keys, not per-frame work.
 

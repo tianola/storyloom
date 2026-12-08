@@ -473,10 +473,12 @@ def film_finish(view_transform="AgX", look="AgX - Medium High Contrast", people=
     people's own key light; a beat without people keeps its exposure.
     `grade` is the render profile's grade (workflow/render_profiles.py): "full" is the
     whole chain below; "lite" keeps the view transform, the look and the colour nodes
-    and drops the bloom and the vignette — the compositor is ~53% of a full frame's
-    time (measured 0.84 s of 1.57 s on beat-01), and the blur behind the vignette is
-    the expensive half of it, so lite is where the speed comes from; "off" sets the
-    view transform and look only and builds no compositor at all."""
+    and drops the bloom and the vignette — the grade costs real time (measured on the
+    PC, 60-frame probes: grade off 1.24x faster than full, lite 1.62x), though the
+    cost does not show up in Blender's compositor stamp (~0.05 s/frame); it sits in
+    the per-frame overhead after the stamp (GPU compositor drain, video encode).
+    See docs/fast-render-profile.md; "off" sets the view transform and look only
+    and builds no compositor at all."""
     scene = bpy.context.scene
     scene.view_settings.view_transform = view_transform
     if people and scene.view_settings.exposure < 0.4:
