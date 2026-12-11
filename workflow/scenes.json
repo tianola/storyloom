@@ -1602,7 +1602,7 @@
    ]
   },
   "vienna": {
-   "description": "Vienna in the 1840s: plastered houses on cobbled streets, chimney smoke, lamps a lamplighter lights one by one, windows lighting house by house, people walking and greeting; the general hospital across the end of the main street with one open lit window where Semmelweis writes at his desk. The streets are dressed: shop awnings and signboards, shutters and balconies, a market with sellers and buyers, handcarts pushed along, barrels and crates by the doors, a pump, trees by the hospital, washing across the back streets, birds over the roofs, neighbours talking. The court has cobbles, a pump, benches, trees, a stretcher carried across, students talking; the assistant's room has books, papers, a candle and a bed; the dissecting room has jars on shelves, a basin and late students. Also framed: a view of the hospital gate from the street, framed for dawn light, with a birth on the cobbles just outside it; and in the dissecting room a student's scalpel lies at the edge of the sheet.",
+   "description": "Vienna in the 1840s: plastered houses on cobbled streets, chimney smoke, lamps a lamplighter lights one by one, windows lighting house by house, people walking and greeting; the general hospital across the end of the main street with one open lit window where Semmelweis writes at his desk. The streets are dressed: shop awnings and signboards, shutters and balconies, a market with sellers and buyers, handcarts pushed along, barrels and crates by the doors, a pump, trees by the hospital, washing across the back streets, birds over the roofs, neighbours talking. The court has cobbles, a pump, benches, trees, a stretcher carried across, students talking; the assistant's room has books, papers, a candle and a bed; the dissecting room has jars on shelves, a basin and late students. Also framed: a view of the hospital gate from the street, framed for dawn light, with a birth on the cobbles just outside it; and in the dissecting room a student's scalpel lies at the edge of the sheet. Also in the assistant's room: the death ledger lies open on the desk, crosses only and nothing legible, the First Clinic's page filling and the street-births page empty (views ledger, ledger-street; a pen inks one more cross in action tally); and a closed sickroom off the town where Kolletschka lies ill (view sickbed). A student's bare hand holds the scalpel and the blade slips across a finger (action cut).",
    "params": {
     "time": {
      "type": "enum",
@@ -1686,12 +1686,33 @@
      "type": "bool",
      "default": false,
      "doc": "the student's scalpel slips at the sheet's edge and a drop of blood spreads (action slip)"
+    },
+    "crosses": {
+     "type": "int",
+     "default": 11,
+     "min": 0,
+     "max": 13,
+     "doc": "crosses already inked on the First Clinic's page of the death ledger"
+    },
+    "tally": {
+     "type": "bool",
+     "default": false,
+     "doc": "a pen inks one more cross on the First Clinic's page (action tally)"
+    },
+    "cut": {
+     "type": "bool",
+     "default": false,
+     "doc": "a student's hand holds the scalpel and the blade slips and cuts a finger (action cut)"
     }
    },
    "examples": [
     {},
     {
      "slip": true
+    },
+    {
+     "tally": true,
+     "cut": true
     }
    ],
    "views": [
@@ -1718,21 +1739,28 @@
     "gate-approach",
     "street-birth",
     "scalpel",
-    "cut-hand"
+    "cut-hand",
+    "ledger",
+    "ledger-street",
+    "sickbed"
    ],
    "anchors": [
     "first",
     "hospital",
     "jars",
+    "ledger",
+    "scalpel",
     "second",
+    "sickbed",
     "table",
     "window",
-    "writer",
-    "scalpel"
+    "writer"
    ],
    "actions": [
     "greet",
-    "slip"
+    "slip",
+    "tally",
+    "cut"
    ]
   },
   "asylum": {
