@@ -1080,6 +1080,14 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
                            fast_gi=(profile or {}).get("fast_gi", True),
                            **(vsa.open_set_kwargs(plan_beat) if plan_beat is not None else {}))
     scene = scenes.SCENES[spec["scene"]](spec.get("params") or {}, seconds)
+    # Actions first: a close-up on a moving anchor (the server drawer) must
+    # aim where the anchor is when the shot runs, not where it rested before
+    # the action was keyframed.
+    overrides = {a["name"]: a for a in spec.get("actions", [])}
+    for action, (fn, at, span) in scene.actions.items():
+        t0 = when(overrides.get(action, {}).get("at"), seconds, words, default=at * seconds)
+        t0 = max(0.0, min(t0, seconds - span))
+        fn(t0, t0 + span)
     plan = plan_shots(scene, eff, seconds, words)
     plan = apply_forced(plan, forced, seconds)
     for i, shot in enumerate(plan):
@@ -1092,11 +1100,6 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
                     lighting=getattr(scene, "lighting", "studio"))
     st.offscreen = []
 
-    overrides = {a["name"]: a for a in spec.get("actions", [])}
-    for action, (fn, at, span) in scene.actions.items():
-        t0 = when(overrides.get(action, {}).get("at"), seconds, words, default=at * seconds)
-        t0 = max(0.0, min(t0, seconds - span))
-        fn(t0, t0 + span)
     if spec.get("extras", "pixel") == "none":
         drop_set_extras(st)
     place_cast(st, scene, plan, spec, seconds, words)

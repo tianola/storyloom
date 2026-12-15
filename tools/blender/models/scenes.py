@@ -351,7 +351,10 @@ def timeline(p, sec):
     s = Set(sec)
     events = [str(e) for e in p.get("events", ["1993", "1999", "2006", "2012", "2024"])][:8]
     n = len(events)
-    gap = 3.0
+    # Long event names need a wider rail: at the fixed 0.52 text size a
+    # 12-character label is about 2.7 units wide, so a 3-unit gap leaves the
+    # neighbouring label half in frame during the start/end travels.
+    gap = max(3.0, max((len(e) for e in events), default=0) * 0.52 * 0.43 + 2.2)
     x0 = -(n - 1) * gap / 2
     kit.box("rail", (0, 0, 0.12), ((n - 1) * gap + 2.4, 0.16, 0.08), kit.mid(), bevel=0.02)
     lit = kit.mat("timeline-ink", (0.95, 0.95, 0.93), emission=1.3)
@@ -371,9 +374,9 @@ def timeline(p, sec):
             a = f(t0 + k * each)
             kit.pulse(m, [(1, 0.08), (max(2, a - 4), 0.08), (a + 6, 6.0)])
     s.action("run", run, at=0.08, span=sec * 0.7)
-    s.view("wide", (0, 0, 1.4), 7.5 + n * 2.3, -92, 3.2)
-    s.view("start", (x0 + 1.2, 0, 1.5), 8.0, -114, 2.8)
-    s.view("end", (-x0 - 1.2, 0, 1.5), 8.0, -68, 2.8)
+    s.view("wide", (0, 0, 1.4), max(7.5 + n * 2.3, (n - 1) * gap + 8.4), -92, 3.2)
+    s.view("start", (x0 + 1.2, 0, 1.5), max(8.0, gap * 2.2), -114, 2.8)
+    s.view("end", (-x0 - 1.2, 0, 1.5), max(8.0, gap * 2.2), -68, 2.8)
     s.lens = 45.0
     return s
 
