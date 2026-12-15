@@ -81,8 +81,10 @@ def archive_mix(episode, contract=None, lang="en"):
 def archive_evidence(episode, lang="en"):
     """Errors for archive shots that are texture rather than evidence (`archive.evidence`).
 
-    Applies to any shots[-en].json, hand-written or planned: the record must name a specific thing in
-    `depicts`, and every line it plays under must say that name."""
+    Applies to any shots[-en].json, hand-written or planned, split by role: an evidence
+    record must name a specific thing in `depicts` and every line it plays under must say
+    that name; a place-establishing record must name the place, carry a date label and an
+    establishes note, and its line need not name the place."""
     sys.path.insert(0, str(ROOT / "tools"))
     import plan_shots
     episode = Path(episode)
@@ -109,8 +111,10 @@ def archive_evidence(episode, lang="en"):
             continue                       # missing records are the ingest's finding, not this one
         if name not in seen:
             seen.add(name)
-            errors += plan_shots.depicts_problems(name, record, rule)
-        if not plan_shots.depicts_problems(name, record, rule) and not plan_shots.names_it(said.get(uid, ""), record, rule):
+            errors += plan_shots.record_problems(name, record, rule)
+        if (plan_shots.role_of(record) == "evidence"
+                and not plan_shots.depicts_problems(name, record, rule)
+                and not plan_shots.names_it(said.get(uid, ""), record, rule)):
             errors.append(f"archive '{name}' plays under {uid}, which never names {record.get('depicts')}: "
                           f"\"{said.get(uid, '')[:80]}\"")
     return errors

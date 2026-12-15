@@ -66,6 +66,43 @@ class PlanShots(unittest.TestCase):
         self.assertTrue(P.names_it("the GB200 NVL72 rack", {"depicts": ["gb200 nvl72"]}, rule))
         self.assertFalse(P.names_it("Kaolin clay", {"depicts": ["Kao"]}, rule))
 
+    PLACE = {"depicts": ["Parliament Hill, Ottawa"], "role": "place-establishing",
+             "date_label": "Ottawa, 2014",
+             "establishes": "Establishes Ottawa as the seat of government."}
+
+    def test_a_place_establishing_hint_need_not_name_the_place(self):
+        shots, _, unused = P.plan(
+            lines(u004="the Canadian government announced the intrusion"),
+            {"ottawa": dict(self.PLACE)}, {"u004": "ottawa"}, 14.0)
+        self.assertEqual(shots["u004"], {"kind": "archive", "name": "ottawa",
+                                         "title": "", "subtitle": ""})
+        self.assertEqual(unused, [])
+
+    def test_a_place_establishing_record_needs_date_label_and_note(self):
+        for missing in ("date_label", "establishes"):
+            record = {k: v for k, v in self.PLACE.items() if k != missing}
+            with self.assertRaisesRegex(ValueError, missing):
+                P.plan(LINES, {"ottawa": record}, {"u004": "ottawa"}, 14.0)
+
+    def test_a_place_establishing_record_is_never_auto_placed(self):
+        shots, share, unused = P.plan(
+            lines(u004="Parliament Hill, Ottawa in the snow"),
+            {"ottawa": dict(self.PLACE)}, {}, 14.0)
+        self.assertEqual(unused, ["ottawa"])
+        self.assertEqual(share, 0.0)
+        self.assertTrue(all(s["kind"] == "3d" for s in shots.values()))
+
+    def test_an_unknown_role_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "unknown role"):
+            P.plan(LINES, {"a": {"depicts": ["Charles Kao"], "role": "texture"}},
+                   {"u005": "a"}, 14.0)
+
+    def test_greek_names_match_with_inflection(self):
+        rule = P.load_evidence_rule()
+        self.assertTrue(P.names_it("στην Οττάβα ανακοινώθηκε", {"depicts": ["Οττάβα"]}, rule))
+        self.assertTrue(P.names_it("το κτίριο της Οττάβας", {"depicts": ["Οττάβα"]}, rule))
+        self.assertFalse(P.names_it("στην Αθήνα ανακοινώθηκε", {"depicts": ["Οττάβα"]}, rule))
+
     def test_unknown_hints_are_errors(self):
         with self.assertRaises(ValueError):
             P.plan(LINES, {"a": KAO}, {"u999": "a"}, 14.0)

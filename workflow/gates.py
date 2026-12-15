@@ -40,9 +40,12 @@ GATES = {
                                 "a cut episode is judged on its shots' lines, not on shot ids "
                                 "(workflow/episode.py:require_coverage)",
                       "proven_by": "python/test_stage_contract.py"},
-    "archive-evidence": {"stage": "shots", "severity": "error", "status": "kept",
-                         "checks": "every archive record names the specific thing it shows (depicts) and "
-                                   "only plays under a line that names it (tools/plan_shots.py)",
+    "archive-evidence": {"stage": "shots", "severity": "error", "status": "changed",
+                         "checks": "split by role (P-1): an evidence record names the specific thing it "
+                                   "shows (depicts) and only plays under a line that names it; a "
+                                   "place-establishing record names the place, carries a visible "
+                                   "date_label and an establishes note, and is hint-placed only "
+                                   "(tools/plan_shots.py)",
                          "proven_by": "python/test_plan_shots.py"},
     "caption-coverage": {"stage": "captions", "severity": "error", "status": "kept",
                          "checks": "captions[-en].srt and word_timing[-en].json exist and cover the manifest",

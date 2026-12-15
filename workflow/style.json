@@ -279,7 +279,12 @@
       "depicts_doc": "list of the names the clip is evidence of, as the narration says them (e.g. [\"Abilene\"], [\"GB200 NVL72\"], [\"Charles Kao\"]); matched case-insensitively against the line text",
       "generic_terms": ["data centre", "data center", "server", "servers", "rack", "racks", "cable", "cables", "fibre", "fiber", "chip", "chips", "computer", "keyboard", "typing", "laptop", "phone", "cooling", "chiller", "chillers", "pipes", "hall", "warehouse", "network", "light", "laser", "memory", "processor", "gpu", "tower", "water", "office", "city", "people"],
       "generic_terms_why": "nouns that name a category rather than a thing; a depicts list made only of these is stock footage by definition",
-      "min_name_chars": 3
+      "min_name_chars": 3,
+      "roles": {
+        "evidence": "the default role: depicts names the specific thing shown and the record may only play under a line that names it",
+        "place-establishing": "depicts names a specific place, the record carries a visible date_label and an establishes editorial note, and it is placed only where the author hints it; the line under it need not name the place, because establishing where the story sits is not evidence of the event (owner decision 2026-12-15, docs/qc-gates-replan.md P-1). Rights, source card, duration and share caps still apply through their own gates"
+      },
+      "roles_why": "one rule for both made a truthful establishing still (Parliament Hill, Ottawa under a line about the Canadian government) fail as texture, while the matcher could not evaluate Greek at all. The split keeps evidence strict and judges establishing inserts on place, date label and note instead"
     },
 
     "episode_profile": {

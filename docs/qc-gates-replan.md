@@ -779,7 +779,7 @@ travels with explicit shots. The verdicts are pinned by
 These are specified here so the owning workstream can implement them; they are not
 claimed as done, and the checks that still fail are listed under them.
 
-### P-1. Archive evidence: one rule → evidence vs place-establishing (proposed)
+### P-1. Archive evidence: one rule → evidence vs place-establishing (implemented 2026-12-15)
 
 - **The block:** `tools/plan_storyboard.py --check` reports `archive 'ottawa-2014'
   plays under u004, which never names ['Parliament Hill, Ottawa']`. The data is
@@ -797,9 +797,13 @@ claimed as done, and the checks that still fail are listed under them.
   editorial note says what it establishes. And `_norm` becomes Unicode-aware with
   inflection-tolerant matching, so the evidence rule can be honestly evaluated on
   Greek narration.
-- **What it now checks / no longer checks (when implemented):** the new gate checks
+- **What it now checks / no longer checks:** implemented in `tools/plan_shots.py`
+  (`record_problems`/`place_problems`, shared by `plan_storyboard.py:archive_evidence`)
+  with the roles stated in `workflow/style.json` `archive.evidence.roles`. The gate checks
   the place, the date label and the note for establishing inserts; it no longer demands
-  that the line under an establishing insert name the place.
+  that the line under an establishing insert name the place. Establishing inserts are
+  hint-placed only, never auto-placed. `_norm` is Unicode-aware with inflection-tolerant
+  matching for long words. Pinned by `python/test_plan_shots.py`.
 
 ### P-2. Script measurement: English regexes → Greek-aware measurement (proposed)
 
@@ -843,7 +847,7 @@ claimed as done, and the checks that still fail are listed under them.
 
 | check | result | why it still fails |
 |---|---|---|
-| `plan_storyboard.py --check` | exit 1, 1 error | archive evidence, P-1 (data truthful, gate needs the split) |
+| `plan_storyboard.py --check` | exit 0 (Greek, 19 beats) | archive evidence split implemented (P-1, 2026-12-15) |
 | `qc_script.py` | exit 1, 6 errors | length key (P-2), turns 0.0 (P-2), follow 2/4 (P-2), people 0 (P-3), reversal turn (P-2), hook gap (P-2) |
 | `qc_script.py` warnings | 7 warnings | 6 are the new per-beat novelty/stakes warnings (G-1); 1 is questions/minute (P-2) |
 
