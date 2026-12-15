@@ -6,6 +6,7 @@ __pycache__/
 .pytest_cache/
 
 # vendored binaries and model weights
+tools/ai-models/
 tools/blender-4.5.15-windows-x64/
 tools/blender-4.5.15-windows-x64.zip
 tools/mograph-gn-presets/

@@ -4,7 +4,7 @@ python_files = ["test_*.py"]
 addopts = "-p no:cacheprovider"
 
 [tool.ruff]
-extend-exclude = ["work", "assets", "models"]
+extend-exclude = ["work", "assets", "models", "tools/ai-models"]
 
 [tool.ruff.lint]
 # The same set CI enforces. Unused names (F401, F841) are left out on purpose: the Blender and

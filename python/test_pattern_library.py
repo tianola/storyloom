@@ -10,6 +10,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from workflow.config import PATTERN_IDS, REQUIRED_PATTERN_KEYS, pattern_library  # noqa: E402
+from host_double import healthy_host  # noqa: E402
 from workflow.init_episode import init_episode  # noqa: E402
 
 
@@ -85,11 +86,14 @@ class EpisodeCarriesItsPatternsTests(unittest.TestCase):
         from toolchain import require_skills
         require_skills()   # init_episode refuses a machine without the mapped skills
 
-    def test_a_new_episode_copies_the_library_it_was_built_against(self):
+    def test_a_new_episode_does_not_carry_a_stale_patterns_copy(self):
+        """workflow/patterns.json is the single source; episode copies went stale."""
         with tempfile.TemporaryDirectory() as tmp:
-            episode = init_episode(Path(tmp), "episode-thruster", "How a Thruster Works")
-            copy = json.loads((episode / "patterns.json").read_text(encoding="utf-8"))
-            self.assertEqual([p["id"] for p in copy["patterns"]], list(PATTERN_IDS))
+            episode = init_episode(Path(tmp), "episode-thruster", "How a Thruster Works",
+                                   host=healthy_host(ROOT))
+            self.assertFalse((episode / "patterns.json").exists())
+            self.assertEqual([p["id"] for p in pattern_library(ROOT)["patterns"]],
+                             list(PATTERN_IDS))
 
 
 if __name__ == "__main__":

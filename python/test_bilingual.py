@@ -227,20 +227,32 @@ class NarratePiper(unittest.TestCase):
     def test_voice_paths_come_from_the_config(self):
         name, model, config = NP.model_paths("el")
         self.assertEqual(name, "el_GR-rapunzelina-medium")
-        self.assertTrue(str(model).endswith("models/piper/el_GR-rapunzelina-medium/el_GR-rapunzelina-medium.onnx"))
+        self.assertTrue(str(model).replace("\\", "/").endswith("models/piper/el_GR-rapunzelina-medium/el_GR-rapunzelina-medium.onnx"))
         self.assertTrue(str(config).endswith(".onnx.json"))
         name, model, _ = NP.model_paths("en")
         self.assertEqual(name, "en_US-lessac-medium")
-        self.assertTrue(str(model).endswith("models/piper/en_US-lessac-medium/en_US-lessac-medium.onnx"))
+        self.assertTrue(str(model).replace("\\", "/").endswith("models/piper/en_US-lessac-medium/en_US-lessac-medium.onnx"))
         with self.assertRaises(SystemExit):
             NP.model_paths("fr")
 
     def test_a_missing_model_fails_with_the_install_command(self):
+        # Isolated fake repo root: on the production PC the model exists, so pointing
+        # at the real ROOT would test the machine, not the missing-model message.
         with tempfile.TemporaryDirectory() as t:
-            ep = Path(t)
-            (ep / "script").mkdir()
-            with self.assertRaises(SystemExit) as cm:
-                NP.main(["--episode", str(ep), "--lang", "en"])
+            root = Path(t)
+            (root / "workflow").mkdir()
+            (root / "workflow" / "language.json").write_text(
+                (NP.ROOT / "workflow" / "language.json").read_text(encoding="utf-8"),
+                encoding="utf-8")
+            ep = root / "ep"
+            (ep / "script").mkdir(parents=True)
+            real_root = NP.ROOT
+            NP.ROOT = root
+            try:
+                with self.assertRaises(SystemExit) as cm:
+                    NP.main(["--episode", str(ep), "--lang", "en"])
+            finally:
+                NP.ROOT = real_root
         self.assertIn("en_US-lessac-medium", str(cm.exception))
         self.assertIn("huggingface.co", str(cm.exception))
 

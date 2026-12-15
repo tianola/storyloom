@@ -210,7 +210,9 @@ def commands(stage, episode, args):
     if stage == "shots":
         if _cut_path(episode, lang).is_file():
             # the cut list is authored, not planned; it is checked against the voice at `lengths`
-            return [[PY, "-c", "print('cut list is the shot table; nothing to plan')"]]
+            return [[PY, "-c",
+                     f"print('cut list is the shot table for --lang {lang}; nothing to plan')",
+                     "--lang", lang]]
         return [[PY, str(tools / "plan_shots.py"), "--episode", ep, "--lang", lang]]
     if stage == "captions":
         # exact word times from the voice model first (skipped with a note when onnx is missing),

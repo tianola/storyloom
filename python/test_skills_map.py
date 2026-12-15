@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from host_double import healthy_host  # noqa: E402
 from workflow.config import EPISODE_PHASES  # noqa: E402
 from workflow.init_episode import PHASES, init_episode  # noqa: E402
 from workflow.skills import SKILLS_MAP_FILENAME, skills_map  # noqa: E402
@@ -132,12 +133,12 @@ class SkillsMapTests(unittest.TestCase):
             skills_map(root)
         self.assertIn("speech-to-text", str(caught.exception))
 
-    def test_a_new_episode_carries_the_map_it_was_built_against(self):
-        episode = init_episode(self.work, "episode-skillmap", "Skill Map Probe")
-        copied = episode / SKILLS_MAP_FILENAME
-        self.assertTrue(copied.is_file())
-        self.assertEqual(json.loads(copied.read_text(encoding="utf-8"))["name"],
-                         self.map["name"])
+    def test_a_new_episode_does_not_carry_a_stale_skills_map_copy(self):
+        """workflow/skills.json is the single source; episode copies went stale."""
+        episode = init_episode(self.work, "episode-skillmap", "Skill Map Probe",
+                               host=healthy_host(ROOT))
+        self.assertFalse((episode / SKILLS_MAP_FILENAME).exists())
+        self.assertTrue(self.map["name"])
 
     def test_a_skill_is_either_mapped_or_recorded_as_unmapped_not_both(self):
         mapped = {skill["skill"] for entry in self.map["phases"].values()
