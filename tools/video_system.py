@@ -352,6 +352,13 @@ def generate_spec(board, system, lengths=None):
                       for name, beat in beats.items()}}
 
 
+def _flat_path(value):
+    """A path as provenance text: forward slashes on every OS, so a spec generated on
+    Windows (`workflow\\video_system.json`) and one written by hand or on POSIX
+    (`workflow/video_system.json`) describe the same file instead of reading stale."""
+    return None if value is None else str(value).replace("\\", "/")
+
+
 def spec_freshness(spec, board, system, episode=None, system_file=None):
     """Reasons a spec no longer describes this storyboard and system; empty means fresh.
 
@@ -367,7 +374,8 @@ def spec_freshness(spec, board, system, episode=None, system_file=None):
         reasons.append("the storyboard changed since this spec was generated")
     if episode is not None and spec.get("episode") not in (None, episode):
         reasons.append(f"the spec is for episode {spec.get('episode')!r}, not {episode!r}")
-    if system_file is not None and spec.get("system_file") not in (None, system_file):
+    if system_file is not None and _flat_path(spec.get("system_file")) not in (
+            None, _flat_path(system_file)):
         reasons.append(f"the spec was generated from {spec.get('system_file')!r}, not {system_file!r}")
     spec_beats = set((spec.get("beats") or {}))
     board_beats = set((board.get("beats") or {}))
@@ -510,9 +518,9 @@ def main(argv=None):
     spec = generate_spec(board, system, lengths)
     spec["episode"] = episode.name
     try:
-        spec["system_file"] = str(system_path.relative_to(ROOT))
+        spec["system_file"] = _flat_path(system_path.relative_to(ROOT))
     except ValueError:
-        spec["system_file"] = str(system_path)
+        spec["system_file"] = _flat_path(system_path)
     findings = lint_spec(spec) + palette_drift(system)
     errors = [f for f in findings if f["severity"] == "error"]
     for f in findings:

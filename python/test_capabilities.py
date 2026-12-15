@@ -257,6 +257,13 @@ class PreflightFailsOnAHalfBuiltMachine(unittest.TestCase):
         failures = required_failures(preflight(ROOT, host=host))
         self.assertIn("ffmpeg", " ".join(f.detail + " " + f.remediation for f in failures))
 
+    def test_a_binary_that_exists_but_cannot_start_fails_the_gate(self):
+        """WinGet Links ffmpeg: found by PATH, refused by CreateProcess under SSH
+        (WinError 448). Existence passed the old gate; the probe must not."""
+        host = healthy_host(ROOT, broken_executables=["ffmpeg"])
+        failures = required_failures(preflight(ROOT, host=host))
+        self.assertIn("ffmpeg", " ".join(f.detail + " " + f.remediation for f in failures))
+
     def test_a_blender_path_that_is_gone_fails_the_3d_capability(self):
         failures = required_failures(preflight(ROOT, host=healthy_host(ROOT, blender=False)))
         self.assertIn("blender", " ".join(f.capability + f.detail for f in failures).lower())
@@ -312,11 +319,13 @@ class EpisodeInitRefusesAHalfBuiltMachine(unittest.TestCase):
             self.assertIn(TTS, message)
             self.assertFalse((Path(tmp) / "episode-test").exists())
 
-    def test_a_healthy_machine_still_lands_the_capability_registry_with_the_episode(self):
+    def test_a_healthy_machine_creates_the_episode_without_stale_workflow_copies(self):
+        """workflow/ is the single source; episode-local registry copies were stale
+        snapshots no tool read, so init no longer seeds them."""
         with tempfile.TemporaryDirectory() as tmp:
             episode = init_episode(Path(tmp), "episode-test", "Test", host=healthy_host(ROOT))
-            copied = json.loads((episode / CAPABILITIES_FILENAME).read_text(encoding="utf-8"))
-            self.assertEqual(capabilities(ROOT)["name"], copied["name"])
+            self.assertTrue((episode / "episode.json").is_file())
+            self.assertFalse((episode / CAPABILITIES_FILENAME).exists())
 
 
 class FindingsReadAsATable(unittest.TestCase):

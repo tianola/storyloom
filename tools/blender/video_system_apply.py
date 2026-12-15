@@ -107,7 +107,7 @@ def beat_plan(name, beat_spec, board_beat, fps=None):
         resolved = resolve_font(path) if path else None
         if resolved is None:
             missing_fonts.append((role, path))
-        fonts[role] = str(resolved) if resolved else path
+        fonts[role] = str(resolved).replace("\\", "/") if resolved else path
     element_fonts = {}
     for role, key in (("title", "display"), ("card", "bold"), ("lower_third", "regular"),
                       ("label", "bold")):

@@ -171,6 +171,17 @@ class SpecProvenance(unittest.TestCase):
         spec = V.generate_spec(board(), SYSTEM)
         self.assertEqual(V.spec_freshness(spec, board(), SYSTEM), [])
 
+    def test_freshness_treats_windows_and_posix_system_paths_as_the_same_file(self):
+        spec = V.generate_spec(board(), SYSTEM)
+        spec["system_file"] = "workflow/video_system.json"
+        self.assertEqual(
+            V.spec_freshness(spec, board(), SYSTEM,
+                             system_file=r"workflow\video_system.json"), [])
+        spec["system_file"] = r"workflow\video_system.json"
+        self.assertEqual(
+            V.spec_freshness(spec, board(), SYSTEM,
+                             system_file="workflow/video_system.json"), [])
+
     def test_a_bare_out_writes_the_episode_default_path(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = Path(tmp) / "ep"

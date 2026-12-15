@@ -143,6 +143,22 @@ class RealHost:
     def which(self, name):
         return shutil.which(str(name))
 
+    def runnable(self, executable, probe_args) -> bool:
+        """Whether `executable` actually starts and answers its probe.
+
+        Existence is not runnability on this machine: the WinGet Links ffmpeg is a
+        symlink that `where` finds and interactive shells run, but CreateProcess from
+        SSH/automation refuses it with WinError 448 (untrusted mount point). A gate
+        that only stats the file calls that healthy and the stage dies at assemble,
+        after the render. Probing costs milliseconds and asks the real question.
+        """
+        try:
+            done = subprocess.run([str(executable), *probe_args], capture_output=True,
+                                  timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+        return done.returncode == 0
+
     def module(self, python, name):
         """Whether `python` can find `name`, asked of the interpreter the registry named.
 
@@ -239,11 +255,17 @@ def _evaluate(root: Path, registry: dict, capability: dict, check: dict, host) -
         return _ok(capability_id, required, f"{declared} present, {size} bytes")
 
     if kind == "executable":
+        probe_args = check.get("probe_args")
         for candidate in check["any_of"]:
             # A candidate with a separator is a promise about where it lives, not a PATH lookup.
-            found = host.size(Path(candidate)) if _is_path_like(candidate) else host.which(candidate)
-            if found:
-                return _ok(capability_id, required, f"{candidate} found")
+            found = Path(candidate) if _is_path_like(candidate) else host.which(candidate)
+            if not found:
+                continue
+            if _is_path_like(candidate) and not host.size(Path(candidate)):
+                continue
+            if probe_args and not host.runnable(found, probe_args):
+                continue
+            return _ok(capability_id, required, f"{candidate} found")
         return _fail(capability_id, required, remediation,
                      "nothing runnable among " + ", ".join(check["any_of"]))
 

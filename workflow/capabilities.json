@@ -56,10 +56,10 @@
       "phases": ["edit", "dist"],
       "required": true,
       "why": "Every cut, scale, loudness and mux pass in tools is an ffmpeg or ffprobe call, and the assembler shells out per segment - a missing binary surfaces as a half-built master rather than as an error at the start.",
-      "remediation": "winget install Gyan.FFmpeg, then confirm the WinGet Links directory is on PATH; re-open the shell so the updated PATH is inherited.",
+      "remediation": "Install Gyan.FFmpeg, then put the real ffmpeg.exe/ffprobe.exe (hardlink or copy from the WinGet Packages bin directory) in a stable PATH directory such as C:/DATA/tools/bin. Do not rely on the WinGet Links symlink: CreateProcess under SSH/automation refuses it with WinError 448, so the binary must answer -version from the session that runs the stage.",
       "checks": [
-        {"kind": "executable", "any_of": ["ffmpeg"]},
-        {"kind": "executable", "any_of": ["ffprobe"]}
+        {"kind": "executable", "any_of": ["ffmpeg"], "probe_args": ["-version"]},
+        {"kind": "executable", "any_of": ["ffprobe"], "probe_args": ["-version"]}
       ]
     },
     {
@@ -72,7 +72,7 @@
         {"kind": "module", "interpreter": "pipeline", "name": "faster_whisper"},
         {"kind": "module", "interpreter": "pipeline", "name": "numpy"},
         {"kind": "path", "path": "~/.cache/huggingface/hub/models--Systran--faster-whisper-base.en/snapshots/*/model.bin", "min_bytes": 100000000},
-        {"kind": "executable", "any_of": ["ffmpeg"]}
+        {"kind": "executable", "any_of": ["ffmpeg"], "probe_args": ["-version"]}
       ]
     },
     {
