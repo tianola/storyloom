@@ -44,6 +44,22 @@ class MakeEpisode(unittest.TestCase):
             self.assertEqual(M.status("script", ep, state, False, "el")[0], "run")
             self.assertEqual(M.status("script", ep, state, True, "el")[1], "forced")
 
+    def test_a_draft_render_never_marks_the_contract_render_done(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            (ep / "script").mkdir(parents=True)
+            state = {"render:en": {"inputs": M.digest(M.inputs_of("render", ep, "en")),
+                                   "finished": "now", "profile": "draft"}}
+            state_now, why = M.status("render", ep, state, False, "en", "full")
+            self.assertEqual(state_now, "run")
+            self.assertIn("draft", why)
+            import types
+            args = types.SimpleNamespace(lang="en", profile="draft", models="models",
+                                         replan=False, ask_cmd=None, ask_api=False)
+            argv = M.commands("render", ep, args)[0]
+            self.assertIn("--profile", argv)
+            self.assertEqual(argv[argv.index("--profile") + 1], "draft")
+
     def test_a_deleted_beat_render_reopens_render_and_assemble(self):
         """Deleting a beat's mp4 is how a beat is sent back to Blender; the stage must notice.
 

@@ -234,7 +234,9 @@ def commands(stage, episode, args):
                 "no storyboard for this language and no --ask-cmd/--ask-api: the brief is written to storyboard-brief.md; "
                 "give a planner command or write the storyboard from it, then re-run"]
     if stage in ("ingest", "render"):
-        return [[PY, str(tools / "rollout_render.py"), "--episode", ep, "--lang", lang, stage]]
+        profile = getattr(args, "profile", "full") or "full"
+        return [[PY, str(tools / "rollout_render.py"), "--episode", ep, "--lang", lang,
+                 "--profile", profile, stage]]
     if stage == "assemble":
         return [[PY, str(tools / "assemble_episode.py"), "--episode", ep, "--lang", lang]]
     if stage == "qc":
@@ -273,7 +275,7 @@ def record_for(stage, state, lang):
     return record
 
 
-def status(stage, episode, state, force, lang="en"):
+def status(stage, episode, state, force, lang="en", profile="full"):
     """'done' | 'run' (with a reason)."""
     try:
         now = digest(inputs_of(stage, episode, lang))
@@ -284,6 +286,10 @@ def status(stage, episode, state, force, lang="en"):
         return "run", "forced"
     if not record:
         return "run", "never run"
+    if stage in ("ingest", "render") and (record.get("profile") or "full") != profile:
+        # A draft render must never mark the contract render done (or the reverse):
+        # the profile is part of what the stage produced, not a display option.
+        return "run", f"last ran with --profile {record.get('profile') or 'full'}, not {profile}"
     if record.get("inputs") != now:
         return "run", "inputs changed since it last ran" if record.get("inputs") else "no recorded digest"
     if not outputs_exist(stage, episode, lang):
@@ -307,6 +313,9 @@ def main(argv=None):
     ap.add_argument("--ask-api", action="store_true", help="plan the storyboard with Claude through the Anthropic API")
     ap.add_argument("--replan", action="store_true", help="plan again even though the storyboard exists")
     ap.add_argument("--models", default=str(ROOT / "models" / "kokoro"))
+    ap.add_argument("--profile", choices=["draft", "full"], default="full",
+                    help="render profile for ingest/render (default full, the contract "
+                         "render; draft is the fast 720p preview, not gate-eligible)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     lang_suffix = "-en" if args.lang == "en" else ""
@@ -326,7 +335,7 @@ def main(argv=None):
     env = dict(os.environ)
     forced_downstream = False
     for stage in selected:
-        state_now, why = status(stage, episode, state, args.force, args.lang)
+        state_now, why = status(stage, episode, state, args.force, args.lang, args.profile)
         if state_now == "done" and forced_downstream:
             state_now, why = "run", "an earlier stage re-runs"
         if state_now == "done":
@@ -364,6 +373,8 @@ def main(argv=None):
             return 2
         record = {"inputs": digest(inputs_of(stage, episode, args.lang)), "code": code_digest(stage, episode=episode),
                   "finished": datetime.now().isoformat(timespec="seconds")}
+        if stage in ("ingest", "render"):
+            record["profile"] = args.profile
         state[record_key(stage, args.lang)] = record
         if args.lang == "el":
             state[stage] = record  # the old bare key is the Greek record; keep it current
