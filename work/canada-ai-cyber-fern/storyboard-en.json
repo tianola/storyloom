@@ -1,0 +1,1035 @@
+{
+  "beats": {
+    "beat-01": {
+      "scene": "document",
+      "cut": "montage",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "at:title",
+          "start": 1.4
+        },
+        {
+          "view": "at:mark",
+          "start": 3.6
+        },
+        {
+          "view": "mark",
+          "start": 4.8,
+          "move": "push"
+        },
+        {
+          "view": "wide",
+          "start": 7.4
+        },
+        {
+          "view": "at:title",
+          "start": 9.0
+        },
+        {
+          "view": "at:mark",
+          "start": 10.9,
+          "move": "push"
+        },
+        {
+          "view": "mark",
+          "start": 13.3
+        },
+        {
+          "view": "wide",
+          "start": 14.6
+        },
+        {
+          "view": "at:title",
+          "start": 16.0,
+          "move": "push"
+        },
+        {
+          "view": "at:mark",
+          "start": 18.2
+        },
+        {
+          "view": "mark",
+          "start": 19.4,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 22.0,
+          "move": "push"
+        },
+        {
+          "view": "at:title",
+          "start": 23.6,
+          "move": "drift"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Ottawa \u00b7 Dec 2",
+          "anchor": "title",
+          "at": 0.05
+        },
+        {
+          "text": "125,000 documents",
+          "anchor": "mark",
+          "at": "word:documents"
+        }
+      ],
+      "note": "fern-grade montage_burst; known-cut plan 14 shots over ~26s planning clock",
+      "params": {
+        "title": "NEXCOL",
+        "lines": 12,
+        "mark": 6
+      },
+      "actions": [
+        {
+          "name": "mark",
+          "at": "word:affected"
+        }
+      ]
+    },
+    "beat-02": {
+      "scene": "flow-diagram",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "first",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "last",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "at:node2",
+          "start": 10.4,
+          "move": "push"
+        }
+      ],
+      "labels": [],
+      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~13s planning clock",
+      "params": {
+        "nodes": [
+          "Confirmed",
+          "Capability",
+          "Unknown"
+        ]
+      }
+    },
+    "beat-03": {
+      "scene": "timeline",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "start",
+          "start": 4.0,
+          "move": "drift"
+        },
+        {
+          "view": "end",
+          "start": 7.0,
+          "move": "drift"
+        },
+        {
+          "view": "at:event2",
+          "start": 12.0,
+          "move": "push"
+        },
+        {
+          "view": "wide",
+          "start": 15.5,
+          "move": "drift"
+        },
+        {
+          "view": "start",
+          "start": 19.5,
+          "move": "drift"
+        },
+        {
+          "view": "end",
+          "start": 22.5,
+          "move": "push"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Late November",
+          "anchor": "event1",
+          "at": 0.1
+        },
+        {
+          "text": "December 2",
+          "anchor": "event3",
+          "at": 0.75
+        }
+      ],
+      "note": "fern-grade map_dive; known-cut plan 7 shots over ~27s planning clock",
+      "params": {
+        "events": [
+          "Late November",
+          "NEXCOL",
+          "December 2"
+        ]
+      },
+      "actions": [
+        {
+          "name": "run",
+          "at": "word:NEXCOL"
+        }
+      ]
+    },
+    "beat-04": {
+      "scene": "document",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "at:title",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "mark",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "at:mark",
+          "start": 10.4,
+          "move": "push"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Affected",
+          "anchor": "title",
+          "at": 0.1
+        }
+      ],
+      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~12s planning clock",
+      "params": {
+        "title": "Affected",
+        "lines": 10,
+        "mark": 4
+      }
+    },
+    "beat-05": {
+      "scene": "campus",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "low",
+          "start": 4.0,
+          "move": "drift"
+        },
+        {
+          "view": "at:building",
+          "start": 7.0,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 12.0,
+          "move": "push"
+        },
+        {
+          "view": "low",
+          "start": 15.5,
+          "move": "drift"
+        },
+        {
+          "view": "at:building",
+          "start": 19.5,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 22.5,
+          "move": "push"
+        }
+      ],
+      "labels": [],
+      "note": "fern-grade map_dive; known-cut plan 7 shots over ~27s planning clock"
+    },
+    "beat-06": {
+      "scene": "flow-diagram",
+      "cut": "montage",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "first",
+          "start": 1.4
+        },
+        {
+          "view": "last",
+          "start": 3.6
+        },
+        {
+          "view": "at:node3",
+          "start": 4.8,
+          "move": "push"
+        },
+        {
+          "view": "wide",
+          "start": 7.4
+        },
+        {
+          "view": "first",
+          "start": 9.0
+        },
+        {
+          "view": "last",
+          "start": 10.9,
+          "move": "push"
+        },
+        {
+          "view": "at:node3",
+          "start": 12.3
+        },
+        {
+          "view": "wide",
+          "start": 14.5
+        },
+        {
+          "view": "first",
+          "start": 15.7,
+          "move": "push"
+        },
+        {
+          "view": "last",
+          "start": 18.3
+        },
+        {
+          "view": "at:node3",
+          "start": 19.9
+        },
+        {
+          "view": "wide",
+          "start": 21.8,
+          "move": "push"
+        },
+        {
+          "view": "first",
+          "start": 23.2
+        },
+        {
+          "view": "last",
+          "start": 25.4
+        }
+      ],
+      "labels": [
+        {
+          "text": "Attack chain",
+          "anchor": "node3",
+          "at": 0.2
+        }
+      ],
+      "note": "fern-grade montage_burst; known-cut plan 15 shots over ~27s planning clock",
+      "params": {
+        "nodes": [
+          "Target",
+          "Map",
+          "Weak points",
+          "Access",
+          "Control"
+        ]
+      }
+    },
+    "beat-07": {
+      "scene": "layer-stack",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "top",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "at:layer2",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 10.4,
+          "move": "push"
+        }
+      ],
+      "labels": [],
+      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~14s planning clock",
+      "params": {
+        "layers": [
+          "Search",
+          "Summary",
+          "Code",
+          "Commands"
+        ],
+        "highlight": "Summary",
+        "base": "none"
+      }
+    },
+    "beat-08": {
+      "scene": "scale-compare",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "many",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "at:many",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "at:one",
+          "start": 10.4,
+          "move": "push"
+        },
+        {
+          "view": "wide",
+          "start": 15.6,
+          "move": "drift"
+        },
+        {
+          "view": "many",
+          "start": 19.4,
+          "move": "drift"
+        },
+        {
+          "view": "at:many",
+          "start": 22.3,
+          "move": "push"
+        },
+        {
+          "view": "at:one",
+          "start": 25.5
+        }
+      ],
+      "labels": [],
+      "note": "fern-grade steady_explain; known-cut plan 8 shots over ~27s planning clock",
+      "params": {
+        "many": 100
+      }
+    },
+    "beat-09": {
+      "scene": "server-racks",
+      "cut": "montage",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "at:racks",
+          "start": 1.4
+        },
+        {
+          "view": "at:drawer",
+          "start": 3.6
+        },
+        {
+          "view": "drawer",
+          "start": 4.8,
+          "move": "push"
+        },
+        {
+          "view": "wide",
+          "start": 7.4
+        },
+        {
+          "view": "at:racks",
+          "start": 9.0
+        },
+        {
+          "view": "at:drawer",
+          "start": 10.9,
+          "move": "push"
+        },
+        {
+          "view": "drawer",
+          "start": 12.3
+        },
+        {
+          "view": "wide",
+          "start": 14.5
+        },
+        {
+          "view": "at:racks",
+          "start": 15.7,
+          "move": "push"
+        },
+        {
+          "view": "at:drawer",
+          "start": 18.3
+        },
+        {
+          "view": "drawer",
+          "start": 19.9
+        },
+        {
+          "view": "wide",
+          "start": 21.8,
+          "move": "push"
+        },
+        {
+          "view": "at:racks",
+          "start": 23.2,
+          "move": "drift"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Known gaps",
+          "anchor": "drawer",
+          "at": "word:Known"
+        }
+      ],
+      "note": "fern-grade montage_burst; known-cut plan 14 shots over ~26s planning clock",
+      "params": {
+        "count": 3,
+        "pull": 1
+      },
+      "actions": [
+        {
+          "name": "open",
+          "at": "word:access"
+        }
+      ]
+    },
+    "beat-10": {
+      "scene": "document",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "mark",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "at:mark",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 10.4,
+          "move": "push"
+        },
+        {
+          "view": "mark",
+          "start": 15.6,
+          "move": "drift"
+        },
+        {
+          "view": "at:mark",
+          "start": 19.4,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 22.3,
+          "move": "push"
+        }
+      ],
+      "labels": [],
+      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~25s planning clock",
+      "params": {
+        "title": "Not proof",
+        "lines": 10,
+        "mark": 5
+      }
+    },
+    "beat-11": {
+      "scene": "scale-compare",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "many",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "at:one",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 10.4,
+          "move": "push"
+        },
+        {
+          "view": "many",
+          "start": 15.6,
+          "move": "drift"
+        },
+        {
+          "view": "at:one",
+          "start": 19.4,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 22.3,
+          "move": "push"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Many doors",
+          "anchor": "many",
+          "at": 0.3
+        }
+      ],
+      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~26s planning clock",
+      "params": {
+        "many": 60
+      }
+    },
+    "beat-12": {
+      "scene": "neural-network",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "input",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "output",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "at:hidden",
+          "start": 10.4,
+          "move": "push"
+        },
+        {
+          "view": "wide",
+          "start": 15.6,
+          "move": "drift"
+        },
+        {
+          "view": "input",
+          "start": 19.4,
+          "move": "drift"
+        },
+        {
+          "view": "output",
+          "start": 22.3,
+          "move": "push"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Unusual traffic",
+          "anchor": "output",
+          "at": 0.3
+        }
+      ],
+      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~26s planning clock",
+      "params": {
+        "layers": [
+          4,
+          6,
+          6,
+          6,
+          3
+        ]
+      }
+    },
+    "beat-13": {
+      "scene": "pages",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "close",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "at:front",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 10.4,
+          "move": "push"
+        },
+        {
+          "view": "close",
+          "start": 15.6,
+          "move": "drift"
+        },
+        {
+          "view": "at:front",
+          "start": 19.4,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 22.3,
+          "move": "push"
+        }
+      ],
+      "labels": [
+        {
+          "text": "No technical report",
+          "anchor": "front",
+          "at": 0.4
+        }
+      ],
+      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~25s planning clock",
+      "params": {
+        "count": 7
+      }
+    },
+    "beat-14": {
+      "scene": "server-racks",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "drawer",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "at:racks",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 10.4,
+          "move": "push"
+        },
+        {
+          "view": "drawer",
+          "start": 15.6,
+          "move": "drift"
+        },
+        {
+          "view": "at:racks",
+          "start": 19.4,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 22.3,
+          "move": "push"
+        }
+      ],
+      "labels": [],
+      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~25s planning clock",
+      "params": {
+        "count": 3,
+        "pull": 1
+      }
+    },
+    "beat-15": {
+      "scene": "flow-diagram",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "first",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "last",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 10.4,
+          "move": "push"
+        }
+      ],
+      "labels": [],
+      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~13s planning clock",
+      "params": {
+        "nodes": [
+          "Isolate",
+          "Logs",
+          "Fix",
+          "Restore"
+        ]
+      }
+    },
+    "beat-16": {
+      "scene": "people-row",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "lead",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "at:person3",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 10.4,
+          "move": "push"
+        },
+        {
+          "view": "lead",
+          "start": 15.6,
+          "move": "drift"
+        },
+        {
+          "view": "at:person3",
+          "start": 19.4,
+          "move": "drift"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Own the decision",
+          "anchor": "person3",
+          "at": 0.4
+        }
+      ],
+      "note": "fern-grade steady_explain; known-cut plan 6 shots over ~23s planning clock",
+      "params": {
+        "count": 5,
+        "lead": 3
+      }
+    },
+    "beat-17": {
+      "scene": "org-radial",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "centre",
+          "start": 4.0,
+          "move": "drift"
+        },
+        {
+          "view": "at:ring",
+          "start": 7.0,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 12.0,
+          "move": "push"
+        },
+        {
+          "view": "centre",
+          "start": 15.5,
+          "move": "drift"
+        },
+        {
+          "view": "at:ring",
+          "start": 19.5,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 22.5,
+          "move": "push"
+        }
+      ],
+      "labels": [
+        {
+          "text": "Segmentation",
+          "anchor": "ring",
+          "at": 0.3
+        }
+      ],
+      "note": "fern-grade map_dive; known-cut plan 7 shots over ~24s planning clock",
+      "params": {
+        "rings": [
+          8,
+          14,
+          10
+        ]
+      }
+    },
+    "beat-18": {
+      "scene": "document",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "at:title",
+          "start": 3.2,
+          "move": "drift"
+        },
+        {
+          "view": "mark",
+          "start": 7.8,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 10.4,
+          "move": "push"
+        },
+        {
+          "view": "at:title",
+          "start": 15.6,
+          "move": "drift"
+        },
+        {
+          "view": "mark",
+          "start": 19.4,
+          "move": "drift"
+        },
+        {
+          "view": "wide",
+          "start": 22.3,
+          "move": "push"
+        },
+        {
+          "view": "at:title",
+          "start": 25.5
+        }
+      ],
+      "labels": [
+        {
+          "text": "125,000 documents",
+          "anchor": "title",
+          "at": 0.2
+        },
+        {
+          "text": "Still unproved",
+          "anchor": "mark",
+          "at": 0.75
+        }
+      ],
+      "note": "fern-grade steady_explain; known-cut plan 8 shots over ~27s planning clock",
+      "params": {
+        "title": "125,000",
+        "lines": 12,
+        "mark": 6
+      }
+    },
+    "beat-19": {
+      "scene": "statement",
+      "cut": "steady",
+      "shots": [
+        {
+          "view": "wide",
+          "start": 0.0,
+          "move": "push"
+        },
+        {
+          "view": "low",
+          "start": 6.0,
+          "move": "drift"
+        },
+        {
+          "view": "at:centre",
+          "start": 10.5,
+          "move": "drift"
+        }
+      ],
+      "labels": [
+        {
+          "text": "More doors, faster",
+          "anchor": "centre",
+          "at": 0.4
+        }
+      ],
+      "note": "fern-grade held_payoff; known-cut plan 3 shots over ~14s planning clock",
+      "params": {
+        "mood": "warm"
+      }
+    }
+  }
+}

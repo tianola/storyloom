@@ -1,0 +1,215 @@
+{
+  "cues": [
+    {
+      "beat": "beat-01",
+      "at_seconds": 0,
+      "kind": "boom",
+      "cue": "boom on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-02",
+      "at_seconds": 26.7,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-03",
+      "at_seconds": 40.0,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-04",
+      "at_seconds": 67.0,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-05",
+      "at_seconds": 79.3,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-06",
+      "at_seconds": 106.7,
+      "kind": "whoosh",
+      "cue": "whoosh on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-07",
+      "at_seconds": 134.4,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-08",
+      "at_seconds": 148.5,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-09",
+      "at_seconds": 175.6,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-10",
+      "at_seconds": 202.2,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-11",
+      "at_seconds": 227.8,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-12",
+      "at_seconds": 254.4,
+      "kind": "pop",
+      "cue": "pop on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-13",
+      "at_seconds": 281.1,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-14",
+      "at_seconds": 306.3,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-15",
+      "at_seconds": 332.2,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-16",
+      "at_seconds": 345.2,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-17",
+      "at_seconds": 368.5,
+      "kind": "hit",
+      "cue": "hit on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-18",
+      "at_seconds": 392.6,
+      "kind": "boom",
+      "cue": "boom on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    },
+    {
+      "beat": "beat-19",
+      "at_seconds": 419.6,
+      "kind": "riser",
+      "cue": "riser on beat entry; music bed continues ducked under voice",
+      "level_db_under_voice": 9,
+      "source": "synth",
+      "licence": "owned synth",
+      "fallback": "synth hit",
+      "music": "bed_continue_ducked"
+    }
+  ],
+  "music": "continuous synthesised bed, ducked under voice, no silence gaps",
+  "loudness_target_lufs": -14
+}
