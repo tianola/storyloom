@@ -159,9 +159,22 @@ def narration_request(episode, lang="en"):
         narrator = (lang_voice(lang) if lang == "en" else (declared or lang_voice(lang))) or base.get("voice", "af_heart")
     else:
         narrator = (cast.get(qc_script.NARRATOR) or {}).get("voice") or base.get("voice", "af_heart")
+    # declared Piper pacing (episode.json narration.length_scale) travels in
+    # the request, so the synthesis that made the wav is reproducible from it
+    pacing = {}
+    if spec is not None:
+        document = json.loads((episode / "episode.json").read_text(encoding="utf-8")) \
+            if (episode / "episode.json").is_file() else {}
+        pacing = (document.get("narration") or {}).get("length_scale") or {}
     utterances = []
-    for uid, line in lines.items():
+    for index, (uid, line) in enumerate(lines.items()):
         u = {"id": uid, "file": f"{uid}{suffix}.wav", "text": line["text"]}
+        if isinstance(pacing, (int, float)):
+            u["length_scale"] = float(pacing)
+        elif isinstance(pacing, dict) and pacing:
+            key = "hook" if index < int(pacing.get("hook_lines", 2)) else "body"
+            if pacing.get(key):
+                u["length_scale"] = float(pacing[key])
         role = cast.get(line["speaker"]) or {}
         voice = role.get("voice", narrator)
         if "speed" in role:              # a cast member's own pace (ElevenLabs takes 0.7-1.2)
@@ -215,9 +228,17 @@ def commands(stage, episode, args):
                      "--lang", lang]]
         return [[PY, str(tools / "plan_shots.py"), "--episode", ep, "--lang", lang]]
     if stage == "captions":
-        # exact word times from the voice model first (skipped with a note when onnx is missing),
-        # then captions and word_timing.json, which use them wherever they match the wav
-        return [[PY, str(tools / "word_marks.py"), "--episode", ep, "--lang", lang, "--model", str(Path(args.models) / "kokoro-v1.0.onnx")],
+        # exact word times first, then captions and word_timing.json, which use
+        # them wherever they match the wav. Kokoro reads its duration tensor;
+        # a Piper episode has none, so it forced-aligns with faster-whisper
+        # (round 2) instead of keeping the estimate.
+        if narration_spec(episode):
+            marks = [PY, str(tools / "word_marks.py"), "--episode", ep, "--lang", lang,
+                     "--engine", "faster-whisper", "--wer"]
+        else:
+            marks = [PY, str(tools / "word_marks.py"), "--episode", ep, "--lang", lang,
+                     "--model", str(Path(args.models) / "kokoro-v1.0.onnx")]
+        return [marks,
                 [PY, str(tools / "captions.py"), "--episode", ep, "--lang", lang]] + (
                # mouths for characters who speak on screen (an episode with only the narrator has none)
                [[PY, str(tools / "lip_sync.py"), "--episode", ep, "--lang", lang]] if has_characters(episode) else [])

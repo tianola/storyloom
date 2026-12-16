@@ -41,7 +41,7 @@ from workflow.config import style_contract  # noqa: E402
 from workflow.episode import (  # noqa: E402
     archive_sources, cut_path, full_audio_path, full_audio_with_bed_path, graded_path,
     manifest_path, master, music_bed_path, render_dir, require_coverage, resolve,
-    segments_dir, shot_lengths_path, shots, shots_path, vo_dir,
+    segments_dir, shot_lengths_path, shot_parts, shots, shots_path, vo_dir,
 )
 
 # The delivery spec is the contract's, not this file's: qc_episode.py judges the master against
@@ -95,9 +95,14 @@ def narration_seconds(manifest, shot_map):
     seconds = {}
     for u in manifest["utterances"]:
         entry = shot_map.get(u["id"])
-        if not entry or entry[0] in PER_UTTERANCE_CLIPS:
+        if not entry:
             continue
-        seconds[entry[1]] = seconds.get(entry[1], 0.0) + u["samples"] / rate
+        # a split line (archive establishing, then a 3D beat) sizes each part
+        # by the seconds it is actually on screen, not the whole line
+        for kind, name, secs in shot_parts(entry, u["samples"] / rate):
+            if kind in PER_UTTERANCE_CLIPS:
+                continue
+            seconds[name] = seconds.get(name, 0.0) + (secs or 0.0)
     return seconds
 
 
@@ -792,8 +797,45 @@ def write_shot_lengths(episode, manifest, shot_map, lang="en"):
     return path
 
 
+def _cut_slice(visual_path, start, frames, out_path):
+    """One slice of one visual clip, exactly `frames` long at the canvas size."""
+    ext = visual_path.suffix.lower()
+    vf = (f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,"
+          f"pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2")
+    if ext == ".png":
+        subprocess.run([
+            "ffmpeg", "-y", "-loop", "1", "-i", str(visual_path),
+            "-frames:v", str(frames), "-vf", vf,
+            "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-preset", "ultrafast", "-crf", "23", "-r", str(FPS), str(out_path),
+        ], capture_output=True, check=True)
+    elif ext == ".mp4":
+        # Each utterance takes the next slice of its beat instead of replaying it from
+        # frame 0: two sentences over one shot are two halves of one camera move, and
+        # restarting the move at every sentence boundary is the rewind the episode
+        # reads as motion graphics. A short source loops only when the narration asks for
+        # more screen time; cloning its last frame would turn archival motion into a still.
+        src_dur = probe_duration(visual_path)
+        duration_s = frames / FPS
+        overrun = start + duration_s - src_dur
+        if overrun > 0:
+            input_args = ["-stream_loop", "-1", "-i", str(visual_path), "-ss", f"{start:.3f}"]
+        else:
+            input_args = ["-ss", f"{start:.3f}", "-i", str(visual_path)]
+        subprocess.run([
+            "ffmpeg", "-y", *input_args, "-frames:v", str(frames), "-vf", vf,
+            "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-preset", "ultrafast", "-crf", "23", "-r", str(FPS), "-an", str(out_path),
+        ], capture_output=True, check=True)
+
+
 def build_segments(episode, manifest, shot_map, lang="en"):
-    """Build individual video segments for each utterance."""
+    """Build individual video segments for each utterance.
+
+    A split entry (archive establishing for its first seconds, then a 3D
+    beat) is cut as sub-slices concatenated into the one utterance segment,
+    so the film clock and segment list are unchanged.
+    """
     print("Building video segments...", flush=True)
     seg_dir = segments_dir(episode, lang)
     seg_dir.mkdir(parents=True, exist_ok=True)
@@ -818,61 +860,40 @@ def build_segments(episode, manifest, shot_map, lang="en"):
         begin = u.get("startSample", clock)
         clock = u.get("endSample", begin + u["samples"])
         frames = round(clock / rate * FPS) - round(begin / rate * FPS)
-        visual_path = visual_for(episode, uid, shot_map[uid], CONTRACT, lang)
         seg_path = seg_dir / f"{uid}.mp4"
-
-        # The cursor advances whether or not this segment is already cached: a cached slice
-        # still occupies its span of the beat, and skipping the bookkeeping would hand every
-        # later utterance the first slice again — a half-populated segments/ directory would
-        # then assemble a rewindy episode that looks like the fix did nothing.
-        start = None
-        if visual_path.suffix.lower() == ".mp4":
-            start = consumed.get(str(visual_path), 0.0)
-            consumed[str(visual_path)] = start + duration_s
-
-        key = f"{file_print(visual_path)}|{start if start is not None else 0.0:.3f}|{duration_s:.4f}|{frames}f"
+        parts = shot_parts(shot_map[uid], duration_s)
+        # frame counts per part by cumulative rounding, so parts sum to the segment
+        part_frames, acc = [], 0.0
+        for _kind, _name, secs in parts:
+            acc += secs or 0.0
+            part_frames.append(round(acc / duration_s * frames) - sum(part_frames))
+        slices = []
+        for (kind, name, secs), pframes in zip(parts, part_frames):
+            visual_path = visual_for(episode, uid, (kind, name), CONTRACT, lang)
+            # The cursor advances whether or not this segment is already cached: a cached slice
+            # still occupies its span of the beat, and skipping the bookkeeping would hand every
+            # later utterance the first slice again.
+            start = None
+            if visual_path.suffix.lower() == ".mp4":
+                start = consumed.get(str(visual_path), 0.0)
+                consumed[str(visual_path)] = start + (secs or duration_s)
+            slices.append((visual_path, start or 0.0, pframes))
+        key = "|".join(f"{file_print(v)}|{st:.3f}|{fr}f" for v, st, fr in slices) + f"|{duration_s:.4f}"
         if seg_path.exists() and stamps.get(uid) == key:
             continue
         stamps.pop(uid, None)
-
-        ext = visual_path.suffix.lower()
-        if ext == ".png":
-            subprocess.run([
-                "ffmpeg", "-y",
-                "-loop", "1", "-i", str(visual_path),
-                "-frames:v", str(frames),
-                "-vf", f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2",
-                "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                "-preset", "ultrafast", "-crf", "23",
-                "-r", str(FPS),
-                str(seg_path),
-            ], capture_output=True, check=True)
-        elif ext == ".mp4":
-            # Each utterance takes the next slice of its beat instead of replaying it from
-            # frame 0: two sentences over one shot are two halves of one camera move, and
-            # restarting the move at every sentence boundary is the rewind the episode
-            # reads as motion graphics. A short source loops only when the narration asks for
-            # more screen time; cloning its last frame would turn archival motion into a still.
-            src_dur = probe_duration(visual_path)
-            vf = (f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,"
-                  f"pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2")
-            overrun = start + duration_s - src_dur
-            if overrun > 0:
-                input_args = ["-stream_loop", "-1", "-i", str(visual_path),
-                              "-ss", f"{start:.3f}"]
-            else:
-                input_args = ["-ss", f"{start:.3f}", "-i", str(visual_path)]
-            subprocess.run([
-                "ffmpeg", "-y",
-                *input_args,
-                "-frames:v", str(frames),
-                "-vf", vf,
-                "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                "-preset", "ultrafast", "-crf", "23",
-                "-r", str(FPS),
-                "-an",
-                str(seg_path),
-            ], capture_output=True, check=True)
+        if len(slices) == 1:
+            _cut_slice(slices[0][0], slices[0][1], slices[0][2], seg_path)
+        else:
+            sub_paths = []
+            for i, (visual_path, start, pframes) in enumerate(slices):
+                sub = seg_dir / f"{uid}.part{i + 1}.mp4"
+                _cut_slice(visual_path, start, pframes, sub)
+                sub_paths.append(sub)
+            list_file = seg_dir / f"{uid}.parts.txt"
+            list_file.write_text(concat_list(sub_paths), encoding="utf-8")
+            subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(list_file),
+                            "-c", "copy", str(seg_path)], capture_output=True, check=True)
         stamps[uid] = key
         stamps_path.write_text(json.dumps(stamps, indent=0), encoding="utf-8")
 

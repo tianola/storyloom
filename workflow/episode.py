@@ -234,6 +234,30 @@ def render_dir(episode, kind: str, contract: dict, lang="en") -> Path:
     return Path(episode) / "renders" / kind
 
 
+
+def shot_parts(entry, total_seconds=None):
+    """[(kind, name, seconds|None)] for one shot-table entry.
+
+    A plain entry is one part. A `split` entry (round 2: an archival
+    place-establishing shot held only for its first seconds, then a 3D
+    beat under the same narration line) carries its parts as the last
+    tuple element; explicit part seconds are honoured and the last part
+    takes the remainder of `total_seconds` when given.
+    """
+    split = entry[4] if len(entry) > 4 else None
+    if not split:
+        return [(entry[0], entry[1], total_seconds)]
+    parts, used = [], 0.0
+    for i, part in enumerate(split):
+        secs = part.get("seconds")
+        if secs is None and total_seconds is not None and i == len(split) - 1:
+            secs = max(0.0, total_seconds - used)
+        if secs is not None:
+            used += float(secs)
+        parts.append((part["kind"], part["name"], float(secs) if secs is not None else None))
+    return parts
+
+
 def shots(episode, contract: dict, lang="en") -> dict:
     """`{(utterance id, kind, name, title, subtitle)}` for every shot in the film.
 
@@ -276,6 +300,29 @@ def shots(episode, contract: dict, lang="en") -> dict:
         for field in ("title", "subtitle"):
             if field in record:
                 entry.append(record[field])
+        split = record.get("split")
+        if split is not None:
+            if not isinstance(split, list) or len(split) < 2:
+                raise ValueError(f"{path}: {uid} split must list at least two parts")
+            parts = []
+            for part in split:
+                if not isinstance(part, dict) or part.get("kind") not in declared \
+                        or not str(part.get("name") or "").strip():
+                    raise ValueError(f"{path}: {uid} split part {part!r} needs a declared "
+                                     f"kind {sorted(declared)} and a name")
+                secs = part.get("seconds")
+                if secs is not None and not (isinstance(secs, (int, float)) and secs > 0):
+                    raise ValueError(f"{path}: {uid} split part seconds must be positive, got {secs!r}")
+                parts.append({"kind": part["kind"], "name": part["name"],
+                              **({"seconds": float(secs)} if secs is not None else {})})
+            if (parts[0]["kind"], parts[0]["name"]) != (kind, name):
+                raise ValueError(f"{path}: {uid} split must start with the entry's own "
+                                 f"{kind}/{name}, so legacy readers see the first visual")
+            if any("seconds" not in part for part in parts[:-1]):
+                raise ValueError(f"{path}: {uid} split parts before the last need explicit seconds")
+            while len(entry) < 4:  # split rides after title/subtitle, always at index 4
+                entry.append("")
+            entry.append(tuple(parts))
         shot_map[uid] = tuple(entry)
     return shot_map
 
@@ -327,8 +374,9 @@ def archive_sources(episode, contract: dict, lang="en") -> dict:
 
     wanted: dict[str, list] = {}
     for uid, entry in shots(episode, contract, lang).items():
-        if entry[0] == "archive":
-            wanted.setdefault(entry[1], []).append(uid)
+        for kind, name, _secs in shot_parts(entry):
+            if kind == "archive":
+                wanted.setdefault(name, []).append(uid)
 
     problems, found = [], {}
     for name, uids in wanted.items():

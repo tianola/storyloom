@@ -217,12 +217,26 @@ def load_timeline(episode: Path, lang="en") -> list[Shot]:
     shots = []
     for u in sorted(manifest["utterances"], key=lambda x: x["startSample"]):
         entry = shot_map.get(u["id"], {})
+        start = u["startSample"] / sample_rate
+        duration = u["samples"] / sample_rate
+        split = entry.get("split") or []
+        if len(split) > 1:
+            # one line, two visuals: the archive establishing shot is judged
+            # at its real screen time, not the whole line's
+            edge = min(float(split[0].get("seconds") or 0.0), duration)
+            shots.append(Shot(id=u["id"], kind=split[0].get("kind", "unknown"),
+                              name=split[0].get("name", f"unmapped-{u['id']}"),
+                              start=start, duration=edge))
+            shots.append(Shot(id=f"{u['id']}b", kind=split[1].get("kind", "unknown"),
+                              name=split[1].get("name", f"unmapped-{u['id']}"),
+                              start=start + edge, duration=duration - edge))
+            continue
         shots.append(Shot(
             id=u["id"],
             kind=entry.get("kind", "unknown"),
             name=entry.get("name", f"unmapped-{u['id']}"),
-            start=u["startSample"] / sample_rate,
-            duration=u["samples"] / sample_rate,
+            start=start,
+            duration=duration,
         ))
     return shots
 

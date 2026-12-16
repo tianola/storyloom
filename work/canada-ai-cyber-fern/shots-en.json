@@ -21,7 +21,18 @@
     "kind": "archive",
     "name": "ottawa-2014",
     "title": "",
-    "subtitle": ""
+    "subtitle": "",
+    "split": [
+      {
+        "kind": "archive",
+        "name": "ottawa-2014",
+        "seconds": 5.8
+      },
+      {
+        "kind": "3d",
+        "name": "beat-02b"
+      }
+    ]
   },
   "u005": {
     "kind": "3d",

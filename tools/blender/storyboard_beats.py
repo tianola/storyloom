@@ -15,7 +15,9 @@
     spec it was never told about — the rollout queue always passes --video-system.
 
 Inputs, both under the episode folder:
-  storyboard[-en].json    {"beats": {name: {scene, params, shots, labels, actions, hud, counter}}}
+  storyboard[-en].json    {"beats": {name: {scene, params, shots, labels, actions, hud, counter,
+                             environment, cast}}}  (environment: layered set kind or null for a
+                             declared void; cast role entries: characters.CAST, see workflow/storyboard.py)
   shot_lengths[-en].json  {name: seconds}
   video-system-spec[-en].json  the generated spec (tools/video_system.py --out), when --video-system is used
 Optional: word_timing[-en].json {name: [{"word": "...", "start": seconds}]} resolves `word:<text>` times.
@@ -287,6 +289,63 @@ def _floor_at(origin, direction, z0):
     return origin + direction * ((z0 - origin.z) / direction.z)
 
 
+
+def place_role_cast(st, scene_set, plan, spec, seconds, words, n, c, bounds):
+    """A round-2 declared role (characters.CAST) standing in the set.
+
+    `screen` is the feet point; the figure is `height` of the frame tall,
+    facing the camera, shown for its shot/span (the whole beat by default).
+    A role without `screen` is already in the scene set (a people-row row,
+    the campus plaza) and is not placed a second time.
+    """
+    import characters
+    if not c.get("screen"):
+        return
+    cam = bpy.context.scene.camera
+    if c.get("span"):
+        t0 = when(c["span"][0], seconds, words, default=0.0)
+        t1 = when(c["span"][1], seconds, words, default=seconds)
+    elif "shot" in c:
+        t0, t1 = bounds[min(int(c["shot"]), len(bounds) - 1)]
+    else:
+        t0, t1 = 0.0, seconds
+    f0, f1 = max(1, round(t0 * FPS) + 1), max(2, round(t1 * FPS))
+    bpy.context.scene.frame_set(min(f0 + 1, max(1, f1 - 1)))
+    bpy.context.view_layer.update()
+    u, v = c["screen"]
+    origin, ray = _screen_ray(cam, u, v)
+    k = next((i for i, (a, b) in enumerate(bounds) if a <= t0 < b), 0)
+    target = Vector(scene_set.views[plan[k]["view"]]["target"]) if plan[k].get("view") in scene_set.views else origin + ray * 8
+    reach = (target - origin).length
+    foot = _ground(origin, ray, reach * 0.8) - ray * (0.03 * reach)
+    foot.z = getattr(scene_set, "floor_z", 0.0)
+    depth = (foot - origin).dot(cam.matrix_world.to_quaternion() @ Vector((0, 0, -1)))
+    frame_h = 2 * depth * math.tan(cam.data.angle_y / 2)
+    scale = c.get("height", 0.34) * frame_h / 2.08  # sets.figure is ~2.08 units at scale 1
+    to_cam = origin - foot
+    yaw = math.atan2(to_cam.x, -to_cam.y)
+    ob = characters.cast_member(f"cast-{n}-{c['role']}", c["role"], tuple(foot),
+                                facing=yaw, scale=scale, tone_index=n,
+                                accent_trim=bool(c.get("lead")))
+    # hide_render on an empty does not hide its children: key every descendant
+    stack, seen = [ob], []
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            continue
+        seen.append(cur)
+        stack.extend(cur.children)
+    for part in seen:
+        part.hide_render = True
+        part.keyframe_insert("hide_render", frame=1)
+        part.hide_render = False
+        part.keyframe_insert("hide_render", frame=f0)
+        if f1 < round(seconds * FPS):
+            part.hide_render = True
+            part.keyframe_insert("hide_render", frame=f1 + 1)
+        part.hide_render = False
+
+
 def place_cast(st, scene_set, plan, spec, seconds, words):
     """Sprites from the storyboard's `cast`: each stands where its screen point meets the set, as
     tall as `height` of the frame, facing the camera, shown only during its shot."""
@@ -296,6 +355,9 @@ def place_cast(st, scene_set, plan, spec, seconds, words):
     import people as _people
     PLACED.clear()
     for n, c in enumerate(spec.get("cast", [])):
+        if c.get("role"):
+            place_role_cast(st, scene_set, plan, spec, seconds, words, n, c, bounds)
+            continue
         if c.get("render") == "3d":
             place_human3d(st, scene_set, plan, spec, seconds, words, n, c, bounds)
             continue
@@ -1096,8 +1158,13 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
     for i, shot in enumerate(plan):
         entry, previous = view_to_shot(scene, shot, i, previous, plan_beat, applied)
         shots.append(entry)
+    # Round 2: the storyboard declares the layered environment per beat;
+    # absent means the studio default, null a deliberate void (look.shoot).
+    environment = spec["environment"] if "environment" in spec else "studio"
     st = look.shoot(shots, lens=scene.lens, floor_z=scene.floor_z, floor_grid=scene.floor_grid, gain=scene.gain,
-                    lighting=getattr(scene, "lighting", "studio"))
+                    lighting=getattr(scene, "lighting", "studio"), environment=environment)
+    applied["environment"] = environment
+    applied["cast_roles"] = [c["role"] for c in spec.get("cast") or [] if c.get("role")]
     st.offscreen = []
 
     if spec.get("extras", "pixel") == "none":

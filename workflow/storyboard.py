@@ -13,7 +13,17 @@ from pathlib import Path
 
 CATALOG_PATH = Path(__file__).with_name("scenes.json")
 MAX_LABEL = 32
-BEAT_KEYS = {"scene", "params", "shots", "labels", "actions", "hud", "counter", "note", "cast", "cut", "extras"}
+BEAT_KEYS = {"scene", "params", "shots", "labels", "actions", "hud", "counter", "note", "cast", "cut", "extras",
+             "environment"}
+# Round 2: the layered set a beat is dressed in (tools/blender/techniques/lighting.py
+# ENVIRONMENT_KINDS; look.shoot dresses it). None is a declared deliberate void.
+ENVIRONMENTS = ("studio", "campus", "office", "server", "document", "map", "street", "stage")
+# Round 2 declared cast roles (tools/blender/models/characters.py CAST): one stylized
+# faceless family, role by silhouette/prop. A role entry is {"role": ..., "lead": bool,
+# "screen": [u, v], "height": fraction, "shot"/"span": window}; without "screen" the
+# role is already in the scene set (people-row row, campus plaza) and is not placed again.
+CAST_ROLES = ("official", "engineer", "citizen", "researcher", "student", "presenter",
+              "security", "guide")
 # "extras": "pixel" (default) keeps the pixel people a scene puts in its set; "none" removes them
 EXTRAS = ("pixel", "none")
 # how a beat without explicit shots is cut (default_shots below)
@@ -35,7 +45,9 @@ CAST_KEYS = {"who", "screen", "height", "shot", "hop", "walk", "flip", "word", "
              # still, "idle" false stops breathing and head motion, "place" "start" frames on the first frame
              "at", "facing", "look", "gesture", "idle", "place",
              # "gestures": [{"kind", "at", "until", "target", "side", "wiggle"}] gestures with a meaning, on words
-             "gestures", "walk_to", "walk_speed"}
+             "gestures", "walk_to", "walk_speed",
+             # round-2 declared role cast (characters.CAST)
+             "role", "lead"}
 
 # 3D people (rigged CharMorph characters, built by tools/blender/human3d_build.py). Only these may take render "3d".
 HUMAN3D_CHARACTERS = ("semmelweis", "doctor", "student", "midwife", "mother", "explorer")
@@ -300,6 +312,17 @@ def validate(storyboard, catalog=None, lengths=None, cast=None, warnings=None):
         errors += _param_errors(where, scene, beat.get("params") or {}, spec)
         if "cut" in beat and beat["cut"] not in CUTS:
             errors.append(f"{where}: cut must be one of {sorted(CUTS)}, got {beat['cut']!r}")
+        if "environment" in beat and beat["environment"] is not None \
+                and beat["environment"] not in ENVIRONMENTS:
+            errors.append(f"{where}: environment must be one of {list(ENVIRONMENTS)} or null "
+                          f"(a declared void), got {beat['environment']!r}")
+        # a people-row's declared cast and its params roles are one decision, stated twice
+        if scene == "people-row":
+            declared = [c.get("role") for c in beat.get("cast") or [] if c.get("role")]
+            row_roles = (beat.get("params") or {}).get("roles") or []
+            if declared and row_roles and declared != list(row_roles):
+                errors.append(f"{where}: cast roles {declared} do not match params.roles "
+                              f"{list(row_roles)}; the row that is built must be the cast declared")
         for i, shot in enumerate(beat.get("shots") or []):
             if set(shot) - SHOT_KEYS:
                 errors.append(f"{where}: shot {i + 1} has unknown keys {sorted(set(shot) - SHOT_KEYS)}")
@@ -336,8 +359,19 @@ def validate(storyboard, catalog=None, lengths=None, cast=None, warnings=None):
                 errors.append(f"{where}: action '{action.get('name')}' has a bad at {action['at']!r}")
         shots = beat.get("shots") or []
         for c in beat.get("cast") or []:
-            who = c.get("who")
-            if c.get("render") == "3d":
+            who = c.get("who") or c.get("role")
+            if c.get("role") is not None:
+                if c["role"] not in CAST_ROLES:
+                    errors.append(f"{where}: cast role {c['role']!r} is not one of {list(CAST_ROLES)}")
+                if "who" in c or "render" in c:
+                    errors.append(f"{where}: cast role '{who}' takes no 'who'/'render'; "
+                                  "a role is built by characters.cast_member")
+                if "lead" in c and not isinstance(c["lead"], bool):
+                    errors.append(f"{where}: cast role '{who}' lead must be true/false")
+                if "span" in c and not (isinstance(c["span"], list) and len(c["span"]) == 2
+                                        and all(_time_ok(v) for v in c["span"])):
+                    errors.append(f"{where}: cast role '{who}' span must be [from, until] times")
+            elif c.get("render") == "3d":
                 errors += _human3d_errors(where, c, people, cast, warnings)
             else:
                 if who not in CAST and who not in actors:
@@ -346,7 +380,11 @@ def validate(storyboard, catalog=None, lengths=None, cast=None, warnings=None):
             if set(c) - CAST_KEYS:
                 errors.append(f"{where}: cast '{who}' has unknown keys {sorted(set(c) - CAST_KEYS)}")
             screen = c.get("screen")
-            if not (isinstance(screen, list) and len(screen) == 2
+            # a role without screen is already standing in the scene set; every
+            # other cast entry is placed from its screen point and must name one
+            if screen is None and c.get("role") is not None:
+                pass
+            elif not (isinstance(screen, list) and len(screen) == 2
                     and all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in screen)):
                 errors.append(f"{where}: cast '{who}' needs 'screen' [u, v] within 0..1")
             h = c.get("height", 0.25)

@@ -44,10 +44,15 @@ def beats_of(episode, lang="en"):
     shots = json.loads(shots_path(episode, lang).read_text(encoding="utf-8"))
     beats = {}
     for uid, shot in shots.items():
-        if shot["kind"] != "3d":
-            continue
-        beat = beats.setdefault(shot["name"], {"name": shot["name"], "text": [], "seconds": lengths.get(shot["name"])})
-        beat["text"].append(said.get(uid, ""))
+        # a split line hands its second part to a 3D beat (archive establishing,
+        # then map/document): that beat needs a storyboard entry too
+        parts = shot.get("split") or [shot]
+        for part in parts:
+            if part["kind"] != "3d":
+                continue
+            beat = beats.setdefault(part["name"], {"name": part["name"], "text": [],
+                                                   "seconds": lengths.get(part["name"])})
+            beat["text"].append(said.get(uid, ""))
     return [{**b, "text": " ".join(b["text"])} for b in beats.values()]
 
 

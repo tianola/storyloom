@@ -234,12 +234,18 @@ class StrictValidation(unittest.TestCase):
         self.assertTrue(any("montage" in f["message"] and "explicit shots" in f["message"]
                             for f in findings), findings)
 
-    def test_palette_drift_against_the_style_contract_warns_but_does_not_fail(self):
-        findings = V.lint_storyboard(board(), SYSTEM)
+    def test_palette_drift_against_the_style_contract_is_an_error(self):
+        # round 2: canonical accent is #d9822b everywhere; the shipped system
+        # agrees, and a second gold (the old #ecbf59 spelling) refuses the spec
+        self.assertEqual([f for f in V.lint_storyboard(board(), SYSTEM)
+                          if f["field"].startswith("palette.")], [])
+        drifted = json.loads(json.dumps(SYSTEM))
+        drifted["palette"]["accent"]["hex"] = "#ecbf59"
+        findings = V.lint_storyboard(board(), drifted)
         drift = [f for f in findings if f["field"] == "palette.accent"]
         self.assertEqual(len(drift), 1)
-        self.assertEqual(drift[0]["severity"], "warn")
-        self.assertIn("#ecbf59", drift[0]["message"])
+        self.assertEqual(drift[0]["severity"], "error")
+        self.assertIn("#d9822b", drift[0]["message"])
 
 
 if __name__ == "__main__":

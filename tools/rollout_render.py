@@ -59,7 +59,7 @@ from workflow.config import blender_executable, style_contract  # noqa: E402
 from workflow.console import ensure_utf8_stdout  # noqa: E402
 from workflow import render_profiles  # noqa: E402
 from workflow.episode import (dist_path, master, qc_dir, render_dir, rollout_plan,  # noqa: E402
-                              resolve, segments_dir, shot_lengths_path, shots,
+                              resolve, segments_dir, shot_lengths_path, shot_parts, shots,
                               video_system_spec_path)
 
 import assemble_episode  # noqa: E402
@@ -195,7 +195,7 @@ def beat_names():
     diagrams built by manim, archive clips ingested below — have no frames for this queue to write.
     `total_frames()` is the same cost model, so it follows the same scope.
     """
-    names = {e[1] for e in shot_map().values() if e[0] == "3d"}
+    names = {name for e in shot_map().values() for kind, name, _s in shot_parts(e) if kind == "3d"}
     table = json.loads(SHOT_LENGTHS.read_text(encoding="utf-8"))
     unknown = sorted(names - set(table))
     if unknown:

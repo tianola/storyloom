@@ -1131,3 +1131,24 @@ easing, μήκος πλάνου, fonts, μουσική στάθμη, chapters, a
 - Narration request voice metadata corrected to Piper; all 34 WAVs regenerated successfully. Actual duration: 471.43 seconds (7:51.43), 10395136 samples at 22050 Hz.
 - Captions, word timings and 19 shot lengths regenerated from that manifest. Storyboard brief remains older. Planning again stopped on zero archive screen time. No render/master produced.
 - Next production task is archival sourcing and editorial shot design, followed by updated storyboard/brief and rendering. Full listening/visual review remains required.
+
+## Empty frame: definition and gate
+A frame is empty when all of these hold: no focal subject occupying at
+least ~4% of frame area or clearly readable at mobile width; no label,
+document, map element or cast member carrying new information; motion
+score below the static-hold threshold; and no declared intentional hold
+(interview answer, scale build, pre-reveal pause) in the storyboard.
+Empty frames are measured on mid-stills per shot with OpenCV metrics
+(accent share, edge density, luminance distribution) as warn-first,
+and confirmed by eye on the contact sheet. A declared hold is not
+empty; an undeclared empty shot is a design failure, fixed by set
+dressing, reframing, a label anchor, cast presence or a cut — never by
+adding decoration without information.
+
+## Visual gate v2 (vs v1)
+v1 checked numbers plus a contact-sheet look. v2 keeps both and adds:
+side-by-side v1/v2 still comparison for every look change (same frame,
+same crop), mobile-width check (320px) for hook frames and thumbnail,
+grayscale check for focal hierarchy, empty-frame report per shot, and
+a written reason per change. A look change without a v1/v2 pair is not
+approved, and approval happens on draft stills before any full render.
