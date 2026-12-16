@@ -95,31 +95,27 @@
     },
     "beat-02": {
       "scene": "flow-diagram",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
+          "start": 0,
           "move": "push"
         },
         {
-          "view": "first",
-          "start": 3.2,
-          "move": "drift"
-        },
-        {
-          "view": "last",
-          "start": 7.8,
-          "move": "drift"
+          "view": "wide",
+          "to": "first",
+          "start": 2.5,
+          "glide": "log"
         },
         {
           "view": "at:node2",
-          "start": 10.4,
-          "move": "push"
+          "start": 12.0,
+          "move": "drift"
         }
       ],
       "labels": [],
-      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~13s planning clock",
+      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~13s planning clock; held travel move carries the explanation, quick cutaways bookend it",
       "params": {
         "nodes": [
           "Confirmed",
@@ -130,42 +126,23 @@
     },
     "beat-03": {
       "scene": "timeline",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
-          "move": "push"
-        },
-        {
-          "view": "start",
-          "start": 4.0,
-          "move": "drift"
-        },
-        {
-          "view": "end",
-          "start": 7.0,
-          "move": "drift"
-        },
-        {
-          "view": "at:event2",
-          "start": 12.0,
+          "start": 0,
           "move": "push"
         },
         {
           "view": "wide",
-          "start": 15.5,
-          "move": "drift"
+          "to": "start",
+          "start": 2.5,
+          "glide": "log"
         },
         {
-          "view": "start",
-          "start": 19.5,
+          "view": "at:event2",
+          "start": 24.9,
           "move": "drift"
-        },
-        {
-          "view": "end",
-          "start": 22.5,
-          "move": "push"
         }
       ],
       "labels": [
@@ -180,7 +157,7 @@
           "at": 0.75
         }
       ],
-      "note": "fern-grade map_dive; known-cut plan 7 shots over ~27s planning clock",
+      "note": "fern-grade map_dive; known-cut plan 7 shots over ~27s planning clock; held travel move carries the explanation, quick cutaways bookend it",
       "params": {
         "events": [
           "Late November",
@@ -236,46 +213,27 @@
     },
     "beat-05": {
       "scene": "campus",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
+          "start": 0,
           "move": "push"
-        },
-        {
-          "view": "low",
-          "start": 4.0,
-          "move": "drift"
-        },
-        {
-          "view": "at:building",
-          "start": 7.0,
-          "move": "drift"
         },
         {
           "view": "wide",
-          "start": 12.0,
-          "move": "push"
-        },
-        {
-          "view": "low",
-          "start": 15.5,
-          "move": "drift"
+          "to": "low",
+          "start": 2.5,
+          "glide": "log"
         },
         {
           "view": "at:building",
-          "start": 19.5,
+          "start": 24.1,
           "move": "drift"
-        },
-        {
-          "view": "wide",
-          "start": 22.5,
-          "move": "push"
         }
       ],
       "labels": [],
-      "note": "fern-grade map_dive; known-cut plan 7 shots over ~27s planning clock"
+      "note": "fern-grade map_dive; known-cut plan 7 shots over ~27s planning clock; held travel move carries the explanation, quick cutaways bookend it"
     },
     "beat-06": {
       "scene": "flow-diagram",
@@ -367,31 +325,27 @@
     },
     "beat-07": {
       "scene": "layer-stack",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
+          "start": 0,
           "move": "push"
-        },
-        {
-          "view": "top",
-          "start": 3.2,
-          "move": "drift"
-        },
-        {
-          "view": "at:layer2",
-          "start": 7.8,
-          "move": "drift"
         },
         {
           "view": "wide",
-          "start": 10.4,
-          "move": "push"
+          "to": "top",
+          "start": 2.5,
+          "glide": "log"
+        },
+        {
+          "view": "at:layer2",
+          "start": 12.9,
+          "move": "drift"
         }
       ],
       "labels": [],
-      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~14s planning clock",
+      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~14s planning clock; held travel move carries the explanation, quick cutaways bookend it",
       "params": {
         "layers": [
           "Search",
@@ -589,42 +543,23 @@
     },
     "beat-11": {
       "scene": "scale-compare",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
+          "start": 0,
           "move": "push"
-        },
-        {
-          "view": "many",
-          "start": 3.2,
-          "move": "drift"
-        },
-        {
-          "view": "at:one",
-          "start": 7.8,
-          "move": "drift"
         },
         {
           "view": "wide",
-          "start": 10.4,
-          "move": "push"
-        },
-        {
-          "view": "many",
-          "start": 15.6,
-          "move": "drift"
+          "to": "many",
+          "start": 2.5,
+          "glide": "log"
         },
         {
           "view": "at:one",
-          "start": 19.4,
+          "start": 24.1,
           "move": "drift"
-        },
-        {
-          "view": "wide",
-          "start": 22.3,
-          "move": "push"
         }
       ],
       "labels": [
@@ -634,7 +569,7 @@
           "at": 0.3
         }
       ],
-      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~26s planning clock",
+      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~26s planning clock; held travel move carries the explanation, quick cutaways bookend it",
       "params": {
         "many": 60
       }
@@ -751,46 +686,27 @@
     },
     "beat-14": {
       "scene": "server-racks",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
+          "start": 0,
           "move": "push"
-        },
-        {
-          "view": "drawer",
-          "start": 3.2,
-          "move": "drift"
-        },
-        {
-          "view": "at:racks",
-          "start": 7.8,
-          "move": "drift"
         },
         {
           "view": "wide",
-          "start": 10.4,
-          "move": "push"
-        },
-        {
-          "view": "drawer",
-          "start": 15.6,
-          "move": "drift"
+          "to": "drawer",
+          "start": 2.5,
+          "glide": "log"
         },
         {
           "view": "at:racks",
-          "start": 19.4,
+          "start": 24.1,
           "move": "drift"
-        },
-        {
-          "view": "wide",
-          "start": 22.3,
-          "move": "push"
         }
       ],
       "labels": [],
-      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~25s planning clock",
+      "note": "fern-grade steady_explain; known-cut plan 7 shots over ~25s planning clock; held travel move carries the explanation, quick cutaways bookend it",
       "params": {
         "count": 3,
         "pull": 1
@@ -798,31 +714,27 @@
     },
     "beat-15": {
       "scene": "flow-diagram",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
+          "start": 0,
           "move": "push"
-        },
-        {
-          "view": "first",
-          "start": 3.2,
-          "move": "drift"
-        },
-        {
-          "view": "last",
-          "start": 7.8,
-          "move": "drift"
         },
         {
           "view": "wide",
-          "start": 10.4,
-          "move": "push"
+          "to": "first",
+          "start": 2.5,
+          "glide": "log"
+        },
+        {
+          "view": "last",
+          "start": 12.0,
+          "move": "drift"
         }
       ],
       "labels": [],
-      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~13s planning clock",
+      "note": "fern-grade steady_explain; known-cut plan 4 shots over ~13s planning clock; held travel move carries the explanation, quick cutaways bookend it",
       "params": {
         "nodes": [
           "Isolate",
@@ -882,42 +794,23 @@
     },
     "beat-17": {
       "scene": "org-radial",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
+          "start": 0,
           "move": "push"
-        },
-        {
-          "view": "centre",
-          "start": 4.0,
-          "move": "drift"
-        },
-        {
-          "view": "at:ring",
-          "start": 7.0,
-          "move": "drift"
         },
         {
           "view": "wide",
-          "start": 12.0,
-          "move": "push"
-        },
-        {
-          "view": "centre",
-          "start": 15.5,
-          "move": "drift"
+          "to": "centre",
+          "start": 2.5,
+          "glide": "log"
         },
         {
           "view": "at:ring",
-          "start": 19.5,
+          "start": 25.8,
           "move": "drift"
-        },
-        {
-          "view": "wide",
-          "start": 22.5,
-          "move": "push"
         }
       ],
       "labels": [
@@ -927,7 +820,7 @@
           "at": 0.3
         }
       ],
-      "note": "fern-grade map_dive; known-cut plan 7 shots over ~24s planning clock",
+      "note": "fern-grade map_dive; known-cut plan 7 shots over ~24s planning clock; held travel move carries the explanation, quick cutaways bookend it",
       "params": {
         "rings": [
           8,
@@ -1001,21 +894,22 @@
     },
     "beat-19": {
       "scene": "statement",
-      "cut": "steady",
+      "cut": "travel",
       "shots": [
         {
           "view": "wide",
-          "start": 0.0,
+          "start": 0,
           "move": "push"
         },
         {
-          "view": "low",
-          "start": 6.0,
-          "move": "drift"
+          "view": "wide",
+          "to": "low",
+          "start": 2.5,
+          "glide": "log"
         },
         {
           "view": "at:centre",
-          "start": 10.5,
+          "start": 12.0,
           "move": "drift"
         }
       ],
@@ -1026,7 +920,7 @@
           "at": 0.4
         }
       ],
-      "note": "fern-grade held_payoff; known-cut plan 3 shots over ~14s planning clock",
+      "note": "fern-grade held_payoff; known-cut plan 3 shots over ~14s planning clock; held travel move carries the explanation, quick cutaways bookend it",
       "params": {
         "mood": "warm"
       }
