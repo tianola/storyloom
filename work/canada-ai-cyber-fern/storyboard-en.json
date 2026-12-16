@@ -5,73 +5,95 @@
       "cut": "montage",
       "shots": [
         {
+          "view": "mark",
+          "start": 0,
+          "move": "push"
+        },
+        {
+          "view": "at:mark",
+          "start": 1.4,
+          "move": "push"
+        },
+        {
           "view": "wide",
-          "start": 0.0,
+          "start": 3.6,
           "move": "push"
         },
         {
           "view": "at:title",
-          "start": 1.4
-        },
-        {
-          "view": "at:mark",
-          "start": 3.6
-        },
-        {
-          "view": "mark",
           "start": 4.8,
           "move": "push"
         },
         {
-          "view": "wide",
-          "start": 7.4
-        },
-        {
-          "view": "at:title",
-          "start": 9.0
+          "view": "mark",
+          "start": 7.4,
+          "move": "push"
         },
         {
           "view": "at:mark",
+          "start": 9.0,
+          "move": "push"
+        },
+        {
+          "view": "wide",
           "start": 10.9,
           "move": "push"
         },
         {
-          "view": "mark",
-          "start": 13.3
-        },
-        {
-          "view": "wide",
-          "start": 14.6
-        },
-        {
           "view": "at:title",
-          "start": 16.0,
+          "start": 13.3,
+          "move": "push"
+        },
+        {
+          "view": "mark",
+          "start": 14.6,
           "move": "push"
         },
         {
           "view": "at:mark",
-          "start": 18.2
-        },
-        {
-          "view": "mark",
-          "start": 19.4,
-          "move": "drift"
+          "start": 16.0,
+          "move": "push"
         },
         {
           "view": "wide",
-          "start": 22.0,
+          "start": 18.2,
           "move": "push"
         },
         {
           "view": "at:title",
+          "start": 19.4,
+          "move": "push"
+        },
+        {
+          "view": "mark",
+          "start": 22.0,
+          "move": "push"
+        },
+        {
+          "view": "at:mark",
           "start": 23.6,
-          "move": "drift"
+          "move": "push"
+        },
+        {
+          "view": "wide",
+          "start": 25.2,
+          "move": "push"
+        },
+        {
+          "view": "at:title",
+          "start": 26.6,
+          "move": "push"
+        },
+        {
+          "view": "mark",
+          "start": 28.2,
+          "move": "push"
         }
       ],
       "labels": [
         {
           "text": "Ottawa \u00b7 Dec 2",
-          "anchor": "title",
+          "anchor": "mark",
           "at": 0.05
         },
         {
@@ -362,19 +384,19 @@
       "cut": "steady",
       "shots": [
         {
-          "view": "wide",
+          "view": "at:many",
           "start": 0.0,
           "move": "push"
         },
         {
-          "view": "many",
+          "view": "at:many",
           "start": 3.2,
-          "move": "drift"
+          "move": "push"
         },
         {
           "view": "at:many",
           "start": 7.8,
-          "move": "drift"
+          "move": "push"
         },
         {
           "view": "at:one",
@@ -382,14 +404,14 @@
           "move": "push"
         },
         {
-          "view": "wide",
+          "view": "at:many",
           "start": 15.6,
-          "move": "drift"
+          "move": "push"
         },
         {
-          "view": "many",
+          "view": "at:many",
           "start": 19.4,
-          "move": "drift"
+          "move": "push"
         },
         {
           "view": "at:many",
@@ -398,7 +420,8 @@
         },
         {
           "view": "at:one",
-          "start": 25.5
+          "start": 25.5,
+          "move": "push"
         }
       ],
       "labels": [],
@@ -546,20 +569,20 @@
       "cut": "travel",
       "shots": [
         {
-          "view": "wide",
+          "view": "many",
           "start": 0,
           "move": "push"
         },
         {
-          "view": "wide",
-          "to": "many",
+          "view": "many",
+          "to": "at:many",
           "start": 2.5,
           "glide": "log"
         },
         {
-          "view": "at:one",
+          "view": "at:many",
           "start": 24.1,
-          "move": "drift"
+          "move": "push"
         }
       ],
       "labels": [
@@ -754,14 +777,14 @@
           "move": "push"
         },
         {
-          "view": "lead",
+          "view": "wide",
           "start": 3.2,
-          "move": "drift"
+          "move": "push"
         },
         {
-          "view": "at:person3",
+          "view": "wide",
           "start": 7.8,
-          "move": "drift"
+          "move": "push"
         },
         {
           "view": "wide",
@@ -769,14 +792,14 @@
           "move": "push"
         },
         {
-          "view": "lead",
+          "view": "wide",
           "start": 15.6,
-          "move": "drift"
+          "move": "push"
         },
         {
-          "view": "at:person3",
+          "view": "wide",
           "start": 19.4,
-          "move": "drift"
+          "move": "push"
         }
       ],
       "labels": [
@@ -876,7 +899,7 @@
       "labels": [
         {
           "text": "125,000 documents",
-          "anchor": "title",
+          "anchor": "mark",
           "at": 0.2
         },
         {
