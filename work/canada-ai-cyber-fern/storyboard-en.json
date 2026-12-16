@@ -575,12 +575,12 @@
         },
         {
           "view": "many",
-          "to": "at:many",
+          "to": "many",
           "start": 2.5,
           "glide": "log"
         },
         {
-          "view": "at:many",
+          "view": "many",
           "start": 24.1,
           "move": "push"
         }
