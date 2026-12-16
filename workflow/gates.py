@@ -250,6 +250,22 @@ GATES = {
                                 "checks": "the archival layer is waived for this episode, with reason, "
                                           "scope, approver and expiry on record",
                                 "proven_by": "python/test_qc_archive_layer.py"},
+    # --- fern-grade redesign (added 2026-12-16): retention/packaging/rhythm/type/sound
+    "fern-retention": {"stage": "script", "severity": "warn", "status": "added",
+                "checks": "hook word budget, wpm/sentence pacing, turn gaps, chapter rehooks and open loops per chapter (workflow/fern_grade.py retention_findings, enforced in qc_script)",
+                "proven_by": "python/test_fern_grade.py"},
+    "fern-packaging": {"stage": "script", "severity": "warn", "status": "added",
+                "checks": "title/thumbnail promise: 3 variants, title length, thumbnail <=3 complementary words, promise line declared (workflow/fern_grade.py packaging_findings)",
+                "proven_by": "python/test_fern_grade.py"},
+    "fern-known-rhythm": {"stage": "qc", "severity": "warn", "status": "added",
+                "checks": "known-cut shot rhythm from storyboard (cuts/min, hook density, median, CoV, labels/min), detector remains sync check (tools/qc_fern_grade.py)",
+                "proven_by": "python/test_fern_grade.py"},
+    "fern-type-color": {"stage": "plan", "severity": "error", "status": "added",
+                "checks": "single-source palette (drift is an error), unified type scale, paper/ink contrast (workflow/fern_grade.py type_color_findings)",
+                "proven_by": "python/test_fern_grade.py"},
+    "fern-sound-cues": {"stage": "assemble", "severity": "warn", "status": "added",
+                "checks": "sound cue sheet per beat with licence/fallback, cue gaps, loudness/true-peak/silence continuity (workflow/fern_grade.py sound_findings)",
+                "proven_by": "python/test_fern_grade.py"},
 }
 
 

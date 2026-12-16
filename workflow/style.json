@@ -820,5 +820,127 @@
       "pixel_rules": "warn until measured — a bound taken from a vendor checklist or a forum rather than from our own frames ships false positives, and a gate that blocks on an uncalibrated number gets bypassed. Promote to error only with the measured distribution in the finding text, the way rhythm.motion_static_max was placed in the empty band between 0.937 and 1.685",
       "calibration_owner": "the first episode that carries archival shots produces the distributions these bounds are set from"
     }
+  },
+  "fern_grade": {
+    "basis": "Measured 2026-12-16 on 8 reference documentaries (187.6 min) + 28-video catalog: 164.5wpm, 12.5-word sentences, 68 words first 30s, 13.7 cuts/min median shot 2.4s, recent hooks 37-38 cuts first minute, cold-open scene+stamp -> stakes 15-30s -> promise 35-115s -> branding after, continuous music 0-2 silences>0.7s at -15.7 LUFS, dark base + one signature colour, 1-4 word labels in ~31% frames, titles median 33 chars/6 words, thumbnails 1-3 complementary words. Logic only; own identity, no copied branding/assets/music/voice.",
+    "hook": {
+      "words_first_30s": [
+        45,
+        90
+      ],
+      "stakes_by_seconds": 30,
+      "promise_by_seconds": 115,
+      "branding_after_seconds": 35,
+      "first_sentence_max_words": 22
+    },
+    "script": {
+      "wpm": [
+        145,
+        185
+      ],
+      "sentence_mean_words": [
+        8,
+        16
+      ],
+      "sentence_p90_max_words": 24,
+      "turns_per_min_min": 1.2,
+      "questions_per_min": [
+        0.15,
+        1.2
+      ],
+      "max_gap_without_turn_seconds": 75,
+      "numbers_per_min_min": 0.8
+    },
+    "loops": {
+      "min_loops": 3,
+      "max_open_seconds": 240,
+      "rehook_each_chapter": true
+    },
+    "rhythm": {
+      "cuts_per_min": [
+        8,
+        20
+      ],
+      "hook_cuts_first_minute_min": 18,
+      "median_shot_seconds": [
+        1.6,
+        5.0
+      ],
+      "short_shot_share_min": 0.25,
+      "long_shot_share_max": 0.18,
+      "max_shot_seconds": 20,
+      "shot_cov_min": 0.35,
+      "labels_per_min": [
+        0.8,
+        3.2
+      ],
+      "label_max_words": 4
+    },
+    "packaging": {
+      "title_chars": [
+        18,
+        55
+      ],
+      "title_words": [
+        3,
+        9
+      ],
+      "thumbnail_words_max": 3,
+      "variants": 3,
+      "promise_met_by_seconds": 60
+    },
+    "type": {
+      "label_fraction": [
+        0.055,
+        0.075
+      ],
+      "title_fraction": [
+        0.14,
+        0.24
+      ],
+      "lower_third_fraction": [
+        0.045,
+        0.07
+      ],
+      "min_contrast": 4.5,
+      "faces": {
+        "display": "InterDisplay-Bold",
+        "label": "Inter-Bold",
+        "body": "Inter-Regular"
+      },
+      "rule": "one type scale everywhere: Blender labels, assembler cards, graphics, poster, thumbnails"
+    },
+    "color": {
+      "max_colours_per_shot": 3,
+      "signature_colours": 1,
+      "dark_base_share_min": 0.2,
+      "rule": "style.json is the single palette source; video-system hex not in style palette = palette-drift error; one signature colour per episode on dark base"
+    },
+    "sound": {
+      "lufs": [
+        -16,
+        -13.5
+      ],
+      "true_peak_max": -1.0,
+      "lra_max": 7.0,
+      "max_silence_seconds": 0.7,
+      "max_silences": 3,
+      "music_under_voice_db": [
+        7,
+        14
+      ],
+      "cue_every_seconds_max": 45,
+      "rule": "continuous music bed, ducked under voice, cue sheet per beat with licence/provenance and synth fallback"
+    },
+    "camera_presets": [
+      "cold_open_push",
+      "evidence_punch",
+      "map_dive",
+      "board_scan",
+      "montage_burst",
+      "held_payoff",
+      "steady_explain"
+    ],
+    "scene_mix_rule": "mix follows subject: 3D scene / map-diagram / document-screen / archive / people; no single scene type should dominate by default, cast is a declared decision not an absence"
   }
 }

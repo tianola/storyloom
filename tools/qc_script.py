@@ -911,6 +911,18 @@ def check(episode, contract=None, lang=None):
         dramatisation = json.loads(d_path.read_text(encoding="utf-8")) if d_path.exists() else {}
         check_cast(lines, read_cast(episode), dramatisation, known, add)
     check_language_variant(episode, script, words, seconds, lang, add, file_lang)
+    # Fern-grade retention/packaging (warn-first; loops/promise errors only when declared wrong)
+    try:
+        from workflow import fern_grade as _fg
+        _lines=[script[k] for k in script]
+        _f,_m=_fg.retention_findings(_lines,story,chapters,seconds,contract)
+        for _sev,_rule,_line,_msg in _f: add(_sev,_rule,_line,_msg)
+        _pack_path=episode/"script"/("packaging-en.json" if file_lang=="en" else "packaging.json")
+        if _pack_path.exists():
+            _pack=json.loads(_pack_path.read_text(encoding="utf-8"))
+            for _sev,_rule,_line,_msg in _fg.packaging_findings(_pack,contract): add(_sev,_rule,_line,_msg)
+    except Exception as _exc:  # never let the advisory layer break the script gate
+        add("warn","fern-grade",None,f"fern-grade checks skipped: {_exc}")
 
     stats = {"language": lang, "lines": len(script), "words": words, "estimated_seconds": round(seconds),
              "chapters": len(chapters), "verified_claims": len(known), "novelty_warnings": novelty_count,
