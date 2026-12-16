@@ -214,28 +214,46 @@ def validate_system(system):
 
 
 def palette_drift(system, contract=None):
-    """Warnings (never errors) where the video-system palette disagrees with workflow/style.json.
+    """Errors where the video-system palette disagrees with workflow/style.json.
 
-    The style contract's accent is the gold the scenes build with (kit.ACCENT); the video
-    system's accent is the gold the look is graded in. Two golds in one film is a real
-    divergence — the render applies the spec's palette and says so — but it is a
-    reconciliation to schedule, not a reason to refuse a render, so it warns."""
+    Round 2: style.json is the single palette source and drift is an error,
+    not a warning. The round-1 second gold (style linear displayed #ecbf59
+    beside video-system #d9822b) was reconciled to canonical #d9822b; any
+    future second spelling of a role — accent or any other — refuses the
+    spec instead of quietly grading the film in a colour the scenes did
+    not build with. A declared episode accent swap in style.json
+    fern_grade.color is the only legal difference, and it is declared
+    there, not typed into a consumer.
+    """
     if contract is None:
         path = ROOT / "workflow" / "style.json"
         if not path.is_file():
             return []
         contract = json.loads(path.read_text(encoding="utf-8"))
     findings = []
-    style_accent = ((contract.get("palette") or {}).get("accent") or {}).get("rgb_linear")
-    system_accent = ((system.get("palette") or {}).get("accent") or {}).get("hex")
-    if style_accent and system_accent:
-        style_hex = linear_rgb_to_hex(style_accent)
-        if style_hex.lower() != system_accent.lower():
-            findings.append({"severity": "warn", "beat": None, "field": "palette.accent",
-                             "message": f"palette drift: video system accent {system_accent} is not "
-                             f"the style contract accent {style_hex} (workflow/style.json); the render "
-                             f"applies the video system palette, the scenes still build with the "
-                             f"contract's — reconcile the two files before the look is final"})
+    canonical = {}
+    for role, entry in ((contract.get("fern_grade") or {}).get("color") or {}).get("palette", {}).items():
+        if isinstance(entry, dict) and entry.get("hex"):
+            canonical[role] = entry["hex"].lower()
+    for role, hex_colour in ((contract.get("graphics") or {}).get("palette") or {}).items():
+        canonical.setdefault(role, str(hex_colour).lower())
+    # the 3D spelling too: palette.<role>.rgb_linear must display as canonical
+    for role, entry in (contract.get("palette") or {}).items():
+        if isinstance(entry, dict) and entry.get("rgb_linear") and role in canonical:
+            shown = linear_rgb_to_hex(entry["rgb_linear"]).lower()
+            if shown != canonical[role]:
+                findings.append({"severity": "error", "beat": None, "field": f"palette.{role}",
+                                 "message": f"palette drift: style.json palette.{role} rgb_linear "
+                                            f"displays as {shown}, not the canonical {canonical[role]} "
+                                            f"(workflow/style.json fern_grade.color.palette)"})
+    for role, entry in (system.get("palette") or {}).items():
+        hex_colour = entry.get("hex") if isinstance(entry, dict) else entry
+        if hex_colour and role in canonical and str(hex_colour).lower() != canonical[role]:
+            findings.append({"severity": "error", "beat": None, "field": f"palette.{role}",
+                             "message": f"palette drift: video system {role} {hex_colour} is not "
+                                        f"the canonical {canonical[role]} "
+                                        f"(workflow/style.json fern_grade.color.palette); "
+                                        f"drift is an error, reconcile the files"})
     return findings
 
 
@@ -447,7 +465,7 @@ def lint_spec(spec):
 
 
 def lint_storyboard(board, system, lengths=None, contract=None):
-    """System errors plus spec findings plus palette-drift warnings for a storyboard.
+    """System errors plus spec findings plus palette-drift errors for a storyboard.
 
     A per-beat cut override that disagrees with the beat's explicit shots is an error
     here, not a silent loss: the shots win in the render, so an override that names

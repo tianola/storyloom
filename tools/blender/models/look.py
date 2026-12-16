@@ -24,8 +24,28 @@ import camera_plan
 import kit
 from kit import FPS
 
-WARM = (1.0, 0.36, 0.045)
-COOL = (0.20, 0.72, 1.0)
+def _linear(hex_colour):
+    """#rrggbb -> linear RGB (sRGB EOTF). Kept local so the look's defaults
+    are derived from the canonical hex, never typed as a second colour."""
+    h = hex_colour.lstrip("#")
+    out = []
+    for i in (0, 2, 4):
+        c = int(h[i:i + 2], 16) / 255.0
+        out.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+    return tuple(out)
+
+
+# Canonical palette defaults, derived from workflow/style.json
+# fern_grade.color.palette (graphics.palette carries the same hexes):
+# warm highlight #e0a458, cool data blue #2f6f9f, accent #d9822b.
+# Round 1 had a second, more saturated orange typed here and a 3D accent
+# that displayed as #ecbf59; both are reconciled to the one table.
+_GRAPHICS = (kit.STYLE.get("graphics") or {}).get("palette") or {}
+WARM = _linear(_GRAPHICS.get("warm", "#e0a458"))
+COOL = _linear(_GRAPHICS.get("cool", "#2f6f9f"))
+ACCENT = _linear(_GRAPHICS.get("accent", "#d9822b"))
+INK = _linear(_GRAPHICS.get("ink", "#14181f"))
+PAPER = _linear(_GRAPHICS.get("paper", "#f4efe6"))
 
 
 def set_palette(warm, cool):
@@ -119,8 +139,8 @@ def open_set(seconds, res=None, *, tone=None, exposure=None, raytracing=True, fa
     return frames
 
 
-HORIZON = (0.050, 0.060, 0.078)     # the haze where the floor meets the sky
-ZENITH = (0.006, 0.008, 0.014)
+HORIZON = (0.075, 0.090, 0.115)     # the haze where the floor meets the sky
+ZENITH = (0.012, 0.016, 0.026)
 
 
 def haze_world():
@@ -143,7 +163,7 @@ def haze_world():
     nt.links.new(sep.outputs["Z"], up.inputs[0])
     nt.links.new(up.outputs[0], ramp.inputs["Fac"])
     fill = nt.nodes.new("ShaderNodeBackground")
-    fill.inputs["Color"].default_value = (0.030, 0.034, 0.044, 1.0)
+    fill.inputs["Color"].default_value = (0.045, 0.052, 0.068, 1.0)
     fill.inputs["Strength"].default_value = 1.0
     path = nt.nodes.new("ShaderNodeLightPath")
     mix = nt.nodes.new("ShaderNodeMixShader")
@@ -172,9 +192,9 @@ def stage_floor(centre, floor_z, grid, reach):
     nt.links.new(coord.outputs["Object"], noise.inputs["Vector"])
     tone = nt.nodes.new("ShaderNodeValToRGB")
     tone.color_ramp.elements[0].position = 0.35
-    tone.color_ramp.elements[0].color = (0.036, 0.039, 0.046, 1.0)
+    tone.color_ramp.elements[0].color = (0.048, 0.052, 0.062, 1.0)
     tone.color_ramp.elements[1].position = 0.70
-    tone.color_ramp.elements[1].color = (0.050, 0.054, 0.062, 1.0)
+    tone.color_ramp.elements[1].color = (0.068, 0.073, 0.085, 1.0)
     nt.links.new(noise.outputs["Fac"], tone.inputs["Fac"])
     # one even sheen: varying the roughness breaks a light's reflection into patches that
     # read as smoke on the floor
@@ -348,6 +368,55 @@ def signal_material(name, frames, *, axis="X", color=COOL, rest=0.12, peak=9.0, 
     return m
 
 
+def tone_material(name, color, steps=3, *, floor=0.22):
+    """Matte material in `steps` tone values of one colour.
+
+    A Diffuse -> Shader-to-RGB -> constant colour ramp quantises the
+    lighting into the house 2-3 tone steps with a rim from the key, which
+    is the stylized read the skill asks for instead of photoreal PBR.
+    Eevee-only node, cheap: one ramp, no textures. Use for environment
+    and cast wardrobe, not for the hero mechanism (which keeps its
+    continuous shading so signals and gloss still read).
+    """
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    diffuse = nt.nodes.new("ShaderNodeBsdfDiffuse")
+    diffuse.inputs["Color"].default_value = (*color, 1.0)
+    diffuse.inputs["Roughness"].default_value = 0.9
+    to_rgb = nt.nodes.new("ShaderNodeShaderToRGB")
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "CONSTANT"
+    while len(ramp.color_ramp.elements) < steps:
+        ramp.color_ramp.elements.new(0.5)
+    for i, element in enumerate(ramp.color_ramp.elements):
+        element.position = i / max(1, steps - 1) if steps > 1 else 0.0
+        k = floor * (1.0 / floor) ** (i / max(1, steps - 1))
+        element.color = (*(min(1.0, c * k) for c in color), 1.0)
+    emission = nt.nodes.new("ShaderNodeEmission")
+    emission.inputs["Strength"].default_value = 1.0
+    nt.links.new(diffuse.outputs[0], to_rgb.inputs[0])
+    nt.links.new(to_rgb.outputs["Color"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], emission.inputs["Color"])
+    nt.links.new(emission.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def dress_set(target, reach, azimuth_deg, *, kind="studio", seed=7):
+    """Layered environment around a beat: foreground, midground,
+    background panels and practical light strips (sets.dress_environment).
+
+    Called by shoot() for every studio beat so no frame is a subject in a
+    void; a storyboard may pass environment="campus"/"office"/... (or
+    None for a deliberate void) once it declares environments per beat.
+    """
+    import sets
+    return sets.dress_environment(kind, target=tuple(target), reach=reach,
+                                  azimuth_deg=azimuth_deg, seed=seed)
+
+
 def pill(st, text, anchor, screen, *, start, until=None, size=0.040, follow=None,
          font=None, settle=None):
     """A small rounded tag with a hairline to the part it names, on screen for a window.
@@ -486,7 +555,8 @@ def counter(text_obj, start, end, value_at, template="{:,}"):
 # ---------------------------------------------------------------------------
 
 def shoot(shots, *, lens=50.0, fstop=6.3, floor_z=0.0, floor_grid=1.0, gain=1.0, key_side=1.0,
-          screen_depth=0.45, bloom=True, lighting="studio"):
+          screen_depth=0.45, bloom=True, lighting="studio", environment="studio",
+          environment_seed=7):
     """Camera, lights and floor for a set built after `open_set()`.
 
     shots: [{"start": seconds, "target": xyz, "radius": (a, b), "azimuth": (a, b),
@@ -557,6 +627,13 @@ def shoot(shots, *, lens=50.0, fstop=6.3, floor_z=0.0, floor_grid=1.0, gain=1.0,
     if lighting == "studio":
         light_set(target, mid, reach, gain=gain, key_side=key_side)
         stage_floor(target, floor_z, floor_grid, reach)
+        if environment:
+            # depth layers + practicals, placed from the first shot's
+            # azimuth; lights were sized before dressing so the backdrop
+            # does not dilute the fill/softbox span
+            azimuth = sum(first["azimuth"]) / 2
+            dress_set(target, reach, azimuth, kind=environment,
+                      seed=environment_seed)
     # "world": the scene lit itself (sky, sun or moon, lamps) and stands on its own ground
 
     st = kit.Stage(cam, target, frames)

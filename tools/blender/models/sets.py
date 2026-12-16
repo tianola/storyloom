@@ -1,17 +1,50 @@
 """Reusable people, places and diagrams-in-space. Same contract as hardware.py: each
 builder returns the pieces a beat may want to move.
+
+Round 2 (look/environment/cast): a beat is never a subject in a void.
+`dress_environment` builds the layered plan from techniques/lighting.py
+(foreground / midground / background / practicals, merged geometry, matte
+tone steps from the canonical palette), `figure` carries a declared cast
+role, and `people_row` / `campus_building` dress their own ground.
 """
 import math
+import sys
+from pathlib import Path
 
 import kit
 from kit import placed
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "techniques"))
+from lighting import cast_plan, environment_plan, hex_to_linear, tone_steps  # noqa: E402
 
-def figure(name, loc, facing=0.0, jacket=None, seated=False, scale=1.0):
+# Cast role wardrobe: muted tone steps of the canonical palette family.
+# One accent trim exists in a row (the lead); everyone else is slate, ink,
+# cool or warm at a low step, so the eye lands on the lead first.
+ROLE_JACKETS = {
+    "official": (0.030, 0.038, 0.055),     # ink suit
+    "engineer": (0.055, 0.10, 0.16),       # cool work jacket
+    "citizen": (0.14, 0.10, 0.07),         # warm coat
+    "researcher": (0.09, 0.11, 0.10),      # grey-green lab coat over slate
+    "student": (0.10, 0.07, 0.14),         # muted violet hoodie
+    "presenter": (0.045, 0.045, 0.05),     # near-black stage jacket
+    "security": (0.025, 0.03, 0.04),       # darkest uniform
+    "guide": (0.12, 0.09, 0.05),           # warm guide coat
+}
+SKIN_TONES = ((0.62, 0.45, 0.34), (0.45, 0.30, 0.20), (0.78, 0.58, 0.44),
+              (0.30, 0.19, 0.13))
+HAIR_TONES = ((0.05, 0.04, 0.035), (0.16, 0.10, 0.06), (0.35, 0.33, 0.32),
+              (0.08, 0.06, 0.05))
+
+
+def figure(name, loc, facing=0.0, jacket=None, seated=False, scale=1.0,
+           role=None, pose="stand", tone_index=0, accent_trim=False):
     """A low-poly person: faceted head, tapered torso, arms and legs. Deliberately not
     a likeness of anyone: the narration names people, the picture only stands for them."""
+    if jacket is None and role in ROLE_JACKETS:
+        jacket = kit.mat(f"kit-jacket-{role}", ROLE_JACKETS[role], roughness=0.78)
     jacket = jacket or kit.slate()
-    skin = kit.mat("kit-skin", (0.62, 0.45, 0.34), roughness=0.75)
+    skin = kit.mat(f"kit-skin-{tone_index % len(SKIN_TONES)}",
+                   SKIN_TONES[tone_index % len(SKIN_TONES)], roughness=0.75)
     trousers = kit.mat("kit-trousers", (0.05, 0.055, 0.065), roughness=0.8)
     hip = 0.55 if seated else 0.95
     parts = []
@@ -20,7 +53,10 @@ def figure(name, loc, facing=0.0, jacket=None, seated=False, scale=1.0):
     neck = kit.cyl(f"{name}-neck", (0, 0, hip + 0.76), 0.07, 0.10, skin, verts=8)
     head = kit.ico(f"{name}-head", (0, 0, hip + 0.95), 0.155, skin, subdivisions=1)
     head.scale = (0.92, 1.0, 1.12)
-    hair = kit.ico(f"{name}-hair", (0, 0.015, hip + 1.01), 0.158, kit.mid(), subdivisions=1)
+    hair = kit.ico(f"{name}-hair", (0, 0.015, hip + 1.01), 0.158,
+                   kit.mat(f"kit-hair-{tone_index % len(HAIR_TONES)}",
+                           HAIR_TONES[tone_index % len(HAIR_TONES)], roughness=0.85),
+                   subdivisions=1)
     hair.scale = (0.95, 1.0, 0.80)
     parts += [torso, neck, head, hair]
     for sx in (-1, 1):
@@ -45,11 +81,144 @@ def figure(name, loc, facing=0.0, jacket=None, seated=False, scale=1.0):
         lapel = kit.box(f"{name}-lapel{sx}", (sx * 0.09, -0.155, hip + 0.60), (0.11, 0.03, 0.26), jacket, bevel=0.01)
         lapel.rotation_euler = (math.radians(-8), math.radians(18 * sx), 0)
         parts.append(lapel)
+    if pose == "point" and not seated:
+        # right arm raised toward the subject: posture carries the verb
+        parts.append(kit.rod(f"{name}-point-arm", (0.30, -0.02, hip + 0.62),
+                             (0.58, -0.34, hip + 0.92), 0.06, jacket, verts=8))
+        parts.append(kit.ico(f"{name}-point-hand", (0.58, -0.34, hip + 0.92), 0.06,
+                             skin, subdivisions=1))
+    # one prop per role: silhouette first, detail second, no likeness
+    if role == "engineer":
+        parts.append(kit.ico(f"{name}-hardhat", (0, 0.01, hip + 1.06), 0.175,
+                             kit.mat("kit-hardhat", kit.ACCENT, roughness=0.5),
+                             subdivisions=1))
+        parts[-1].scale = (1.0, 1.0, 0.62)
+        parts.append(kit.cyl(f"{name}-hardhat-brim", (0, 0, hip + 1.03), 0.20, 0.025,
+                             kit.mat("kit-hardhat", kit.ACCENT, roughness=0.5),
+                             verts=20))
+        vest = kit.mat("kit-vest", (0.30, 0.34, 0.05), roughness=0.8)
+        parts.append(kit.box(f"{name}-vest", (0, -0.155, hip + 0.38), (0.34, 0.03, 0.42),
+                             vest, bevel=0.01))
+    elif role in ("official", "presenter"):
+        shirt = kit.mat("kit-shirt", (0.72, 0.70, 0.66), roughness=0.8)
+        parts.append(kit.box(f"{name}-shirt", (0, -0.16, hip + 0.55), (0.16, 0.03, 0.34),
+                             shirt, bevel=0.01))
+        tie = kit.accent() if accent_trim else kit.mat("kit-tie", (0.10, 0.05, 0.05),
+                                                       roughness=0.7)
+        parts.append(kit.box(f"{name}-tie", (0, -0.185, hip + 0.50), (0.055, 0.02, 0.40),
+                             tie, bevel=0.008))
+        parts.append(kit.box(f"{name}-folder", (-0.38, -0.10, hip + 0.28),
+                             (0.30, 0.045, 0.42), kit.slate(), bevel=0.01))
+    elif role == "researcher":
+        coat = kit.mat("kit-labcoat", (0.55, 0.56, 0.54), roughness=0.85)
+        parts.append(kit.box(f"{name}-labcoat", (0, -0.14, hip + 0.30), (0.40, 0.05, 0.72),
+                             coat, bevel=0.02))
+        parts.append(kit.box(f"{name}-laptop", (0.30, -0.28, hip + 0.22),
+                             (0.36, 0.03, 0.26), kit.epoxy(), bevel=0.01))
+    elif role == "student":
+        parts.append(kit.box(f"{name}-backpack", (0, 0.24, hip + 0.42),
+                             (0.36, 0.20, 0.52),
+                             kit.mat("kit-backpack", (0.16, 0.10, 0.22), roughness=0.85),
+                             bevel=0.06))
+    elif role == "security":
+        parts.append(kit.cyl(f"{name}-cap", (0, 0, hip + 1.05), 0.17, 0.09,
+                             jacket, verts=16))
+        parts.append(kit.box(f"{name}-badge", (0.14, -0.185, hip + 0.58),
+                             (0.07, 0.02, 0.09),
+                             kit.mat("kit-badge", (0.55, 0.52, 0.45), metallic=0.5,
+                                     roughness=0.45), bevel=0.008))
+    elif role in ("citizen", "guide"):
+        scarf = kit.accent() if accent_trim else kit.mat(
+            "kit-scarf", hex_to_linear("#2f6f9f"), roughness=0.85)
+        parts.append(kit.cyl(f"{name}-scarf", (0, 0, hip + 0.74), 0.17, 0.13,
+                             scarf, verts=16))
+    if accent_trim and role not in ("official", "presenter", "citizen", "guide"):
+        parts.append(kit.box(f"{name}-accent-trim", (0, -0.175, hip + 0.66),
+                             (0.30, 0.02, 0.045), kit.accent(), bevel=0.008))
+    # contact shadow disc: the figure stands somewhere, even where the
+    # area-light shadow is soft
+    shadow = kit.cyl(f"{name}-contact", (0, 0, 0.012), 0.26, 0.012,
+                     kit.mat("kit-contact", (0.030, 0.032, 0.038), roughness=0.95),
+                     verts=24)
+    parts.append(shadow)
     g = kit.group(name, parts)
     g.location = loc
     g.rotation_euler = (0, 0, facing)
     g.scale = (scale, scale, scale)
+    g["role"] = role or ""
     return g
+
+
+def people_row(roles, centre=(0.0, 0.0, 0.14), lead=None, spacing=1.75,
+               scale=1.45, plinth=True):
+    """A declared cast row: roles, staggered depth, one accent lead.
+
+    This is the people-row the storyboard should call (scenes.people_row
+    still builds identical figures); returns the figure groups and pins.
+    """
+    plan = cast_plan(roles, centre=centre, spacing=spacing, lead=lead, scale=scale)
+    width = max(3.3, len(roles) * spacing * 0.62 + 1.2)
+    if plinth:
+        kit.cyl("cast-plinth", (centre[0], centre[1], 0.07), width, 0.14,
+                kit.slate(), verts=64)
+        kit.cyl("cast-plinth-rim", (centre[0], centre[1], 0.02), width + 0.1, 0.04,
+                kit.accent(), verts=64)
+        # a low backdrop step behind the row, so heads read against a
+        # surface instead of the horizon line
+        kit.box("cast-backdrop-step", (centre[0], centre[1] + 1.15, 0.35),
+                (width * 1.7, 0.35, 0.7), kit.mat("kit-step", (0.075, 0.082, 0.095),
+                                                  roughness=0.9), bevel=0.03)
+    groups, pins = [], {}
+    for k, member in enumerate(plan):
+        groups.append(figure(f"cast-{k}-{member['role']}", member["loc"],
+                             facing=member["facing"], role=member["role"],
+                             pose=member["pose"], tone_index=member["tone_index"],
+                             accent_trim=member["accent_trim"],
+                             scale=member["scale"]))
+        pins[f"person{k + 1}"] = (member["loc"][0], member["loc"][1],
+                                  centre[2] + 2.05 * member["scale"])
+    return {"groups": groups, "pins": pins, "plan": plan}
+
+
+def dress_environment(kind="studio", target=(0.0, 0.0, 1.0), reach=10.0,
+                      azimuth_deg=-90.0, seed=7, name="env"):
+    """Build the layered environment plan as merged matte geometry.
+
+    Foreground blocks, midground frames, background panels and emissive
+    practicals: four merged objects per material role, so the draft render
+    pays for a handful of draw calls, not a prop shop. Materials are tone
+    steps of the canonical ink/cool/warm family; the accent appears once,
+    as a hairline. Returns the plan (for QC prose and tests).
+    """
+    plan = environment_plan(kind, target=target, reach=reach,
+                            azimuth_deg=azimuth_deg, seed=seed)
+    ink = hex_to_linear("#14181f")
+    cool = hex_to_linear("#2f6f9f")
+    warm = hex_to_linear("#e0a458")
+    steps = tone_steps((0.30, 0.33, 0.40), 3, floor=0.35)
+    materials = {
+        "backdrop": kit.mat("env-backdrop", steps[0], roughness=0.92,
+                            emission=0.10, emission_color=steps[0]),
+        "panel": kit.mat("env-panel", steps[1], roughness=0.88,
+                         emission=0.08, emission_color=steps[1]),
+        "frame": kit.mat("env-frame", steps[2], roughness=0.8),
+        "block": kit.mat("env-block", tuple(c * 0.55 for c in steps[1]),
+                         roughness=0.9),
+        "accent_hairline": kit.glow("env-accent-hairline", 0.85),
+        "practical_warm": kit.glow("env-practical-warm", 1.35,
+                                   color=tuple(min(1.0, c * 1.6) for c in warm)),
+        "practical_cool": kit.glow("env-practical-cool", 0.95,
+                                   color=tuple(min(1.0, c * 2.2) for c in cool)),
+    }
+    del ink
+    by_role = {}
+    for items in plan["layers"].values():
+        for item in items:
+            by_role.setdefault(item["role"], []).append(
+                placed(item["loc"], item["size"], item["rot_z"]))
+    for role, matrices in by_role.items():
+        kit.boxes(f"{name}-{role}", matrices, materials[role])
+    return plan
 
 
 def diner_booth(name="booth"):
@@ -168,7 +337,87 @@ def campus_building(name="hq"):
         crown.scale = (1.0, 1.0, 1.25)
         n += 1
     kit.cylinders(f"{name}-trunks", trunks, kit.mat("kit-bark", (0.12, 0.09, 0.07), roughness=0.9), segments=6)
-    return {"panels": panels, "roof_z": roof_z, "count": count}
+
+    # --- round-2 dressing: the building is a place, not a roof model ---
+    # Lit window band: a deterministic pattern of warm practicals behind
+    # the glazing line on the camera-facing (south) edge, merged as one
+    # object. Some windows dark, most lit: an occupied building at dusk.
+    warm_glow = kit.glow(f"{name}-windows", 1.55, color=(1.0, 0.72, 0.42))
+    dark_glass = kit.mat("kit-window-dark", (0.03, 0.045, 0.065), roughness=0.4)
+    lit, dark = [], []
+    # south edge runs between the 210 and 330 degree corners
+    a = (R * math.cos(math.radians(210)), R * math.sin(math.radians(210)))
+    b = (R * math.cos(math.radians(330)), R * math.sin(math.radians(330)))
+    for row, z in enumerate((0.62, 1.12, 1.62)):
+        for k in range(17):
+            u = (k + 0.5) / 17
+            x, y = a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
+            # push just outside the glazed band so the windows read
+            item = placed((x * 1.015, y * 1.015 - 0.03, z), (0.42, 0.05, 0.34))
+            (lit if (k * 7 + row * 3) % 5 else dark).append(item)
+    kit.boxes(f"{name}-windows-lit", lit, warm_glow)
+    kit.boxes(f"{name}-windows-dark", dark, dark_glass)
+    # entrance: canopy, lit doorway, steps and an accent hairline sign band
+    door_y = a[1] - 0.55
+    kit.box(f"{name}-canopy", (0, door_y, 1.55), (3.4, 1.5, 0.14), kit.base(), bevel=0.04)
+    kit.box(f"{name}-canopy-trim", (0, door_y - 0.72, 1.46), (3.4, 0.06, 0.07),
+            kit.accent(), bevel=0.01)
+    kit.box(f"{name}-doorway", (0, door_y + 0.42, 0.72), (2.2, 0.10, 1.44),
+            kit.glow(f"{name}-door-glow", 1.9, color=(1.0, 0.78, 0.5)), bevel=0.02)
+    for sx in (-1, 1):
+        kit.cyl(f"{name}-canopy-post{sx}", (sx * 1.5, door_y - 0.6, 0.75), 0.055, 1.5,
+                kit.steel(), verts=12)
+    for step in range(3):
+        kit.box(f"{name}-step{step}", (0, door_y - 0.35 - step * 0.42, 0.05 + (2 - step) * 0.045),
+                (3.0 - step * 0.3, 0.44, 0.09), kit.mid(), bevel=0.015)
+    # plaza disc, lamp posts (practicals), benches and hedges
+    kit.cyl(f"{name}-plaza", (0, door_y - 3.4, 0.03), 4.6, 0.06,
+            kit.mat("kit-plaza", (0.10, 0.105, 0.115), roughness=0.85), verts=48)
+    lamp_heads, lamp_posts = [], []
+    for k, (x, y) in enumerate(((-4.4, door_y - 2.2), (4.4, door_y - 2.2),
+                                (-6.2, door_y - 6.0), (6.2, door_y - 6.0),
+                                (-2.6, door_y - 7.6), (2.6, door_y - 7.6))):
+        lamp_posts.append(((x, y, 0.85), 0.045, 1.7))
+        lamp_heads.append((x, y, 1.78))
+    kit.cylinders(f"{name}-lamp-posts", lamp_posts, kit.epoxy(), segments=8)
+    kit.balls(f"{name}-lamp-heads", lamp_heads, 0.14,
+              kit.glow(f"{name}-lamp-glow", 3.2, color=(1.0, 0.80, 0.52)))
+    benches = [placed((x, door_y - 4.6, 0.24), (1.5, 0.42, 0.10))
+               for x in (-3.2, 3.2)]
+    benches += [placed((x, door_y - 4.6, 0.10), (1.3, 0.34, 0.20))
+                for x in (-3.2, 3.2)]
+    kit.boxes(f"{name}-benches", benches, kit.mat("kit-bench", (0.16, 0.11, 0.07),
+                                                  roughness=0.85))
+    hedges = [placed((x, door_y - 1.4, 0.30), (2.6, 0.55, 0.6))
+              for x in (-3.6, 3.6)]
+    hedges += [placed((x, door_y - 6.4, 0.30), (3.4, 0.55, 0.6))
+               for x in (-5.4, 5.4)]
+    kit.boxes(f"{name}-hedges", hedges, kit.mat("kit-hedge", (0.055, 0.11, 0.065),
+                                                roughness=0.95))
+    # people on the plaza and path: scale and life against the building
+    for k, (x, y, role) in enumerate(((-1.1, door_y - 2.6, "official"),
+                                      (0.7, door_y - 3.1, "engineer"),
+                                      (2.2, door_y - 5.2, "citizen"),
+                                      (-2.8, door_y - 5.8, "student"))):
+        figure(f"{name}-person{k}", (x, y, 0.06), facing=math.radians(180 + (k - 1) * 14),
+               role=role, tone_index=k, scale=0.62)
+    # two low cars with headlights: foreground scale cue, not decoration
+    for k, (x, y, yaw) in enumerate(((-7.8, door_y - 5.4, 0.35), (8.1, door_y - 4.2, -0.3))):
+        car = kit.box(f"{name}-car{k}", (x, y, 0.30), (2.1, 0.95, 0.42),
+                      kit.mat(f"kit-car{k}", (0.10, 0.11, 0.13) if k else (0.22, 0.23, 0.25),
+                              metallic=0.35, roughness=0.5), bevel=0.10)
+        car.rotation_euler = (0, 0, yaw)
+        cabin = kit.box(f"{name}-car-cabin{k}", (x, y, 0.62), (1.15, 0.85, 0.34),
+                        dark_glass, bevel=0.09)
+        cabin.rotation_euler = (0, 0, yaw)
+        for sx in (-1, 1):
+            hx = x + math.cos(yaw) * 1.06 - math.sin(yaw) * sx * 0.30
+            hy = y + math.sin(yaw) * 1.06 + math.cos(yaw) * sx * 0.30
+            kit.ico(f"{name}-headlight{k}{sx}", (hx, hy, 0.34), 0.075,
+                    kit.glow(f"{name}-headlight-glow", 4.0, color=(1.0, 0.88, 0.66)),
+                    subdivisions=1)
+    return {"panels": panels, "roof_z": roof_z, "count": count,
+            "entrance": (0, door_y, 0.8), "plaza": (0, door_y - 3.4, 0.1)}
 
 
 def neural_network(name="net", layers=(4, 6, 6, 6, 3), spacing=2.3, gap=1.0):

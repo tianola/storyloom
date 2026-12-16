@@ -76,12 +76,10 @@ class ReplanShape(unittest.TestCase):
 
     def test_the_video_system_lint_passes(self):
         # The lint needs the shot lengths: without them a multi-shot beat derives as
-        # "explicit" and every system cut override looks like a lie. The one remaining
-        # finding is the known palette-drift warning, not an error.
+        # "explicit" and every system cut override looks like a lie. Round 2 made the
+        # accent canonical (#d9822b) and palette drift an error, so the lint is clean.
         findings = VS.lint_storyboard(self.board, self.system, self.lengths)
-        self.assertEqual([f for f in findings if f["severity"] == "error"], [])
-        self.assertEqual([(f["field"], f["severity"]) for f in findings],
-                         [("palette.accent", "warn")])
+        self.assertEqual(findings, [])
 
     def test_every_explicit_shot_is_long_enough_to_be_a_shot(self):
         for name, beat in self.beats.items():

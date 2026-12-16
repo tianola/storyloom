@@ -5,9 +5,9 @@
 
   "palette": {
     "count_max": 3,
-    "base": { "rgb_linear": [0.86, 0.86, 0.85], "reads_as": "machined off-white hardware", "surface": "hull_panel" },
-    "ground": { "rgb_linear": [0.17, 0.165, 0.155], "reads_as": "grey-brown dust at ~17% median albedo", "surface": "regolith" },
-    "accent": { "rgb_linear": [0.838, 0.52, 0.10], "reads_as": "Kapton gold, the only warm note in a shot", "surface": "mli_gold" },
+    "base": { "hex": "#efefed", "rgb_linear": [0.86, 0.86, 0.85], "reads_as": "machined off-white hardware", "surface": "hull_panel" },
+    "ground": { "hex": "#73716e", "rgb_linear": [0.17, 0.165, 0.155], "reads_as": "grey-brown dust at ~17% median albedo", "surface": "regolith" },
+    "accent": { "hex": "#d9822b", "rgb_linear": [0.6939, 0.2232, 0.0242], "oklch": "oklch(0.686 0.144 60.4)", "reads_as": "signature gold, the only warm note in a shot; reconciled 2026-12-16 round 2: the old linear [0.838, 0.52, 0.10] displayed as #ecbf59, a second gold beside graphics/video-system #d9822b, and the render already applied #d9822b", "surface": "mli_gold" },
     "rule": "one accent per shot, and never as the largest area"
   },
 
@@ -914,7 +914,38 @@
       "max_colours_per_shot": 3,
       "signature_colours": 1,
       "dark_base_share_min": 0.2,
-      "rule": "style.json is the single palette source; video-system hex not in style palette = palette-drift error; one signature colour per episode on dark base"
+      "rule": "style.json is the single palette source; video-system hex not in style palette = palette-drift error; one signature colour per episode on dark base",
+      "drift_severity": "error",
+      "drift_check": "tools/blender/techniques/lighting.py palette_drift(): graphics hex, palette rgb_linear, this table and any video-system palette must all agree; a declared episode accent swap in this block is the only legal difference",
+      "palette": {
+        "ink":    { "hex": "#14181f", "rgb_linear": [0.007, 0.0091, 0.0137], "oklch": "oklch(0.208 0.015 261.6)", "role": "dark base / titles" },
+        "paper":  { "hex": "#f4efe6", "rgb_linear": [0.9047, 0.8632, 0.7913], "oklch": "oklch(0.954 0.013 82.4)", "role": "cards / light surfaces" },
+        "accent": { "hex": "#d9822b", "rgb_linear": [0.6939, 0.2232, 0.0242], "oklch": "oklch(0.686 0.144 60.4)", "role": "one signature colour per episode, hairline/trim, never largest area" },
+        "warm":   { "hex": "#e0a458", "rgb_linear": [0.7454, 0.3712, 0.0976], "oklch": "oklch(0.761 0.117 70.9)", "role": "warm practical light / highlight step of accent family" },
+        "cool":   { "hex": "#2f6f9f", "rgb_linear": [0.0284, 0.159, 0.3467], "oklch": "oklch(0.523 0.100 244.2)", "role": "cool data / rim / fill" },
+        "data_b": { "hex": "#b84a30", "rgb_linear": [0.4793, 0.0685, 0.0296], "oklch": "oklch(0.551 0.148 34.6)", "role": "second data colour" },
+        "danger": { "hex": "#b3261e", "rgb_linear": [0.4508, 0.0194, 0.013], "oklch": "oklch(0.501 0.178 28.7)", "role": "danger, used sparingly" },
+        "mat":    { "hex": "#15171c", "rgb_linear": [0.0075, 0.0086, 0.0116], "oklch": "oklch(0.205 0.010 268.2)", "role": "dark mat behind archive stills" }
+      }
+    },
+    "look": {
+      "environment_layers_min": 4,
+      "environment_kinds": ["studio", "campus", "office", "server", "document", "map", "street", "stage"],
+      "environment_default": "studio",
+      "environment_rule": "every studio beat is dressed by look.shoot (foreground/midground/background/practicals from lighting.environment_plan) unless the storyboard declares environment null for a deliberate void; foreground stays outside the central cone and below focal height",
+      "practicals_per_shot": [3, 8],
+      "practicals_rule": "visible emissive light sources in the set, not extra lamps; one key light per shot still holds",
+      "tone_steps": 3,
+      "materials_rule": "matte tone steps of the canonical palette (look.tone_material / lighting.tone_steps), relief from raking light and geometry, no photoreal PBR",
+      "atmosphere_rule": "haze world + backdrop panels + floor distance fade; no volumetrics in draft (render cost)",
+      "accent_share_max": 0.05,
+      "empty_shot_rule": "a frame with a subject in a void is a defect: dressing, practicals and a ground/wall surface with procedural texture are part of the shot, not decoration"
+    },
+    "cast": {
+      "roles": ["official", "engineer", "citizen", "researcher", "student", "presenter", "security", "guide"],
+      "rule": "cast is declared per beat (storyboard cast: [{role, lead}]) and built by characters.cast_row/cast_member in one stylized faceless family; cast_beats=0 is a failed decision, not a style",
+      "accent_trim": "lead only",
+      "faces": "faceless documentary figure or dot-eye guide; no likenesses, no uncanny faces"
     },
     "sound": {
       "lufs": [
