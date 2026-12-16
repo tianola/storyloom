@@ -100,6 +100,11 @@
           "text": "125,000 documents",
           "anchor": "mark",
           "at": "word:documents"
+        },
+        {
+          "text": "What did it do?",
+          "anchor": "mark",
+          "at": 0.58
         }
       ],
       "note": "fern-grade montage_burst; known-cut plan 14 shots over ~26s planning clock",
@@ -112,6 +117,10 @@
         {
           "name": "mark",
           "at": "word:affected"
+        },
+        {
+          "name": "mark",
+          "at": "word:question"
         }
       ]
     },
@@ -569,12 +578,12 @@
       "cut": "travel",
       "shots": [
         {
-          "view": "many",
+          "view": "wide",
           "start": 0,
           "move": "push"
         },
         {
-          "view": "many",
+          "view": "wide",
           "to": "many",
           "start": 2.5,
           "glide": "log"
