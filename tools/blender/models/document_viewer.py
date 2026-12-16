@@ -177,8 +177,9 @@ def scene(Set, f):
         stamp = kit.flat_text("doc-stamp", stamp_text, (0.85, -0.055, -1.95), 0.30, accent,
                               rot=(math.radians(90), math.radians(-13), 0))
         parts.append(stamp)
-        parts.append(kit.flat_text("doc-footer", f"{source} - {date}",
-                                   (-2.02, -0.04, -2.95), 0.15, ink_dim, rot=face,
+        footer = source.replace(" public statement", "").replace(" for Cyber Security warning", "")
+        parts.append(kit.flat_text("doc-footer", f"{footer} - {date}",
+                                   (-0.55, -0.04, -2.45), 0.13, ink_dim, rot=face,
                                    align="LEFT"))
 
         sheet = kit.group("doc-sheet", parts)
