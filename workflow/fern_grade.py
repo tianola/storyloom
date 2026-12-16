@@ -52,14 +52,17 @@ def sentences(lines):
     for line in lines:
         out += [s.strip() for s in re.split(r"[.!?]+",line) if s.strip()]
     return out
-def script_metrics(lines,seconds=None,style=None):
+def script_metrics(lines,seconds=None,style=None,line_seconds=None):
     text=" ".join(lines); words=text.split(); sents=sentences(lines)
     lens=sorted(len(s.split()) for s in sents) or [0]
-    dur=seconds or (len(words)/2.7 if words else 0)  # ~162wpm planning clock
-    # words in first 30s on planning clock proportional to line timing if unknown
+    dur=seconds or (sum(line_seconds) if line_seconds else (len(words)/2.7 if words else 0))
+    # words in first 30s: exact per-line durations when measured (a held hook at a slower
+    # rate than the body makes the proportional estimate lie by ~6 words), else proportional
     w30=0; acc=0
-    for line in lines:
-        lw=len(line.split()); ls=lw/ (len(words)/dur) if words and dur else 0
+    for i,line in enumerate(lines):
+        lw=len(line.split())
+        ls=line_seconds[i] if line_seconds and i<len(line_seconds) else (
+            lw/(len(words)/dur) if words and dur else 0)
         if acc>=30: break
         w30+= lw if acc+ls<=30 else lw*(30-acc)/ls if ls else 0; acc+=ls
     return {"words":len(words),"seconds":round(dur,1),"wpm":round(len(words)/dur*60,1) if dur else 0,
@@ -266,8 +269,67 @@ def sound_findings(cues,metrics=None,style=None):
         out.append(("warn","sound",None,f"{m['silences_over_0_7s']} silences >0.7s; music should be continuous"))
     return out
 def scene_mix(board):
-    scenes=[(b.get("scene") or "?") for b in (board.get("beats") or {}).values()]
+    beats=list((board.get("beats") or {}).values())
+    scenes=[(b.get("scene") or "?") for b in beats]
     c=Counter(scenes); total=len(scenes) or 1
+    roles=Counter(cast.get("role") for b in beats for cast in b.get("cast") or [] if cast.get("role"))
+    envs=Counter(b.get("environment") for b in beats if b.get("environment"))
     return {"beats":len(scenes),"scenes":dict(c),"distinct":len(c),
             "top_share":round(max(c.values())/total,2) if c else 0,
-            "cast_beats":sum(1 for b in (board.get("beats") or {}).values() if b.get("cast"))}
+            "cast_beats":sum(1 for b in beats if b.get("cast")),
+            "cast_roles":dict(roles),
+            "environment_beats":sum(1 for b in beats if b.get("environment")),
+            "environments":dict(envs)}
+
+def sentence_stats(lines):
+    """Sentence-length distribution of narration lines (mean is the gated figure)."""
+    lens=sorted(len(s.split()) for s in sentences(lines)) or [0]
+    return {"sentences":len(lens),"mean_words":round(statistics.mean(lens),2),
+            "median_words":statistics.median(lens),
+            "p90_words":lens[min(len(lens)-1,int(len(lens)*0.9))],
+            "max_words":lens[-1],"short_share":round(sum(x<=5 for x in lens)/len(lens),3)}
+def pacing_plan(words,seconds,target_wpm=164.0,current_length_scale=None):
+    """What synthesis rate lands `words` in the target wpm, from a measured current take.
+
+    Pure arithmetic on measured numbers: speed_factor multiplies the current speaking rate
+    (Kokoro `speed`), duration_factor multiplies the current duration (Piper `length_scale`
+    scales by the same factor). No threshold lives here; the target is the caller's, read
+    from style.json/skill, and the result is checked by re-measuring the new take.
+    """
+    if not words or not seconds: return {}
+    current=words/seconds*60
+    plan={"words":words,"seconds":round(seconds,1),"current_wpm":round(current,1),
+          "target_wpm":target_wpm,"target_seconds":round(words/target_wpm*60,1),
+          "speed_factor":round(target_wpm/current,4),
+          "duration_factor":round(current/target_wpm,4)}
+    if current_length_scale:
+        plan["current_length_scale"]=current_length_scale
+        plan["target_length_scale"]=round(current_length_scale*current/target_wpm,4)
+    return plan
+def timing_error(estimate_starts,exact_starts):
+    """|estimate-exact| distribution for word starts: the gain exact marks must prove."""
+    errs=sorted(abs(float(a)-float(b)) for a,b in zip(estimate_starts,exact_starts))
+    if not errs: return {"words":0}
+    return {"words":len(errs),"median_s":round(statistics.median(errs),3),
+            "p90_s":round(errs[min(len(errs)-1,int(len(errs)*0.9))],3),
+            "max_s":round(errs[-1],3),"mean_s":round(statistics.mean(errs),3)}
+def long_shot_splits(per_beat_shots,max_seconds=12.0):
+    """Proposed extra cut starts (beat-relative) for every shot longer than max_seconds.
+
+    Deterministic unequal splits from the steady pattern, so a held travel glide becomes
+    known cuts on new views instead of one 20s+ shot; the coordinator assigns the views.
+    Returns {beat:[{"shot_start":s,"shot_seconds":d,"add_cuts_at":[...]}]}.
+    """
+    pattern=[3.2,4.6,2.6,5.2,3.8,2.9]; out={}
+    for beat,durs in (per_beat_shots or {}).items():
+        start=0.0
+        for dur in durs:
+            if dur>max_seconds:
+                cuts=[]; t=start; i=0
+                while start+dur-t>max_seconds:
+                    t+=pattern[i%len(pattern)]; i+=1
+                    if start+dur-t>=1.0: cuts.append(round(t,2))
+                out.setdefault(beat,[]).append({"shot_start":round(start,2),
+                    "shot_seconds":round(dur,2),"add_cuts_at":cuts})
+            start+=dur
+    return out

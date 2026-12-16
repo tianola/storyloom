@@ -104,6 +104,21 @@ def voice_of(value: dict, utterance: dict) -> str:
     return utterance.get("voice") or value["voice"]
 
 
+def speed_for_wpm(current_wpm: float, target_wpm: float, current_speed: float = 1.0) -> float:
+    """Synthesis speed that moves a measured take to the target narration rate.
+
+    Fern-grade pacing is measured, not guessed: synthesise, measure words/minute from the
+    manifest, then scale. `speed` multiplies speaking rate, so the correction is the ratio
+    of target to current wpm applied to the speed that produced the measured take. The
+    result is clamped to the validated request range; a clamp means the script, not the
+    rate, has to change. Per-utterance speeds use the same ratio, which is how a hook can
+    stay at its measured pace while the body of the episode speeds up.
+    """
+    if current_wpm <= 0 or target_wpm <= 0:
+        raise ValueError("wpm values must be positive")
+    return round(min(2.0, max(0.5, current_speed * target_wpm / current_wpm)), 4)
+
+
 def build_manifest(voice: str, chunks: list[dict]) -> dict:
     utterances = []
     total = 0
@@ -174,7 +189,10 @@ def synthesize(request: dict, output_dir, engine) -> dict:
             align.write_text(json.dumps({"text": text, "alignment": cloud.last_alignment}), encoding="utf-8")
         elif align.exists():
             align.unlink()
-        chunk = {"id": identity, "file": filename, "text": text, "samples": samples}
+        # speed/voice provenance per line: pacing is re-measured from the manifest, and a
+        # later word-marks run must know the exact rate each wav was synthesised at
+        chunk = {"id": identity, "file": filename, "text": text, "samples": samples,
+                 "voice": voice, "speed": utterance.get("speed", value["speed"])}
         if utterance.get("speaker"):
             chunk.update(speaker=utterance["speaker"], voice=voice, mode=utterance.get("mode", "say"))
         chunks.append(chunk)

@@ -144,9 +144,21 @@ def beat_word_timing(episode, words, lang="en"):
         table = shots_path(episode, "el")
     shots = json.loads(table.read_text(encoding="utf-8"))
     out, origin = {}, {}
+    # a split line plays over two visuals: words before the split second
+    # belong to the first part, the rest to the second, each on its own clock
+    line_start = {}
     for w in words:
-        name = shots[w["uid"]]["name"]
-        origin.setdefault(name, w["start"])
+        line_start.setdefault(w["uid"], w["start"])
+    for w in words:
+        record = shots[w["uid"]]
+        name, offset = record["name"], 0.0
+        split = record.get("split") or []
+        if len(split) > 1:
+            rel = w["start"] - line_start[w["uid"]]
+            edge = float(split[0].get("seconds") or 0.0)
+            if rel >= edge:
+                name, offset = split[1]["name"], edge
+        origin.setdefault(name, line_start[w["uid"]] + offset)
         out.setdefault(name, []).append({"word": w["word"], "start": round(w["start"] - origin[name], 3)})
     return out
 
@@ -189,8 +201,10 @@ def cues(words):
             flush()
     flush()
     for i, cue in enumerate(out):
+        # exact word marks can end a cue after the next cue starts; the next
+        # start is a hard limit, MIN_CUE_S only extends into free space
         limit = out[i + 1][0] - 0.04 if i + 1 < len(out) else cue[1] + MIN_CUE_S
-        cue[1] = max(cue[1], min(cue[0] + MIN_CUE_S, limit))
+        cue[1] = min(max(cue[1], cue[0] + MIN_CUE_S), max(limit, cue[0] + 0.04))
     return [tuple(c) for c in out]
 
 

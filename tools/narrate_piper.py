@@ -38,6 +38,31 @@ def model_paths(lang):
     return entry["name"], model, model.with_suffix(model.suffix + ".json")
 
 
+def length_scale_for(episode, lang, item=None, index=0):
+    """Piper length_scale for one utterance: request item, then episode config.
+
+    Round 2 pacing is declared, not hardcoded: episode.json
+    narration.length_scale = {"hook": 1.21, "body": 1.081, "hook_lines": 2}
+    holds the hook at its measured rate and speeds the body toward the
+    target wpm. A plain number applies to every line. Without a declaration
+    the historical 1.21 stands, so the Greek master is untouched.
+    """
+    if item and item.get("length_scale"):
+        return float(item["length_scale"])
+    doc_path = Path(episode) / "episode.json"
+    if doc_path.is_file():
+        config = (json.loads(doc_path.read_text(encoding="utf-8")).get("narration") or {}).get("length_scale")
+        if isinstance(config, (int, float)):
+            return float(config)
+        if isinstance(config, dict):
+            hook_lines = int(config.get("hook_lines", 2))
+            key = "hook" if index < hook_lines else "body"
+            if config.get(key):
+                return float(config[key])
+    voice = load_language().get("voices", {}).get(lang) or {}
+    return float(voice.get("length_scale") or 1.21)
+
+
 def voice_for(lang):
     """(voice name, model .onnx, model .onnx.json) for --lang, or a fatal error naming the fix."""
     name, model, config = model_paths(lang)
@@ -74,7 +99,6 @@ def main(argv=None):
     from piper.config import SynthesisConfig
 
     voice = PiperVoice.load(model, config)
-    synthesis = SynthesisConfig(length_scale=1.21)
     output = episode / "vo"
     output.mkdir(parents=True, exist_ok=True)
     entries = []
@@ -84,8 +108,12 @@ def main(argv=None):
     if sample_rate != expected_rate:
         raise SystemExit(f"{voice_name} reports sample rate {sample_rate}, but workflow/language.json "
                          f"expects {expected_rate}: fix the config")
-    for item in utterances:
+    scales = []
+    for index, item in enumerate(utterances):
         uid, text, filename = item["id"], item["text"], item.get("file", f"{item['id']}.wav")
+        scale = length_scale_for(episode, args.lang, item, index)
+        scales.append(scale)
+        synthesis = SynthesisConfig(length_scale=scale)
         target = output / filename
         with wave.open(str(target), "wb") as wav_file:
             voice.synthesize_wav(text, wav_file, syn_config=synthesis)
@@ -94,12 +122,18 @@ def main(argv=None):
                 raise SystemExit(f"unexpected WAV format in {target}")
             count = wav_file.getnframes()
         entries.append({"id": uid, "file": filename, "text": text, "samples": count,
+                        "length_scale": scale,
                         "startSample": cursor, "endSample": cursor + count})
         cursor += count
         print(f"{uid}: {count / sample_rate:.2f}s")
 
     manifest = {"sampleRate": sample_rate, "voice": voice_name,
-                "utterances": entries, "totalSamples": cursor}
+                "utterances": entries, "totalSamples": cursor,
+                "provenance": {"engine": "piper",
+                               "length_scale_hook": scales[0] if scales else None,
+                               "length_scale_body": scales[-1] if scales else None,
+                               "basis": "episode.json narration.length_scale (declared pacing); "
+                                        "hook held, body toward target wpm"}}
     manifest_path = output / f"manifest{suffix}.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(entries)} utterances, {cursor / sample_rate:.2f}s -> {manifest_path}")

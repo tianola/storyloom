@@ -14,7 +14,12 @@
     "adapter": "piper",
     "interpreter": ".venv-greek-tts/Scripts/python.exe",
     "script": "tools/narrate_piper.py",
-    "voice": "el_GR-rapunzelina-medium"
+    "voice": "el_GR-rapunzelina-medium",
+    "length_scale": {
+      "hook": 1.21,
+      "body": 1.1,
+      "hook_lines": 2
+    }
   },
   "rollout": {
     "builder": "tools/blender/storyboard_beats.py",
@@ -22,6 +27,7 @@
     "finish_beats": [
       "beat-01",
       "beat-02",
+      "beat-02b",
       "beat-03",
       "beat-04",
       "beat-05",

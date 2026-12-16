@@ -915,7 +915,14 @@ def check(episode, contract=None, lang=None):
     try:
         from workflow import fern_grade as _fg
         _lines=[script[k] for k in script]
-        _f,_m=_fg.retention_findings(_lines,story,chapters,seconds,contract)
+        # measured narration beats the words-per-second estimate for pacing
+        _manifest_path=episode/"vo"/("manifest-en.json" if file_lang=="en" else "manifest.json")
+        _measured=seconds
+        if _manifest_path.exists():
+            _manifest=json.loads(_manifest_path.read_text(encoding="utf-8"))
+            if _manifest.get("totalSamples") and _manifest.get("sampleRate"):
+                _measured=_manifest["totalSamples"]/_manifest["sampleRate"]
+        _f,_m=_fg.retention_findings(_lines,story,chapters,_measured,contract)
         for _sev,_rule,_line,_msg in _f: add(_sev,_rule,_line,_msg)
         _pack_path=episode/"script"/("packaging-en.json" if file_lang=="en" else "packaging.json")
         if _pack_path.exists():

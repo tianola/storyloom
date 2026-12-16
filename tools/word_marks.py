@@ -22,9 +22,15 @@ phoneme aligned to.
 Needs the `onnx` package (to extend the graph). captions.py uses these marks when they match the
 wav on disk and falls back to its estimate otherwise.
 
-Piper voices (the Greek and English narration) have no duration tensor to read, so for them this
-tool logs the fact and writes nothing: captions keep their estimate, which is the documented
-fallback, instead of failing on the missing Kokoro model.
+Piper voices (the Greek and English narration) have no duration tensor to read, so for them the
+default (`--engine auto`) logs the fact and writes nothing. `--engine faster-whisper` instead
+forced-aligns the script to the wav that is actually on disk: faster-whisper word timestamps
+(cross-attention DTW, script as initial prompt) are edit-aligned token by token onto the script
+words, hallucinated extra ASR words are dropped, and script words the ASR missed are interpolated
+between their neighbours and flagged as such. Every utterance entry carries provenance (engine,
+model, wav fingerprint, per-word source and ASR probability, optional no-prompt WER), and a
+`vo/word-marks-provenance[-en].json` sidecar summarises the run, so labels, actions and captions
+that bind to a word can say where that word's time came from. The estimate is only a fallback.
 """
 import argparse
 import difflib
@@ -111,13 +117,282 @@ def word_marks(engine, text, spoken):
     return out
 
 
+_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+         "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+         "nineteen"]
+_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+
+
+def _spoken_number(n):
+    """125000 -> ['one', 'hundred', 'twenty', 'five', 'thousand'], for ASR digit/word equivalence."""
+    if n < 20:
+        return [_ONES[n]]
+    if n < 100:
+        return [_TENS[n // 10]] + ([_ONES[n % 10]] if n % 10 else [])
+    for scale, name in ((1_000_000, "million"), (1_000, "thousand"), (100, "hundred")):
+        if n >= scale:
+            return _spoken_number(n // scale) + [name] + (_spoken_number(n % scale) if n % scale else [])
+    return [str(n)]
+
+
+def normalize_tokens(text):
+    """Comparable tokens: lowercase, punctuation dropped, hyphens split, digits spelled out.
+
+    Script "twenty-five" and ASR "twenty -five" or "25" all become ['twenty', 'five'], which is
+    what lets the alignment below match a spelled-out narration against a digit-writing ASR.
+    """
+    out = []
+    for raw in str(text).lower().replace("-", " ").split():
+        token = re.sub(r"[^a-z0-9']", "", raw).strip("'")
+        if not token:
+            continue
+        if token.isdigit():
+            out += _spoken_number(int(token))
+        else:
+            out.append(token)
+    return out
+
+
+def _edit_ops(ref, hyp):
+    """Levenshtein alignment of token lists: [('match'|'sub'|'del'|'ins', ref_i, hyp_j)]."""
+    n, m = len(ref), len(hyp)
+    cost = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        cost[i][0] = i
+    for j in range(1, m + 1):
+        cost[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            sub = cost[i - 1][j - 1] + (0 if ref[i - 1] == hyp[j - 1] else 1)
+            cost[i][j] = min(sub, cost[i - 1][j] + 1, cost[i][j - 1] + 1)
+    ops, i, j = [], n, m
+    while i or j:
+        if i and j and cost[i][j] == cost[i - 1][j - 1] + (0 if ref[i - 1] == hyp[j - 1] else 1):
+            ops.append(("match" if ref[i - 1] == hyp[j - 1] else "sub", i - 1, j - 1))
+            i, j = i - 1, j - 1
+        elif i and cost[i][j] == cost[i - 1][j] + 1:
+            ops.append(("del", i - 1, None))
+            i -= 1
+        else:
+            ops.append(("ins", None, j - 1))
+            j -= 1
+    return ops[::-1], cost[n][m]
+
+
+def wer(reference, hypothesis):
+    """Word error rate of an ASR transcript against the script, digits/spelled numbers unified."""
+    ref, hyp = normalize_tokens(reference), normalize_tokens(hypothesis)
+    if not ref:
+        return {"wer": 0.0, "errors": 0, "ref_words": 0, "hyp_words": len(hyp)}
+    ops, errors = _edit_ops(ref, hyp)
+    kinds = [op for op, _, _ in ops]
+    return {"wer": round(errors / len(ref), 4), "errors": errors, "ref_words": len(ref),
+            "hyp_words": len(hyp), "substitutions": kinds.count("sub"),
+            "deletions": kinds.count("del"), "insertions": kinds.count("ins")}
+
+
+def align_asr_words(text, asr_words):
+    """Force-align ASR word times onto the script words of one utterance.
+
+    `asr_words` is [(word, start_s, end_s, probability)]. Returns one dict per script word:
+    {word, start, end, source: 'asr'|'interpolated', probability}. Extra ASR words (the tail
+    hallucinations faster-whisper adds after a line ends) are dropped by the edit alignment;
+    a script word with no ASR partner sits between its neighbours, split by character length,
+    and says so in `source` instead of pretending to be measured.
+    """
+    script = text.split()
+    ref, owner = [], []
+    for i, word in enumerate(script):
+        tokens = normalize_tokens(word) or [word.lower()]
+        ref += tokens
+        owner += [i] * len(tokens)
+    hyp, hyp_owner = [], []
+    for j, (word, *_rest) in enumerate(asr_words):
+        tokens = normalize_tokens(word)
+        hyp += tokens
+        hyp_owner += [j] * len(tokens)
+    hits = {}
+    for op, i, j in _edit_ops(ref, hyp)[0]:
+        if op in ("match", "sub") and i is not None and j is not None:
+            hits.setdefault(owner[i], []).append(hyp_owner[j])
+    marks = []
+    for i, word in enumerate(script):
+        partners = [asr_words[j] for j in sorted(set(hits.get(i, [])))]
+        if partners:
+            marks.append({"word": word, "start": min(p[1] for p in partners),
+                          "end": max(p[2] for p in partners), "source": "asr",
+                          "probability": round(sum(p[3] for p in partners) / len(partners), 3)})
+        else:
+            marks.append({"word": word, "start": None, "end": None,
+                          "source": "interpolated", "probability": None})
+    _fill_unaligned(marks)
+    _repair_collapsed(marks)
+    for i, mark in enumerate(marks):
+        if i + 1 < len(marks):
+            mark["end"] = min(mark["end"], marks[i + 1]["start"]) if marks[i + 1]["start"] > mark["start"] else mark["end"]
+        mark["start"] = round(mark["start"], 3)
+        mark["end"] = round(max(mark["end"], mark["start"] + 0.02), 3)
+    return marks
+
+
+def _fill_unaligned(marks):
+    """Interpolate start/end for words the ASR missed, between the nearest measured neighbours."""
+    known = [i for i, m in enumerate(marks) if m["start"] is not None]
+    if not known:
+        t = 0.0
+        for m in marks:
+            m["start"], m["end"] = t, t + 0.3
+            t += 0.3
+        return
+    for i, m in enumerate(marks):
+        if m["start"] is not None:
+            continue
+        prev = max((k for k in known if k < i), default=None)
+        nxt = min((k for k in known if k > i), default=None)
+        lo = marks[prev]["end"] if prev is not None else 0.0
+        hi = marks[nxt]["start"] if nxt is not None else lo + 0.3 * (len(marks) - i)
+        run = [k for k in range((prev + 1 if prev is not None else 0),
+                                (nxt if nxt is not None else len(marks)))]
+        weights = [len(marks[k]["word"]) + 1 for k in run]
+        span = max(hi - lo, 0.02 * len(run))
+        cursor = lo
+        for k, weight in zip(run, weights):
+            step = span * weight / sum(weights)
+            marks[k]["start"], marks[k]["end"] = cursor, cursor + step
+            cursor += step
+        known.append(i)
+
+
+def _repair_collapsed(marks):
+    """Spread words the DTW stamped with one identical start over the interval that follows."""
+    i = 0
+    while i < len(marks):
+        j = i
+        while j + 1 < len(marks) and marks[j + 1]["start"] <= marks[i]["start"]:
+            j += 1
+        if j > i:
+            hi = marks[j + 1]["start"] if j + 1 < len(marks) else max(m["end"] for m in marks[i:j + 1])
+            hi = max(hi, marks[i]["start"] + 0.02 * (j - i + 1))
+            weights = [len(marks[k]["word"]) + 1 for k in range(i, j + 1)]
+            cursor = marks[i]["start"]
+            for k, weight in zip(range(i, j + 1), weights):
+                step = (hi - marks[i]["start"]) * weight / sum(weights)
+                marks[k]["start"], marks[k]["end"] = cursor, cursor + step
+                cursor += step
+        i = j + 1
+
+
+def _audio_16k(path):
+    """Mono float32 at 16 kHz from a wav on disk (faster-whisper's own decoder is not used:
+    the installed PyAV rejects its arguments, and the wav format here is known)."""
+    with wave.open(str(path), "rb") as w:
+        rate, width, channels = w.getframerate(), w.getsampwidth(), w.getnchannels()
+        raw = w.readframes(w.getnframes())
+    data = np.frombuffer(raw, dtype=np.int16 if width == 2 else np.uint8).astype(np.float32)
+    data = data / 32768.0 if width == 2 else (data - 128.0) / 128.0
+    if channels > 1:
+        data = data.reshape(-1, channels).mean(axis=1)
+    if rate != 16000 and len(data):
+        n = int(round(len(data) * 16000 / rate))
+        data = np.interp(np.linspace(0, len(data) - 1, n), np.arange(len(data)), data).astype(np.float32)
+    return data
+
+
+def faster_whisper_marks(episode, request, lang="en", model_name="base.en", measure_wer=False,
+                         log=print, transcriber=None):
+    """Word marks for every utterance, forced-aligned from the wav on disk with faster-whisper.
+
+    `transcriber(audio, prompt)` is the seam tests replace; the default loads the cached
+    faster-whisper model once. With `measure_wer` each line is transcribed a second time with
+    no prompt, so the WER says how intelligible the voice is, not how well it copies the script
+    it was handed.
+    """
+    episode = Path(episode)
+    if transcriber is None:
+        from faster_whisper import WhisperModel
+        model = WhisperModel(model_name, device="cpu", compute_type="int8")
+
+        def transcriber(audio, prompt):
+            segments, _info = model.transcribe(
+                audio, language="en" if lang == "en" else None, word_timestamps=True, beam_size=5,
+                initial_prompt=prompt, condition_on_previous_text=False, vad_filter=False)
+            return [(w.word.strip(), float(w.start), float(w.end), float(w.probability))
+                    for seg in segments for w in (seg.words or [])]
+
+    marks, skipped = {}, []
+    for u in request["utterances"]:
+        wav = episode / "vo" / (u.get("file") or f"{u['id']}.wav")
+        if not wav.exists():
+            skipped.append(u["id"])
+            continue
+        audio = _audio_16k(wav)
+        aligned = align_asr_words(u["text"], transcriber(audio, u["text"]))
+        # The script prompt usually helps, but on some lines it makes the DTW skip the first
+        # half of the line and stamp it interpolated (measured: u018, 19/35 words, while the
+        # no-prompt transcript was word-perfect). Retry without the prompt and keep the better.
+        bad = sum(1 for m in aligned if m["source"] == "interpolated")
+        if bad > max(2, len(aligned) // 5):
+            retry = align_asr_words(u["text"], transcriber(audio, None))
+            if sum(1 for m in retry if m["source"] == "interpolated") < bad:
+                aligned = retry
+        entry = {"wav": wav_print(wav), "text": u["text"],
+                 "words": [[m["word"], m["start"], m["end"]] for m in aligned],
+                 "word_sources": [m["source"] for m in aligned],
+                 "probabilities": [m["probability"] for m in aligned],
+                 "provenance": {"engine": "faster-whisper", "model": model_name,
+                                "method": "word_timestamps DTW + edit alignment to script, "
+                                          "script as initial prompt",
+                                "voice": u.get("voice") or request.get("voice"),
+                                "file": wav.name,
+                                "asr_words": sum(1 for m in aligned if m["source"] == "asr"),
+                                "interpolated_words": sum(1 for m in aligned
+                                                          if m["source"] == "interpolated")}}
+        if measure_wer:
+            heard = " ".join(w for w, *_ in transcriber(audio, None))
+            entry["provenance"]["wer_no_prompt"] = wer(u["text"], heard)
+            entry["provenance"]["asr_transcript_no_prompt"] = heard
+        marks[u["id"]] = entry
+        log(f"word marks {u['id']}: {entry['provenance']['asr_words']} asr, "
+            f"{entry['provenance']['interpolated_words']} interpolated")
+    return marks, skipped
+
+
 def _is_kokoro_voice(voice):
     """True for a Kokoro voice id (af_heart, am_adam, ...); Piper and ElevenLabs ids are not."""
     return re.fullmatch(r"[ab][fm]_[a-z0-9_]+", voice or "") is not None
 
 
-def build(episode, model_path, voices_path, log=print, lang="en"):
-    """Write vo/word_marks[-en].json for every line whose re-synthesis matches its wav."""
+def _write_marks(episode, suffix, marks, skipped, log, provenance):
+    """Write word_marks + its provenance sidecar; the sidecar is what a word-bound label cites."""
+    out = episode / "vo" / f"word_marks{suffix}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(marks, indent=0, ensure_ascii=False), encoding="utf-8")
+    sidecar = episode / "vo" / f"word-marks-provenance{suffix}.json"
+    summary = {**provenance, "lines": len(marks), "skipped": skipped,
+               "words": sum(len(m["words"]) for m in marks.values()),
+               "interpolated_words": sum(m.get("provenance", {}).get("interpolated_words", 0)
+                                         for m in marks.values())}
+    wers = [m["provenance"]["wer_no_prompt"] for m in marks.values()
+            if m.get("provenance", {}).get("wer_no_prompt")]
+    if wers:
+        errors = sum(w["errors"] for w in wers)
+        ref = sum(w["ref_words"] for w in wers)
+        summary["wer_no_prompt"] = {"wer": round(errors / ref, 4) if ref else 0.0,
+                                    "errors": errors, "ref_words": ref}
+    sidecar.write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
+    log(f"word marks for {len(marks)} lines -> {out}; provenance -> {sidecar}"
+        + (f"; left to the estimate: {skipped}" if skipped else ""))
+    return marks
+
+
+def build(episode, model_path=None, voices_path=None, log=print, lang="en", engine="auto",
+          asr_model="base.en", measure_wer=False, transcriber=None):
+    """Write vo/word_marks[-en].json.
+
+    `engine="auto"` is the historical behaviour: Kokoro duration tensor / ElevenLabs alignment,
+    Piper voices skipped with a note. `engine="faster-whisper"` forced-aligns the script to the
+    wav on disk for any voice, which is the Piper path to exact word times.
+    """
     episode = Path(episode)
     suffix = "-en" if lang == "en" else ""
     request_path = episode / "script" / f"narration-request{suffix}.json"
@@ -125,14 +400,22 @@ def build(episode, model_path, voices_path, log=print, lang="en"):
         raise SystemExit(f"no {request_path.name}; write it from script/narration{suffix}.md first")
     request = json.loads(request_path.read_text(encoding="utf-8"))
     voice, speed = request["voice"], request.get("speed", 1.0)
+    if engine == "faster-whisper":
+        marks, skipped = faster_whisper_marks(episode, request, lang=lang, model_name=asr_model,
+                                              measure_wer=measure_wer, log=log,
+                                              transcriber=transcriber)
+        return _write_marks(episode, suffix, marks, skipped, log,
+                            {"engine": "faster-whisper", "model": asr_model, "voice": voice,
+                             "lang": lang, "request": request_path.name})
     if not voice.startswith("eleven:") and not _is_kokoro_voice(voice):
         log(f"word marks: {voice} is a Piper voice; it exposes no phoneme durations, so no "
-            f"vo/word_marks{suffix}.json is written and captions keep their estimate")
+            f"vo/word_marks{suffix}.json is written by --engine auto and captions keep their "
+            f"estimate; rerun with --engine faster-whisper for forced-aligned exact times")
         return {}
-    engine = None
+    engine_obj = None
     marks, skipped = {}, []
     for u in request["utterances"]:
-        wav = episode / "vo" / f"{u['id']}.wav"
+        wav = episode / "vo" / (u.get("file") or f"{u['id']}.wav")
         if not wav.exists():
             skipped.append(u["id"])
             continue
@@ -147,40 +430,57 @@ def build(episode, model_path, voices_path, log=print, lang="en"):
             import eleven
             marks[u["id"]] = {"wav": wav_print(wav), "text": u["text"],
                               "words": [list(w) for w in eleven.word_marks(u["text"], a["alignment"])],
-                              "phones": [list(c) for c in eleven.phones(a["alignment"])]}
+                              "phones": [list(c) for c in eleven.phones(a["alignment"])],
+                              "provenance": {"engine": "elevenlabs-alignment", "file": wav.name}}
             continue
-        if engine is None:
-            engine = timed_engine(model_path, voices_path)
-        # each line in its own voice, from the text actually synthesised (a respelling keeps the word count)
+        if engine_obj is None:
+            engine_obj = timed_engine(model_path, voices_path)
+        # each line in its own voice and speed, from the text actually synthesised
+        # (a respelling keeps the word count)
         said_text = u.get("spoken") or u["text"]
-        pcm, spoken = spoken_line(engine, said_text, u.get("voice") or voice, speed)
+        pcm, spoken = spoken_line(engine_obj, said_text, u.get("voice") or voice,
+                                  u.get("speed", speed))
         with wave.open(str(wav), "rb") as w:
             disk = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
         if len(pcm) != len(disk) or int(np.abs(pcm.astype(np.int32) - disk.astype(np.int32)).max()) > 1:
             skipped.append(u["id"])
             continue
-        words = [[w, a, b] for w, (_, a, b) in zip(u["text"].split(), word_marks(engine, said_text, spoken))]
+        words = [[w, a, b] for w, (_, a, b) in
+                 zip(u["text"].split(), word_marks(engine_obj, said_text, spoken))]
         phones = [[p, round(a, 3), round(b, 3)] for p, a, b in spoken]
-        marks[u["id"]] = {"wav": wav_print(wav), "text": u["text"], "words": words, "phones": phones}
-    out = episode / "vo" / f"word_marks{suffix}.json"
-    out.write_text(json.dumps(marks, indent=0, ensure_ascii=False), encoding="utf-8")
-    log(f"word marks for {len(marks)} lines -> {out}" + (f"; not identical, left to the estimate: {skipped}" if skipped else ""))
-    return marks
+        marks[u["id"]] = {"wav": wav_print(wav), "text": u["text"], "words": words,
+                          "phones": phones,
+                          "provenance": {"engine": "kokoro-duration-tensor", "file": wav.name,
+                                         "voice": u.get("voice") or voice,
+                                         "speed": u.get("speed", speed)}}
+    return _write_marks(episode, suffix, marks, skipped, log,
+                        {"engine": "auto", "voice": voice, "lang": lang,
+                         "request": request_path.name})
 
 
-def compare(episode, marks):
+def compare(episode, marks, lang="en"):
     """Median and 90th-percentile |exact - estimate| of word starts, against captions.place_words."""
     sys.path.insert(0, str(ROOT / "tools"))
     import captions
+    episode = Path(episode)
+    suffix = "-en" if lang == "en" else ""
+    files = {}
+    request_path = episode / "script" / f"narration-request{suffix}.json"
+    if request_path.exists():
+        request = json.loads(request_path.read_text(encoding="utf-8"))
+        files = {u["id"]: u.get("file") or f"{u['id']}.wav" for u in request["utterances"]}
     errs = []
     for uid, m in marks.items():
-        rate, samples = captions.read_wav(Path(episode) / "vo" / f"{uid}.wav")
+        rate, samples = captions.read_wav(episode / "vo" / files.get(uid, f"{uid}.wav"))
         a, b = captions.voiced_span(samples, rate)
         est = captions.place_words(m["text"], a, b)
         errs += [abs(e[1] - x[1]) for e, x in zip(est, m["words"])]
     errs = np.array(errs)
+    if not len(errs):
+        return {"words": 0}
     return {"words": len(errs), "median_s": round(float(np.median(errs)), 3),
-            "p90_s": round(float(np.percentile(errs, 90)), 3), "max_s": round(float(errs.max()), 3)}
+            "p90_s": round(float(np.percentile(errs, 90)), 3), "max_s": round(float(errs.max()), 3),
+            "mean_s": round(float(errs.mean()), 3)}
 
 
 def main(argv=None):
@@ -190,16 +490,27 @@ def main(argv=None):
                     help="language variant to mark (default en)")
     ap.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     ap.add_argument("--voices", type=Path, default=None)
+    ap.add_argument("--engine", choices=["auto", "faster-whisper"], default="auto",
+                    help="auto: Kokoro durations/ElevenLabs alignment, Piper skipped; "
+                         "faster-whisper: forced-align the script to the wav on disk (Piper path)")
+    ap.add_argument("--asr-model", default="base.en",
+                    help="faster-whisper model for --engine faster-whisper (cached locally)")
+    ap.add_argument("--wer", action="store_true",
+                    help="also transcribe each line with no prompt and record WER in provenance")
     args = ap.parse_args(argv)
     voices = args.voices or args.model.with_name("voices-v1.0.bin")
-    try:
-        import onnx  # noqa: F401
-    except ImportError:
-        print("word_marks: the onnx package is not installed; captions keep their estimated word times")
-        return 0
-    marks = build(args.episode, args.model, voices, lang=args.lang)
+    if args.engine == "auto":
+        try:
+            import onnx  # noqa: F401
+        except ImportError:
+            print("word_marks: the onnx package is not installed in this interpreter; "
+                  "captions keep their estimated word times "
+                  "(--engine faster-whisper does not need onnx)")
+            return 0
+    marks = build(args.episode, args.model, voices, lang=args.lang, engine=args.engine,
+                  asr_model=args.asr_model, measure_wer=args.wer)
     if marks:
-        print("estimate error:", compare(args.episode, marks))
+        print("estimate error:", compare(args.episode, marks, lang=args.lang))
     return 0
 
 
