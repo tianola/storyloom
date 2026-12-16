@@ -197,7 +197,7 @@ def scene(Set, f):
                       kit.flat_text("doc-source-date", date, (-1.5, -0.09, -0.34),
                                     0.17, card_ink, rot=face, align="LEFT")]
         card = kit.group("doc-source", card_parts)
-        card.location = (-3.0, -1.35, 0.72)
+        card.location = (-4.1, -1.35, 0.72)
         card.rotation_euler = (math.radians(-8), 0, math.radians(4))
 
         hold = kit.box("doc-phrase-hold", (0.35, -0.10, 3.55 + phrase_z), (4.3, 0.01, 1.15),
@@ -207,7 +207,7 @@ def scene(Set, f):
 
         s.pin("title", (0.6, -0.55, 5.85), hold=[title_ob])
         s.pin("phrase", (0.35, -0.15, 3.55 + phrase_z), hold=[hold])
-        s.pin("source", (-3.0, -1.45, 0.82), hold=[card_parts[0]])
+        s.pin("source", (-4.1, -1.45, 0.82), hold=[card_parts[0]])
         s.pin("stamp", (1.2, -0.35, 1.75))
 
         def sweep(bar, home_x, width, t0, t1):
@@ -244,7 +244,7 @@ def scene(Set, f):
         s.view("page", (0.35, 0, 3.45), 12.8, -92, 4.6)
         s.view("phrase", (0.2, -0.1, 3.55 + phrase_z), 6.2, -86, 3.75 + phrase_z)
         s.view("punch", (0.15, -0.1, 3.55 + phrase_z), 5.0, -88, 3.68 + phrase_z)
-        s.view("source", (-2.3, -1.0, 1.0), 6.4, -108, 2.1)
+        s.view("source", (-3.4, -1.0, 1.0), 6.4, -108, 2.1)
         s.lens, s.floor_grid, s.gain = 45.0, 0.9, 2.0
         return s
 

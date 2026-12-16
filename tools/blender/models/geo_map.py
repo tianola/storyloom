@@ -844,10 +844,10 @@ def scene(Set, f):
                     (x + dx, y + dy, 0.24),
                     0.38 if capital else 0.24, accent if capital else ink, align="LEFT"))
         kit.flat_text("geo-label-canada", "CANADA", (*project(-101, 61.5), 0.22), 0.92, ink_dim)
-        kit.flat_text("geo-label-usa", "UNITED STATES", (*project(-99, 38.5), 0.10), 0.55, ink_dim)
+        kit.flat_text("geo-label-usa", "UNITED STATES", (*project(-90, 40.5), 0.10), 0.46, ink_dim)
         kit.flat_text("geo-label-ontario", "ONTARIO", (*project(-86.5, 49.5), 0.20), 0.34, ink_dim)
         kit.flat_text("geo-label-quebec", "QUÉBEC", (*project(-71.5, 53.5), 0.20), 0.34, ink_dim)
-        kit.flat_text("geo-credit", DATA_CREDIT, (*project(-139, 33.5), 0.06), 0.20, ink_dim,
+        kit.flat_text("geo-credit", DATA_CREDIT, (*project(-127, 34.0), 0.06), 0.19, ink_dim,
                       align="LEFT")
 
         # Ottawa marker: post, bead and two pulse rings
