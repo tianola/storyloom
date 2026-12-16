@@ -1,91 +1,91 @@
 {
   "beats": {
     "beat-01": {
-      "scene": "document",
+      "scene": "pages",
       "cut": "montage",
       "shots": [
         {
-          "view": "mark",
+          "view": "wide",
           "start": 0,
           "move": "push"
         },
         {
-          "view": "at:mark",
+          "view": "close",
           "start": 1.4,
           "move": "push"
         },
         {
-          "view": "wide",
+          "view": "at:front",
           "start": 3.6,
           "move": "push"
         },
         {
-          "view": "at:title",
+          "view": "wide",
           "start": 4.8,
           "move": "push"
         },
         {
-          "view": "mark",
+          "view": "wide",
           "start": 7.4,
           "move": "push"
         },
         {
-          "view": "at:mark",
+          "view": "close",
           "start": 9.0,
           "move": "push"
         },
         {
-          "view": "wide",
+          "view": "at:front",
           "start": 10.9,
           "move": "push"
         },
         {
-          "view": "at:title",
+          "view": "wide",
           "start": 13.3,
           "move": "push"
         },
         {
-          "view": "mark",
+          "view": "wide",
           "start": 14.6,
           "move": "push"
         },
         {
-          "view": "at:mark",
+          "view": "close",
           "start": 16.0,
           "move": "push"
         },
         {
-          "view": "wide",
+          "view": "at:front",
           "start": 18.2,
           "move": "push"
         },
         {
-          "view": "at:title",
+          "view": "wide",
           "start": 19.4,
           "move": "push"
         },
         {
-          "view": "mark",
+          "view": "wide",
           "start": 22.0,
           "move": "push"
         },
         {
-          "view": "at:mark",
+          "view": "close",
           "start": 23.6,
           "move": "push"
         },
         {
-          "view": "wide",
+          "view": "at:front",
           "start": 25.2,
           "move": "push"
         },
         {
-          "view": "at:title",
+          "view": "wide",
           "start": 26.6,
           "move": "push"
         },
         {
-          "view": "mark",
+          "view": "wide",
           "start": 28.2,
           "move": "push"
         }
@@ -93,36 +93,24 @@
       "labels": [
         {
           "text": "Ottawa \u00b7 Dec 2",
-          "anchor": "mark",
+          "anchor": "front",
           "at": 0.05
         },
         {
           "text": "125,000 documents",
-          "anchor": "mark",
+          "anchor": "front",
           "at": "word:documents"
         },
         {
           "text": "What did it do?",
-          "anchor": "mark",
+          "anchor": "front",
           "at": 0.58
         }
       ],
-      "note": "fern-grade montage_burst; known-cut plan 14 shots over ~26s planning clock",
+      "note": "fern-grade cold open: drifting document pages, stamp and number land on words, question re-hook in second line",
       "params": {
-        "title": "NEXCOL",
-        "lines": 12,
-        "mark": 6
-      },
-      "actions": [
-        {
-          "name": "mark",
-          "at": "word:affected"
-        },
-        {
-          "name": "mark",
-          "at": "word:question"
-        }
-      ]
+        "count": 12
+      }
     },
     "beat-02": {
       "scene": "flow-diagram",
