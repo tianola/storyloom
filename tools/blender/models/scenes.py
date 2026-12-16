@@ -267,7 +267,7 @@ def layer_stack(p, sec):
         slab = kit.box(f"layer{k}", (0, 0, z), (4.6, 4.6, 0.46), kit.accent() if hot else kit.slate(), bevel=0.05)
         word = kit.flat_text(f"text{k}", text, (0, -2.305, z), 0.34, ink if hot else lit, rot=(math.radians(90), 0, 0))
         g = kit.group(f"g{k}", (slab, word))
-        s.pin(f"layer{k + 1}", (2.3, -2.3, z), g)
+        s.pin(f"layer{k + 1}", (0, -2.3, z), g)
         g.location = (0, 0, 5.0)
         groups.append(g)
 
@@ -387,7 +387,9 @@ def scale_compare(p, sec):
     many = max(2, min(1024, int(p.get("many", 100))))
     side = math.ceil(math.sqrt(many))
     cell = 5.0 / side
-    kit.box("one", (-4.2, 0, 0.25 + cell * 0.4), (cell * 0.8, cell * 0.8, cell * 0.8), kit.accent(), bevel=0.01)
+    kit.box("one-plinth", (-4.2, 0, 0.12), (2.2, 2.2, 0.24), kit.slate(), bevel=0.03)
+    kit.box("many-plinth", (3.5, 0, 0.12), (5.6, 5.6, 0.24), kit.slate(), bevel=0.03)
+    kit.box("one", (-4.2, 0, 0.24 + cell * 0.8), (cell * 1.6, cell * 1.6, cell * 1.6), kit.accent(), bevel=0.02)
     rows = []
     for r in range(side):
         cells = [placed((1.0 + (c + 0.5) * cell, -2.5 + (r + 0.5) * cell, 0.25 + cell * 0.4), (cell * 0.8,) * 3)
@@ -403,6 +405,7 @@ def scale_compare(p, sec):
             kit.appear(ob, f(t0 + r * each), f(t0 + r * each + 0.25))
     s.action("fill", fill, at=0.2, span=sec * 0.45)
     s.view("wide", (0, 0, 0.6), 15.5, -96, 8.6)
+    s.view("one", (-3.2, 0, 0.6), 8.0, -82, 4.2)
     s.view("many", (3.5, 0, 0.5), 9.0, -74, 6.0)
     return s
 
@@ -517,8 +520,28 @@ def presenter_screen(p, sec):
 # ---------------------------------------------------------------------------
 
 def people_row(p, sec):
-    """One to six figures standing on a plinth: founders, a team, rivals."""
+    """One to six figures standing on a plinth: founders, a team, rivals.
+
+    Round 2: `roles` declares who they are (characters.CAST) and the row is
+    built by sets.people_row — staggered depth, one accent lead, role props —
+    instead of identical figures. Without roles the old count/lead row stands,
+    so an undeclared beat renders as before.
+    """
     s = Set(sec)
+    roles = [str(r) for r in (p.get("roles") or [])][:6]
+    if roles:
+        import characters
+        characters.declare_cast([{"role": r} for r in roles])  # typo fails here, not on screen
+        lead = int(p.get("lead", (len(roles) + 1) // 2))
+        lead = max(1, min(len(roles), lead))  # cast_plan lead is 1-based
+        row = sets.people_row(roles, lead=lead)
+        for name, xyz in row["pins"].items():
+            s.pin(name, xyz)
+        lead_x = row["plan"][lead - 1]["loc"][0]
+        s.view("wide", (0, 0, 1.55), 8.0 + len(roles) * 0.9, -96, 2.7)
+        s.view("lead", (lead_x, 0, 2.1), 5.6, -74, 2.6)
+        s.lens, s.floor_grid, s.gain = 45.0, 0.9, 2.6
+        return s
     count = max(1, min(6, int(p.get("count", 3))))
     lead = int(p.get("lead", (count + 1) // 2))
     width = max(3.3, count * 1.0 + 0.6)
@@ -595,12 +618,24 @@ def org_radial(p, sec):
 
 
 def campus(p, sec):
-    """A low headquarters building among trees, seen from the air."""
+    """A low headquarters building among trees, seen from the air.
+
+    Round 2 dressing (sets.campus_building) gives it an entrance and a plaza
+    with people; both are pins and views here, so a beat can cut from the
+    aerial establishing shot to the door where the decision lands instead of
+    holding one roof for the whole beat.
+    """
     s = Set(sec)
     b = sets.campus_building()
     s.pin("building", (0, 0, b["roof_z"]))
+    s.pin("entrance", b["entrance"])
+    s.pin("plaza", b["plaza"])
     s.view("wide", (0, 0, 1.4), 24.5, -101, 11.5)
     s.view("low", (0, 0, 1.6), 19.0, -72, 4.6)
+    ex, ey, _ez = b["entrance"]
+    px, py, _pz = b["plaza"]
+    s.view("entrance", (ex, ey, 0.9), 9.5, -82, 2.2)
+    s.view("plaza", (px, py, 0.7), 12.5, -108, 3.4)
     s.lens, s.floor_grid, s.gain = 40.0, 2.0, 3.0
     return s
 
@@ -751,3 +786,9 @@ SCENES.update(world.SCENES)
 # the v6 Semmelweis sets: the evidence board, the death ledger, the wing (morgue -> corridor -> ward)
 import clinic  # noqa: E402
 SCENES.update(clinic.SCENES)
+# geographic map (Natural Earth public-domain geometry) and document viewer
+# (synthetic reconstruction sheet with highlight sweep, redactions, source card)
+import document_viewer  # noqa: E402
+import geo_map  # noqa: E402
+SCENES["geo-map"] = geo_map.scene(Set, f)
+SCENES["document-viewer"] = document_viewer.scene(Set, f)

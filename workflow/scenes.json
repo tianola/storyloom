@@ -343,8 +343,9 @@
     {}
    ],
    "views": [
-    "wide",
-    "many"
+    "many",
+    "one",
+    "wide"
    ],
    "anchors": [
     "many",
@@ -463,7 +464,7 @@
    ]
   },
   "people-row": {
-   "description": "One to six figures standing on a plinth: founders, a team, rivals.",
+   "description": "One to six figures standing on a plinth: founders, a team, rivals. With roles declared, the row is the round-2 cast (sets.people_row): staggered depth, one accent lead, role props.",
    "params": {
     "count": {
      "type": "int",
@@ -476,12 +477,28 @@
      "type": "int",
      "default": 2,
      "doc": "index of the highlighted figure"
+    },
+    "roles": {
+     "type": "string[]",
+     "default": [],
+     "doc": "declared cast roles (official/engineer/citizen/researcher/student/presenter/security/guide); when set, count is len(roles) and lead is 1-based",
+     "max_items": 6
     }
    },
    "examples": [
     {},
     {
      "count": 6
+    },
+    {
+     "roles": [
+      "citizen",
+      "researcher",
+      "official",
+      "engineer",
+      "security"
+     ],
+     "lead": 3
     }
    ],
    "views": [
@@ -551,17 +568,21 @@
    ]
   },
   "campus": {
-   "description": "A low headquarters building among trees, seen from the air.",
+   "description": "A low headquarters building among trees, seen from the air, with a lit entrance and a plaza with people for the closer cuts.",
    "params": {},
    "examples": [
     {}
    ],
    "views": [
     "wide",
-    "low"
+    "low",
+    "entrance",
+    "plaza"
    ],
    "anchors": [
-    "building"
+    "building",
+    "entrance",
+    "plaza"
    ],
    "actions": []
   },
@@ -2083,6 +2104,141 @@
     "window"
    ],
    "actions": []
+  },
+  "geo-map": {
+   "description": "Real geographic map of Canada from Natural Earth public-domain geometry: coastlines, provincial borders, Great Lakes, Ottawa River, city labels and a Toronto-Ottawa-Montreal route. Zoom country to region to Ottawa by cutting country/region/city views; not a schematic map.",
+   "params": {
+    "route": {
+     "type": "enum",
+     "values": [
+      "corridor",
+      "none"
+     ],
+     "default": "corridor",
+     "doc": "corridor = animated Toronto-Ottawa-Montreal route line; none = no route"
+    },
+    "highlight": {
+     "type": "enum",
+     "values": [
+      "canada",
+      "ontario"
+     ],
+     "default": "canada",
+     "doc": "land that pulses on the highlight action"
+    },
+    "labels": {
+     "type": "bool",
+     "default": true,
+     "doc": "city labels besides Ottawa"
+    }
+   },
+   "examples": [
+    {},
+    {
+     "highlight": "ontario",
+     "route": "none"
+    }
+   ],
+   "views": [
+    "city",
+    "country",
+    "region",
+    "route"
+   ],
+   "anchors": [
+    "canada",
+    "montreal",
+    "ontario",
+    "ottawa",
+    "toronto"
+   ],
+   "actions": [
+    "highlight",
+    "pulse",
+    "route"
+   ]
+  },
+  "document-viewer": {
+   "description": "Document viewer: one whole sheet of real text (synthetic reconstruction from verified claims, stamped as such), zoom to the highlighted phrase with a measured highlight sweep, redaction bars, and a source card naming provenance. The punch view plus punch action is the evidence preset.",
+   "params": {
+    "title": {
+     "type": "string",
+     "default": "Government networks: update",
+     "doc": "sheet title"
+    },
+    "body": {
+     "type": "string[]",
+     "default": [
+      "Unauthorised activity was found in",
+      "federal government networks in late",
+      "November. Officials later confirmed",
+      "that NEXCOL, the export-permit portal,",
+      "was breached.",
+      "",
+      "About 125,000 documents were affected,",
+      "and roughly 4,600 people and",
+      "organisations were notified.",
+      "",
+      "The activity appeared to involve",
+      "actors using AI-enabled tools. The",
+      "statement did not say a model acted",
+      "alone, or that data was removed."
+     ],
+     "doc": "sheet lines, one string per printed line (empty string = blank line)",
+     "max_items": 16
+    },
+    "highlight": {
+     "type": "string",
+     "default": "125,000 documents were affected",
+     "doc": "phrase the highlight sweep lands on; must appear in body"
+    },
+    "source": {
+     "type": "string",
+     "default": "Government of Canada public statement",
+     "doc": "provenance named on the source card and sheet footer"
+    },
+    "date": {
+     "type": "string",
+     "default": "2 December",
+     "doc": "date on the source card"
+    },
+    "stamp": {
+     "type": "string",
+     "default": "RECONSTRUCTION",
+     "doc": "stamp text; keeps a rebuilt sheet honest"
+    },
+    "redactions": {
+     "type": "int",
+     "default": 2,
+     "min": 0,
+     "max": 4,
+     "doc": "redaction bars swept in by the redact action"
+    }
+   },
+   "examples": [
+    {},
+    {
+     "redactions": 0
+    }
+   ],
+   "views": [
+    "page",
+    "phrase",
+    "punch",
+    "source",
+    "wide"
+   ],
+   "anchors": [
+    "phrase",
+    "source",
+    "stamp",
+    "title"
+   ],
+   "actions": [
+    "highlight",
+    "punch",
+    "redact"
+   ]
   }
  }
 }
