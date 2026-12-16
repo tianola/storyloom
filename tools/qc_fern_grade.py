@@ -11,7 +11,11 @@ def report(episode,lang="en"):
     manifest=json.loads((ep/f"vo/manifest{suffix}.json").read_text(encoding="utf-8")) if (ep/f"vo/manifest{suffix}.json").exists() else {}
     seconds=manifest.get("duration_seconds") or manifest.get("total_seconds")
     if not seconds and manifest.get("utterances"):
-        u=manifest["utterances"]; seconds=max(x.get("end",0) for x in u) if u else None
+        u=manifest["utterances"]
+        if u and u[0].get("endSample") is not None:
+            seconds=max(x["endSample"] for x in u)/(manifest.get("sampleRate") or 22050)
+        elif u:
+            seconds=max(x.get("end",0) for x in u) or None
     board=json.loads((ep/f"storyboard{suffix}.json").read_text(encoding="utf-8")) if (ep/f"storyboard{suffix}.json").exists() else {"beats":{}}
     lengths=json.loads((ep/f"shot_lengths{suffix}.json").read_text(encoding="utf-8")) if (ep/f"shot_lengths{suffix}.json").exists() else {}
     beat_seconds={}
