@@ -389,6 +389,13 @@ def scale_compare(p, sec):
     cell = 5.0 / side
     kit.box("one-plinth", (-4.2, 0, 0.12), (2.2, 2.2, 0.24), kit.slate(), bevel=0.03)
     kit.box("many-plinth", (3.5, 0, 0.12), (5.6, 5.6, 0.24), kit.slate(), bevel=0.03)
+    # cell grid printed on the plinth from frame one: the empty board still reads as
+    # a counting grid waiting to fill, not a blank slab (empty-shot gate, round 2)
+    grid = []
+    for i in range(side + 1):
+        grid.append(placed((1.0 + i * cell, 0, 0.255), (0.025, 5.0, 0.012)))
+        grid.append(placed((3.5, -2.5 + i * cell, 0.255), (5.0, 0.025, 0.012)))
+    kit.boxes("many-grid", grid, look.neon("many-grid", look.COOL, 0.55))
     kit.box("one", (-4.2, 0, 0.24 + cell * 0.8), (cell * 1.6, cell * 1.6, cell * 1.6), kit.accent(), bevel=0.02)
     rows = []
     for r in range(side):
