@@ -137,7 +137,7 @@ def beat_word_timing(episode, words, lang="en"):
         out = {}
         for name, span in cutlist.beat_spans(cut).items():
             out[name] = [{"word": w["word"], "start": round(w["start"] - span["origin"], 3),
-                          "end": round(w["end"] - span["origin"], 3), "uid": w["uid"]}
+                          "end": round(w.get("end", w["start"]) - span["origin"], 3), "uid": w["uid"]}
                          for w in words if span["start"] - 0.05 <= w["start"] < span["end"]]
         return out
     table = shots_path(episode, lang)
@@ -164,7 +164,7 @@ def beat_word_timing(episode, words, lang="en"):
         # workflow/word_lock.py) resolve inside a beat, not just word:x
         out.setdefault(name, []).append({"word": w["word"],
                                          "start": round(w["start"] - origin[name], 3),
-                                         "end": round(w["end"] - origin[name], 3),
+                                         "end": round(w.get("end", w["start"]) - origin[name], 3),
                                          "uid": w["uid"]})
     return out
 

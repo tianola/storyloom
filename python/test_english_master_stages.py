@@ -372,15 +372,17 @@ class BeatTextsAndWordTimingReadTheLanguageAskedFor(unittest.TestCase):
                 "u001": {"kind": "3d", "name": "a"},
                 "u002": {"kind": "3d", "name": "a"}}), encoding="utf-8")
             self.assertEqual(captions.beat_word_timing(ep, words, "en"),
-                             {"a": [{"word": "Hello", "start": 0.0},
-                                    {"word": "world", "start": 2.0}]})
+                             {"a": [{"word": "Hello", "start": 0.0, "end": 0.0, "uid": "u001"},
+                                    {"word": "world", "start": 2.0, "end": 2.0,
+                                     "uid": "u002"}]})
             (ep / "shots-en.json").unlink()
             (ep / "shots.json").write_text(json.dumps({
                 "u001": {"kind": "3d", "name": "a"},
                 "u002": {"kind": "3d", "name": "a"}}), encoding="utf-8")
             self.assertEqual(captions.beat_word_timing(ep, words, "en"),
-                             {"a": [{"word": "Hello", "start": 0.0},
-                                    {"word": "world", "start": 2.0}]})
+                             {"a": [{"word": "Hello", "start": 0.0, "end": 0.0, "uid": "u001"},
+                                    {"word": "world", "start": 2.0, "end": 2.0,
+                                     "uid": "u002"}]})
 
 
 class PixelReferencesArePerLanguage(unittest.TestCase):

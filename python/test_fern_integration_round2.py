@@ -92,7 +92,7 @@ def test_split_word_timing_and_qc_timeline():
                  {"uid": "u002", "word": "Then", "start": 23.4, "end": 23.6}]
         timing = captions.beat_word_timing(ep, words, "en")
         assert [w["word"] for w in timing["ottawa-2014"]] == ["But"]
-        assert timing["beat-02b"] == [{"word": "government", "start": 0.2}]
+        assert timing["beat-02b"] == [{"word": "government", "start": 0.2, "end": 0.6, "uid": "u001"}]
         # QC timeline judges the archive at 5.8s, not the whole line
         (ep / "vo").mkdir()
         (ep / "vo" / "manifest-en.json").write_text(json.dumps({

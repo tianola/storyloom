@@ -340,7 +340,13 @@ class StageContractTests(unittest.TestCase):
                        ep / beat[0]],
                 "out": [f"ep{s}.mp4"]},
             "qc": {
-                "in": [ep / f"ep{s}.mp4"],
+                # Keyframes phase A: qc also judges word-lock/still/sentence
+                # -image, so those artefacts are qc inputs
+                "in": [ep / f"ep{s}.mp4", ep / f"storyboard{s}.json",
+                       ep / f"word_timing{s}.json", ep / f"vo/words{s}.json",
+                       ep / f"script/narration{s}.md",
+                       ep / f"script/sound-cues{s}.json",
+                       ROOT / "workflow" / "style.json"],
                 "out": [f"qc/qc-report{s}.json"]},
         }
 
