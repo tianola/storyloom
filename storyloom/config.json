@@ -1,0 +1,84 @@
+{
+  "name": "storyloom-remake",
+  "version": "1.0.0",
+  "basis": "Fern long-form (2026-12-16) + Keyframes/REA clean-room (2026-12-18). Numbers are measured, not guessed; see docs/DESIGN-BIBLE.md.",
+  "palette": {
+    "base_dark": "#0d0d0d",
+    "base_dark_share_target": 0.62,
+    "ink": "#f2efe9",
+    "muted": "#9a958c",
+    "accent_hidden_layer": "#d9822b",
+    "accent_rule": "the one accent always means the hidden/critical layer; never decoration, never the largest area",
+    "practical_light_only": "#e0a458"
+  },
+  "moves": {
+    "enter_seconds": [0.35, 0.5],
+    "enter_easing_bezier": [0.16, 1.0, 0.3, 1.0],
+    "exit_ratio_of_enter": 0.5,
+    "stagger_seconds": 0.09,
+    "anticipation_seconds": [0.08, 0.12],
+    "overshoot_share": [0.03, 0.06],
+    "push_in_per_second": 0.02,
+    "anchor_pan_seconds": [0.1, 0.3],
+    "count_up_seconds": [0.5, 0.8]
+  },
+  "sound": {
+    "lufs_integrated": -14.0,
+    "lufs_tolerance": 0.5,
+    "true_peak_max_dbtp": -1.0,
+    "lra_target": [2.0, 4.0],
+    "music_below_voice_db": 9.0,
+    "silence_max_seconds": 0.7,
+    "cue_on_event_frame": true
+  },
+  "modes": {
+    "short": {
+      "label": "short-form 60-90s vertical",
+      "duration_seconds": [60, 90],
+      "canvas": [720, 1280],
+      "fps": 30,
+      "wpm": [190, 230],
+      "hook": {"first_word_max_s": 0.2, "words_first_6s_min": 18, "words_first_30s_min": 95,
+               "contradiction_by_s": 6, "question_by_s": 12, "answer_key_by_s": 12,
+               "events_first_6s_min": 2, "events_first_12s_min": 4, "anchor_in_frame_zero": true},
+      "rhythm": {"event_every_seconds": 3.0, "event_gap_max_seconds": 4.5,
+                 "events_per_min_min": 15, "hard_cuts_per_min_max": 6,
+                 "still_max_undeclared_seconds": 2.0, "still_median_max_seconds": 1.0},
+      "caption": {"position": "top-center", "top_share": 0.17, "max_words_visible": 5, "word_by_word": true},
+      "cta": "as a scene, never a card"
+    },
+    "long": {
+      "label": "long-form documentary",
+      "duration_seconds": [360, 1800],
+      "canvas": [1920, 1080],
+      "fps": 30,
+      "wpm": [155, 175],
+      "hook": {"first_word_max_s": 4.0, "words_first_30s": [50, 86], "words_first_30s_target": 68,
+               "stakes_by_s": 20, "promise_by_s": 30, "events_first_60s_min": 18,
+               "anchor_in_frame_zero": true},
+      "rhythm": {"event_every_seconds": 4.0, "event_gap_max_seconds": 8.0,
+                 "events_per_min_min": 10, "hard_cuts_per_min": [8, 20],
+                 "median_shot_seconds": [2.0, 4.0], "held_shot_min_seconds": 20,
+                 "still_max_undeclared_seconds": 2.0, "still_median_max_seconds": 1.0},
+      "caption": {"position": "soft-stream", "max_lines": 2, "max_chars_per_line": 42, "word_by_word": false},
+      "cta": "payoff scene; sponsor only after value, never before the promise"
+    }
+  },
+  "qc": {
+    "word_lock_median_ms_target": 100,
+    "word_lock_median_ms_warn": 160,
+    "word_lock_within_seconds": 0.3,
+    "word_lock_within_share_target": 0.9,
+    "word_lock_within_share_warn": 0.8,
+    "sentence_image_coverage_min": 1.0,
+    "dark_share_median_min": 0.4,
+    "sample_fps": 10
+  },
+  "packaging": {
+    "title_words_target": 6,
+    "title_chars_target": 33,
+    "thumbnail_words_max": 3,
+    "thumbnail_one_subject": true,
+    "promise_fulfilled_by_s": 30
+  }
+}

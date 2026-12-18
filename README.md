@@ -1,59 +1,53 @@
 # Storyloom
 
-Turns a topic into a long-form documentary: researched script, narration, a living 3D world with people, archive footage, graphics, sound and a final edit. The current episode is canada-ai-cyber (`work/canada-ai-cyber/`).
+Ένας voice-first κινητήρας για documentary βίντεο, short-form (60–90s
+vertical) και long-form, από τον ίδιο πυρήνα. Πρώτα φωνή και exact word
+timing, μετά εικόνα δεμένη στη λέξη: μία πρόταση μία εικόνα, μία άγκυρα που
+μεταμορφώνεται αντί για montage, γεγονός κάθε ~3s σε short, κανένα αδήλωτο
+still πάνω από 2s, σκοτεινή βάση με ένα accent `#d9822b` για το αόρατο
+στρώμα, ήχος template −14 LUFS, και μέτρηση word-lock/still/loudness στο
+τελικό master πριν πιστευτεί οτιδήποτε.
 
-It is built for one Windows PC (Ryzen 7 5700X, RX 580, Blender 4.5 LTS, ffmpeg). Rendering, ElevenLabs voices and Blender run there. The portable part (planning, edit logic, QC, graphics, tests) runs anywhere, and CI runs it on every push.
+Βάση: μελέτη Fern 2026-12-16, έρευνα Keyframes και REA clean-room
+2026-12-18. Κρατάμε τεχνικές, ποτέ assets/branding/φωνή/μουσική τρίτων.
+Το remake του 2026-12-18 έσβησε τα παλιά διπλά συστήματα· τι έφυγε και πώς
+ανακτάται (tag `pre-remake-20261218`) είναι στο `REMOVED.md`.
 
-## Pipeline
+## Διάβασε πρώτα
 
-`tools/make_episode.py` runs ten stages in order and skips any stage whose inputs, outputs and code have not changed (state in `<episode>/qc/make-episode.json`).
+- `docs/DESIGN-BIBLE.md` — οι κανόνες παραγωγής και οι αριθμοί τους.
+- `docs/ARCHITECTURE.md` — πυρήνας, backends, render paths.
+- `storyloom/config.json` — modes short/long και όλα τα thresholds.
 
-| Stage | What it does | Main code |
-| --- | --- | --- |
-| `script` | script gate | `tools/qc_script.py` |
-| `narration` | voices (Kokoro, ElevenLabs) | `python/narrate.py`, `python/eleven.py` |
-| `shots` | shot table (`shots.json`, or an authored `cut.json`) | `tools/plan_shots.py` |
-| `captions` | word times, subtitles, mouth timing | `tools/captions.py`, `tools/lip_sync.py` |
-| `lengths` | seconds per beat | `tools/assemble_episode.py` |
-| `plan` | storyboard from a planner (`--ask-api` uses Claude) | `tools/plan_storyboard.py` |
-| `ingest` | archive footage | `tools/archive_ingest.py` |
-| `render` | Blender beats | `tools/rollout_render.py`, `tools/blender/` |
-| `assemble` | cut, grade, sound, captions | `tools/assemble_episode.py`, `tools/edit/` |
-| `qc` | master check | `tools/qc_episode.py` |
+## Πυρήνας
 
 ```
-python tools/make_episode.py --episode work/<name> --dry-run     # what would run, changes nothing
-python tools/make_episode.py --episode work/<name> --ask-api     # plan with Claude (needs ANTHROPIC_API_KEY)
-python tools/make_episode.py --episode work/<name> --from render
-python tools/make_episode.py --episode work/<name> --force --only assemble
+storyloom/   config.json · voice · plan · moves · sound · packaging · qc · render · cli
+workflow/    stage contract, house style (style.json), gates, storyboard, episode paths
+tools/       make_episode orchestrator, Blender beats, assemble, QC tools, sourcing
+python/      narration adapters (Kokoro default· ElevenLabs paid, μόνο με έγκριση) + tests
+work/<ep>/   ένα φάκελος ανά επεισόδιο· media git-ignored· masters δεν διαγράφονται
 ```
 
-A change to a stage's code never re-runs a finished stage by itself, since a render takes hours. The run prints a note instead, and you decide with `--force --only <stage>`.
+## Χρήση
 
-Longer guide (Greek): `docs/PRODUCTION-GUIDE.md`. Current state and open problems: `.memory/STATE.md`.
-
-## Layout
-
-- `workflow/`: episode, style, archive and capability contracts (data in JSON, loaded by Python).
-- `tools/`: stage tools. `blender/` (sets, people, lighting), `edit/` (cut list), `graphics/`, `compose/`, `pixel/`, `ai/` (video-to-video test notebook), `sourcing/`.
-- `python/`: narration adapters and the Python tests (`test_*.py`).
-- `src/`, `tests/`: the older TypeScript SVG pipeline, idle since 2026-11-15.
-- `work/<episode>/`: one folder per episode. Media is git-ignored.
-- `docs/`: guides, research notes, credits (`human3d-credits.md`).
+```powershell
+python -m storyloom.cli modes
+python -m storyloom.cli plan  --mode short --word-timing work/<ep>/word_timing-en.json --beat beat-01
+python -m storyloom.cli smoke --mode short --word-timing work/<ep>/word_timing-en.json --beat beat-01 `
+  --voice-wav work/<ep>/vo/full-audio-en.wav --out work/<ep>/short-draft.mp4
+python -m storyloom.cli qc    --mode long  --video work/<ep>/<master>.mp4 `
+  --word-timing work/<ep>/word_timing-en.json
+python tools/make_episode.py --episode work/canada-ai-cyber-fern --dry-run
+```
 
 ## Develop
 
 ```
-pip install numpy pillow pytest anthropic ruff
-python -m pytest -q python                                   # portable tests
-ruff check python tools workflow --select F821,F811,E9 --exclude work
+python -m pytest -q python
+ruff check python tools workflow storyloom --select F821,F811,E9 --exclude work
 ```
 
-Tests that need Blender, Manim, Tesseract or downloaded assets skip off the PC (`python/toolchain.py`). On the PC set `STORYLOOM_REQUIRE_TOOLCHAIN=1` so a skip becomes a failure, and `BLENDER_EXE` to the Blender 4.5 binary.
-
-## Rules
-
-- Everything must be free: open-source tools, CC0 or CC-BY assets, open weights, free tiers. Nothing paid or uploaded without the owner's approval.
-- Keys live in the environment or the git-ignored `.env.local`. Never print or commit them.
-- Never run two Blender or `make_episode` runs at once.
-- QC gates are not sacred: when a gate blocks a new need, redesign the gate so it covers that need (see `docs/qc-gates-replan.md`). Never silently loosen or delete a check to get a render through.
+Ένα master ανά run, αγγλικά default, draft-first, full render μόνο μετά από
+stills και έγκριση. Blender 4.5.15 LTS pinned. Χωρίς paid εργαλείο χωρίς
+ρητή έγκριση του Θανάση.
