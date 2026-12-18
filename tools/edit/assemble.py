@@ -133,33 +133,16 @@ class Cache:
         self.path.write_text(json.dumps(self.stamps, indent=0), encoding="utf-8")
 
 
-def _frames_iter(module, spec, t0, n, fps, canvas, tokens):
-    for i in range(n):
-        yield module.frame_at(spec, t0 + i / fps, canvas=canvas, tokens=tokens)
-
-
 def draw_graphic(name, spec, seconds, out, *, fps, canvas, alpha, t0=0.0, cache=None):
-    """One graphic, preset or primitive, streamed to a clip of `round(seconds*fps)` frames from local time t0."""
-    import graphics
-    from graphics import encode, presets
-    from graphics.tokens import load_tokens
-    if name in presets.PRESETS:
-        prim, base = presets.PRESETS[name]
-        spec = {**base, **(spec or {})}
-    else:
-        prim = name
-    module = graphics.get(prim)
-    n = int(round(seconds * fps))
-    stamp = _stamp("graphic/1", prim, spec, t0, n, fps, list(canvas), alpha)
-    if cache and cache.fresh(out, stamp):
-        return Path(out)
-    Path(out).parent.mkdir(parents=True, exist_ok=True)
-    tokens = load_tokens()
-    encode.stream_to_mp4(_frames_iter(module, spec, t0, n, fps, canvas, tokens), out, fps=fps,
-                         canvas=canvas, alpha=alpha)
-    if cache:
-        cache.mark(out, stamp)
-    return Path(out)
+    """Removed in the 2026-12-18 remake: the duplicate 2D graphics system is gone.
+
+    Graphic/archive-mat shots are pre-rendered now (storyloom.render anchor
+    renderer or a Blender beat) and declared as a rendered source in the cut.
+    Failing loudly here beats silently drawing with a second visual system.
+    """
+    raise RuntimeError(
+        f"graphic source {name!r} uses the removed 2D graphics system; "
+        "pre-render it with storyloom.render or Blender and declare the clip as a source")
 
 
 def black_clip(out, seconds, *, fps, canvas, cache=None):

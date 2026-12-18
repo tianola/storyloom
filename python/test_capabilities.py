@@ -84,11 +84,10 @@ class RegistryIsWellFormed(unittest.TestCase):
                        if c["required"] and phase in c["phases"]]
             self.assertTrue(covered, f"no required capability covers {phase}")
 
-    def test_latex_is_declared_optional_because_the_current_scenes_do_not_use_it(self):
-        """Manim's MathTex is the capability known-absent here; a hard fail would block renders."""
-        latex = [c for c in self.registry["capabilities"] if "latex" in c["id"]]
-        self.assertEqual(1, len(latex))
-        self.assertFalse(latex[0]["required"])
+    def test_no_manim_or_latex_capability_after_remake(self):
+        """Manim was removed in the 2026-12-18 remake; no capability may demand it."""
+        ids = [c["id"] for c in self.registry["capabilities"]]
+        self.assertFalse([i for i in ids if "manim" in i or "latex" in i], ids)
 
     def test_the_registry_carries_no_credentials(self):
         raw = (ROOT / "workflow" / CAPABILITIES_FILENAME).read_text(encoding="utf-8").lower()

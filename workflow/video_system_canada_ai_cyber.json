@@ -1,7 +1,7 @@
 {
  "elements": {
   "camera": {
-   "description": "one continuous slow linear drift per explanatory beat, at most 4 degrees a second, derived from the camera axis; montage beats cut instead of moving",
+   "description": "one continuous slow linear drift per explanatory beat, at most 4 degrees a second, derived from the camera axis; transform beats cut instead of moving",
    "move": "slow-linear-drift"
   },
   "card": {
@@ -58,7 +58,7 @@
   "rule": "one accent per shot, never as the largest area; at most three palette colours in a shot"
  },
  "moves_by_cut": {
-  "montage": {
+  "transform": {
    "camera": "quick-cuts",
    "cards": "grow-from-origin",
    "description": "quick 1 to 2.5 second cuts between views and close-ups; the hook and moments of tension or surprise",
@@ -125,7 +125,7 @@
  },
  "per_beat": {
   "beat-01": {
-   "cut": "montage",
+   "cut": "transform",
    "accent": "danger",
    "note": "hook: quick cuts, the breach stated before the explanation starts; the number grows on its word",
    "sfx": {
@@ -185,7 +185,7 @@
    }
   },
   "beat-06": {
-   "cut": "montage",
+   "cut": "transform",
    "accent": "danger",
    "note": "reversal: the denials smash the travel rhythm, one cut per 'Δεν είπε'; the guide points at the chain as it starts to run",
    "sfx": {
@@ -221,9 +221,9 @@
    }
   },
   "beat-09": {
-   "cut": "montage",
+   "cut": "transform",
    "accent": "danger",
-   "note": "server racks: second montage — the Cyber Centre warning arrives as quick cuts down the rack hall; the drawer opens on 'γνωστών αδυναμιών'",
+   "note": "server racks: second transform — the Cyber Centre warning arrives as quick cuts down the rack hall; the drawer opens on 'γνωστών αδυναμιών'",
    "sfx": {
     "cue": "drawer slide and a low blip on 'γνωστά κενά'",
     "source": "uisfx",
@@ -269,7 +269,7 @@
    }
   },
   "beat-13": {
-   "cut": "montage",
+   "cut": "transform",
    "accent": "danger",
    "note": "pages: quick cuts over blank pages; the cuts themselves say nothing is here to quote",
    "sfx": {
@@ -368,7 +368,7 @@
   "transition_rule": "hard cut on the sentence boundary; no crossfade",
   "transition_seconds": 0.0
  },
- "why": "Replanned video system for the Canada AI cyber episode. The per-beat overrides now drive the replan instead of decorating it: the cut (4 montage, 15 travel, 0 steady), the one accent colour that leads the beat, and the free SFX cue (uisfx CC0, synth fallback) are read by tools/sound_design.py and checked by tools/assemble_episode.py motion-carry. --ask-api was NOT run: no LLM API key exists in the environment, so the replan is deterministic from this spec, the storyboard data and the script.",
+ "why": "Replanned video system for the Canada AI cyber episode. The per-beat overrides now drive the replan instead of decorating it: the cut (4 transform, 15 travel, 0 steady), the one accent colour that leads the beat, and the free SFX cue (uisfx CC0, synth fallback) are read by tools/sound_design.py and checked by tools/assemble_episode.py motion-carry. --ask-api was NOT run: no LLM API key exists in the environment, so the replan is deterministic from this spec, the storyboard data and the script.",
  "episode": "work/canada-ai-cyber",
  "language": "Greek"
 }

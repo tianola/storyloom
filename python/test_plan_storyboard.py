@@ -77,7 +77,7 @@ class Planner(unittest.TestCase):
 
     def test_jensen_storyboard_is_valid_but_reads_as_slides(self):
         """The regression fixture predates the story rules: every name in it is valid, and the shape
-        check names what makes it a slide deck (text rate, no montage, no held moves)."""
+        check names what makes it a slide deck (text rate, no transform beat, no held moves)."""
         board = json.loads((ROOT / "work" / "jensen-huang" / "storyboard.json").read_text(encoding="utf-8"))
         beats = P.beats_of(ROOT / "work" / "jensen-huang", lang="el")
         lengths = {b["name"]: b["seconds"] for b in beats}
@@ -90,9 +90,9 @@ class Planner(unittest.TestCase):
         slides = {"beats": {n: {"scene": "bar-chart", "cut": "steady",
                                 "labels": [{"text": "x", "anchor": "a"}] * 4} for n in "abcd"}}
         found = " ".join(P.shape_problems(slides, lengths))
-        for expected in ("on-screen text", "chart beats", "montage", "continuous camera move"):
+        for expected in ("on-screen text", "chart beats", "transform", "continuous camera move"):
             self.assertIn(expected, found)
-        story = {"beats": {"a": {"scene": "wafer", "cut": "montage"}, "b": {"scene": "wafer"},
+        story = {"beats": {"a": {"scene": "wafer", "cut": "transform"}, "b": {"scene": "wafer"},
                            "c": {"scene": "wafer", "labels": [{"text": "Die", "anchor": "die"}]}, "d": {"scene": "wafer"}}}
         self.assertEqual(P.shape_problems(story, lengths), [])
 
@@ -101,14 +101,14 @@ class Planner(unittest.TestCase):
         cut_in = [{"view": "at:die", "start": 0.0}, {"view": "at:edge", "start": 1.5},
                   {"view": "wide", "to": "die", "start": 3.4}]           # 11.6 s of 15 is one move
         choppy = [{"view": "at:die", "start": 0.0}, {"view": "wide", "to": "die", "start": 7.0}]   # 8 s of 15
-        board = {"beats": {"a": {"scene": "wafer", "cut": "montage"}, "b": {"scene": "wafer", "shots": cut_in},
+        board = {"beats": {"a": {"scene": "wafer", "cut": "transform"}, "b": {"scene": "wafer", "shots": cut_in},
                            "c": {"scene": "wafer", "shots": choppy}, "d": {"scene": "wafer", "shots": choppy}}}
         found = " ".join(P.shape_problems(board, lengths))
         self.assertIn("1 of 4 beats are one continuous camera move", found)
         board["beats"]["c"]["shots"] = cut_in
         self.assertEqual(P.shape_problems(board, lengths), [])
 
-    def test_hand_cut_quick_shots_count_as_a_montage(self):
+    def test_hand_cut_quick_shots_count_as_a_transform(self):
         lengths = {n: 15 for n in "abcd"}
         held = [{"view": "at:die", "start": 0.0}, {"view": "at:edge", "start": 1.5},
                 {"view": "wide", "to": "die", "start": 3.4}]
@@ -118,8 +118,8 @@ class Planner(unittest.TestCase):
         board = {"beats": {"a": {"scene": "wafer", "shots": quick}, "b": {"scene": "wafer", "shots": held},
                            "c": {"scene": "wafer", "shots": held}, "d": {"scene": "wafer"}}}
         self.assertEqual(P.shape_problems(board, lengths), [])
-        board["beats"]["a"]["shots"] = slow                      # 4 s a shot is not a montage
-        self.assertIn("montage", " ".join(P.shape_problems(board, lengths)))
+        board["beats"]["a"]["shots"] = slow                      # 4 s a shot is not a transform beat
+        self.assertIn("transform", " ".join(P.shape_problems(board, lengths)))
 
     def test_archive_share_is_checked_at_planning_time(self):
         contract = json.loads((ROOT / "workflow" / "style.json").read_text(encoding="utf-8"))
@@ -169,30 +169,30 @@ class BuilderGate(unittest.TestCase):
 
 
 class EffectiveCutsAndSpec(unittest.TestCase):
-    def test_a_system_override_montage_counts_in_the_shape_check(self):
+    def test_a_system_override_transform_counts_in_the_shape_check(self):
         lengths = {n: 15 for n in "abcd"}
         board = {"beats": {n: {"scene": "wafer"} for n in "abcd"}}
         # no beat names a cut in the storyboard: without the system the hook is a travel
-        self.assertIn("montage", " ".join(P.shape_problems(board, lengths)))
-        cuts = {"a": "montage", "b": "travel", "c": "travel", "d": "travel"}
+        self.assertIn("transform", " ".join(P.shape_problems(board, lengths)))
+        cuts = {"a": "transform", "b": "travel", "c": "travel", "d": "travel"}
         self.assertEqual(P.shape_problems(board, lengths, cuts=cuts), [])
 
     def test_effective_cuts_come_from_the_episode_system_file(self):
         board = json.loads((ROOT / "work" / "canada-ai-cyber" / "storyboard.json").read_text(encoding="utf-8"))
         cuts = P.effective_cuts(ROOT / "work" / "canada-ai-cyber", board)
-        self.assertEqual(cuts["beat-01"], "montage")
+        self.assertEqual(cuts["beat-01"], "transform")
         # beat-04 was "steady" in the pre-replan system file; the replan changed it to a
         # single slow push-in, and the storyboard now says "travel" with one shot to match.
         self.assertEqual(cuts["beat-04"], "travel")
         self.assertEqual(cuts["beat-02"], "travel")
 
-    def test_the_canada_shape_check_no_longer_reports_no_montage(self):
+    def test_the_canada_shape_check_no_longer_reports_no_transform(self):
         board = json.loads((ROOT / "work" / "canada-ai-cyber" / "storyboard.json").read_text(encoding="utf-8"))
         beats = P.beats_of(ROOT / "work" / "canada-ai-cyber", lang="el")
         lengths = {b["name"]: b["seconds"] for b in beats}
         found = " ".join(P.shape_problems(board, lengths,
                                           cuts=P.effective_cuts(ROOT / "work" / "canada-ai-cyber", board)))
-        self.assertNotIn("montage", found)
+        self.assertNotIn("transform", found)
 
     def test_spec_check_passes_on_a_fresh_spec(self):
         errors, advice = P.spec_check(ROOT / "work" / "canada-ai-cyber", lang="el")

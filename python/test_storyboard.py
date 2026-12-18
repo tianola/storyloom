@@ -122,11 +122,11 @@ class StagingAdvice(unittest.TestCase):
         board["beats"]["b"]["shots"][0] = {"view": "at:lantern"}
         self.assertFalse([w for w in storyboard.staging_advice(board, {}, {"a": 10, "b": 10}) if "new place" in w])
 
-    def test_quick_run_outside_montage(self):
+    def test_quick_run_outside_transform(self):
         shots = [{"view": "roofs", "start": 2.0 * i} for i in range(5)] + [{"view": "market", "start": 10.0 + 4.0 * i} for i in range(6)]
         advice = self.advice(self.board(shots=shots), {}, secs=34)
         self.assertTrue(any("in a row" in w for w in advice), advice)
-        self.assertFalse(self.advice(self.board(shots=shots, cut="montage"), {}, secs=34))
+        self.assertFalse(self.advice(self.board(shots=shots, cut="transform"), {}, secs=34))
 
     def test_narrator_one_side(self):
         def narrator(x):

@@ -569,7 +569,7 @@ def film_finish(view_transform="AgX", look="AgX - Medium High Contrast", people=
     PC, 60-frame probes: grade off 1.24x faster than full, lite 1.62x), though the
     cost does not show up in Blender's compositor stamp (~0.05 s/frame); it sits in
     the per-frame overhead after the stamp (GPU compositor drain, video encode).
-    See docs/fast-render-profile.md; "off" sets the view transform and look only
+    See docs/DESIGN-BIBLE.md; "off" sets the view transform and look only
     and builds no compositor at all."""
     scene = bpy.context.scene
     scene.view_settings.view_transform = view_transform
@@ -1155,7 +1155,7 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
     applied = {"mode": mode, "governed_travels": []}
     eff = dict(spec)
     if plan_beat is not None and not spec.get("shots"):
-        # the system's per-beat cut drives the shot plan: beat-01 is a montage in the
+        # the system's per-beat cut drives the shot plan: beat-01 is a transform beat in the
         # system and names no cut in its storyboard entry, so the storyboard alone would
         # have rendered it as one long travel
         eff["cut"] = plan_beat["cut"]

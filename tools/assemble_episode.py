@@ -211,7 +211,6 @@ def _scan_band(axis, lo, hi, colour, peak_alpha):
     dolly or zoom, and a move that only shifts thin strokes measures as a photograph. A wide
     soft band crossing the frame changes a lot of area per second, which is what the gate's
     motion score actually responds to. manim gets the same idea as `scan_sweep`
-    (tools/manim/artemis_manim.py).
     """
     span = hi - lo
     if span <= 1:
@@ -255,7 +254,6 @@ def card_frame(entry, t, duration_s):
     measures it as one (0.62-0.67 on Artemis II, against a grain floor of 0.62). Two devices
     keep it alive: content arrives in stages, and one soft band of light crosses the frame over
     the shot — the same scan sweep the manim diagrams use
-    (tools/manim/artemis_manim.py: scan_sweep). Motion a viewer registers needs *area*
     changing, and a card is mostly empty background, so a zoom or a pan would not do it.
 
     The band travels one band-height past the frame on each side, so it enters and leaves
@@ -436,12 +434,12 @@ def motion_checklist(entry, duration_s):
 # ---------------------------------------------------------------- motion carry
 
 # A cut carries motion when the motion on one side of it continues, or starts, on the other:
-# the incoming shot is travelling, the beat is a montage (the view change is the motion),
+# the incoming shot is travelling, the beat is a transform beat (the view change is the motion),
 # or an action, a label or a cast move lands within a second after the cut. A cut with none
 # of those is a dead cut: two still frames with narration over them, the slideshow the film
 # sounded like before the sound design existed. A travel beat has no internal cuts at all —
 # one continuous move is the motion — and a beat's opening carries when the beat starts with
-# a travelling shot, a montage, or an action, label or cast move in its first 1.5 s.
+# a travelling shot, a transform beat, or an action, label or cast move in its first 1.5 s.
 MOTION_CARRY_WINDOW_S = 1.0
 MOTION_CARRY_OPENING_S = 1.5
 
@@ -580,8 +578,8 @@ def motion_carry_findings(board, lengths, words_by_beat=None, mouths_by_beat=Non
                 continue
             t = starts[i]
             carried, reason = False, ""
-            if cut == "montage" and shot.get("view") != shots[i - 1].get("view"):
-                carried, reason = True, "montage cut: the view changes, the change is the motion"
+            if cut in ("transform", "montage") and shot.get("view") != shots[i - 1].get("view"):
+                carried, reason = True, "transform cut: the view changes, the change is the motion"
             elif _shot_moves(shot, spans[i][1] - spans[i][0]):
                 carried, reason = True, ("the incoming shot is travelling" if "to" in shot else
                                          "the incoming shot pushes or pulls")
@@ -591,7 +589,7 @@ def motion_carry_findings(board, lengths, words_by_beat=None, mouths_by_beat=Non
                 reason = ("dead cut: the incoming shot holds still and nothing lands within "
                           f"{MOTION_CARRY_WINDOW_S:.0f} s after it")
             findings.append({"beat": name, "cut_at": round(t, 3), "carried": carried, "reason": reason})
-        opening = (cut == "montage" or (shots and _shot_moves(shots[0], spans[0][1] - spans[0][0]))
+        opening = (cut in ("transform", "montage") or (shots and _shot_moves(shots[0], spans[0][1] - spans[0][0]))
                    or _motion_at(spec, seconds, words, 0.0, MOTION_CARRY_OPENING_S, spans, speaking))
         findings.append({"beat": name, "cut_at": 0.0,
                          "carried": bool(opening),
@@ -618,7 +616,7 @@ def motion_carry_from_cut(cut, words_by_beat=None, board=None, mouths_by_beat=No
     renderer's own per-beat shots, on the beat's clock) and beat lengths from
     `cutlist.beat_spans`. The cut a beat is read with is inferred the way
     `workflow/storyboard.py:cut_of` infers it for a hand-cut board — several short shots
-    with changing views read as a montage, a travel covering most of the beat reads as
+    with changing views read as a transform beat, a travel covering most of the beat reads as
     travel — because a cut carries no cut key of its own. Overlays arriving on a beat
     count as labels arriving: something appearing is motion. Actions and labels from a
     storyboard, when one is given, are read alongside the overlays. `mouths_by_beat` is
@@ -642,8 +640,8 @@ def motion_carry_from_cut(cut, words_by_beat=None, board=None, mouths_by_beat=No
         ends = starts[1:] + [seconds]
         held = max((e - s for s, e, e2 in zip(starts, ends, entries) if "to" in e2), default=0.0)
         ordered = sorted(e - s for s, e in zip(starts, ends))
-        if len(ordered) >= 4 and ordered[len(ordered) // 2] <= max(timing.MONTAGE_LENGTHS):
-            cut_kind = "montage"
+        if len(ordered) >= 4 and ordered[len(ordered) // 2] <= max(timing.TRANSFORM_LENGTHS):
+            cut_kind = "transform"
         elif held >= 0.6 * seconds:
             cut_kind = "travel"
         else:

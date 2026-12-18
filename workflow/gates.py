@@ -59,7 +59,7 @@ GATES = {
     "archive-mix": {"stage": "plan", "severity": "rung", "status": "changed",
                     "checks": "the archival mix is judged by the profile ladder; the 20% share floor is "
                               "gone (owner decision 2026-11-17, contract min_share.archive 0.0) and "
-                              "archive.evidence is the gate that replaced it — see docs/qc-gates-replan.md",
+                              "archive.evidence is the gate that replaced it — see docs/DESIGN-BIBLE.md",
                     "proven_by": "python/test_qc_archive_layer.py"},
     "archive-rights": {"stage": "ingest", "severity": "error", "status": "kept",
                        "checks": "every archival shot cites a rights row that exists and documents the "
@@ -211,8 +211,8 @@ GATES = {
     "cut_rhythm_slow": {"stage": "qc", "severity": "error", "status": "kept",
                         "checks": "the median shot is too long — the film cuts at one even pace",
                         "proven_by": "python/test_qc_episode.py"},
-    "cut_rhythm_no_montage": {"stage": "qc", "severity": "error", "status": "kept",
-                              "checks": "no quick montage anywhere in the film",
+    "cut_rhythm_no_quick": {"stage": "qc", "severity": "error", "status": "kept",
+                              "checks": "no quick transform cuts anywhere in the film",
                               "proven_by": "python/test_qc_episode.py"},
     "cut_rhythm_no_hold": {"stage": "qc", "severity": "error", "status": "kept",
                            "checks": "nothing is explained in one held, moving shot",

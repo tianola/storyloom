@@ -3,7 +3,7 @@
 The plan is the contract between the spec and the builder: per beat, the look, fonts,
 palette, sizes, camera move and cut the render will apply. These tests run on synthetic
 episodes (a storyboard, shot lengths and a generated spec in a temp dir), so the wiring
-is checked for free — and the canada episode is the real-world case, with its montage
+is checked for free — and the canada episode is the real-world case, with its transform
 hook, in test_video_system.py.
 """
 import json
@@ -20,7 +20,7 @@ import video_system as V  # noqa: E402
 from blender import video_system_apply as A  # noqa: E402
 
 BOARD = {"beats": {
-    "a": {"scene": "document", "cut": "montage"},
+    "a": {"scene": "document", "cut": "transform"},
     "b": {"scene": "flow-diagram"},
 }}
 LENGTHS = {"a": 10, "b": 20}
@@ -52,7 +52,7 @@ class RenderPlan(unittest.TestCase):
             plan = PlanHarness(tmp).plan()
             self.assertEqual(sorted(plan["beats"]), ["a", "b"])
             first = plan["beats"]["a"]
-            self.assertEqual(first["cut"], "montage")
+            self.assertEqual(first["cut"], "transform")
             self.assertEqual(first["camera_move_system"], "quick-cuts")
             self.assertIsNone(first["camera_move"])   # a cut, not a camera move
             self.assertEqual(first["camera_max_deg_per_second"], 4.0)
@@ -143,7 +143,7 @@ class RenderPlan(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             text = A.print_plan(PlanHarness(tmp).plan())
             for needle in ("fern-minimal", "Inter-Bold.ttf", "#d9822b", "quick-cuts",
-                           "slow-linear-drift", "montage", "travel", "AgX - Medium High Contrast",
+                           "slow-linear-drift", "transform", "travel", "AgX - Medium High Contrast",
                            "0.06 of frame height"):
                 self.assertIn(needle, text)
 
@@ -176,7 +176,7 @@ class RenderPlan(unittest.TestCase):
             self.assertEqual(plan["lang"], "en")
             self.assertEqual(sorted(plan["beats"]), ["a", "b"])
             record = A.apply_record(plan, plan["beats"]["a"],
-                                    {"mode": "render", "cut_applied": "montage",
+                                    {"mode": "render", "cut_applied": "transform",
                                      "camera_move_applied": None, "governed_travels": []})
             self.assertEqual(record["lang"], "en")
 
@@ -209,10 +209,10 @@ class Sidecar(unittest.TestCase):
             h = PlanHarness(tmp)
             plan = h.plan()
             record = A.apply_record(plan, plan["beats"]["a"],
-                                    {"mode": "render", "cut_applied": "montage",
+                                    {"mode": "render", "cut_applied": "transform",
                                      "camera_move_applied": None, "governed_travels": []})
             self.assertFalse(record["legacy"])
-            self.assertEqual(record["cut_applied"], "montage")
+            self.assertEqual(record["cut_applied"], "transform")
             self.assertEqual(record["palette"]["accent"], "#d9822b")
             self.assertEqual(record["system_sha1"], plan["system_sha1"])
             self.assertEqual(record["frames"], 300)

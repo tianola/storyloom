@@ -49,4 +49,4 @@ def test_storyboard_known_shots_labels():
     shots,labels,per=FG.storyboard_shot_seconds(board,{"beat-01":6,"beat-02":10})
     assert shots==[2,2,2,10] and labels==1 and per["beat-02"]==[10]
 def test_camera_presets_cover_grammar():
-    assert {"cold_open_push","evidence_punch","map_dive","montage_burst","held_payoff"}<=set(FG.CAMERA_PRESETS)
+    assert {"cold_open_push","evidence_punch","map_dive","hook_burst","held_payoff"}<=set(FG.CAMERA_PRESETS)

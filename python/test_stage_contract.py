@@ -2,7 +2,7 @@
 
 Covers the moves out of tools/make_episode.py — the digest keying files by path, the
 episode-aware narration code, the stale-output check — and the cut-aware coverage
-in workflow/episode.py, which qc_montage and qc_shot_continuity share.
+in workflow/episode.py, which qc_shot_continuity uses.
 """
 import json
 import os

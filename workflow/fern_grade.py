@@ -38,7 +38,7 @@ CAMERA_PRESETS={
  "evidence_punch":{"move":"push","seconds":[1.2,2.6],"use":"document/label reveal on word"},
  "map_dive":{"move":"travel","seconds":[3,6],"use":"place to system, one continuous move"},
  "board_scan":{"move":"drift","seconds":[2.5,5],"use":"evidence board / flow nodes"},
- "montage_burst":{"move":"lock","seconds":[1.2,2.6],"use":"hook/reversal quick cuts"},
+ "hook_burst":{"move":"lock","seconds":[1.2,2.6],"use":"hook/reversal quick cuts"},
  "held_payoff":{"move":"drift","seconds":[5,12],"use":"payoff/legacy breathing room"},
  "steady_explain":{"move":"drift","seconds":[3.5,6],"use":"mechanism explanation"},
 }
@@ -139,7 +139,7 @@ def shot_plan(beat_seconds,profile="steady_explain",hook=False):
     """Known-cut plan: deterministic unequal shot lengths summing to beat."""
     if beat_seconds<=0: return []
     if hook: pattern=[1.4,2.2,1.2,2.6,1.6,1.9,2.4,1.3]
-    elif profile=="montage_burst": pattern=[1.4,2.2,1.2,2.6,1.6,1.9]
+    elif profile=="hook_burst": pattern=[1.4,2.2,1.2,2.6,1.6,1.9]
     elif profile=="held_payoff": pattern=[6.0,4.5,7.0,5.0]
     elif profile=="map_dive": pattern=[4.0,3.0,5.0,3.5]
     else: pattern=[3.2,4.6,2.6,5.2,3.8,2.9]
@@ -147,7 +147,7 @@ def shot_plan(beat_seconds,profile="steady_explain",hook=False):
     while t<beat_seconds-0.01:
         d=min(pattern[i%len(pattern)],beat_seconds-t)
         if beat_seconds-(t+d)<1.0 and beat_seconds-(t+d)>0: d=beat_seconds-t
-        out.append({"start":round(t,2),"seconds":round(d,2),"preset":profile if not hook else "montage_burst"})
+        out.append({"start":round(t,2),"seconds":round(d,2),"preset":profile if not hook else "hook_burst"})
         t+=d; i+=1
     return out
 def rhythm_metrics(shot_seconds,labels=0):

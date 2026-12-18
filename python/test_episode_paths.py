@@ -793,7 +793,7 @@ class NoEpisodeLiteralsLeftTests(unittest.TestCase):
     """
 
     TOOLS = ("tools/assemble_episode.py", "tools/rollout_render.py",
-             "tools/qc_shot_continuity.py", "tools/qc_montage.py")
+             "tools/qc_shot_continuity.py")
 
     def live_code(self, rel):
         """The file with comments and docstrings parsed away.

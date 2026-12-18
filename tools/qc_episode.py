@@ -829,7 +829,7 @@ def measure_cuts(master: Path) -> list[float]:
 
 
 def check_cut_rhythm(cuts: list[float], duration: float, contract: dict) -> list[Finding]:
-    """Uniform cutting reads as slides; the reference films mix quick montage with long held moves."""
+    """Uniform cutting reads as slides; the reference films mix quick transform cuts with long held moves."""
     rule = contract["rhythm"]["cuts"]
     bounds = [0.0] + sorted(cuts) + [duration]
     lengths = [b - a for a, b in zip(bounds, bounds[1:]) if b - a > 0.2]
@@ -843,9 +843,9 @@ def check_cut_rhythm(cuts: list[float], duration: float, contract: dict) -> list
                               f"{rule['median_max_seconds']}s): the film cuts at one even pace, which reads as slides"))
     short = sum(x < rule["short_seconds"] for x in lengths) / len(lengths)
     if short < rule["short_share_min"]:
-        findings.append(error("cut_rhythm_no_montage", "master",
+        findings.append(error("cut_rhythm_no_quick", "master",
                               f"{short:.0%} of shots are under {rule['short_seconds']}s (reference films 17-51%, at least "
-                              f"{rule['short_share_min']:.0%}): no quick montage anywhere"))
+                              f"{rule['short_share_min']:.0%}): no quick transform cuts anywhere"))
     if max(lengths) < rule["held_shot_min_seconds"]:
         findings.append(error("cut_rhythm_no_hold", "master",
                               f"the longest shot is {max(lengths):.1f}s (reference films 53s and more, at least "

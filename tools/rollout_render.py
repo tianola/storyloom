@@ -28,7 +28,7 @@ Profiles (`--profile`, workflow/render_profiles.py): `full` is the contract rend
 default — 1920x1080, full grade, ray tracing — and the only profile the render-spec gate
 passes. `draft` is the fast preview: 1280x720, lite grade (no bloom, no vignette),
 12 TAA samples, no ray tracing. The draft is measured ~3x faster than the full render
-on beat-01 (see docs/fast-render-profile.md) and costs the bloom, the vignette, the
+on beat-01 (see docs/DESIGN-BIBLE.md) and costs the bloom, the vignette, the
 crispness of 1080p and some edge stability. A draft cost file is named for its own
 canvas (`cost-1280x720-draft.json`), never for the contract's, and a draft render's
 sidecar says so, so the gate flags it instead of blessing a preview as the master.

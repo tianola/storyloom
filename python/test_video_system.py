@@ -14,7 +14,7 @@ SYSTEM = V.load_system()
 
 def board():
     return {"beats": {
-        "beat-01": {"scene": "document", "cut": "montage"},
+        "beat-01": {"scene": "document", "cut": "transform"},
         "beat-02": {"scene": "flow-diagram"},
         "beat-03": {"scene": "layer-stack", "cut": "steady"},
     }}
@@ -46,7 +46,7 @@ class Generate(unittest.TestCase):
         spec = V.generate_spec(board(), SYSTEM, {"beat-01": 12.0, "beat-02": 9.0, "beat-03": 15.0})
         self.assertEqual(V.lint_spec(spec), [])
         first = spec["beats"]["beat-01"]
-        self.assertEqual(first["cut"], "montage")
+        self.assertEqual(first["cut"], "transform")
         self.assertEqual(first["moves"]["camera"], "quick-cuts")
         self.assertEqual(first["seconds"], 12.0)
 
@@ -58,7 +58,7 @@ class Generate(unittest.TestCase):
     def test_a_per_beat_override_wins_over_the_cut(self):
         canada = V.load_system(ROOT / "workflow" / "video_system_canada_ai_cyber.json")
         spec = V.generate_spec(board(), canada)
-        self.assertEqual(spec["beats"]["beat-01"]["cut"], "montage")
+        self.assertEqual(spec["beats"]["beat-01"]["cut"], "transform")
         self.assertIn("hook", spec["beats"]["beat-01"]["note"])
 
     def test_the_palette_carries_oklch_beside_hex(self):
@@ -85,7 +85,7 @@ class Lint(unittest.TestCase):
 
     def test_the_prompt_text_names_the_system_look_fonts_and_moves(self):
         text = V.system_prompt_text(SYSTEM)
-        for needle in ("VIDEO SYSTEM", "Inter", "#d9822b", "montage", "slow-linear-drift"):
+        for needle in ("VIDEO SYSTEM", "Inter", "#d9822b", "transform", "slow-linear-drift"):
             self.assertIn(needle, text)
 
     def test_check_and_generate_on_a_synthetic_episode(self):
@@ -136,7 +136,7 @@ class ResolveSystem(unittest.TestCase):
 class EffectiveCut(unittest.TestCase):
     def test_a_per_beat_override_wins_over_the_storyboard(self):
         canada = V.load_system(ROOT / "workflow" / "video_system_canada_ai_cyber.json")
-        self.assertEqual(V.effective_cut("beat-01", {"scene": "document"}, canada), "montage")
+        self.assertEqual(V.effective_cut("beat-01", {"scene": "document"}, canada), "transform")
         # beat-04 was "steady" in the pre-replan system file; the replan changed it to a
         # single slow push-in, and the storyboard now says "travel" with one shot to match.
         self.assertEqual(V.effective_cut("beat-04", {"scene": "document"}, canada), "travel")
@@ -231,7 +231,7 @@ class StrictValidation(unittest.TestCase):
                                        "shots": [{"view": "wide", "to": "close"}]}}}
         lengths = {"beat-01": 29}
         findings = V.lint_storyboard(board, canada, lengths)
-        self.assertTrue(any("montage" in f["message"] and "explicit shots" in f["message"]
+        self.assertTrue(any("transform" in f["message"] and "explicit shots" in f["message"]
                             for f in findings), findings)
 
     def test_palette_drift_against_the_style_contract_is_an_error(self):

@@ -7,6 +7,6 @@ addopts = "-p no:cacheprovider"
 extend-exclude = ["work", "assets", "models", "tools/ai-models"]
 
 [tool.ruff.lint]
-# The same set CI enforces. Unused names (F401, F841) are left out on purpose: the Blender and
-# Manim modules star-import or import for side effects.
+# The same set CI enforces. Unused names (F401, F841) are left out on purpose: the Blender
+# modules star-import or import for side effects.
 select = ["F821", "F811", "E9"]

@@ -23,7 +23,7 @@ import qc_render_spec as Q  # noqa: E402
 from blender import video_system_apply as A  # noqa: E402
 
 BOARD = {"beats": {
-    "a": {"scene": "document", "cut": "montage"},
+    "a": {"scene": "document", "cut": "transform"},
     "b": {"scene": "flow-diagram"},
 }}
 LENGTHS = {"a": 10, "b": 20}

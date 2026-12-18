@@ -142,7 +142,7 @@ class SpecFiling(unittest.TestCase):
             ref = solid(Path(tmp) / "ref.png", (128, 128, 128))
             test = solid(Path(tmp) / "test.png", (128, 128, 128))
             spec = Path(tmp) / "spec.json"
-            spec.write_text(json.dumps({"beats": {"beat-01": {"scene": "document", "cut": "montage",
+            spec.write_text(json.dumps({"beats": {"beat-01": {"scene": "document", "cut": "transform",
                                                              "note": "hook"}}}), encoding="utf-8")
             out = Path(tmp) / "report.json"
             self.assertEqual(D.main(["--reference", str(ref), "--test", str(test),
@@ -150,7 +150,7 @@ class SpecFiling(unittest.TestCase):
                                      "--out", str(out)]), 0)
             report = json.loads(out.read_text(encoding="utf-8"))
         self.assertEqual(report["spec_beat"], "beat-01")
-        self.assertEqual(report["expected"], {"scene": "document", "cut": "montage", "note": "hook"})
+        self.assertEqual(report["expected"], {"scene": "document", "cut": "transform", "note": "hook"})
 
     def test_an_unknown_beat_is_refused(self):
         import json

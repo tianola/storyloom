@@ -183,7 +183,7 @@ CODE = {
     "render": ["tools/rollout_render.py", "tools/blender/**/*.py", "tools/pixel/**/*.py",
                "tools/video_system.py", "tools/blender/video_system_apply.py",
                "tools/qc_render_spec.py", "workflow/moves.py", "workflow/word_lock.py"],
-    "assemble": ["tools/assemble_episode.py", "tools/edit/*.py", "tools/compose/*.py", "tools/graphics/*.py",
+    "assemble": ["tools/assemble_episode.py", "tools/edit/*.py", "storyloom/*.py",
                  "tools/look_pass.py", "tools/audio_finish.py", "tools/music_bed.py", "tools/sound_design.py",
                  "tools/loudness.py", "tools/captions.py"],
     "qc": ["tools/qc_episode.py", "tools/qc_render_spec.py", "tools/qc_keyframes.py",

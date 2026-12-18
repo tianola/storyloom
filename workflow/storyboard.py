@@ -27,10 +27,15 @@ CAST_ROLES = ("official", "engineer", "citizen", "researcher", "student", "prese
 # "extras": "pixel" (default) keeps the pixel people a scene puts in its set; "none" removes them
 EXTRAS = ("pixel", "none")
 # how a beat without explicit shots is cut (default_shots below)
-CUTS = {"travel", "montage", "steady"}
+CUTS = {"travel", "transform", "steady"}
+LEGACY_CUTS = {"montage": "transform"}  # pre-remake episode data; read as transform
+
+
+def normalize_cut(cut):
+    return LEGACY_CUTS.get(cut, cut)
 SHOT_SECONDS = 4.5          # cut "steady": a cut about this often
 TRAVEL_SECONDS = 12.0       # cut "travel" (the default): one continuous camera move about this long
-MONTAGE_LENGTHS = [1.4, 2.2, 1.2, 2.6, 1.6, 1.9]   # varied on purpose: uniform cut length is a slop tell
+TRANSFORM_LENGTHS = [1.4, 2.2, 1.2, 2.6, 1.6, 1.9]   # varied on purpose: uniform cut length is a slop tell
 # pixel-art sprites a beat can stand in its set (tools/pixel/sprites.py)
 CAST = {"explorer", "token", "dozing", "sleepy", "awake", "shocked", "bored", "asleep", "zzz", "mug", "truck"}
 CAST_KEYS = {"who", "screen", "height", "shot", "hop", "walk", "flip", "word", "size",
@@ -113,14 +118,14 @@ def default_shots(sequence, anchors, seconds, cut):
 
     travel  - no cuts: the camera moves continuously from view to view (a move every ~12 s).
               The reference films explain a mechanism in one held, moving shot of 20-170 s.
-    montage - quick cuts of 1.2-2.6 s between views and close-ups on anchors: hooks, tension.
+    transform - quick cuts of 1.2-2.6 s between views and close-ups on anchors: hooks, tension.
     steady  - the old cadence, a cut every ~4.5 s."""
-    if cut == "montage":
+    if cut == "transform":
         pool = list(sequence) + [f"at:{a}" for a in anchors]
         shots, t, i = [], 0.0, 0
         while t < seconds - 0.8:
             shots.append({"view": pool[(i * 3) % len(pool)], "start": t})
-            t += MONTAGE_LENGTHS[i % len(MONTAGE_LENGTHS)]
+            t += TRANSFORM_LENGTHS[i % len(TRANSFORM_LENGTHS)]
             i += 1
         return shots
     if cut == "steady":
@@ -145,10 +150,10 @@ def shot_starts(shots, seconds, words, warn=None):
 
 
 def cut_of(name, beat, lengths):
-    """How a beat is cut: "travel" (a held camera move), "montage", or "explicit" (hand-cut)."""
+    """How a beat is cut: "travel" (a held camera move), "transform", or "explicit" (hand-cut)."""
     shots = beat.get("shots") or []
     if not shots:
-        return beat.get("cut", "travel")
+        return normalize_cut(beat.get("cut", "travel"))
     # a beat is a held move when one travelling shot carries most of it, even if a couple of quick
     # cutaways open or close it (the references cut into and out of their long moves)
     sec = float(lengths.get(name) or 0)
@@ -164,10 +169,10 @@ def cut_of(name, beat, lengths):
     held = max((e - st for st, e, sh in zip(starts, ends, shots) if "to" in sh), default=0.0)
     if held >= 0.6 * sec:
         return "travel"
-    # a hand-cut montage: several shots, the typical one no longer than the longest montage cut
+    # a hand-cut transform: several shots, the typical one no longer than the longest transform cut
     spans = sorted(e - st for st, e in zip(starts, ends))
-    if len(spans) >= 4 and spans[len(spans) // 2] <= max(MONTAGE_LENGTHS):
-        return "montage"
+    if len(spans) >= 4 and spans[len(spans) // 2] <= max(TRANSFORM_LENGTHS):
+        return "transform"
     return "explicit"
 
 
@@ -175,7 +180,7 @@ def cut_of(name, beat, lengths):
 MIN_SHOT = 1.0             # a shot shorter than this is a flash, not a shot
 NEW_PLACE_MIN_SHOT = 4.0   # the shot that opens a new place needs time to orient the viewer
 QUICK_SHOT = 2.5
-QUICK_RUN_MAX = 4          # more than this many quick shots in a row outside a montage is a slide-show
+QUICK_RUN_MAX = 4          # more than this many quick shots in a row outside a transform beat is a slide-show
 ENTRY_LEAD = 0.5           # a speaker is in frame this long before the first word
 
 
@@ -238,13 +243,13 @@ def staging_advice(storyboard, lines_by_beat, lengths, words_by_beat=None):
             if new_place and spans[0][1] - spans[0][0] < NEW_PLACE_MIN_SHOT:
                 out.append(f"{where}: the shot that opens a new place is {spans[0][1] - spans[0][0]:.1f}s; give it "
                            f"{NEW_PLACE_MIN_SHOT:.0f}s or more so the viewer can find their feet")
-        if beat.get("cut") != "montage" and cut_of(name, beat, lengths) != "montage":
+        if beat.get("cut") != "transform" and cut_of(name, beat, lengths) != "transform":
             run = 0
             for i, (a, b) in enumerate(spans):
                 run = run + 1 if b - a < QUICK_SHOT else 0
                 if run == QUICK_RUN_MAX + 1:
-                    out.append(f"{where}: more than {QUICK_RUN_MAX} shots in a row under {QUICK_SHOT}s outside a montage "
-                               f"(from shot {i + 1 - QUICK_RUN_MAX}); hold some, or mark the beat \"cut\": \"montage\"")
+                    out.append(f"{where}: more than {QUICK_RUN_MAX} shots in a row under {QUICK_SHOT}s outside a transform beat "
+                               f"(from shot {i + 1 - QUICK_RUN_MAX}); hold some, or mark the beat \"cut\": \"transform\"")
         # d. the narrator keeps one spot
         for c in cast:
             if c.get("speaker") == "narrator" and c.get("bust") and isinstance(c.get("screen"), list):
@@ -324,7 +329,7 @@ def validate(storyboard, catalog=None, lengths=None, cast=None, warnings=None):
             errors.append(f"{where}: unknown scene '{scene}' (catalog: {', '.join(sorted(catalog))})")
             continue
         errors += _param_errors(where, scene, beat.get("params") or {}, spec)
-        if "cut" in beat and beat["cut"] not in CUTS:
+        if "cut" in beat and normalize_cut(beat["cut"]) not in CUTS:
             errors.append(f"{where}: cut must be one of {sorted(CUTS)}, got {beat['cut']!r}")
         if "environment" in beat and beat["environment"] is not None \
                 and beat["environment"] not in ENVIRONMENTS:

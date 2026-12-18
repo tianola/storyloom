@@ -2,7 +2,7 @@
  "system": "canada-ai-cyber-video-system",
  "episode": "canada-ai-cyber",
  "system_file": "workflow/video_system_canada_ai_cyber.json",
- "system_sha1": "d0dbdd63c144d8a19220c7e7ca6c45d05734c35e",
+ "system_sha1": "c91c1cc4a71dcabb76f32c7d33601d52705188ff",
  "storyboard_sha1": "9bfc4c874baf0606669f58bc35460da14e475287",
  "canvas": {
   "width": 1920,
@@ -61,7 +61,7 @@
     "title_settle_seconds": 2.5,
     "hook_max_seconds": 10.0
    },
-   "cut": "montage",
+   "cut": "transform",
    "moves": {
     "camera": "quick-cuts",
     "titles": "fade-rise",
@@ -386,7 +386,7 @@
     "title_settle_seconds": 2.5,
     "hook_max_seconds": 10.0
    },
-   "cut": "montage",
+   "cut": "transform",
    "moves": {
     "camera": "quick-cuts",
     "titles": "fade-rise",
@@ -581,7 +581,7 @@
     "title_settle_seconds": 2.5,
     "hook_max_seconds": 10.0
    },
-   "cut": "montage",
+   "cut": "transform",
    "moves": {
     "camera": "quick-cuts",
     "titles": "fade-rise",
@@ -593,7 +593,7 @@
    "card_sweep": "one soft light band crosses the frame once, enters and leaves instead of parking on an edge",
    "scene": "server-racks",
    "seconds": 23,
-   "note": "server racks: second montage — the Cyber Centre warning arrives as quick cuts down the rack hall; the drawer opens on 'γνωστών αδυναμιών'"
+   "note": "server racks: second transform — the Cyber Centre warning arrives as quick cuts down the rack hall; the drawer opens on 'γνωστών αδυναμιών'"
   },
   "beat-10": {
    "look": "fern-minimal",
@@ -841,7 +841,7 @@
     "title_settle_seconds": 2.5,
     "hook_max_seconds": 10.0
    },
-   "cut": "montage",
+   "cut": "transform",
    "moves": {
     "camera": "quick-cuts",
     "titles": "fade-rise",

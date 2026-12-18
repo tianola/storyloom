@@ -1,7 +1,7 @@
 """The storyboard replan: the replanned board, the gates it must pass, and the motion-carry gate.
 
-The replan (docs/storyboard-replan.md) restructured all 19 beats of work/canada-ai-cyber
-around the video system: 4 montage beats, 15 travel beats, no steady beat, 14 labels
+The replan (docs/DESIGN-BIBLE.md) restructured all 19 beats of work/canada-ai-cyber
+around the video system: 4 transform beats, 15 travel beats, no steady beat, 14 labels
 against a 15.6 budget, and a motion-carry gate that forbids dead cuts. These tests pin the
 replan down on the episode's own data, and test the motion-carry gate on synthetic boards
 built to pass and to fail it — a gate that cannot fail is not a gate.
@@ -40,17 +40,17 @@ class ReplanShape(unittest.TestCase):
                                 .read_text(encoding="utf-8"))
         cls.words = load("word_timing.json")
 
-    def test_nineteen_beats_four_montage_fifteen_travel_no_steady(self):
+    def test_nineteen_beats_four_transform_fifteen_travel_no_steady(self):
         self.assertEqual(len(self.beats), 19)
-        cuts = Counter(b.get("cut") for b in self.beats.values())
-        self.assertEqual(cuts, {"montage": 4, "travel": 15})
+        cuts = Counter({"montage": "transform"}.get(b.get("cut"), b.get("cut")) for b in self.beats.values())  # legacy alias
+        self.assertEqual(cuts, {"transform": 4, "travel": 15})
         resolved = Counter(SB.cut_of(n, b, self.lengths) for n, b in self.beats.items())
-        self.assertEqual(resolved, {"montage": 4, "travel": 15})
+        self.assertEqual(resolved, {"transform": 4, "travel": 15})
 
     def test_the_storyboard_and_the_video_system_agree_on_every_cut(self):
         for name, beat in self.beats.items():
             with self.subTest(beat=name):
-                self.assertEqual(beat.get("cut"), self.system["per_beat"][name]["cut"])
+                self.assertEqual({"montage": "transform"}.get(beat.get("cut"), beat.get("cut")), self.system["per_beat"][name]["cut"])  # legacy alias
                 self.assertTrue(self.system["per_beat"][name].get("accent"))
                 self.assertTrue(self.system["per_beat"][name].get("sfx"))
 
@@ -140,8 +140,8 @@ class MotionCarryGate(unittest.TestCase):
         self.assertTrue(rep["passed"])
         self.assertEqual(rep["cuts"], 0)
 
-    def test_a_montage_beat_passes_when_every_cut_changes_view(self):
-        rep = self.report({"a": {"scene": "document", "cut": "montage",
+    def test_a_transform_beat_passes_when_every_cut_changes_view(self):
+        rep = self.report({"a": {"scene": "document", "cut": "transform",
                                  "shots": [{"view": "wide", "start": 0},
                                            {"view": "mark", "start": 2},
                                            {"view": "wide", "start": 4}]}},
@@ -149,8 +149,8 @@ class MotionCarryGate(unittest.TestCase):
         self.assertTrue(rep["passed"])
         self.assertEqual(rep["cuts"], 2)
 
-    def test_a_montage_cut_to_the_same_view_is_dead(self):
-        rep = self.report({"a": {"scene": "document", "cut": "montage",
+    def test_a_transform_cut_to_the_same_view_is_dead(self):
+        rep = self.report({"a": {"scene": "document", "cut": "transform",
                                  "shots": [{"view": "wide", "start": 0},
                                            {"view": "wide", "start": 2}]}},
                           {"a": 8})

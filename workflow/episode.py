@@ -508,7 +508,7 @@ def require_coverage(episode, shot_map: dict, utterance_ids, lang="en") -> None:
 
     A cut-list episode is judged on its own terms: `shots()` there is keyed by shot id, not by
     utterance, so comparing its keys against utterance ids would refuse every cut episode
-    (that is how `qc_montage` and `qc_shot_continuity` used to die on the Semmelweis pilot).
+    (that is how `qc_shot_continuity` used to die on the Semmelweis pilot).
     For a cut episode coverage means every utterance is played over by at least one shot's
     `lines`, and every shot carries at least one line — read off the published resolved cut
     when the assembler wrote one, else resolved on the spot from the cut list and the voice.

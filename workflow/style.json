@@ -69,7 +69,7 @@
       "detector_recall_min": 0.7,
       "report_known_rhythm": false,
       "known_cuts_basis": "2026-11-18: the edit's own cuts come from the storyboard (tools/sound_design.py plan_events). On ask-chatgpt's first story cut the detector found 33 of 47 real cuts within 0.7 s; below 70% the rhythm reading is flagged as an undercount. Advice, not a gate: the gate keeps the detector so it stays comparable with the reference films",
-      "basis": "house style — measured with this detector on six reference films (fern x3, Veritasium x3): median shot 1.48-3.25 s, 17-51% of shots under 1.5 s, longest held shot 53-228 s. The rejected ask-chatgpt cut: median 5.53 s, 7% short. Uniform pacing is a slop tell (docs/research/fern-archive-blend.md section 4); the references are bimodal, quick montage plus long explanatory moves. docs/research/story-not-slides.md"
+      "basis": "house style — measured with this detector on six reference films (fern x3, Veritasium x3): median shot 1.48-3.25 s, 17-51% of shots under 1.5 s, longest held shot 53-228 s. The rejected ask-chatgpt cut: median 5.53 s, 7% short. Uniform pacing is a slop tell (docs/research/fern-archive-blend.md section 4); the references are bimodal, quick transform cuts plus long explanatory moves. docs/research/story-not-slides.md"
     },
     "motion_scale": "mean absolute greyscale difference between frames one second apart, measured on the graded master by tools/qc_episode.py. Calibrated 2026-11-10 on all 32 Artemis II shots: the still population (both cards, both manim shots) measures 0.618-0.937 and every 3D camera move measures 1.685 or more, so 1.3 sits in the empty band between them. look_pass adds film grain, which is why a frozen frame scores 0.62 rather than 0. The slow band ends at 2.0 because the next gap in the same distribution is 1.766 to 2.580."
   },
@@ -81,9 +81,9 @@
     "chart_scenes": ["bar-chart", "compare", "line-chart", "presenter-screen"],
     "chart_beats_max": 1,
     "chart_beats_basis": "house style — at most one beat in a film may be a chart; a number that matters gets a picture or a gag instead",
-    "montage_beats_min": 1,
+    "transform_beats_min": 1,
     "travel_beats_min_share": 0.4,
-    "cut_basis": "house style — the reference films are bimodal: median shot 1.3-3.2 s (montage) with held explanatory moves of 34-169 s; the rejected cut was uniform (median 5.4 s, longest 15.6 s). A storyboard needs both kinds"
+    "cut_basis": "house style — the reference films are bimodal: median shot 1.3-3.2 s (transform) with held explanatory moves of 34-169 s; the rejected cut was uniform (median 5.4 s, longest 15.6 s). A storyboard needs both kinds"
   },
 
   "canvas": {
@@ -282,7 +282,7 @@
       "min_name_chars": 3,
       "roles": {
         "evidence": "the default role: depicts names the specific thing shown and the record may only play under a line that names it",
-        "place-establishing": "depicts names a specific place, the record carries a visible date_label and an establishes editorial note, and it is placed only where the author hints it; the line under it need not name the place, because establishing where the story sits is not evidence of the event (owner decision 2026-12-15, docs/qc-gates-replan.md P-1). Rights, source card, duration and share caps still apply through their own gates"
+        "place-establishing": "depicts names a specific place, the record carries a visible date_label and an establishes editorial note, and it is placed only where the author hints it; the line under it need not name the place, because establishing where the story sits is not evidence of the event (owner decision 2026-12-15, docs/DESIGN-BIBLE.md P-1). Rights, source card, duration and share caps still apply through their own gates"
       },
       "roles_why": "one rule for both made a truthful establishing still (Parliament Hill, Ottawa under a line about the Canadian government) fail as texture, while the matcher could not evaluate Greek at all. The split keeps evidence strict and judges establishing inserts on place, date label and note instead"
     },
@@ -996,7 +996,7 @@
       "evidence_punch",
       "map_dive",
       "board_scan",
-      "montage_burst",
+      "hook_burst",
       "held_payoff",
       "steady_explain"
     ],

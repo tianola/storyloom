@@ -44,7 +44,7 @@ def _norm(text):
 
     The old [a-z0-9] version stripped Greek entirely, so a Greek name matched any
     Greek line vacuously and an English name matched none: the evidence rule could
-    not be honestly evaluated on Greek narration at all (docs/qc-gates-replan.md P-1).
+    not be honestly evaluated on Greek narration at all (docs/DESIGN-BIBLE.md P-1).
     """
     flat = unicodedata.normalize("NFD", str(text).lower().replace("ς", "σ"))
     flat = "".join(c for c in flat if not unicodedata.combining(c))

@@ -6,7 +6,7 @@
 The system file is resolved per episode: an episode-specific file
 (workflow/video_system_<slug>.json) wins over the reusable default
 (workflow/video_system.json); --system names one explicitly. The episode file is where the
-per-beat cuts live (beat-01 is a montage in the canada system, while its storyboard entry
+per-beat cuts live (beat-01 is a transform beat in the canada system, while its storyboard entry
 names no cut at all), so a check that only ever read the default never saw them — that is
 how the hook shipped as one long travel.
 
@@ -28,7 +28,7 @@ The spec is consumed by the Blender render path (tools/blender/video_system_appl
 the palette becomes the look's warm/cool and the lights, the fonts become the text faces,
 the element sizes become the label/HUD sizes, the camera move becomes a camera_plan move
 governed by the system's degrees-per-second cap, and the effective cut drives the shot
-plan. See workflow/video_system.md and docs/qc-gates-replan.md.
+plan. See workflow/video_system.md and docs/DESIGN-BIBLE.md.
 
 This is an original Storyloom implementation of the public technique (wrap the output in a
 named video system). It uses only the free stack already in the repo (Blender, ffmpeg, Python,
@@ -56,7 +56,8 @@ REQUIRED_FONTS = ("display", "bold", "regular")
 REQUIRED_TIMING = ("ease_in", "ease_out", "settle", "title_in_seconds")
 NUMERIC_TIMING = ("title_in_seconds", "card_build_stagger_seconds", "camera_max_deg_per_second",
                   "label_in_seconds", "title_settle_seconds", "hook_max_seconds", "transition_seconds")
-CUTS = ("travel", "montage", "steady")
+CUTS = ("travel", "transform", "steady")
+LEGACY_CUTS = {"montage": "transform"}  # pre-remake episode data; read as transform
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 # The moves the render path implements (tools/blender/video_system_apply.py). A system file
@@ -293,18 +294,18 @@ def system_prompt_text(system):
 
 def cut_of(beat):
     """The cut a beat is planned with: its declared cut, else the house default (travel)."""
-    cut = (beat or {}).get("cut") or "travel"
+    cut = LEGACY_CUTS.get((beat or {}).get("cut"), (beat or {}).get("cut")) or "travel"
     return cut if cut in CUTS else "travel"
 
 
 def effective_cut(name, beat, system):
     """The cut the render applies to a beat: the system's per-beat override wins, then the
     storyboard's own cut, then travel. The override is the whole point of the episode file —
-    beat-01 is a montage there and names no cut in its storyboard entry — so the storyboard
+    beat-01 is a transform beat there and names no cut in its storyboard entry — so the storyboard
     alone cannot answer this, and neither can the default system."""
     override = (system.get("per_beat") or {}).get(name) or {}
-    if override.get("cut") in CUTS:
-        return override["cut"]
+    if LEGACY_CUTS.get(override.get("cut"), override.get("cut")) in CUTS:
+        return LEGACY_CUTS.get(override.get("cut"), override.get("cut"))
     return cut_of(beat)
 
 
@@ -312,7 +313,8 @@ def beat_spec(name, beat, system, seconds=None):
     """The concrete motion spec for one beat: look, font, colours, timing and moves."""
     override = (system.get("per_beat") or {}).get(name) or {}
     cut = effective_cut(name, beat, system)
-    moves = (system.get("moves_by_cut") or {}).get(cut, {})
+    moves_by_cut = system.get("moves_by_cut") or {}
+    moves = moves_by_cut.get(cut) or moves_by_cut.get("montage" if cut == "transform" else cut, {})
     elements = system.get("elements") or {}
     timing = system.get("timing") or {}
     spec = {
