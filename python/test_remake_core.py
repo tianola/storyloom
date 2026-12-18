@@ -36,7 +36,7 @@ def test_config_valid_and_accent_canonical():
 
 def test_modes_share_one_core_but_differ_where_measured():
     short, long = config_mod.mode("short"), config_mod.mode("long")
-    assert short.canvas == (720, 1280) and long.canvas == (1920, 1080)
+    assert short.canvas == (1080, 1920) and long.canvas == (1920, 1080)
     assert short.raw["wpm"][0] > long.raw["wpm"][1]  # 190-230 vs 155-175
     assert short.rhythm["event_every_seconds"] == 3.0  # REA: event every ~3s
     assert short.rhythm["still_max_undeclared_seconds"] == 2.0

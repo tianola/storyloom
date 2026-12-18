@@ -12,21 +12,44 @@
     "practical_light_only": "#e0a458"
   },
   "moves": {
-    "enter_seconds": [0.35, 0.5],
-    "enter_easing_bezier": [0.16, 1.0, 0.3, 1.0],
+    "enter_seconds": [
+      0.35,
+      0.5
+    ],
+    "enter_easing_bezier": [
+      0.16,
+      1.0,
+      0.3,
+      1.0
+    ],
     "exit_ratio_of_enter": 0.5,
     "stagger_seconds": 0.09,
-    "anticipation_seconds": [0.08, 0.12],
-    "overshoot_share": [0.03, 0.06],
+    "anticipation_seconds": [
+      0.08,
+      0.12
+    ],
+    "overshoot_share": [
+      0.03,
+      0.06
+    ],
     "push_in_per_second": 0.02,
-    "anchor_pan_seconds": [0.1, 0.3],
-    "count_up_seconds": [0.5, 0.8]
+    "anchor_pan_seconds": [
+      0.1,
+      0.3
+    ],
+    "count_up_seconds": [
+      0.5,
+      0.8
+    ]
   },
   "sound": {
     "lufs_integrated": -14.0,
     "lufs_tolerance": 0.5,
     "true_peak_max_dbtp": -1.0,
-    "lra_target": [2.0, 4.0],
+    "lra_target": [
+      2.0,
+      4.0
+    ],
     "music_below_voice_db": 9.0,
     "silence_max_seconds": 0.7,
     "cue_on_event_frame": true
@@ -34,33 +57,95 @@
   "modes": {
     "short": {
       "label": "short-form 60-90s vertical",
-      "duration_seconds": [60, 90],
-      "canvas": [720, 1280],
+      "duration_seconds": [
+        60,
+        90
+      ],
+      "canvas": [
+        1080,
+        1920
+      ],
       "fps": 30,
-      "wpm": [190, 230],
-      "hook": {"first_word_max_s": 0.2, "words_first_6s_min": 18, "words_first_30s_min": 95,
-               "contradiction_by_s": 6, "question_by_s": 12, "answer_key_by_s": 12,
-               "events_first_6s_min": 2, "events_first_12s_min": 4, "anchor_in_frame_zero": true},
-      "rhythm": {"event_every_seconds": 3.0, "event_gap_max_seconds": 4.5,
-                 "events_per_min_min": 15, "hard_cuts_per_min_max": 6,
-                 "still_max_undeclared_seconds": 2.0, "still_median_max_seconds": 1.0},
-      "caption": {"position": "top-center", "top_share": 0.17, "max_words_visible": 5, "word_by_word": true},
+      "wpm": [
+        190,
+        230
+      ],
+      "hook": {
+        "first_word_max_s": 0.2,
+        "words_first_6s_min": 18,
+        "words_first_30s_min": 95,
+        "contradiction_by_s": 6,
+        "question_by_s": 12,
+        "answer_key_by_s": 12,
+        "events_first_6s_min": 2,
+        "events_first_12s_min": 4,
+        "anchor_in_frame_zero": true
+      },
+      "rhythm": {
+        "event_every_seconds": 3.0,
+        "event_gap_max_seconds": 4.5,
+        "events_per_min_min": 15,
+        "hard_cuts_per_min_max": 6,
+        "still_max_undeclared_seconds": 2.0,
+        "still_median_max_seconds": 1.0
+      },
+      "caption": {
+        "position": "top-center",
+        "top_share": 0.17,
+        "max_words_visible": 5,
+        "word_by_word": true
+      },
       "cta": "as a scene, never a card"
     },
     "long": {
       "label": "long-form documentary",
-      "duration_seconds": [360, 1800],
-      "canvas": [1920, 1080],
+      "duration_seconds": [
+        360,
+        1800
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
       "fps": 30,
-      "wpm": [155, 175],
-      "hook": {"first_word_max_s": 4.0, "words_first_30s": [50, 86], "words_first_30s_target": 68,
-               "stakes_by_s": 20, "promise_by_s": 30, "events_first_60s_min": 18,
-               "anchor_in_frame_zero": true},
-      "rhythm": {"event_every_seconds": 4.0, "event_gap_max_seconds": 8.0,
-                 "events_per_min_min": 10, "hard_cuts_per_min": [8, 20],
-                 "median_shot_seconds": [2.0, 4.0], "held_shot_min_seconds": 20,
-                 "still_max_undeclared_seconds": 2.0, "still_median_max_seconds": 1.0},
-      "caption": {"position": "soft-stream", "max_lines": 2, "max_chars_per_line": 42, "word_by_word": false},
+      "wpm": [
+        155,
+        175
+      ],
+      "hook": {
+        "first_word_max_s": 4.0,
+        "words_first_30s": [
+          50,
+          86
+        ],
+        "words_first_30s_target": 68,
+        "stakes_by_s": 20,
+        "promise_by_s": 30,
+        "events_first_60s_min": 18,
+        "anchor_in_frame_zero": true
+      },
+      "rhythm": {
+        "event_every_seconds": 4.0,
+        "event_gap_max_seconds": 8.0,
+        "events_per_min_min": 10,
+        "hard_cuts_per_min": [
+          8,
+          20
+        ],
+        "median_shot_seconds": [
+          2.0,
+          4.0
+        ],
+        "held_shot_min_seconds": 20,
+        "still_max_undeclared_seconds": 2.0,
+        "still_median_max_seconds": 1.0
+      },
+      "caption": {
+        "position": "soft-stream",
+        "max_lines": 2,
+        "max_chars_per_line": 42,
+        "word_by_word": false
+      },
       "cta": "payoff scene; sponsor only after value, never before the promise"
     }
   },
@@ -80,5 +165,73 @@
     "thumbnail_words_max": 3,
     "thumbnail_one_subject": true,
     "promise_fulfilled_by_s": 30
+  },
+  "quality": {
+    "basis": "Keyframes gap closure 2026-12-19: photographic density is core, not per-episode. Every short and long render uses storyloom.finish; QC cuts masters below this bar.",
+    "finish": {
+      "grain_divisor": 24,
+      "vignette_strength": 0.42,
+      "grade_saturation": 1.06,
+      "grade_contrast": 1.03,
+      "single_shared_pass": true
+    },
+    "depth": {
+      "parallax_planes_min": 3,
+      "foreground_plane": true,
+      "contact_shadows": true,
+      "reflections": true,
+      "practical_light": true,
+      "rim_light": true
+    },
+    "set_dressing": {
+      "rich_set": true,
+      "materials_texture": true,
+      "micro_animation_continuous": true,
+      "max_undeclared_still_seconds": 2.0
+    },
+    "anchor": {
+      "internal_anatomy_reveal": true,
+      "transform_not_cut_short": true
+    },
+    "typography": {
+      "label_hierarchy": [
+        "index",
+        "label",
+        "leader-tick"
+      ],
+      "caption_current_word_accent": true,
+      "thumbnail_readable_px": 320
+    },
+    "sound": {
+      "hit_per_event": true,
+      "whoosh_into_event": true,
+      "act_music_states_min": 3,
+      "room_tone": true
+    },
+    "human": {
+      "scale_figure": true,
+      "hands_shoes_rim": true,
+      "breathing_idle": true
+    },
+    "gates": {
+      "final_canvas_exact": true,
+      "subtitle_stream_required": true,
+      "audio_channels_min": 2,
+      "audio_sample_rate_min": 48000,
+      "hook_events_first_6s_min": 2,
+      "hook_events_first_12s_min": 4,
+      "dark_median_pct_range": [
+        40,
+        85
+      ],
+      "black_clip_pct_max": 35,
+      "white_clip_pct_max": 8,
+      "saturation_mean_max": 0.45
+    },
+    "grain_divisor": 24,
+    "vignette_strength": 0.42,
+    "grade_saturation": 1.06,
+    "grade_contrast": 1.03,
+    "single_shared_pass": true
   }
 }

@@ -23,8 +23,18 @@ def check_packaging(packaging: dict, mode) -> list[dict]:
     if thumb_words and title and thumb_words.lower() in title.lower():
         findings.append({"level": "warn", "code": "packaging-thumbnail-repeat",
                          "message": "thumbnail words repeat the title instead of complementing it"})
+    if not thumb_words:
+        findings.append({"level": "warn", "code": "packaging-thumbnail-missing",
+                         "message": "no thumbnail words declared (0-3, complementing title)"})
+    variants = packaging.get("thumbnail_variants")
+    if variants is not None and int(variants) < 3:
+        findings.append({"level": "warn", "code": "packaging-thumbnail-variants",
+                         "message": f"{variants} thumbnail variant(s), house rule is 3 for Test & Compare"})
     promise = packaging.get("promise_fulfilled_by_s")
-    if promise is not None and float(promise) > cfg["promise_fulfilled_by_s"]:
+    if promise is None:
+        findings.append({"level": "error", "code": "packaging-promise-missing",
+                         "message": "promise_fulfilled_by_s not declared; packaging gate cannot pass blind"})
+    elif float(promise) > cfg["promise_fulfilled_by_s"]:
         findings.append({"level": "warn", "code": "packaging-promise-late",
                          "message": f"promise fulfilled at {promise}s, budget by {cfg['promise_fulfilled_by_s']}s"})
     return findings

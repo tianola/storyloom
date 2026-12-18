@@ -21,6 +21,7 @@ def main(argv=None) -> int:
     p_ep.add_argument("--mode", choices=["short", "long"], required=True)
     p_ep.add_argument("--episode-dir", required=True)
     p_ep.add_argument("--out", required=True)
+    p_ep.add_argument("--canvas", help="override canvas WxH, e.g. 720x1280 for a draft")
     p_plan = sub.add_parser("plan")
     p_plan.add_argument("--mode", choices=["short", "long"], required=True)
     p_plan.add_argument("--word-timing", required=True)
@@ -56,7 +57,12 @@ def main(argv=None) -> int:
     mode = config_mod.mode(args.mode)
     if args.cmd == "episode":
         from .wifi import render_episode
-        print(json.dumps(render_episode(args.episode_dir, args.out, mode), ensure_ascii=False, indent=2))
+        canvas = None
+        if args.canvas:
+            w, h = args.canvas.lower().split("x")
+            canvas = (int(w), int(h))
+        print(json.dumps(render_episode(args.episode_dir, args.out, mode, canvas=canvas),
+                         ensure_ascii=False, indent=2))
         return 0
     if args.cmd == "plan":
         words = load_words(args.word_timing, beat=args.beat)

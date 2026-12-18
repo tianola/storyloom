@@ -29,7 +29,7 @@ def test_frame_renders_anchor_canvas():
     board, lines, words, duration = load_episode(EP)
     scene = Scene(mode, lines)
     img = scene.frame(2.5, mode.canvas)
-    assert img.size == (720, 1280)
+    assert img.size == (1080, 1920)
     # dark base with a non-trivial accent presence (hidden layer)
     px = list(img.resize((72, 128)).getdata())
     dark = sum(1 for r, g, b in px if r + g + b < 180) / len(px)
@@ -39,3 +39,18 @@ def test_frame_renders_anchor_canvas():
 def test_storyboard_declares_every_line():
     board = json.loads((EP / "storyboard.json").read_text(encoding="utf-8"))
     assert all(l["word_cue"]["trigger_word"] and l["label"] for l in board["lines"])
+
+
+def test_clean_frame_and_soft_captions(tmp_path):
+    from storyloom.wifi import _captions_srt
+    mode = config_mod.mode("short")
+    board, lines, words, duration = load_episode(EP)
+    scene = Scene(mode, lines)
+    img = scene.frame(35.0, (1080, 1920), clean=True)
+    assert img.size == (1080, 1920)
+    srt = _captions_srt(lines, tmp_path / "en.srt")
+    text = srt.read_text(encoding="utf-8")
+    assert text.count("-->") == 25
+    for block in text.strip().split("\n\n"):
+        for line in block.splitlines()[2:]:
+            assert len(line) <= 42

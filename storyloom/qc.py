@@ -23,11 +23,19 @@ def probe(path) -> dict:
         text=True)
     data = json.loads(out)
     video = next(s for s in data["streams"] if s["codec_type"] == "video")
+    audio = next((s for s in data["streams"] if s["codec_type"] == "audio"), {})
+    subs = [s for s in data["streams"] if s["codec_type"] == "subtitle"]
     rate = str(video.get("avg_frame_rate", "30/1"))
     fps = eval(rate) if "/" in rate else float(rate)  # ffprobe rational, e.g. 30/1
     return {"duration_s": round(float(data["format"]["duration"]), 3),
             "width": video["width"], "height": video["height"],
-            "fps": round(float(fps), 3), "codec": video["codec_name"]}
+            "fps": round(float(fps), 3), "codec": video["codec_name"],
+            "audio_codec": audio.get("codec_name"),
+            "audio_channels": int(audio.get("channels") or 0),
+            "audio_sample_rate": int(audio.get("sample_rate") or 0),
+            "audio_bit_rate": int(audio.get("bit_rate") or 0),
+            "subtitle_streams": len(subs),
+            "subtitle_languages": [s.get("tags", {}).get("language") for s in subs]}
 
 
 def loudness(path) -> dict:
@@ -79,6 +87,27 @@ def analyze(path, words=None, sample_fps=10) -> dict:
         dark.append(float(np.mean(frame < 40)))
         prev, idx = small, idx + 1
     proc.wait()
+    # colour reality: saturation + black/white clipping on sampled frames
+    proc2 = subprocess.Popen(
+        ["ffmpeg", "-v", "quiet", "-i", str(path),
+         "-vf", "fps=2,scale=90:160" if meta["height"] > meta["width"] else "fps=2,scale=160:90",
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    cw, ch = (90, 160) if meta["height"] > meta["width"] else (160, 90)
+    sats, blacks, whites = [], [], []
+    while True:
+        buf = proc2.stdout.read(cw * ch * 3)
+        if len(buf) < cw * ch * 3:
+            break
+        fr = np.frombuffer(buf, dtype=np.uint8).astype(np.float64).reshape(-1, 3) / 255.0
+        mx, mn = fr.max(axis=1), fr.min(axis=1)
+        sats.append(float(np.mean(np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-9), 0))))
+        lum = fr.mean(axis=1)
+        blacks.append(float(np.mean(lum < 0.02)))
+        whites.append(float(np.mean(lum > 0.98)))
+    proc2.wait()
+    color = {"saturation_mean": round(float(np.mean(sats)), 3) if sats else None,
+             "black_clip_pct": round(100 * float(np.mean(blacks)), 2) if blacks else None,
+             "white_clip_pct": round(100 * float(np.mean(whites)), 2) if whites else None}
     threshold = float(np.percentile(diffs, 90)) if diffs else 0.0
     # a motion event must also clear an absolute floor, else a near-static
     # film invents events out of its own noise percentile
@@ -110,7 +139,7 @@ def analyze(path, words=None, sample_fps=10) -> dict:
         "max_still_s": round(max((b - a for a, b in still_runs), default=0.0), 2),
         "still_runs": still_runs,
         "dark_median_pct": round(100 * float(statistics.median(dark)), 1) if dark else 0.0,
-        "loudness": loudness(path),
+        "loudness": loudness(path), "color": color,
         "word_sync": sync,
         "hook": {"events_first_6s": sum(1 for e in events if e["t"] < 6),
                  "events_first_12s": sum(1 for e in events if e["t"] < 12),
@@ -151,6 +180,57 @@ def gate(measured: dict, mode, declared_holds=()) -> dict:
         findings.append({"level": "warn", "code": "dark-base",
                          "message": f"dark median {measured['dark_median_pct']}%, dark base target >= {qc['dark_share_median_min'] * 100:.0f}%"})
     findings.extend(check_loudness(measured.get("loudness") or {}, mode))
+    # --- quality bar (2026-12-19): measured reality cuts below-bar masters.
+    # Only fields actually measured are judged, so synthetic unit fixtures
+    # without stream data are not failed for data they never claimed.
+    gates = (mode.config.get("quality", {}) or {}).get("gates", {})
+    if gates.get("final_canvas_exact") and measured.get("width"):
+        if (measured["width"], measured["height"]) != mode.canvas:
+            findings.append({"level": "error", "code": "final-canvas",
+                             "message": f"master {measured['width']}x{measured['height']}, "
+                                        f"final canvas is {mode.canvas[0]}x{mode.canvas[1]} "
+                                        f"(draft/upscale does not ship)"})
+    if gates.get("subtitle_stream_required") and "subtitle_streams" in measured:
+        if not measured["subtitle_streams"]:
+            findings.append({"level": "error", "code": "subtitle-stream",
+                             "message": "no soft caption stream in master"})
+    if measured.get("audio_channels") is not None and "audio_channels" in measured:
+        if measured["audio_channels"] < gates.get("audio_channels_min", 2):
+            findings.append({"level": "error", "code": "audio-channels",
+                             "message": f"{measured['audio_channels']} audio channel(s), "
+                                        f"need >= {gates.get('audio_channels_min', 2)}"})
+        if measured.get("audio_sample_rate", 0) < gates.get("audio_sample_rate_min", 48000):
+            findings.append({"level": "error", "code": "audio-sample-rate",
+                             "message": f"audio {measured.get('audio_sample_rate')} Hz, "
+                                        f"need >= {gates.get('audio_sample_rate_min', 48000)}"})
+    hook = measured.get("hook") or {}
+    if mode.name == "short" and hook:
+        if hook.get("events_first_6s", 0) < gates.get("hook_events_first_6s_min", 2):
+            findings.append({"level": "warn", "code": "hook-events-6s",
+                             "message": f"{hook.get('events_first_6s')} motion events in first 6s, "
+                                        f"target >= {gates.get('hook_events_first_6s_min', 2)}"})
+        if hook.get("events_first_12s", 0) < gates.get("hook_events_first_12s_min", 4):
+            findings.append({"level": "warn", "code": "hook-events-12s",
+                             "message": f"{hook.get('events_first_12s')} motion events in first 12s, "
+                                        f"target >= {gates.get('hook_events_first_12s_min', 4)} "
+                                        f"(detector count; declared triggers audited separately)"})
+    dark_range = gates.get("dark_median_pct_range")
+    if dark_range and measured.get("dark_median_pct") is not None:
+        if not dark_range[0] <= measured["dark_median_pct"] <= dark_range[1]:
+            findings.append({"level": "warn", "code": "dark-range",
+                             "message": f"dark median {measured['dark_median_pct']}%, "
+                                        f"house range {dark_range[0]}-{dark_range[1]}%"})
+    color = measured.get("color") or {}
+    if color.get("black_clip_pct") is not None and color["black_clip_pct"] > gates.get("black_clip_pct_max", 35):
+        findings.append({"level": "warn", "code": "black-clipping",
+                         "message": f"black clipping {color['black_clip_pct']}% of sampled pixels"})
+    if color.get("white_clip_pct") is not None and color["white_clip_pct"] > gates.get("white_clip_pct_max", 8):
+        findings.append({"level": "warn", "code": "white-clipping",
+                         "message": f"white clipping {color['white_clip_pct']}% of sampled pixels"})
+    if color.get("saturation_mean") is not None and color["saturation_mean"] > gates.get("saturation_mean_max", 0.45):
+        findings.append({"level": "warn", "code": "saturation",
+                         "message": f"mean saturation {color['saturation_mean']}, "
+                                    f"house ceiling {gates.get('saturation_mean_max', 0.45)}"})
     verdict = "FAIL" if any(f["level"] == "error" for f in findings) else \
         "WARN" if findings else "PASS"
     return {"verdict": verdict, "findings": findings, "measured": measured}

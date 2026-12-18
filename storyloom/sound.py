@@ -9,7 +9,19 @@ def cue_sheet(plan, mode) -> list[dict]:
              "world-cut": "impact", "payoff": "resolve"}
     return [{"at": round(e.at, 3), "word": e.word, "preset": e.preset,
              "cue": kinds.get(e.preset, "soft-hit"),
+             "layers": ["whoosh-into-event", "hit-on-word", "soft-thump"],
              "below_voice_lu": [14, 24]} for e in plan.events]
+
+
+def check_cue_sheet(cues: list[dict], events) -> list[dict]:
+    """Every declared event must carry a sound hit on its word time."""
+    findings = []
+    cue_times = {round(c["at"], 3) for c in cues}
+    for e in events:
+        if round(e.at, 3) not in cue_times:
+            findings.append({"level": "error", "code": "cue-missing",
+                             "message": f"event at {e.at:.3f}s ({e.word}) has no sound hit"})
+    return findings
 
 
 def loudnorm_filter(mode) -> str:

@@ -13,9 +13,18 @@ import subprocess
 import wave
 from pathlib import Path
 
+from .finish import Finisher, ScaledDraw, dust_motes, gradient_wall, plaster_texture
 from .moves import progress
 
 ROOT = Path(__file__).resolve().parents[1]
+_FINISHERS = {}
+
+
+def _finisher(mode):
+    key = id(mode.config)
+    if key not in _FINISHERS:
+        _FINISHERS[key] = Finisher(mode.config.get("quality", {}))
+    return _FINISHERS[key]
 
 
 def _font(size: int, bold: bool = False):
@@ -42,17 +51,30 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
     base, ink, muted, accent = (_hex(palette[k]) for k in
                                 ("base_dark", "ink", "muted", "accent_hidden_layer"))
     img = Image.new("RGB", (w, h), base)
-    draw = ImageDraw.Draw(img, "RGBA")
-    # quiet depth: floor line + faint grid, low contrast (set, not decoration)
+    fin = _finisher(mode)
+    draw = ScaledDraw(ImageDraw.Draw(img, "RGBA"), w / 720.0)
+    # depth, shared core: gradient wall + plaster + dust + parallax floor.
+    # Camera drift moves planes at different rates, same as episode scenes.
+    cam = math.sin(t * .45) * w * .006
+    gradient_wall(draw, w, h, .04, .78, (52, 48, 42), (16, 15, 14),
+                  x0=0.02, x1=0.98)
+    plaster_texture(draw, w, h, scale=w / 720.0)
+    dust_motes(draw, w, h, t, scale=w / 720.0, cam=int(cam * .35))
     horizon = int(h * 0.78)
     for x in range(0, w, max(40, w // 18)):
-        draw.line([(x, horizon), (x + (x - w // 2) // 3, h)], fill=(255, 255, 255, 14), width=1)
+        xx = x + int(cam * 1.4)
+        draw.line([(xx, horizon), (xx + (x - w // 2) // 3, h)], fill=(255, 255, 255, 14), width=1)
     draw.line([(0, horizon), (w, horizon)], fill=(255, 255, 255, 36), width=2)
+    # glossy floor reflection streak under the anchor
+    draw.polygon([(int(w*.30), horizon), (int(w*.70), horizon),
+                  (int(w*.78), h), (int(w*.22), h)], fill=(255, 240, 220, 10))
     # continuous push-in: the anchor grows ~2%/s, nothing is ever still
     scale = min(1.12, 1.0 + mode.moves["push_in_per_second"] * t)  # capped: uncapped push-in ate the caption by 20s
     aw, ah = int(w * (0.74 if h > w else 0.62) * scale), int(h * (0.40 if h > w else 0.52) * scale)
-    ax, ay = (w - aw) // 2, int(h * (0.26 if h > w else 0.16))
-    # anchor: document/server cabinet, three depth layers
+    ax, ay = (w - aw) // 2 + int(cam), int(h * (0.26 if h > w else 0.16))
+    fin.soft_shadow(img, ax + aw // 2, ay + ah + int(h * .02), int(aw * .52),
+                    int(h * .018), 130)
+    # anchor: document/server cabinet, three depth layers, rim light
     draw.rounded_rectangle([ax + 14, ay + 18, ax + aw + 14, ay + ah + 18], radius=18,
                            fill=(0, 0, 0, 160))
     draw.rounded_rectangle([ax, ay, ax + aw, ay + ah], radius=18,
@@ -92,6 +114,7 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
                     font = _font(size, bold=True)
                 draw.text((ax + int(aw * 0.12), py + int(h * 0.018)), text,
                           font=font, fill=(20, 16, 10))
+    fin.foreground(img, cam=cam, alpha=130)
     # label pin: place/time stamp, pinned top-left of anchor
     if label:
         font = _font(max(18, int(h * 0.024)), bold=True)
@@ -125,7 +148,7 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
     for e in events:
         if 0 <= t - e.at < 0.25:
             draw.rectangle([0, h - 6, int(w * (1 - (t - e.at) / 0.25)), h], fill=accent)
-    return img
+    return fin.finish(img, t, fps=mode.fps)
 
 
 def _bed_wav(path, duration, sample_rate=48000):
@@ -207,9 +230,11 @@ def _loudnorm_second_pass(out: Path, mode) -> None:
             f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}"
             f":offset={m['target_offset']}:linear=true")
     tmp = out.with_suffix(".norm.mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-map", "0:v", "-map", "0:a",
-                    "-c:v", "copy", "-af", filt, "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-                    str(tmp)], check=True)
+    # map ALL streams: video + soft captions copy through, only audio is
+    # re-encoded (dropping the subtitle stream here failed final QC once)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-map", "0",
+                    "-c", "copy", "-af", filt, "-c:a", "aac", "-b:a", "384k",
+                    "-ar", "48000", "-movflags", "+faststart", str(tmp)], check=True)
     tmp.replace(out)
 
 

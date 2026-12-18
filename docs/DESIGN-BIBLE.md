@@ -17,7 +17,7 @@
 
 ## Δύο modes, ένας πυρήνας
 
-| Μέτρηση | Short (60–90s, 720×1280) | Long (documentary, 1920×1080) |
+| Μέτρηση | Short (60–90s, 1080×1920 final· 720×1280 μόνο draft) | Long (documentary, 1920×1080) |
 |---|---|---|
 | Αφήγηση | 190–230 wpm | 155–175 wpm, στόχος ~165 |
 | Hook | αντίφαση 0–6s, ερώτηση 6–12s, απάντηση-κλειδί ~11s πάνω στη λέξη· πρώτη λέξη ≤0,2s· ≥18 λέξεις/6s, ≥95/30s | σκηνή 0–15s, stakes ≤20s, υπόσχεση ≤30s· 50–86 λέξεις/30s, στόχος 68 |
@@ -95,3 +95,35 @@
 μασκότ (ταυτότητα άλλου)· true peak πάνω από 0· vertical-first για το κύριο
 επεισόδιο. Blender 4.5.15 LTS pinned ως tested fallback· αναβάθμιση μόνο
 όταν περάσει ο builder test suite.
+
+## Quality bar πυρήνα (2026-12-19, υπερισχύει)
+
+Το κενό έναντι Keyframes δεν κλείνει ανά επεισόδιο· κλείνει στον πυρήνα,
+ώστε κάθε μελλοντικό short ΚΑΙ long να το παίρνει αυτόματα. Wi-Fi sensing
+short είναι η απόδειξη συστήματος, όχι one-off.
+
+| Βήμα | Τεχνική / εργαλείο (free) | Κώδικας | Απόδειξη / μέτρηση |
+|---|---|---|---|
+| 1. Φωτογραφική/3D πυκνότητα, υλικά | gradient τοίχος, plaster/wood/rug υφή, PCB ανατομία | `storyloom/finish.py`, `wifi.py` | contact sheet πριν/μετά, stills |
+| 2. Βάθος, parallax, φωτισμός, σκιές, reflections | 3+ επίπεδα (bg .35x / έπιπλα 1x / foreground 1.9x), blurred foreground, soft contact shadows, glossy floor, practical+rim light, light shaft | `finish.Finisher`, `ScaledDraw` | stills + dark/clipping QC |
+| 3. Set dressing | ρολόι ζωντανό, smart speaker, κουρτίνα, βιβλία, κούπα ατμός, καλώδιο/πρίζα, καναπές/throw, φυτό | `wifi.room` | contact sheet |
+| 4. Ανατομία/μεταμόρφωση άγκυρας | καπάκι σηκώνεται, PCB traces/SoC/shielding/πυκνωτές, heat shimmer, split σε TX/RX | `wifi._router(open_p)` | stills L05/L11–L16 |
+| 5. Micro-animations συνεχώς | dust motes, LED halos, field particles, plant sway, clock second hand, steam, breathing, camera drift | `finish.dust_motes`, `wifi` | max still <2s, events/min |
+| 6. Typography | label index+tick ιεραρχία, caption glass plate, thumbnail kicker/hero/sub | `wifi.label/thumbnail`, `packaging` | thumbnail 320px + grayscale |
+| 7. Sound hits/event | whoosh-into + hit-on-word + thump, risers, count ticks, room tone, 3 act music states | `sound.cue_sheet/check_cue_sheet`, `wifi._mix_wav` | cue audit, LUFS/TP |
+| 8. Ανθρώπινη κλίμακα/χαρακτήρας | αγκώνες/γόνατα/χέρια/παπούτσια/μαλλιά/rim/breathing/walk cycle | `wifi.figure` | stills |
+| 9. Grade/grain/vignette/υφή | ένα shared finishing pass, deterministic grain | `finish.Finisher.finish` | saturation/clipping QC |
+| + Script/hook/word-lock/QC/packaging | promise ≤30s, exact marks, soft caption stream, final canvas exact | `qc.gate`, `packaging.check_packaging` | QC report στο master |
+
+**QC κόβει κατώτερο:** draft/upscale canvas, χωρίς soft captions, mono ή
+<48kHz ήχος, αδήλωτο still >2s, loudness/true-peak εκτός template = FAIL.
+Hook events, dark range, clipping, saturation = WARN με όνομα, ποτέ σιωπή.
+Αριθμοί στο `storyloom/config.json` → `quality`. Regression:
+`python/test_quality_core.py` + `test_wifi_episode.py` + `test_remake_core.py`.
+
+**Συνέπεια επόμενων επεισοδίων:** νέο short/long που χρησιμοποιεί
+`storyloom.finish` + `storyloom.qc` + `packaging` κληρονομεί finish, βάθος,
+scaled strokes και gates χωρίς νέο κώδικα. Επεισόδιο που παρακάμπτει τον
+πυρήνα πρέπει να δηλώνει γιατί· αλλιώς το QC το κόβει. Γνωστό υπόλοιπο gap:
+η πυκνότητα είναι 2.5D Pillow, όχι φωτογραφικό 3D Blender· για long-form
+το Blender path πρέπει να αποδείξει ίδια gates σε stills πριν full render.
