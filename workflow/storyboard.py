@@ -55,8 +55,18 @@ HUMAN3D_POSES = ("stand", "walk", "kneel", "sit", "talk", "point", "plead", "loo
 HUMAN3D_SIZES = ("figure", "bust")
 # a standing 3D person smaller than this share of the frame reads as a doll in a model set
 HUMAN3D_MIN_HEIGHT = 0.5
-SHOT_KEYS = {"view", "to", "start", "glide", "move"}
+SHOT_KEYS = {"view", "to", "start", "glide", "move", "preset", "hold", "hold_reason"}
 MOVES = ("drift", "lock", "push", "pull")   # tools/blender/models/camera_plan.py
+# Keyframes phase B: a shot may declare a moves preset (workflow/moves.py,
+# numbers in style.json fern_grade.moves) and/or a declared hold, which the
+# still gate exempts with its reason on record.
+try:
+    from workflow import moves as _moves
+    from workflow import word_lock as _word_lock
+except ImportError:  # imported as a top-level module beside its siblings
+    import moves as _moves  # type: ignore
+    import word_lock as _word_lock  # type: ignore
+PRESETS = tuple(_moves.presets())
 PEOPLE_PATH = Path(__file__).with_name("sprites.json")
 LIP_MIN_HEIGHT = 0.18      # below this share of the frame a mouth is a pixel or two: it cannot be read
 
@@ -80,13 +90,17 @@ def when(spec, seconds, words, default=None, warn=None):
         return min(float(spec[:-1]), max(0.0, seconds - 1.0 / 30))
     if isinstance(spec, str):
         if spec.startswith("word:"):
-            key = spec[5:].strip().lower()
-            for w in words:
-                if w["word"].strip(".,;:!?\"'").lower() == key:
-                    return min(float(w["start"]), max(0.0, seconds - 0.5))
-            if warn:
-                warn(f"    WORD '{key}' not in word timing; using the default time")
-            return default
+            # word-lock language (workflow/word_lock.py): word:x, word:x#2,
+            # word:x@uNNN, word:x@uNNN#n, word:x:end — the cutlist spelling.
+            resolved = _word_lock.resolve(spec, words)
+            if resolved["missing"]:
+                if warn:
+                    warn(f"    WORD '{spec}' not in word timing; using the default time")
+                return default
+            if resolved["ambiguous"] and warn:
+                warn(f"    WORD '{spec}' is ambiguous ({resolved['occurrences']}x in beat); "
+                     "landing on the first — write #n or @uNNN")
+            return min(float(resolved["time"]), max(0.0, seconds - 0.5))
         raise ValueError(f"unknown time spec {spec!r}")
     spec = float(spec)
     # A beat shorter than half a second has no room for a "later" time: clamp at zero rather
@@ -250,7 +264,7 @@ def _time_ok(value):
         return True
     if isinstance(value, (int, float)):
         return value >= 0
-    return isinstance(value, str) and value.startswith("word:") and len(value) > 5
+    return isinstance(value, str) and _word_lock.is_word_anchor(value)
 
 
 def _param_errors(where, scene, params, spec):
@@ -328,6 +342,14 @@ def validate(storyboard, catalog=None, lengths=None, cast=None, warnings=None):
                 errors.append(f"{where}: shot {i + 1} has unknown keys {sorted(set(shot) - SHOT_KEYS)}")
             if "move" in shot and shot["move"] not in MOVES:
                 errors.append(f"{where}: shot {i + 1} move must be one of {list(MOVES)}, got {shot['move']!r}")
+            if "preset" in shot and shot["preset"] not in PRESETS:
+                errors.append(f"{where}: shot {i + 1} preset must be one of {list(PRESETS)}, "
+                              f"got {shot['preset']!r}")
+            if "hold" in shot and not isinstance(shot["hold"], bool):
+                errors.append(f"{where}: shot {i + 1} hold must be true/false")
+            if shot.get("hold") and not str(shot.get("hold_reason") or "").strip():
+                errors.append(f"{where}: shot {i + 1} declares a hold with no hold_reason; "
+                              "the still gate exempts a reason, not a flag")
             if "glide" in shot and (shot["glide"] != "log" or "to" not in shot):
                 errors.append(f"{where}: shot {i + 1} glide must be 'log' on a travelling shot (one with 'to')")
             if "to" in shot and shot["to"] not in spec["views"]:
@@ -408,6 +430,16 @@ def validate(storyboard, catalog=None, lengths=None, cast=None, warnings=None):
                     errors.append(f"{where}: counter needs '{key}'")
             if counter.get("curve") == "exp" and not counter.get("from"):
                 errors.append(f"{where}: an exponential counter needs a non-zero 'from'")
+            if counter.get("curve") not in (None, "exp", "count_up"):
+                errors.append(f"{where}: counter curve must be 'exp' or 'count_up', "
+                              f"got {counter.get('curve')!r}")
+            for key in ("start", "end", "until"):
+                if key in counter and not _time_ok(counter[key]):
+                    errors.append(f"{where}: counter has a bad {key} {counter[key]!r}")
+            if "duration" in counter and not (isinstance(counter["duration"], (int, float))
+                                              and 0.5 <= counter["duration"] <= 0.8):
+                errors.append(f"{where}: count-up duration must be 0.5-0.8s "
+                              "(style.json fern_grade.keyframes.count_up_seconds)")
     return errors
 
 

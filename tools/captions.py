@@ -123,7 +123,7 @@ def word_timings(episode, manifest=None, lang="en"):
 
 
 def beat_word_timing(episode, words, lang="en"):
-    """{beat: [{"word", "start"}]} with starts relative to the first word of the beat's utterances.
+    """{beat: [{"word", "start", "end", "uid"}]} with starts relative to the first word of the beat's utterances.
 
     For a cut-list episode a beat's clock starts at its frame 0 (`cutlist.beat_spans` origin), and
     its words are those spoken while it is on screen — a line can now span several beats.
@@ -136,7 +136,8 @@ def beat_word_timing(episode, words, lang="en"):
     if cut is not None:
         out = {}
         for name, span in cutlist.beat_spans(cut).items():
-            out[name] = [{"word": w["word"], "start": round(w["start"] - span["origin"], 3)}
+            out[name] = [{"word": w["word"], "start": round(w["start"] - span["origin"], 3),
+                          "end": round(w["end"] - span["origin"], 3), "uid": w["uid"]}
                          for w in words if span["start"] - 0.05 <= w["start"] < span["end"]]
         return out
     table = shots_path(episode, lang)
@@ -159,7 +160,12 @@ def beat_word_timing(episode, words, lang="en"):
             if rel >= edge:
                 name, offset = split[1]["name"], edge
         origin.setdefault(name, line_start[w["uid"]] + offset)
-        out.setdefault(name, []).append({"word": w["word"], "start": round(w["start"] - origin[name], 3)})
+        # uid/end ride along so word-lock anchors (word:x@uNNN, word:x:end,
+        # workflow/word_lock.py) resolve inside a beat, not just word:x
+        out.setdefault(name, []).append({"word": w["word"],
+                                         "start": round(w["start"] - origin[name], 3),
+                                         "end": round(w["end"] - origin[name], 3),
+                                         "uid": w["uid"]})
     return out
 
 

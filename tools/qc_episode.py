@@ -950,6 +950,29 @@ def check_framing_reports(episode: Path, contract: dict | None = None, lang="en"
     return findings
 
 
+def check_keyframes(episode: Path, master: Path, lang="en") -> list[Finding]:
+    """Keyframes phase A, warn-first: word-lock, still gate, sentence-image.
+
+    Delegates to tools/qc_keyframes.py so the episode gate and the standalone
+    measurement can never disagree. A measurement that cannot run is a
+    warning naming why, never a silent pass; episodes without the artefacts
+    (no storyboard/words yet) are not judged on them.
+    """
+    suffix = "-en" if lang == "en" else ""
+    needed = [episode / f"storyboard{suffix}.json",
+              episode / "vo" / f"words{suffix}.json",
+              episode / f"script/narration{suffix}.md"]
+    if not all(path.is_file() for path in needed):
+        return []
+    try:
+        import qc_keyframes
+        rep = qc_keyframes.report(episode, master, lang, pixels=True)
+    except Exception as exc:  # a gate reports, it does not traceback
+        return [warn("keyframes_unmeasured", str(master),
+                     f"word-lock/still measurement could not run: {exc}")]
+    return [warn(f["code"], f["subject"], f["message"]) for f in rep["findings"]]
+
+
 def run(episode: Path, master: Path, contract: dict | None = None,
         motions: dict[str, float] | None = None, measure: bool = True, lang="en") -> list[Finding]:
     """Every check, in the order an operator would want to read the failures."""
@@ -1010,6 +1033,7 @@ def run(episode: Path, master: Path, contract: dict | None = None,
         known = known_cuts(episode, lang)
         findings += check_cut_detection(detected, known, streams["duration"], contract)
         findings += check_empty_shots(shot_frames(master, known or detected, streams["duration"]), contract)
+        findings += check_keyframes(episode, master, lang)
         hook_window = contract["rhythm"]["hook_max_seconds"]
         findings += check_hook(motion(master, 0.5, min(hook_window, streams["duration"] - 1.0)),
                                contract)

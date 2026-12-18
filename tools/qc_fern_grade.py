@@ -36,7 +36,20 @@ def report(episode,lang="en"):
     if cue_path.exists(): cues=json.loads(cue_path.read_text(encoding="utf-8")).get("cues",[])
     sf=FG.sound_findings(cues,{},style) if cues else [("warn","sound",None,"no sound cue sheet")]
     findings=[{"severity":s,"rule":r,"line":l,"message":m} for s,r,l,m in rf+yf+pf+sf]
-    return {"script":sm,"pacing_windows":FG.pacing_windows(lines,seconds),
+    # Keyframes phase A (declared half; pixel measurement is qc_keyframes.py):
+    # word-lock audit, sentence-image coverage, sound-first cues, count-ups.
+    keyframes={}
+    try:
+        import qc_keyframes
+        krep=qc_keyframes.report(ep,None,lang,pixels=False)
+        keyframes={"declared_summary":krep["declared_summary"],
+                   "sentence_image":krep["sentence_image"],"shots":krep["shots"],
+                   "findings":krep["findings"]}
+        findings += [{"severity":f["severity"],"rule":f["code"],"line":f["subject"],
+                      "message":f["message"]} for f in krep["findings"]]
+    except Exception as exc:
+        keyframes={"error":str(exc)}
+    return {"script":sm,"keyframes":keyframes,"pacing_windows":FG.pacing_windows(lines,seconds),
             "max_gap_without_turn_seconds":FG.max_gap_without_turn(lines,seconds),
             "rhythm":rm,"per_beat_shots":per_beat,"scene_mix":FG.scene_mix(board),
             "labels":labels,"cues":len(cues),"findings":findings,

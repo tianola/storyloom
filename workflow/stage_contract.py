@@ -109,7 +109,13 @@ def inputs_of(stage, episode, root=ROOT, lang="en"):
         # a re-rendered beat changes the film, so the renders themselves are inputs of the edit
         "assemble": _files(episode, manifest, shots, f"shot_lengths{suffix}.json", f"storyboard{suffix}.json",
                            *_beat_renders(episode, lang)),
-        "qc": [_master(episode, lang)],
+        # Keyframes phase A: the qc stage also judges word-lock/still/sentence
+        # -image, so the artefacts those read are qc inputs — a storyboard or
+        # cue-sheet edit reopens qc instead of leaving a stale verdict.
+        "qc": [_master(episode, lang)] + _files(
+            episode, f"storyboard{suffix}.json", f"word_timing{suffix}.json",
+            f"vo/words{suffix}.json", f"script/narration{suffix}.md",
+            f"script/sound-cues{suffix}.json") + [style],
     }
     return table[stage]
 
@@ -171,15 +177,18 @@ CODE = {
     "shots": ["tools/plan_shots.py"],
     "captions": ["tools/captions.py", "tools/word_marks.py", "tools/lip_sync.py"],
     "lengths": ["tools/assemble_episode.py", "tools/edit/*.py"],
-    "plan": ["tools/plan_storyboard.py", "workflow/storyboard.py", "tools/video_system.py"],
+    "plan": ["tools/plan_storyboard.py", "workflow/storyboard.py", "tools/video_system.py",
+             "workflow/moves.py", "workflow/word_lock.py", "workflow/sentence_image.py"],
     "ingest": ["tools/archive_ingest.py", "tools/rollout_render.py"],
     "render": ["tools/rollout_render.py", "tools/blender/**/*.py", "tools/pixel/**/*.py",
                "tools/video_system.py", "tools/blender/video_system_apply.py",
-               "tools/qc_render_spec.py"],
+               "tools/qc_render_spec.py", "workflow/moves.py", "workflow/word_lock.py"],
     "assemble": ["tools/assemble_episode.py", "tools/edit/*.py", "tools/compose/*.py", "tools/graphics/*.py",
                  "tools/look_pass.py", "tools/audio_finish.py", "tools/music_bed.py", "tools/sound_design.py",
                  "tools/loudness.py", "tools/captions.py"],
-    "qc": ["tools/qc_episode.py", "tools/qc_render_spec.py"],
+    "qc": ["tools/qc_episode.py", "tools/qc_render_spec.py", "tools/qc_keyframes.py",
+           "tools/qc_fern_grade.py", "workflow/word_lock.py",
+           "workflow/sentence_image.py", "workflow/motion_measure.py"],
 }
 
 
@@ -265,7 +274,8 @@ def contract(stage):
                     "gates": ["lengths-match"]},
         "plan": {"reads": "shot_lengths[-en].json, shot table, vo/manifest[-en].json, scenes.json",
                  "writes": "storyboard[-en].json (or storyboard-brief.md, then the stage blocks)",
-                 "gates": ["storyboard-valid", "archive-mix"]},
+                 "gates": ["storyboard-valid", "archive-mix", "sentence-image",
+                           "moves-presets", "count-up-word", "hidden-layer-accent"]},
         "ingest": {"reads": "archive.json, shot table",
                    "writes": "renders/archive/<shot>.mp4",
                    "gates": ["archive-rights", "archive-ingest"]},
@@ -274,8 +284,8 @@ def contract(stage):
                    "gates": ["beat-renders-present", "framing-reports"]},
         "assemble": {"reads": "vo/manifest[-en].json, shot table, shot_lengths[-en].json, storyboard[-en].json, beat renders",
                      "writes": "<episode>[-en].mp4",
-                     "gates": ["assemble-complete"]},
+                     "gates": ["assemble-complete", "sound-first-cues"]},
         "qc": {"reads": "<episode>[-en].mp4 and every artefact the gates measure",
                "writes": "qc/qc-report[-en].json",
-               "gates": ["episode-qc"]},
+               "gates": ["episode-qc", "keyframes-word-lock", "keyframes-still"]},
     }[stage]

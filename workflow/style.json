@@ -868,7 +868,8 @@
       ],
       "short_shot_share_min": 0.25,
       "long_shot_share_max": 0.18,
-      "max_shot_seconds": 20,
+      "max_shot_seconds": 24,
+      "max_shot_basis": "revised 2026-12-18 (Keyframes phase A/B, not a silent loosening): the old 20s ceiling contradicted the house rule that a held explanatory shot runs at least 20s, and the reference distribution behind rhythm.cuts (Fern/Veritasium detector basis) holds shots 53-228s. A declared held payoff of 21s with camera drift and labels is the design, not a defect; 24s keeps a ceiling with headroom over the 20s floor. Cuts/min was NOT loosened: 23.66 known cuts/min is brought under the existing 20 ceiling editorially, by anchor transforms replacing cuts in document/server/scale/hook beats.",
       "shot_cov_min": 0.35,
       "labels_per_min": [
         0.8,
@@ -962,6 +963,33 @@
       ],
       "cue_every_seconds_max": 45,
       "rule": "continuous music bed, ducked under voice, cue sheet per beat with licence/provenance and synth fallback"
+    },
+    "moves": {
+      "basis": "Keyframes research 2026-12-18: motion vocabulary pre-decided, not guessed per beat. Entrance 350-500ms ease-out cubic-bezier(0.16,1,0.3,1), exit half the entrance, stagger 0.09s, anticipation 80-120ms, follow-through overshoot 3-6% only where declared, push-in on holds, pan/zoom transform instead of a cut where the anchor stays. workflow/moves.py reads these numbers; a preset lock_under_s below the house 2.5s is a declared short push, not a locked frame.",
+      "easing": [0.16, 1.0, 0.3, 1.0],
+      "presets": {
+        "reveal_pop": {"enter_s": 0.45, "exit_s": 0.225, "stagger_s": 0.09, "anticipation_s": 0.10, "overshoot": 0.045, "lock_under_s": 0.0, "push_rate": 0.02, "push_cap": 0.15},
+        "push_in_hold": {"enter_s": 0.45, "exit_s": 0.225, "stagger_s": 0.09, "anticipation_s": 0.0, "overshoot": 0.0, "lock_under_s": 0.8, "push_rate": 0.02, "push_cap": 0.15},
+        "anchor_pan": {"enter_s": 0.30, "exit_s": 0.15, "stagger_s": 0.09, "anticipation_s": 0.08, "overshoot": 0.0, "lock_under_s": 0.0, "push_rate": 0.02, "push_cap": 0.15},
+        "held_payoff": {"enter_s": 0.50, "exit_s": 0.25, "stagger_s": 0.09, "anticipation_s": 0.0, "overshoot": 0.0, "lock_under_s": 2.5, "push_rate": 0.01, "push_cap": 0.08},
+        "count_up": {"enter_s": 0.65, "exit_s": 0.325, "stagger_s": 0.09, "anticipation_s": 0.0, "overshoot": 0.0, "lock_under_s": 0.0, "push_rate": 0.0, "push_cap": 0.0}
+      }
+    },
+    "keyframes": {
+      "basis": "Keyframes research 2026-12-18, warn-first long-form calibration. Word-lock target from the measured Shorts distribution (median event-to-word 80ms, 96% within 0.3s) kept as the aspiration; warn thresholds are the long-form reality line until two of our own episodes are measured. Still gate: no undeclared still over 2s. Method: 10fps decode, 320x180 grey, 5x5 block average to 64x36 (film grain otherwise reads as motion), lag-1 diff peaks for events, lag-5 (0.5s) diff for stillness (workflow/motion_measure.py). Baseline round-2 master measured 2026-12-18 in qc/keyframes-baseline-en.json.",
+      "word_lock_median_ms_target": 100,
+      "word_lock_median_ms_warn": 160,
+      "word_lock_within_seconds": 0.3,
+      "word_lock_within_share_target": 0.90,
+      "word_lock_within_share_warn": 0.80,
+      "motion_event_min_diff": 2.0,
+      "motion_event_refractory_s": 0.3,
+      "still_max_diff": 0.5,
+      "still_lag_samples": 5,
+      "still_max_undeclared_s": 2.0,
+      "count_up_seconds": [0.5, 0.8],
+      "hidden_layer_accent": "#d9822b",
+      "hidden_layer_rule": "the canonical accent always means the hidden/critical layer (document highlight, server drawer cards, scale fill, label leader); warm #e0a458 is practical light/highlight step only, never the hidden layer"
     },
     "camera_presets": [
       "cold_open_push",

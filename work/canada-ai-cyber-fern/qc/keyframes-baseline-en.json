@@ -1,0 +1,584 @@
+{
+  "episode": "canada-ai-cyber-fern",
+  "lang": "en",
+  "declared_word_events": [
+    {
+      "beat": "beat-01",
+      "kind": "label",
+      "name": "125,000 documents",
+      "spec": "word:documents",
+      "time": 5.52,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u001"
+    },
+    {
+      "beat": "beat-01",
+      "kind": "label",
+      "name": "What did it do?",
+      "spec": "word:exactly",
+      "time": 22.938,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u002"
+    },
+    {
+      "beat": "beat-02b",
+      "kind": "label",
+      "name": "Ottawa",
+      "spec": "word:government",
+      "time": 0.08,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u004"
+    },
+    {
+      "beat": "beat-02b",
+      "kind": "action",
+      "name": "highlight",
+      "spec": "word:government",
+      "time": 0.08,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u004"
+    },
+    {
+      "beat": "beat-02b",
+      "kind": "action",
+      "name": "pulse",
+      "spec": "word:warning",
+      "time": 2.1,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u004"
+    },
+    {
+      "beat": "beat-03",
+      "kind": "action",
+      "name": "run",
+      "spec": "word:NEXCOL",
+      "time": 15.135,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u006"
+    },
+    {
+      "beat": "beat-04",
+      "kind": "label",
+      "name": "Affected",
+      "spec": "word:affected",
+      "time": 2.08,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u007"
+    },
+    {
+      "beat": "beat-04",
+      "kind": "action",
+      "name": "highlight",
+      "spec": "word:affected",
+      "time": 2.08,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u007"
+    },
+    {
+      "beat": "beat-07",
+      "kind": "action",
+      "name": "stack",
+      "spec": "word:chain",
+      "time": 3.5,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u012"
+    },
+    {
+      "beat": "beat-08",
+      "kind": "action",
+      "name": "fill",
+      "spec": "word:repeats",
+      "time": 10.1,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u013"
+    },
+    {
+      "beat": "beat-09",
+      "kind": "label",
+      "name": "Pace and scale",
+      "spec": "word:pace",
+      "time": 14.441,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u016"
+    },
+    {
+      "beat": "beat-09",
+      "kind": "action",
+      "name": "open",
+      "spec": "word:access",
+      "time": 7.96,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u015"
+    },
+    {
+      "beat": "beat-10",
+      "kind": "label",
+      "name": "Known gaps",
+      "spec": "word:Known",
+      "time": 9.22,
+      "ambiguous": true,
+      "missing": false,
+      "occurrences": 2,
+      "occurrence": 1,
+      "uid": "u017"
+    },
+    {
+      "beat": "beat-10",
+      "kind": "action",
+      "name": "highlight",
+      "spec": "word:weaknesses",
+      "time": 9.68,
+      "ambiguous": true,
+      "missing": false,
+      "occurrences": 2,
+      "occurrence": 1,
+      "uid": "u017"
+    },
+    {
+      "beat": "beat-11",
+      "kind": "action",
+      "name": "fill",
+      "spec": "word:doors",
+      "time": 19.814,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u020"
+    },
+    {
+      "beat": "beat-12",
+      "kind": "label",
+      "name": "Unusual traffic",
+      "spec": "word:unusual",
+      "time": 4.8,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u021"
+    },
+    {
+      "beat": "beat-13",
+      "kind": "label",
+      "name": "No technical report",
+      "spec": "word:report",
+      "time": 19.236,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u024"
+    },
+    {
+      "beat": "beat-14",
+      "kind": "action",
+      "name": "open",
+      "spec": "word:fixes",
+      "time": 15.523,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u026"
+    },
+    {
+      "beat": "beat-16",
+      "kind": "label",
+      "name": "Know your systems",
+      "spec": "word:know",
+      "time": 16.61,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u029"
+    },
+    {
+      "beat": "beat-17",
+      "kind": "label",
+      "name": "Segmentation",
+      "spec": "word:Segmentation",
+      "time": 8.54,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u030"
+    },
+    {
+      "beat": "beat-17",
+      "kind": "label",
+      "name": "Own the decision",
+      "spec": "word:owns",
+      "time": 18.987,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u031"
+    },
+    {
+      "beat": "beat-17",
+      "kind": "action",
+      "name": "spread",
+      "spec": "word:segments",
+      "time": 1.26,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u030"
+    },
+    {
+      "beat": "beat-18",
+      "kind": "label",
+      "name": "125,000 documents",
+      "spec": "word:documents",
+      "time": 19.588,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u033"
+    },
+    {
+      "beat": "beat-18",
+      "kind": "label",
+      "name": "Still unproved",
+      "spec": "word:autonomy",
+      "time": 22.948,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u033"
+    },
+    {
+      "beat": "beat-18",
+      "kind": "action",
+      "name": "highlight",
+      "spec": "word:documents",
+      "time": 19.588,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u033"
+    },
+    {
+      "beat": "beat-19",
+      "kind": "label",
+      "name": "More doors, faster",
+      "spec": "word:faster",
+      "time": 6.36,
+      "ambiguous": false,
+      "missing": false,
+      "occurrences": 1,
+      "occurrence": 1,
+      "uid": "u034"
+    }
+  ],
+  "declared_summary": {
+    "events": 26,
+    "ambiguous": 2,
+    "missing": 0
+  },
+  "sentence_image": {
+    "sentences": 110,
+    "with_event": 102,
+    "without_event": 8,
+    "with_reveal": 22,
+    "coverage_share": 0.9273,
+    "uncovered": [
+      {
+        "uid": "u001",
+        "index": 3,
+        "start": 2.16,
+        "text": "One government system."
+      },
+      {
+        "uid": "u007",
+        "index": 3,
+        "start": 89.339,
+        "text": "Until that is known, impact and exposure are not the same thing."
+      },
+      {
+        "uid": "u011",
+        "index": 1,
+        "start": 132.528,
+        "text": "It did not say a model chose the target."
+      },
+      {
+        "uid": "u023",
+        "index": 2,
+        "start": 302.753,
+        "text": "Teams need confirmation, not just a risk score."
+      },
+      {
+        "uid": "u023",
+        "index": 3,
+        "start": 305.893,
+        "text": "A score is a clue, never a verdict on its own."
+      },
+      {
+        "uid": "u024",
+        "index": 1,
+        "start": 309.209,
+        "text": "So why is the Canadian case still difficult?"
+      },
+      {
+        "uid": "u026",
+        "index": 3,
+        "start": 342.308,
+        "text": "Every closed route forces an intruder to start again somewhere else."
+      },
+      {
+        "uid": "u027",
+        "index": 4,
+        "start": 355.459,
+        "text": "Evidence preserved early can reveal the route used to enter."
+      }
+    ]
+  },
+  "shots": {
+    "count": 182,
+    "transforms": 0,
+    "preset_shots": 0
+  },
+  "findings": [
+    {
+      "severity": "warn",
+      "code": "word_lock_ambiguous",
+      "subject": "beat-10 label Known gaps",
+      "message": "'word:Known' occurs 2x in beat-10; write #n or @uNNN"
+    },
+    {
+      "severity": "warn",
+      "code": "word_lock_ambiguous",
+      "subject": "beat-10 action highlight",
+      "message": "'word:weaknesses' occurs 2x in beat-10; write #n or @uNNN"
+    },
+    {
+      "severity": "warn",
+      "code": "sentence_without_image",
+      "subject": "u001#3",
+      "message": "sentence at 2.2s brings no cut, reveal, transform or camera event: 'One government system.'"
+    },
+    {
+      "severity": "warn",
+      "code": "sentence_without_image",
+      "subject": "u007#3",
+      "message": "sentence at 89.3s brings no cut, reveal, transform or camera event: 'Until that is known, impact and exposure are not the same thing.'"
+    },
+    {
+      "severity": "warn",
+      "code": "sentence_without_image",
+      "subject": "u011#1",
+      "message": "sentence at 132.5s brings no cut, reveal, transform or camera event: 'It did not say a model chose the target.'"
+    },
+    {
+      "severity": "warn",
+      "code": "sentence_without_image",
+      "subject": "u023#2",
+      "message": "sentence at 302.8s brings no cut, reveal, transform or camera event: 'Teams need confirmation, not just a risk score.'"
+    },
+    {
+      "severity": "warn",
+      "code": "sentence_without_image",
+      "subject": "u023#3",
+      "message": "sentence at 305.9s brings no cut, reveal, transform or camera event: 'A score is a clue, never a verdict on its own.'"
+    },
+    {
+      "severity": "warn",
+      "code": "sentence_without_image",
+      "subject": "u024#1",
+      "message": "sentence at 309.2s brings no cut, reveal, transform or camera event: 'So why is the Canadian case still difficult?'"
+    },
+    {
+      "severity": "warn",
+      "code": "sentence_without_image",
+      "subject": "u026#3",
+      "message": "sentence at 342.3s brings no cut, reveal, transform or camera event: 'Every closed route forces an intruder to start again somewhere else.'"
+    },
+    {
+      "severity": "warn",
+      "code": "sentence_without_image",
+      "subject": "u027#4",
+      "message": "sentence at 355.5s brings no cut, reveal, transform or camera event: 'Evidence preserved early can reveal the route used to enter.'"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-01",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-02",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-03",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-04",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-05",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-06",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-07",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-08",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-09",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-10",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-11",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-12",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-13",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-14",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-15",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-16",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-17",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-18",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    },
+    {
+      "severity": "warn",
+      "code": "sound_cue_not_word_locked",
+      "subject": "beat-19",
+      "message": "cue names no event word (at_word); sound-first means the hit is decided on the word before the frame"
+    }
+  ],
+  "word_lock_measured": {
+    "method": "10fps decode, 320x180 grey, 5x5 block average to 64x36, lag-1 frame-diff local peaks over threshold, 0.3s refractory; distance to nearest exact word onset",
+    "motion_events": 254,
+    "events": 254,
+    "median_ms": 103.5,
+    "mean_ms": 143.3,
+    "p90_ms": 320.0,
+    "within_share": 0.8858,
+    "within_seconds": 0.3,
+    "median_ms_target": 100,
+    "within_share_target": 0.9,
+    "caveat": "at ~165wpm a word onset falls every ~0.36s, so within-0.3s alone is weak evidence; the median and the declared-event audit are the discriminating numbers"
+  },
+  "still": {
+    "still_share": 0.1671,
+    "max_still_s": 3.3,
+    "median_run_s": 0.9,
+    "runs": 81,
+    "runs_over_2s": 1,
+    "per_shot_warn": []
+  },
+  "errors": 0,
+  "warnings": 29
+}
