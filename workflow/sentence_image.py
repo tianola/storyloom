@@ -73,7 +73,12 @@ def map_sentences(sentences, events):
         else:
             end = s["end"] if s["end"] is not None else s["start"]
             mine = [e for e in ordered if s["start"] - 1e-6 <= e["time"] < end - 1e-6
-                    or abs(e["time"] - s["start"]) < 1e-6]
+                    or abs(e["time"] - s["start"]) < 1e-6
+                    # a transform/camera move spanning the sentence is a visual
+                    # event throughout it, not only at its first frame
+                    or (e["kind"] in ("transform", "camera")
+                        and e.get("end") is not None
+                        and e["time"] < end and e["end"] > s["start"])]
         out.append({**s, "events": mine,
                     "kinds": sorted({e["kind"] for e in mine})})
     return out

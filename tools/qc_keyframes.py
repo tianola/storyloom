@@ -85,12 +85,12 @@ def visual_events(board, words_by_beat, offsets, shots):
     events = []
     for shot in shots:
         kind = "transform" if shot.get("to") else "cut"
-        events.append({"time": shot["start"], "kind": kind,
+        events.append({"time": shot["start"], "end": shot["end"], "kind": kind,
                        "beat": shot["beat"],
                        "name": f"shot {shot['index']} {shot.get('view')}"
                                + (f"->{shot['to']}" if shot.get("to") else "")})
         if shot.get("preset"):
-            events.append({"time": shot["start"], "kind": "camera",
+            events.append({"time": shot["start"], "end": shot["end"], "kind": "camera",
                            "beat": shot["beat"],
                            "name": f"preset {shot['preset']}"})
     for event in word_lock.declared_events(board, words_by_beat):

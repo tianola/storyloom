@@ -52,14 +52,10 @@ class Set:
 
     def pin(self, name, xyz, follow=None, hold=None):
         """An anchor labels and close-ups aim at. `hold` lists what a close-up on it must keep
-        whole (a sentence, a title, a building); without it the close-up keeps its fixed distance."""
-        e = kit._link(bpy.data.objects.new(f"pin-{name}", None))
-        if follow is not None:
-            bpy.context.view_layer.update()
-            e.parent = follow
-            e.location = Vector(xyz) - follow.matrix_world.translation
-        else:
-            e.location = xyz
+        whole (a sentence, a title, a building); without it the close-up keeps its fixed distance.
+        With `follow`, the pin rides that object's full transform (look.anchor_pin):
+        a tilted sheet, a sliding drawer and a moved plinth all carry their pins."""
+        e = look.anchor_pin(f"pin-{name}", follow, xyz)
         self.pins[name] = e
         if hold:
             self.holds[name] = list(hold)
@@ -387,8 +383,8 @@ def scale_compare(p, sec):
     many = max(2, min(1024, int(p.get("many", 100))))
     side = math.ceil(math.sqrt(many))
     cell = 5.0 / side
-    kit.box("one-plinth", (-4.2, 0, 0.12), (2.2, 2.2, 0.24), kit.slate(), bevel=0.03)
-    kit.box("many-plinth", (3.5, 0, 0.12), (5.6, 5.6, 0.24), kit.slate(), bevel=0.03)
+    one_plinth = kit.box("one-plinth", (-4.2, 0, 0.12), (2.2, 2.2, 0.24), kit.slate(), bevel=0.03)
+    many_plinth = kit.box("many-plinth", (3.5, 0, 0.12), (5.6, 5.6, 0.24), kit.slate(), bevel=0.03)
     # cell grid printed on the plinth from frame one: the empty board still reads as
     # a counting grid waiting to fill, not a blank slab (empty-shot gate, round 2)
     grid = []
@@ -402,9 +398,10 @@ def scale_compare(p, sec):
         cells = [placed((1.0 + (c + 0.5) * cell, -2.5 + (r + 0.5) * cell, 0.25 + cell * 0.4), (cell * 0.8,) * 3)
                  for c in range(side) if r * side + c < many]
         if cells:
-            rows.append(kit.boxes(f"many-row{r}", cells, look.neon("many-cubes", look.WARM, 1.2)))
-    s.pin("one", (-4.2, 0, 0.3 + cell * 0.8))
-    s.pin("many", (3.5, -2.5, 0.3 + cell * 0.8))
+            # scale fill is the hidden/critical layer: canonical accent #d9822b, not warm
+            rows.append(kit.boxes(f"many-row{r}", cells, look.neon("many-cubes", look.ACCENT, 1.2)))
+    s.pin("one", (-4.2, 0, 0.3 + cell * 0.8), one_plinth)
+    s.pin("many", (3.5, -2.5, 0.3 + cell * 0.8), many_plinth)
 
     def fill(t0, t1):
         each = (t1 - t0) / len(rows)
@@ -708,7 +705,7 @@ def document(p, sec):
         if r == mark - 1:
             mark_z, mark_w = z, w
     parts.append(kit.boxes("lines", rows, ink_mat))
-    marker = kit.box("marker", (-1.8, -0.035, mark_z), (mark_w + 0.2, 0.012, 0.26), look.neon("marker", look.WARM, 1.4),
+    marker = kit.box("marker", (-1.8, -0.035, mark_z), (mark_w + 0.2, 0.012, 0.26), look.neon("marker", look.ACCENT, 1.4),
                      bevel=0)
     marker.scale[0] = 0.001
     parts.append(marker)

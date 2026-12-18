@@ -59,6 +59,7 @@ import scenes  # noqa: E402
 import video_system_apply as vsa  # noqa: E402
 from kit import FPS  # noqa: E402
 
+from workflow import moves as move_presets  # noqa: E402
 from workflow import storyboard as timing  # noqa: E402  (kit put the project root on sys.path)
 from workflow import render_profiles  # noqa: E402
 from workflow.episode import (mouth_timing_path, render_dir, shot_lengths_path,  # noqa: E402
@@ -157,9 +158,29 @@ def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
         v = scene.views[name]
         target, radius, azimuth, height = v["target"], v["radius"], v["azimuth"], v["height"]
     to = shot.get("to")
-    if to and to in scene.views:
-        # travel: one continuous move from this view to the next; the next shot starts where this lands
-        w = scene.views[to]
+    if to and (to in scene.views or to.startswith("at:")):
+        # travel: one continuous move from this view to the next; the next shot starts where this lands.
+        # The destination may be an anchor close-up (at:<pin>): the anchor stays
+        # in frame and the camera transforms onto it instead of cutting to it
+        # (Keyframes anchor-and-transform, phase B).
+        if to.startswith("at:"):
+            pin = scene.pins[to[3:]]
+            bpy.context.scene.frame_set(max(1, round((shot["start"] + duration) * FPS)))
+            bpy.context.view_layer.update()
+            dest_target = tuple(pin.matrix_world.translation)
+            w = {"target": dest_target, "radius": CLOSE_RADIUS,
+                 "azimuth": azimuth + camera_plan.CLOSE_AZIMUTH_OFFSET * sign,
+                 "height": dest_target[2] + 2.2}
+            held = held_box(getattr(scene, "holds", {}).get(to[3:], []))
+            if held:
+                centre, (hw, hh) = held
+                tan_h = 18.0 / scene.lens
+                w["radius"] = max(2.0, (hw / 2) / (tan_h * 0.8),
+                                  (hh / 2) / (tan_h * 9 / 16 * 0.8))
+                w["target"] = tuple(centre)
+                w["height"] = centre[2] + w["radius"] * 2.2 / CLOSE_RADIUS
+        else:
+            w = scene.views[to]
         az1 = w["azimuth"]
         while az1 - azimuth > 180.0:
             az1 -= 360.0
@@ -167,7 +188,8 @@ def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
             az1 += 360.0
         entry = {"start": shot["start"], "target": tuple(target), "target_to": tuple(w["target"]),
                  "radius": (radius, w["radius"]), "azimuth": (azimuth, az1),
-                 "height": (height, w["height"]), "glide": shot.get("glide")}
+                 "height": (height, w["height"]), "glide": shot.get("glide"),
+                 "preset": shot.get("preset")}
         # never faster than one frame width per 7 s: a move too long for its time lands short
         entry, f = camera_plan.govern_travel(
             entry, duration, scene.lens,
@@ -180,12 +202,15 @@ def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
                                                                    "fraction": round(f, 3)})
         return entry, {"target": entry["target_to"], "radius": entry["radius"][1],
                        "azimuth": entry["azimuth"][1], "height": entry["height"][1]}
+    preset = move_presets.preset(shot["preset"]) if shot.get("preset") else None
     d_az, factor = camera_plan.drift_amount(duration, move,
-                                            max_deg_per_second=(plan_beat or {}).get("camera_max_deg_per_second"))
+                                            max_deg_per_second=(plan_beat or {}).get("camera_max_deg_per_second"),
+                                            preset=preset)
     return {"start": shot["start"], "target": tuple(target),
             "radius": (radius, radius * factor),
             "azimuth": (azimuth, azimuth + d_az * sign),
-            "height": (height, height)}, {"target": target, "radius": radius, "azimuth": azimuth, "height": height}
+            "height": (height, height),
+            "preset": shot.get("preset")}, {"target": target, "radius": radius, "azimuth": azimuth, "height": height}
 
 
 def speed_report(entries, bounds, lens):
@@ -204,6 +229,9 @@ def speed_report(entries, bounds, lens):
 
 def ink(h):
     """Colour options of a HUD entry: {"color": "warm"|"cool"} makes it glow."""
+    if h.get("color") == "accent":
+        # canonical hidden-layer accent #d9822b (style.json keyframes rule)
+        return {"color": look.ACCENT, "strength": 2.2}
     if h.get("color") == "warm":
         return {"color": look.WARM, "strength": 2.2}
     if h.get("color") == "cool":
@@ -1207,13 +1235,23 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
                      1, frames)
     c = spec.get("counter")
     if c:
+        # count-up tied to the number's word (Keyframes): start is a word:
+        # anchor, the count runs 0.5-0.8s ease-out and the final value holds
+        # until `until`; the old exp/smoothstep counters keep their span.
         t0 = when(c.get("start"), seconds, words, default=0.0)
-        t1 = when(c.get("end"), seconds, words, default=seconds)
+        if c.get("curve") == "count_up":
+            t1 = t0 + float(c.get("duration") or move_presets.preset("count_up")["enter_s"])
+        else:
+            t1 = when(c.get("end"), seconds, words, default=seconds)
         text = look.hud_text(st, c["template"].format(int(c["from"])), tuple(c["screen"]),
                              size=c.get("size", 0.07), start=t0,
+                             until=when(c.get("until"), seconds, words, default=None),
                              font=(plan_beat or {}).get("element_fonts", {}).get("title"), **ink(c))
         if c.get("curve") == "exp":
             value = lambda t: c["from"] * (c["to"] / c["from"]) ** t
+        elif c.get("curve") == "count_up":
+            value = lambda t: move_presets.count_up_value(t * (t1 - t0), t1 - t0,
+                                                          c["from"], c["to"])
         else:
             value = lambda t: c["from"] + (c["to"] - c["from"]) * t * t * (3 - 2 * t)
         look.counter(text, t0, t1, value, c["template"])

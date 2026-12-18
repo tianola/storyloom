@@ -22,6 +22,7 @@ from mathutils import Matrix, Vector
 
 import camera_plan
 import kit
+from workflow import moves as move_presets  # noqa: E402  (kit put the project root on sys.path)
 from kit import FPS
 
 def _linear(hex_colour):
@@ -59,6 +60,27 @@ def set_palette(warm, cool):
         WARM = tuple(warm)
     if cool is not None:
         COOL = tuple(cool)
+
+
+def anchor_pin(name, follow, world_point):
+    """An empty at `world_point` that follows `follow` exactly.
+
+    Parenting by `location = point - parent.translation` (the old way) is
+    only right for an unrotated, unscaled parent at rest: a tilted document
+    sheet or a scaled group put the pin somewhere else, and the label leader
+    pointed at air. Setting matrix_parent_inverse from the parent's world
+    matrix and the pin's world matrix makes the pin sit on the point now and
+    ride every later transform of the parent (sheet tilt, drawer slide,
+    plinth move) with the correct rotation and scale.
+    """
+    pin = kit._link(bpy.data.objects.new(name, None))
+    bpy.context.view_layer.update()
+    if follow is not None:
+        pin.parent = follow
+        pin.matrix_parent_inverse = follow.matrix_world.inverted()
+    pin.matrix_world = Matrix.Translation(Vector(world_point))
+    bpy.context.view_layer.update()
+    return pin
 
 
 @contextmanager
@@ -455,15 +477,12 @@ def pill(st, text, anchor, screen, *, start, until=None, size=0.040, follow=None
     if isinstance(anchor, bpy.types.Object):
         pin = anchor
     else:
-        pin = kit._link(bpy.data.objects.new(f"anchor-{text}", None))
         scene.frame_set(f1)
         bpy.context.view_layer.update()
-        if follow is not None:
-            pin.parent = follow
-            pin.location = a - follow.matrix_world.translation
-        else:
-            pin.location = a
-    hair = kit.mat("look-pill-hair", WARM, emission=1.1)
+        pin = anchor_pin(f"anchor-{text}", follow, a)
+    # the leader/dot are the hidden-layer accent, canonical #d9822b, not the
+    # warm practical-light step (style.json fern_grade.keyframes rule)
+    hair = kit.mat("look-pill-hair", ACCENT, emission=1.1)
     dot = kit.ico(f"pill-dot-{text}", (0, 0, 0), 1.0, hair, subdivisions=1)
     dot.parent = pin
     # the dot lives in the world, so its size is set from how far away it will be seen
@@ -590,10 +609,22 @@ def shoot(shots, *, lens=50.0, fstop=6.3, floor_z=0.0, floor_grid=1.0, gain=1.0,
         bounds.append((f0, f1))
         travel = "target_to" in shot          # one continuous move from one view to another
         glide = travel and shot.get("glide") == "log"
-        keys = 31 if glide else 9 if travel else 5
+        preset_name = shot.get("preset")
+        keys = 31 if glide else 13 if preset_name else 9 if travel else 5
         # a travel holds still at both ends (staging.md: 0.5-1 s before a move, 1-2 s after): the first
-        # two and last two keys share a progress, and the keys between them are eased
-        plan = camera_plan.travel_keys((f1 - f0) / FPS, keys) if travel else [(k / (keys - 1), k / (keys - 1)) for k in range(keys)]
+        # two and last two keys share a progress, and the keys between them are eased.
+        # A declared moves preset (workflow/moves.py) replaces the linear held
+        # shot / smoothstep travel with its cubic-bezier ease-out, anticipation
+        # and overshoot, sampled into keys the linear interpolation then plays.
+        shot_seconds = (f1 - f0) / FPS
+        if travel:
+            easing = (lambda x: move_presets.progress(x * shot_seconds, shot_seconds,
+                                                      preset_name)) if preset_name else None
+            plan = camera_plan.travel_keys(shot_seconds, keys, easing=easing)
+        elif preset_name:
+            plan = move_presets.sample_keys(shot_seconds, preset_name, keys)
+        else:
+            plan = [(k / (keys - 1), k / (keys - 1)) for k in range(keys)]
         for frac, t in plan:
             frame = round(f0 + (f1 - f0) * frac)
             (r0, r1), (h0, h1) = shot["radius"], shot["height"]

@@ -1152,3 +1152,49 @@ same crop), mobile-width check (320px) for hook frames and thumbnail,
 grayscale check for focal hierarchy, empty-frame report per shot, and
 a written reason per change. A look change without a v1/v2 pair is not
 approved, and approval happens on draft stills before any full render.
+
+## Keyframes phase A/B — word-lock, moves presets, still gate (2026-12-18)
+
+Techniques from the getkeyframes.com research (report
+`keyframes-storyloom-report-2026-12-18.md` in the owner's workspace), own
+identity and assets only. Numbers live in `workflow/style.json`
+(`fern_grade.moves`, `fern_grade.keyframes`); code reads them from there.
+
+- **Word-lock** (`workflow/word_lock.py`): every declared visual event names
+  its word — `word:x`, `word:x#2`, `word:x@uNNN`, `word:x@uNNN#n`,
+  `word:x:end` (the cutlist language). A bare word occurring twice in a beat
+  is ambiguous and warns; a missing word warns and resolves to nothing.
+  `tools/qc_keyframes.py` measures motion events on the master (10 fps
+  decode, 320x180 grey, 5x5 block average, lag-1 diff peaks) against the
+  nearest exact word onset: target median < 100 ms, 90% within 0.3 s,
+  warn-first long-form lines in style.json. Caveat recorded in every report:
+  at ~165 wpm the within-0.3 s share alone is weak evidence.
+- **Still gate** (`workflow/motion_measure.py`): lag-5 (0.5 s) frame-diff,
+  still runs overall and inside every storyboard shot; an undeclared still
+  over 2 s warns. A declared hold (`"hold": true` + `hold_reason` on the
+  shot) is exempt with its reason on record.
+- **One sentence, one image** (`workflow/sentence_image.py`): each narration
+  sentence maps to the cuts/reveals/transforms/camera moves starting or
+  spanning inside it; a sentence with no visual event warns by name.
+- **Moves presets** (`workflow/moves.py`): entrance 350–500 ms ease-out
+  cubic-bezier(0.16,1,0.3,1), exit half, stagger 0.09 s, anticipation
+  80–120 ms, overshoot 3–6% where declared, push-in holds, pan/zoom
+  transform instead of a cut where the anchor stays. A shot declares
+  `"preset": "anchor_pan"|"push_in_hold"|"reveal_pop"|"held_payoff"|"count_up"`;
+  the preset's `lock_under_s` is what lets a declared short push move where
+  an undeclared short shot stays locked (camera_plan.LOCK_UNDER).
+- **Anchor and transform**: document/server/scale beats keep the object in
+  frame and travel between views (`"to": "at:<anchor>"` is a legal travel
+  destination); pins follow their parent's full transform
+  (`look.anchor_pin`), so labels ride the sheet tilt, drawer slide and
+  plinth. The canonical accent #d9822b always means the hidden/critical
+  layer; warm #e0a458 is practical light only.
+- **Count-up on the word** (counter `"curve": "count_up"`, word: start,
+  0.5–0.8 s, final held), **sound-first cues** (each cue names `at_word` and
+  a film-clock `at_seconds` matching it), and a **rejected-fixes file** per
+  episode (`rejected-fixes[-en].md`).
+- **Rhythm conflict, resolved not loosened**: known cuts were 23.66/min
+  against the 8–20 ceiling. The ceiling stands; 42 boundaries became anchor
+  transforms. `max_shot_seconds` moved 20 → 24 with the reason in style.json
+  (it contradicted the at-least-20 s held-shot rule; reference holds run
+  53–228 s).

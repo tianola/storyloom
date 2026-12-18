@@ -103,8 +103,8 @@ def scene(Set, f):
         paper_mat = kit.mat("doc-paper", (0.88, 0.87, 0.84), roughness=0.85)
         ink = kit.mat("doc-ink", (0.035, 0.04, 0.05), roughness=0.7)
         ink_dim = kit.mat("doc-ink-dim", (0.30, 0.32, 0.35), roughness=0.75)
-        accent = look.neon("doc-accent", look.WARM, 1.5)
-        marker_mat = look.neon("doc-marker", look.WARM, 0.65,
+        accent = look.neon("doc-accent", look.ACCENT, 1.5)  # canonical #d9822b
+        marker_mat = look.neon("doc-marker", look.ACCENT, 0.65,
                                base=(0.42, 0.20, 0.03))
         black = kit.mat("doc-redact", (0.008, 0.008, 0.01), roughness=0.55)
         card_mat = kit.mat("doc-card", (0.045, 0.055, 0.07), roughness=0.65)
@@ -150,6 +150,8 @@ def scene(Set, f):
                         marker_home = (x, width + 0.10)
                     parts.append(ob)
                     x += ob.dimensions.x
+                    if chunk.endswith(" "):
+                        x += size * 0.35  # flat_text trims the trailing space
             else:
                 parts.append(kit.flat_text(f"doc-line-{i}", line, (left, -0.04, z), size,
                                            ink, rot=face, align="LEFT"))
@@ -206,10 +208,12 @@ def scene(Set, f):
         hold.hide_render = True
         hold["hold_box"] = True
 
-        s.pin("title", (0.6, -0.55, 5.85), hold=[title_ob])
-        s.pin("phrase", (0.35, -0.15, 3.55 + phrase_z), hold=[hold])
-        s.pin("source", (-4.1, -1.45, 0.82), hold=[card_parts[0]])
-        s.pin("stamp", (1.2, -0.35, 1.75))
+        # pins follow the sheet/card transforms (tilt included), so a label
+        # leader stays on the phrase it names when the sheet moves
+        s.pin("title", (0.6, -0.55, 5.85), sheet, hold=[title_ob])
+        s.pin("phrase", (0.35, -0.15, 3.55 + phrase_z), sheet, hold=[hold])
+        s.pin("source", (-4.1, -1.45, 0.82), card, hold=[card_parts[0]])
+        s.pin("stamp", (1.2, -0.35, 1.75), sheet)
 
         def sweep(bar, home_x, width, t0, t1):
             bar.keyframe_insert("scale", frame=f(t0))

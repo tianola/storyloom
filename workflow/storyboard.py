@@ -352,9 +352,11 @@ def validate(storyboard, catalog=None, lengths=None, cast=None, warnings=None):
                               "the still gate exempts a reason, not a flag")
             if "glide" in shot and (shot["glide"] != "log" or "to" not in shot):
                 errors.append(f"{where}: shot {i + 1} glide must be 'log' on a travelling shot (one with 'to')")
-            if "to" in shot and shot["to"] not in spec["views"]:
+            if "to" in shot and shot["to"] not in spec["views"] and not (
+                    str(shot["to"]).startswith("at:")
+                    and shot["to"][3:] in spec["anchors"]):
                 errors.append(f"{where}: shot {i + 1} travels to unknown view '{shot['to']}' "
-                              f"(views: {', '.join(spec['views'])})")
+                              f"(views: {', '.join(spec['views'])}; or at:<anchor>)")
             view = shot.get("view", "")
             if view.startswith("at:"):
                 if view[3:] not in spec["anchors"]:
