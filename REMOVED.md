@@ -16,7 +16,7 @@ sha256 στο `BACKUP-MANIFEST.json`).
 Δεν διαγράφηκαν: masters, ελληνικό master, episode data/claims, stashes,
 αρχεία εκτός repo, untracked μεγάλα assets, dirty αρχεία που προϋπήρχαν.
 
-Σύνολο: **223 αρχεία, 42.017 γραμμές** (μετρημένα στο tag).
+Σύνολο: **222 αρχεία. 41.964 γραμμές** (μετρημένα στο tag).
 
 ## 1. TypeScript idle σύστημα — 70 αρχεία, 12.166 γραμμές
 
@@ -26,11 +26,11 @@ sha256 στο `BACKUP-MANIFEST.json`).
 στο CI. Λόγος: δεύτερο pipeline (SVG/writer/ollama) idle από 2026-11-15 κατά
 το ίδιο το παλιό README· ο πυρήνας είναι Python/Blender + `storyloom/`.
 
-## 2. Πειράματα και one-offs — 42 αρχεία, 9.089 γραμμές
+## 2. Πειράματα και one-offs — 41 αρχεία. 9.036 γραμμές
 
 `tools/ai/` (Wan/VACE/SCAIL TPU), flight clips v1/v2 + audio, `tools/manim/`
 + test, studio2d/puppet2d/klad/scruff character + `workflow/characters/`,
-hf_key_pose, v2v_probe, gpu_bench, gpu_identity, transforms_probe,
+hf_key_pose, v2v_probe, gpu_bench, gpu_identity,
 verification_beat, key_align, frame_critic (paid vision critic),
 `data/narration-smoke/`, create_package, download_blender,
 ENHANCED-3D-TOOLKIT-REPORT, prep_emblem_texture, make_drunk_walk_clip.
@@ -78,6 +78,7 @@ remove-complexity-audit). Αντικατάσταση: `docs/DESIGN-BIBLE.md`,
 - `tools/asr_wer.py`, `qc_shot_continuity.py`, `qc_poster.py`,
   `qc_frame_diff.py`, `qc_render_spec.py` — μετρήσεις που ο πυρήνας δεν
   καλύπτει ακόμη (WER, continuity, poster, frame-diff, render spec).
+- `tools/blender/techniques/transforms_probe.py` — probe του test_blender_transforms.
 - `tools/pixel/` — cast sprites που χρησιμοποιεί το storyboard/Blender.
 - `workflow/` stage contract, gates, style, storyboard, capabilities,
   skills/patterns registries — το συμβόλαιο που κρατάει το long-form
