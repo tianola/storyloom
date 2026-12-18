@@ -17,6 +17,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="storyloom")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("modes")
+    p_ep = sub.add_parser("episode")
+    p_ep.add_argument("--mode", choices=["short", "long"], required=True)
+    p_ep.add_argument("--episode-dir", required=True)
+    p_ep.add_argument("--out", required=True)
     p_plan = sub.add_parser("plan")
     p_plan.add_argument("--mode", choices=["short", "long"], required=True)
     p_plan.add_argument("--word-timing", required=True)
@@ -50,6 +54,10 @@ def main(argv=None) -> int:
                           for k, v in cfg["modes"].items()}, ensure_ascii=False, indent=2))
         return 0
     mode = config_mod.mode(args.mode)
+    if args.cmd == "episode":
+        from .wifi import render_episode
+        print(json.dumps(render_episode(args.episode_dir, args.out, mode), ensure_ascii=False, indent=2))
+        return 0
     if args.cmd == "plan":
         words = load_words(args.word_timing, beat=args.beat)
         plan = plan_from_words(words, mode)
