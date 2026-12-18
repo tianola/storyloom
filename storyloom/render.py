@@ -49,9 +49,9 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
         draw.line([(x, horizon), (x + (x - w // 2) // 3, h)], fill=(255, 255, 255, 14), width=1)
     draw.line([(0, horizon), (w, horizon)], fill=(255, 255, 255, 36), width=2)
     # continuous push-in: the anchor grows ~2%/s, nothing is ever still
-    scale = 1.0 + mode.moves["push_in_per_second"] * t
-    aw, ah = int(w * 0.52 * scale), int(h * (0.34 if h > w else 0.46) * scale)
-    ax, ay = (w - aw) // 2, int(h * (0.30 if h > w else 0.24))
+    scale = min(1.12, 1.0 + mode.moves["push_in_per_second"] * t)  # capped: uncapped push-in ate the caption by 20s
+    aw, ah = int(w * (0.74 if h > w else 0.62) * scale), int(h * (0.40 if h > w else 0.52) * scale)
+    ax, ay = (w - aw) // 2, int(h * (0.26 if h > w else 0.16))
     # anchor: document/server cabinet, three depth layers
     draw.rounded_rectangle([ax + 14, ay + 18, ax + aw + 14, ay + ah + 18], radius=18,
                            fill=(0, 0, 0, 160))
@@ -85,7 +85,11 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
                 cp = progress(t, count_at, sum(mode.moves["count_up_seconds"]) / 2)
                 value = int(count_target * cp)
                 text = f"{value:,} documents"
-                font = _font(max(22, int(h * 0.034)), bold=True)
+                size = max(22, int(h * 0.034))
+                font = _font(size, bold=True)
+                while draw.textlength(text, font=font) > pw - int(aw * 0.08) and size > 14:
+                    size -= 2
+                    font = _font(size, bold=True)
                 draw.text((ax + int(aw * 0.12), py + int(h * 0.018)), text,
                           font=font, fill=(20, 16, 10))
     # label pin: place/time stamp, pinned top-left of anchor
@@ -100,11 +104,16 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
     # caption: phrase builds word by word, current word accent-underlined
     current = [wd for wd in words if wd.start <= t]
     if current:
-        phrase = current[-5:] if mode.name == "short" else current[-8:]
-        font = _font(max(24, int(h * (0.038 if h > w else 0.042))), bold=True)
+        phrase = current[-4:] if mode.name == "short" else current[-7:]
+        size = max(24, int(h * (0.038 if h > w else 0.042)))
+        font = _font(size, bold=True)
         widths = [draw.textlength(wd.text + " ", font=font) for wd in phrase]
+        while sum(widths) > w * 0.92 and size > 16:
+            size -= 2
+            font = _font(size, bold=True)
+            widths = [draw.textlength(wd.text + " ", font=font) for wd in phrase]
         x = (w - sum(widths)) / 2
-        y = int(h * (0.10 if h > w else 0.86))
+        y = int(h * (0.10 if h > w else 0.88))
         for wd, wd_w in zip(phrase, widths):
             is_now = wd is phrase[-1]
             draw.text((x, y), wd.text, font=font, fill=ink if is_now else muted)
@@ -175,7 +184,33 @@ def render_smoke(out, words, plan, mode, duration=None, voice_wav=None, voice_of
     bed.unlink(missing_ok=True)
     if proc.returncode != 0:
         raise RuntimeError(f"ffmpeg smoke render failed: {stderr[-2000:]}")
+    _loudnorm_second_pass(out, mode)
     return out
+
+
+def _loudnorm_second_pass(out: Path, mode) -> None:
+    """Single-pass loudnorm on a short clip lands ~1 LU off and AAC pushes
+    true peak over the ceiling (measured: -14.9 LUFS, -0.99 dBTP). Measure,
+    then re-encode audio only, linear, with TP headroom for the encoder."""
+    import json as _json
+    import re as _re
+
+    proc = subprocess.run(["ffmpeg", "-i", str(out), "-af", "loudnorm=print_format=json",
+                           "-f", "null", "-"], capture_output=True, text=True)
+    match = _re.search(r'\{\s*"input_i".*?\}', proc.stderr, _re.S)
+    if not match:
+        return
+    m = _json.loads(match.group(0))
+    s = mode.sound
+    filt = (f"loudnorm=I={s['lufs_integrated']}:TP={s['true_peak_max_dbtp'] - 0.5}"
+            f":LRA={s['lra_target'][1]}:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+            f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}"
+            f":offset={m['target_offset']}:linear=true")
+    tmp = out.with_suffix(".norm.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-map", "0:v", "-map", "0:a",
+                    "-c:v", "copy", "-af", filt, "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                    str(tmp)], check=True)
+    tmp.replace(out)
 
 
 def contact_sheet(video, out, cols=5, rows=3):

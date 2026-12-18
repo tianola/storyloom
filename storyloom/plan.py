@@ -68,9 +68,9 @@ _SCALE_WORDS = {"hundred", "thousand", "million", "billion"}
 def _key_word(sentence: Sentence) -> tuple[Word, str]:
     # count-up locks to the scale word ("thousand"), not the first number-ish
     # word ("December second", "one government system" are not counts)
-    for w in sentence.words:
-        if w.clean in _SCALE_WORDS or re.search(r"\d", w.text):
-            return w, "count-up"
+    scale = [w for w in sentence.words if w.clean in _SCALE_WORDS or re.search(r"\d", w.text)]
+    if scale:
+        return scale[-1], "count-up"  # "one hundred twenty-five thousand" locks on thousand
     content = [w for w in sentence.words if w.clean not in _STOP and len(w.clean) > 2]
     pool = content or sentence.words
     return max(pool, key=lambda w: len(w.clean)), "reveal"
