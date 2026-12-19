@@ -1,0 +1,135 @@
+{
+  "media": "F:\\AI-PROJECTS\\longform-explainer\\work\\qr-car-factories-v3\\qr-car-factories-v3-en.mp4",
+  "model": "base.en",
+  "method": "per-utterance",
+  "hypothesis": "This little restaurant square first began tracking car factory parts. It was never ever originally designed for menus, payments, or tickets. In 1994, Denso Wave announced the QR code. Engineer Masahiro Hara wanted barcodes to carry more information. Factory barcodes held only about 20. Alphanumeric characters then. Dirt and stains also made them difficult to read. Automotive parts needed faster, scanning in much smaller spaces. They also needed codes readable, despite oil contamination. It also supported Japanese characters, factories actually needed. his code stored information vertically and horizontally at once. The code could hold about 7,000 characters total. With response named its main trick, high speed scanning itself. And so says it handled 200 times barcode information. Its first mission was managing auto motor parts production lines. then contact lens packages carried it on to general commercial products. Denso, Wave made specifications, and Pats, openly available worldwide. Standardization, let others use it free of charge. Global Standardization followed, reaching ISO in 2000 finally. In 2002, phones learned to scan them. Suddenly, a factory label could open websites and coupons. Smartphones later turned, scanning into an everyday reflex everywhere. In its tickets and car papers, moved inside the square. The code did not change, its surrounding will did. phones become scanners, and every surface became an interface. but every scan still trusts the person who printed it. a menu payment or login can hide behind it. Check the destination for tapping through any unfamiliar code. Factory Shortcut became the Internet's smallest entrance today.",
+  "per_utterance_hypothesis": [
+    "This little restaurant square first began tracking car factory parts.",
+    "It was never ever originally designed for menus, payments, or tickets.",
+    "In 1994, Denso Wave announced the QR code.",
+    "Engineer Masahiro Hara wanted barcodes to carry more information.",
+    "Factory barcodes held only about 20. Alphanumeric characters then.",
+    "Dirt and stains also made them difficult to read.",
+    "Automotive parts needed faster, scanning in much smaller spaces.",
+    "They also needed codes readable, despite oil contamination.",
+    "It also supported Japanese characters, factories actually needed.",
+    "his code stored information vertically and horizontally at once.",
+    "The code could hold about 7,000 characters total.",
+    "With response named its main trick, high speed scanning itself.",
+    "And so says it handled 200 times barcode information.",
+    "Its first mission was managing auto motor parts production lines.",
+    "then contact lens packages carried it on to general commercial products.",
+    "Denso, Wave made specifications, and Pats, openly available worldwide.",
+    "Standardization, let others use it free of charge.",
+    "Global Standardization followed, reaching ISO in 2000 finally.",
+    "In 2002, phones learned to scan them.",
+    "Suddenly, a factory label could open websites and coupons.",
+    "Smartphones later turned, scanning into an everyday reflex everywhere.",
+    "In its tickets and car papers, moved inside the square.",
+    "The code did not change, its surrounding will did.",
+    "phones become scanners, and every surface became an interface.",
+    "but every scan still trusts the person who printed it.",
+    "a menu payment or login can hide behind it.",
+    "Check the destination for tapping through any unfamiliar code.",
+    "Factory Shortcut became the Internet's smallest entrance today."
+  ],
+  "wer": 0.0602,
+  "wer_pct": 6.02,
+  "verdict": "PASS",
+  "substitutions": 10,
+  "deletions": 1,
+  "insertions": 4,
+  "ref_tokens": 249,
+  "errors": [
+    {
+      "type": "sub",
+      "ref": "that",
+      "hyp": "the",
+      "at": 90
+    },
+    {
+      "type": "sub",
+      "ref": "quick",
+      "hyp": "with",
+      "at": 98
+    },
+    {
+      "type": "ins",
+      "ref": "",
+      "hyp": "and",
+      "at": 108
+    },
+    {
+      "type": "sub",
+      "ref": "denso",
+      "hyp": "so",
+      "at": 108
+    },
+    {
+      "type": "ins",
+      "ref": "",
+      "hyp": "auto",
+      "at": 121
+    },
+    {
+      "type": "sub",
+      "ref": "automotive",
+      "hyp": "motor",
+      "at": 121
+    },
+    {
+      "type": "ins",
+      "ref": "",
+      "hyp": "on",
+      "at": 131
+    },
+    {
+      "type": "sub",
+      "ref": "onto",
+      "hyp": "to",
+      "at": 131
+    },
+    {
+      "type": "sub",
+      "ref": "patents",
+      "hyp": "pats",
+      "at": 140
+    },
+    {
+      "type": "ins",
+      "ref": "",
+      "hyp": "in",
+      "at": 185
+    },
+    {
+      "type": "sub",
+      "ref": "payments",
+      "hyp": "its",
+      "at": 185
+    },
+    {
+      "type": "sub",
+      "ref": "world",
+      "hyp": "will",
+      "at": 201
+    },
+    {
+      "type": "sub",
+      "ref": "became",
+      "hyp": "become",
+      "at": 204
+    },
+    {
+      "type": "sub",
+      "ref": "before",
+      "hyp": "for",
+      "at": 234
+    },
+    {
+      "type": "del",
+      "ref": "the",
+      "hyp": "",
+      "at": 240
+    }
+  ]
+}

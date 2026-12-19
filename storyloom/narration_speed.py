@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """Narration-speed gate for Storyloom shorts (core gate, stdlib only).
 
-Contract (storyloom-shorts-next4-packs.md + gaps plan 19/12/2026):
-  ~211 wpm target, >=100 words starting in the first 30 s, ~21 words
-  starting in the first 6 s (hook), first word at 0.0-0.2 s.
-Hard FAIL below: 205 wpm, 100 words/30 s, 21 words/6 s.
-WARN below the 211 wpm target (or first word later than 0.2 s).
+Contract v3 (feedback Thanasis 19/12/2026, overrides gaps ~211):
+  narration ~10% slower than Wi-Fi v2 216.3 -> ~195 wpm, hard band
+  190-200 wpm, >=90 words in first 30 s, >=18 words in first 6 s
+  (hook, scaled), first word at 0.0-0.2 s. FAIL outside the band
+  either side (too fast is a failure now, not a virtue).
 
 wpm definition matches make.py qc(): words / video_duration_s * 60, where
 video duration = voice duration + 0.7 s tail. Word counts use word START
@@ -34,10 +34,11 @@ TAIL_S = 0.7  # make.py render(): duration = voice_dur + 0.7
 
 @dataclass(frozen=True)
 class Thresholds:
-    min_wpm: float = 205.0        # hard floor (gaps plan: >=205, ideally ~211)
-    target_wpm: float = 211.0     # Keyframes short-form median (REA)
-    min_words_30s: int = 100      # hard floor (target ~105)
-    min_words_6s: int = 21        # hook words (contract ~21/6s)
+    min_wpm: float = 190.0        # v3 hard band low (Thanasis 19/12)
+    target_wpm: float = 195.0     # 216.3 x 0.90
+    max_wpm: float = 200.0        # v3 hard band high: faster = FAIL
+    min_words_30s: int = 90       # scaled to 195wpm (was 100 @211)
+    min_words_6s: int = 18        # hook words scaled (was 21 @211)
     max_first_word_s: float = 0.2  # warn only
 
 
@@ -51,6 +52,7 @@ def thresholds_from_config(config: dict) -> Thresholds:
     return Thresholds(
         min_wpm=float(g.get("min_wpm", DEFAULT.min_wpm)),
         target_wpm=float(g.get("target_wpm", DEFAULT.target_wpm)),
+        max_wpm=float(g.get("max_wpm", DEFAULT.max_wpm)),
         min_words_30s=int(g.get("min_words_30s", DEFAULT.min_words_30s)),
         min_words_6s=int(g.get("min_words_6s", DEFAULT.min_words_6s)),
         max_first_word_s=float(g.get("max_first_word_s",
@@ -98,10 +100,10 @@ def gate(measured, thresholds=DEFAULT):
         fail("wpm_below_min",
              f"{measured['wpm']} wpm < {t.min_wpm} wpm floor "
              f"({measured['words']} words / {measured['duration_s']}s)")
-    elif measured["wpm"] < t.target_wpm:
-        warn("wpm_below_target",
-             f"{measured['wpm']} wpm passes the {t.min_wpm} floor but is "
-             f"below the ~{t.target_wpm} target")
+    elif measured["wpm"] > t.max_wpm:
+        fail("wpm_above_max",
+             f"{measured['wpm']} wpm > {t.max_wpm} wpm ceiling "
+             f"(v3 band {t.min_wpm}-{t.max_wpm}, target {t.target_wpm})")
     if measured["words_first_30s"] < t.min_words_30s:
         fail("words_30s_below_min",
              f"{measured['words_first_30s']} words start in first 30s "
@@ -117,6 +119,7 @@ def gate(measured, thresholds=DEFAULT):
                else "WARN" if findings else "PASS")
     return {"verdict": verdict, "findings": findings, "measured": measured,
             "thresholds": {"min_wpm": t.min_wpm, "target_wpm": t.target_wpm,
+                           "max_wpm": t.max_wpm,
                            "min_words_30s": t.min_words_30s,
                            "min_words_6s": t.min_words_6s,
                            "max_first_word_s": t.max_first_word_s}}

@@ -238,8 +238,20 @@ class Scene:
         o.data.materials.append(material)
         return self.tag(o, role, layer, animated)
 
+    # v3 (Thanasis 19/12): flat concentric signal rings abolished.
+    # STORYLOOM_NO_FLAT_RINGS=1 renders them as invisible micro-spheres
+    # (animation keys still bind); 3D signal structure lives in
+    # workflow/blender_signal instead. Physical tori (handles, coils,
+    # lens rings) are untouched.
+    FLAT_RINGS = ('wifi_ring', 'radar_ring', 'orbit_ring',
+                  'blue_dot_ring', 'scanner_ring')
+
     def torus(self, name, loc, major, minor, material, role='dressing',
               layer='midground', rot=(0, 0, 0), animated=False):
+        if os.environ.get('STORYLOOM_NO_FLAT_RINGS') == '1' and \
+                name.startswith(self.FLAT_RINGS):
+            return self.sphere(name + '_removed', loc, 0.001, material,
+                               role, layer, animated=animated)
         bpy.ops.mesh.primitive_torus_add(major_radius=major, minor_radius=minor,
                                          major_segments=64, minor_segments=12,
                                          location=loc, rotation=rot)

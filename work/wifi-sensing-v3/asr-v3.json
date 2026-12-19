@@ -1,0 +1,96 @@
+{
+  "media": "F:\\AI-PROJECTS\\longform-explainer\\work\\wifi-sensing-v3\\wifi-sensing-v3-en.mp4",
+  "model": "base.en",
+  "method": "per-utterance",
+  "hypothesis": "Your router has no camera, yet it can notice you moving. Not your face, not your name, just your body disturbing radio waves. Every Wi-Fi signal bounces off walls, furniture, floors, and people. Your receiver measures those reflections to decode data correctly. that measurement has a name, Channel State Information, or CSI. walk through the room and the pattern changes instantly. and lab systems, even breathing can alter that pattern. Some home gateways already turn those changes into motion alerts. No lens, no microphone, just disrupted signals between devices. but researchers pushed much further than simple motion detection. At MIT, a custom radio turned reflections into a walking skeleton. Kept working through a wall where cameras saw nothing. Carnegie Mellon, Wi-Fi signals map 24-body regions. Three transmitters and three receivers replace the camera input. That was a controlled lab, not your living room. models need training, placement, and the right radio access. So no, your router is not secretly filming you. but in September 2025, sensing became an official standard. IAEE published a sensing amendment for wireless LANs. Devices can request sensing measurements and exchange feedback about presence. that could help wellness monitoring, security and occupancy aware homes. It also creates data but routines inside private spaces. The camera was never the only way to watch a room. Sometimes, the room itself becomes the sensor. Track weather motion sensing is enabled on your gateway.",
+  "per_utterance_hypothesis": [
+    "Your router has no camera, yet it can notice you moving.",
+    "Not your face, not your name, just your body disturbing radio waves.",
+    "Every Wi-Fi signal bounces off walls, furniture, floors, and people.",
+    "Your receiver measures those reflections to decode data correctly.",
+    "that measurement has a name, Channel State Information, or CSI.",
+    "walk through the room and the pattern changes instantly.",
+    "and lab systems, even breathing can alter that pattern.",
+    "Some home gateways already turn those changes into motion alerts.",
+    "No lens, no microphone, just disrupted signals between devices.",
+    "but researchers pushed much further than simple motion detection.",
+    "At MIT, a custom radio turned reflections into a walking skeleton.",
+    "Kept working through a wall where cameras saw nothing.",
+    "Carnegie Mellon, Wi-Fi signals map 24-body regions.",
+    "Three transmitters and three receivers replace the camera input.",
+    "That was a controlled lab, not your living room.",
+    "models need training, placement, and the right radio access.",
+    "So no, your router is not secretly filming you.",
+    "but in September 2025, sensing became an official standard.",
+    "IAEE published a sensing amendment for wireless LANs.",
+    "Devices can request sensing measurements and exchange feedback about presence.",
+    "that could help wellness monitoring, security and occupancy aware homes.",
+    "It also creates data but routines inside private spaces.",
+    "The camera was never the only way to watch a room.",
+    "Sometimes, the room itself becomes the sensor.",
+    "Track weather motion sensing is enabled on your gateway."
+  ],
+  "wer": 0.038,
+  "wer_pct": 3.8,
+  "verdict": "PASS",
+  "substitutions": 7,
+  "deletions": 2,
+  "insertions": 0,
+  "ref_tokens": 237,
+  "errors": [
+    {
+      "type": "sub",
+      "ref": "in",
+      "hyp": "and",
+      "at": 61
+    },
+    {
+      "type": "del",
+      "ref": "it",
+      "hyp": "",
+      "at": 109
+    },
+    {
+      "type": "del",
+      "ref": "at",
+      "hyp": "",
+      "at": 119
+    },
+    {
+      "type": "sub",
+      "ref": "mapped",
+      "hyp": "map",
+      "at": 124
+    },
+    {
+      "type": "sub",
+      "ref": "replaced",
+      "hyp": "replace",
+      "at": 133
+    },
+    {
+      "type": "sub",
+      "ref": "ieee",
+      "hyp": "iaee",
+      "at": 173
+    },
+    {
+      "type": "sub",
+      "ref": "about",
+      "hyp": "but",
+      "at": 205
+    },
+    {
+      "type": "sub",
+      "ref": "check",
+      "hyp": "track",
+      "at": 228
+    },
+    {
+      "type": "sub",
+      "ref": "whether",
+      "hyp": "weather",
+      "at": 229
+    }
+  ]
+}

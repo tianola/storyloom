@@ -1,7 +1,7 @@
 {
   "name": "storyloom-remake",
-  "version": "1.0.0",
-  "basis": "Fern long-form (2026-12-16) + Keyframes/REA clean-room (2026-12-18). Numbers are measured, not guessed; see docs/DESIGN-BIBLE.md.",
+  "version": "3.0.0",
+  "basis": "v3 feedback Thanasis 19/12/2026: narration 190-200wpm, no flat 2D hero, captions bottom, shot grammar/cuts/camera, redesigned sound, REA hard gates. See docs/V3-GATES.md.",
   "palette": {
     "base_dark": "#0d0d0d",
     "base_dark_share_target": 0.62,
@@ -68,32 +68,47 @@
       "fps": 30,
       "wpm": [
         190,
-        230
+        200
       ],
       "hook": {
         "first_word_max_s": 0.2,
         "words_first_6s_min": 18,
-        "words_first_30s_min": 95,
+        "words_first_30s_min": 90,
         "contradiction_by_s": 6,
-        "question_by_s": 12,
-        "answer_key_by_s": 12,
-        "events_first_6s_min": 2,
-        "events_first_12s_min": 4,
+        "question_by_s": 6,
+        "answer_key_by_s": 6,
+        "events_first_6s_min": 3,
+        "events_first_12s_min": 5,
         "anchor_in_frame_zero": true
       },
       "rhythm": {
         "event_every_seconds": 3.0,
         "event_gap_max_seconds": 4.5,
-        "events_per_min_min": 15,
-        "hard_cuts_per_min_max": 6,
+        "events_per_min_min": 18,
         "still_max_undeclared_seconds": 2.0,
-        "still_median_max_seconds": 1.0
+        "still_median_max_seconds": 1.0,
+        "hard_cuts_per_min": [
+          6,
+          20
+        ],
+        "scenes_per_min_min": 20,
+        "camera_move_share_pct_min": 70,
+        "still_share_pct_max": 15
       },
       "caption": {
-        "position": "top-center",
-        "top_share": 0.17,
-        "max_words_visible": 5,
-        "word_by_word": true
+        "position": "bottom-center",
+        "centre_share": 0.755,
+        "safe_x": [
+          0.045,
+          0.845
+        ],
+        "safe_y": [
+          0.685,
+          0.83
+        ],
+        "max_words_visible": 4,
+        "word_by_word": true,
+        "highlight": "accent pill"
       },
       "cta": "as a scene, never a card"
     },
@@ -171,7 +186,7 @@
     "finish": {
       "grain_divisor": 24,
       "vignette_strength": 0.42,
-      "grade_saturation": 1.06,
+      "grade_saturation": 1.0,
       "grade_contrast": 1.03,
       "single_shared_pass": true
     },
@@ -191,7 +206,7 @@
     },
     "anchor": {
       "internal_anatomy_reveal": true,
-      "transform_not_cut_short": true
+      "transform_not_cut_short": false
     },
     "typography": {
       "label_hierarchy": [
@@ -218,29 +233,30 @@
       "subtitle_stream_required": true,
       "audio_channels_min": 2,
       "audio_sample_rate_min": 48000,
-      "hook_events_first_6s_min": 2,
-      "hook_events_first_12s_min": 4,
+      "hook_events_first_6s_min": 3,
+      "hook_events_first_12s_min": 5,
       "dark_median_pct_range": [
         40,
         85
       ],
-      "black_clip_pct_max": 35,
+      "black_clip_pct_max": 2,
       "white_clip_pct_max": 8,
-      "saturation_mean_max": 0.45
+      "saturation_mean_max": 0.28
     },
     "grain_divisor": 24,
     "vignette_strength": 0.42,
-    "grade_saturation": 1.06,
+    "grade_saturation": 1.0,
     "grade_contrast": 1.03,
     "single_shared_pass": true
   },
   "gates": {
-    "basis": "Gaps closure 19/12/2026: measured thresholds, docs/GAPS-GATES.md. Final profile: FAIL blocks, ASR WARN blocks final, narration WARN blocks final v2 sign-off, 3D gate cuts 2.5D-only.",
+    "basis": "v3 19/12/2026: 56 hard gates storyloom/qc_v3 + REA extra (strength/changed/scene/camera/LRA/low200/saturation/still). No warnings in final.",
     "narration_speed": {
-      "min_wpm": 205,
-      "target_wpm": 211,
-      "min_words_30s": 100,
-      "min_words_6s": 21,
+      "min_wpm": 190,
+      "target_wpm": 195,
+      "max_wpm": 200,
+      "min_words_30s": 90,
+      "min_words_6s": 18,
       "max_first_word_s": 0.2
     },
     "asr": {
@@ -285,6 +301,22 @@
         90
       ],
       "hybrid": "anchor sequence per beat-state + captions/labels/hero/finish per frame"
+    },
+    "v3": {
+      "qc_module": "storyloom.qc_v3",
+      "templates": "storyloom/qc_v3/templates/{short,long}.json",
+      "rea_gates": {
+        "event_strength_median_min": 12,
+        "changed_area_p90_pct_min": 12,
+        "scene_proxy_025_per_min_min": 10,
+        "camera_shift_gt1px_pct_min": 5,
+        "lra_min": 2.0,
+        "low200_share_min": 0.35,
+        "saturation_max": 0.28,
+        "still_share_pct_max": 15
+      },
+      "flat_2d_hero_max": 0,
+      "captions": "bottom"
     }
   }
 }

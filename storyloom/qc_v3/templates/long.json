@@ -1,0 +1,84 @@
+{
+  "format": "long",
+  "profile": "final",
+  "canvas": "1920x1080",
+  "duration_target_s": [
+    420,
+    1800
+  ],
+  "notes_el": "v3 final: ΟΛΑ hard gates, κανένα warning (κανόνας Θανάση 19/12/2026). Αλλαγή ορίου = λόγος + μέτρηση στο ίδιο commit, ποτέ σιωπηλή χαλάρωση. Πηγή κάθε ορίου: qc/gates.py + docs/thresholds.md. Integration 19/12: labels_per_min_max 2.0->24 τεκμηριωμένα: label ανά πρόταση είναι core design (Wi-Fi v2 25 labels/65,7s=22,8/min, παράπονο Θανάση ήταν θέση/μέγεθος όχι πλήθος· REA ζητά labels pinned + hero≥8). Cap 24 = ~1 label/πρόταση στα 195wpm, κόβει HUD spam πέρα από ρυθμό πρότασης.",
+  "thresholds": {
+    "asr_wer_pct_max": 8.0,
+    "black_clip_pct_max": 2.0,
+    "bool_required": 1,
+    "camera_move_share_pct_min": 50,
+    "camera_moves_per_min_min": 6,
+    "caption_contrast_min": 4.5,
+    "caption_font_px_at_320_min": 15,
+    "caption_max_words_per_cue": 5,
+    "captions_bottom_share_pct_min": 98,
+    "contradiction_by_s_max": 20,
+    "cuts_per_min_range": [
+      8,
+      20
+    ],
+    "dark_pixel_median_pct_range": [
+      25,
+      45
+    ],
+    "detail_median_pct_min": 9.16,
+    "empty_shots_max": 0,
+    "events_per_min_min": 12,
+    "first_word_s_range": [
+      1,
+      4
+    ],
+    "flat_2d_hero_max": 0,
+    "hero_3d_share_pct_min": 80,
+    "hook_shots_first_min_min": 18,
+    "label_max_chars": 32,
+    "label_max_words": 4,
+    "labels_off_screen_max": 0,
+    "labels_per_min_max": 24.0,
+    "lufs_target": {
+      "target": -14,
+      "tolerance": 0.5
+    },
+    "max_cue_gap_s_max": 20,
+    "max_same_frame_s_max": 1.0,
+    "median_max_still_s_max": 0.55,
+    "music_bed_presence_pct_min": 95,
+    "pitch_shift_target": {
+      "target": 0,
+      "tolerance": 0.5
+    },
+    "promise_s_max": 30,
+    "question_by_s_max": 30,
+    "safe_zone_violations_max": 0,
+    "saturation_median_range": [
+      0.18,
+      0.41
+    ],
+    "scenes_per_min_min": 8,
+    "script_equality_pct_min": 100,
+    "sentence_image_coverage_pct_min": 90,
+    "sfx_event_coverage_pct_min": 90,
+    "sfx_onsets_per_min_min": 10,
+    "silences_over_0_7s_max": 2,
+    "sparse_sample_pct_max": 2.0,
+    "still_share_pct_max": 20,
+    "three_d_internal_min": 8,
+    "three_d_objects_min": 90,
+    "true_peak_dbtp_max": -1.0,
+    "white_clip_pct_max": 2.0,
+    "word_highlight_share_pct_min": 95,
+    "word_sync_ambiguous_max": 0,
+    "word_sync_median_ms_max": 80,
+    "word_sync_missing_max": 0,
+    "word_sync_pct_within_300ms_min": 100,
+    "wpm_range": [
+      155,
+      175
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "media": "F:\\AI-PROJECTS\\longform-explainer\\work\\radar-candy-v3\\radar-candy-v3-en.mp4",
+  "model": "base.en",
+  "method": "per-utterance",
+  "hypothesis": "A wartime radar tube melts a candy inside an engineer's pocket. that strange accident suddenly helped turn military radar into microwave cooking. Percy Spencer worked on magnetrons for Raytheon during wartime. Magnetrons generated the high frequency waves powering vital allied radar equipment. Spencer redesigned a British magnetron for faster mass manufacture. 1945, Spencer noticed his pocket candy melting. Next, tested popcorn kernels beside the operating magnetron tube. Popped, proving invisible energy could cook food. and egg tests splashed a colleague confirming the effect. Spencer filed his first microwave cooking patent that same year. It's title sounded simple, method of treating foodstuffs. But the first commercial oven was really no kitchen machine. Those ovens sold from 1947 stood almost six feet. It came close to 750 pounds each. Diners Not Homes bought them first back then. is patent-compared egg cooking against conventional electric heating. It also described a conveyor moving food through microwaves. Home Model arrived in 1955, still bulky. cost $1,295 then. Smaller Japanese magnetrons later, made compact ovens practical finally. Amana introduced a compact countertop model in 1967. sold for $495 at its debut. Even then, household adoption took another couple of decades. The Candy Story sounds too neat for real invention. The Library of Congress notes no source needed. But the patent, popcorn, and giant oven are documented. Read our scanned skies, it's tube him to heat dinner.",
+  "per_utterance_hypothesis": [
+    "A wartime radar tube melts a candy inside an engineer's pocket.",
+    "that strange accident suddenly helped turn military radar into microwave cooking.",
+    "Percy Spencer worked on magnetrons for Raytheon during wartime.",
+    "Magnetrons generated the high frequency waves powering vital allied radar equipment.",
+    "Spencer redesigned a British magnetron for faster mass manufacture.",
+    "1945, Spencer noticed his pocket candy melting.",
+    "Next, tested popcorn kernels beside the operating magnetron tube.",
+    "Popped, proving invisible energy could cook food.",
+    "and egg tests splashed a colleague confirming the effect.",
+    "Spencer filed his first microwave cooking patent that same year.",
+    "It's title sounded simple, method of treating foodstuffs.",
+    "But the first commercial oven was really no kitchen machine.",
+    "Those ovens sold from 1947 stood almost six feet.",
+    "It came close to 750 pounds each.",
+    "Diners Not Homes bought them first back then.",
+    "is patent-compared egg cooking against conventional electric heating.",
+    "It also described a conveyor moving food through microwaves.",
+    "Home Model arrived in 1955, still bulky.",
+    "cost $1,295 then.",
+    "Smaller Japanese magnetrons later, made compact ovens practical finally.",
+    "Amana introduced a compact countertop model in 1967.",
+    "sold for $495 at its debut.",
+    "Even then, household adoption took another couple of decades.",
+    "The Candy Story sounds too neat for real invention.",
+    "The Library of Congress notes no source needed.",
+    "But the patent, popcorn, and giant oven are documented.",
+    "Read our scanned skies, it's tube him to heat dinner."
+  ],
+  "wer": 0.0714,
+  "wer_pct": 7.14,
+  "verdict": "PASS",
+  "substitutions": 8,
+  "deletions": 7,
+  "insertions": 2,
+  "ref_tokens": 238,
+  "errors": [
+    {
+      "type": "ins",
+      "ref": "",
+      "hyp": "melts",
+      "at": 4
+    },
+    {
+      "type": "sub",
+      "ref": "melted",
+      "hyp": "a",
+      "at": 4
+    },
+    {
+      "type": "del",
+      "ref": "in",
+      "hyp": "",
+      "at": 50
+    },
+    {
+      "type": "del",
+      "ref": "he",
+      "hyp": "",
+      "at": 58
+    },
+    {
+      "type": "del",
+      "ref": "it",
+      "hyp": "",
+      "at": 68
+    },
+    {
+      "type": "sub",
+      "ref": "an",
+      "hyp": "and",
+      "at": 76
+    },
+    {
+      "type": "sub",
+      "ref": "test",
+      "hyp": "tests",
+      "at": 78
+    },
+    {
+      "type": "sub",
+      "ref": "they",
+      "hyp": "it",
+      "at": 122
+    },
+    {
+      "type": "sub",
+      "ref": "his",
+      "hyp": "is",
+      "at": 137
+    },
+    {
+      "type": "del",
+      "ref": "a",
+      "hyp": "",
+      "at": 155
+    },
+    {
+      "type": "del",
+      "ref": "it",
+      "hyp": "",
+      "at": 163
+    },
+    {
+      "type": "del",
+      "ref": "it",
+      "hyp": "",
+      "at": 185
+    },
+    {
+      "type": "del",
+      "ref": "named",
+      "hyp": "",
+      "at": 218
+    },
+    {
+      "type": "sub",
+      "ref": "it",
+      "hyp": "needed",
+      "at": 219
+    },
+    {
+      "type": "ins",
+      "ref": "",
+      "hyp": "read",
+      "at": 229
+    },
+    {
+      "type": "sub",
+      "ref": "radar",
+      "hyp": "our",
+      "at": 229
+    },
+    {
+      "type": "sub",
+      "ref": "came",
+      "hyp": "him",
+      "at": 234
+    }
+  ]
+}

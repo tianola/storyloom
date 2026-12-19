@@ -1,0 +1,308 @@
+{
+  "duration_s": 76.391,
+  "lufs_integrated": -14.1,
+  "true_peak_dbtp": -1.45,
+  "sample_peak_dbfs": -1.5,
+  "lra_lu": 3.42,
+  "shortterm_p10_lufs": -15.66,
+  "shortterm_p95_lufs": -12.23,
+  "crest_db": 13.35,
+  "clipping_samples": 0,
+  "silences_over_0.7s": [],
+  "silences_over_0.35s": [],
+  "onset_count": 381,
+  "onsets_per_s": 4.988,
+  "spectral_centroid_hz": 3113,
+  "low200_share": 0.521,
+  "stereo_correlation": 0.978,
+  "cue_count": 30,
+  "cue_gap_max_s": 3.766,
+  "events_per_min": 23.56,
+  "voice_input_lufs": -19.63,
+  "bed_states": [
+    "intro",
+    "calm",
+    "theme",
+    "tension",
+    "calm",
+    "drop",
+    "outro"
+  ],
+  "bed_under_voice_db": 9.3,
+  "duck_gr_db_median": 2.91,
+  "duck_gr_db_p90": 4.67,
+  "limiter_max_gr_db": 5.65,
+  "cues": [
+    {
+      "kind": "pulse",
+      "sfx": "radio_pulse",
+      "at_word": "Einstein#1",
+      "t_word_s": 1.59,
+      "t_start_s": 1.59,
+      "lead_s": 0.0,
+      "intensity": 1.15
+    },
+    {
+      "kind": "ticks",
+      "sfx": "path_ticks",
+      "at_word": "thirty-eight#1",
+      "t_word_s": 4.435,
+      "t_start_s": 4.435,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "reverse",
+      "sfx": "exit_whoosh",
+      "at_word": "not#1",
+      "t_word_s": 6.941,
+      "t_start_s": 6.941,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "times#1",
+      "t_word_s": 9.588,
+      "t_start_s": 9.588,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "riser",
+      "sfx": "riser",
+      "at_word": "light#1",
+      "t_word_s": 12.397,
+      "t_start_s": 11.497,
+      "lead_s": 0.9,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "distances#1",
+      "t_word_s": 15.877,
+      "t_start_s": 15.877,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "Geometry#1",
+      "t_word_s": 17.725,
+      "t_start_s": 17.725,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "position#1",
+      "t_word_s": 19.925,
+      "t_start_s": 19.925,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "hum",
+      "sfx": "settle",
+      "at_word": "twenty#1",
+      "t_word_s": 21.784,
+      "t_start_s": 21.784,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "twice#1",
+      "t_word_s": 24.675,
+      "t_start_s": 24.675,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "servo",
+      "sfx": "servo",
+      "at_word": "atomic#1",
+      "t_word_s": 26.535,
+      "t_start_s": 26.535,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "Useful#1",
+      "t_word_s": 28.652,
+      "t_start_s": 28.652,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "tick",
+      "sfx": "ui_tick",
+      "at_word": "thirty#1",
+      "t_word_s": 30.752,
+      "t_start_s": 30.752,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "slower#1",
+      "t_word_s": 33.646,
+      "t_start_s": 33.646,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "faster#1",
+      "t_word_s": 36.151,
+      "t_start_s": 36.151,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "thirty-eight#2",
+      "t_word_s": 38.322,
+      "t_start_s": 38.322,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "thousand#2",
+      "t_word_s": 42.088,
+      "t_start_s": 42.088,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "enormous#1",
+      "t_word_s": 43.736,
+      "t_start_s": 43.736,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "needs#1",
+      "t_word_s": 46.011,
+      "t_start_s": 46.011,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "distance#1",
+      "t_word_s": 48.494,
+      "t_start_s": 48.494,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "errors#1",
+      "t_word_s": 50.379,
+      "t_start_s": 50.379,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "whoosh",
+      "sfx": "whoosh",
+      "at_word": "ten#1",
+      "t_word_s": 53.552,
+      "t_start_s": 53.452,
+      "lead_s": 0.1,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "slow#1",
+      "t_word_s": 56.118,
+      "t_start_s": 56.118,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "correct#1",
+      "t_word_s": 59.203,
+      "t_start_s": 59.203,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "corrections#1",
+      "t_word_s": 60.916,
+      "t_start_s": 60.916,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "monitor#1",
+      "t_word_s": 63.759,
+      "t_start_s": 63.759,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "hidden#1",
+      "t_word_s": 66.068,
+      "t_start_s": 66.068,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "rot#1",
+      "t_word_s": 69.049,
+      "t_start_s": 69.049,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "wander#1",
+      "t_word_s": 71.646,
+      "t_start_s": 71.646,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "relativity#3",
+      "t_word_s": 73.709,
+      "t_start_s": 73.709,
+      "lead_s": 0.0,
+      "intensity": 1.15
+    }
+  ],
+  "gates_failures": []
+}

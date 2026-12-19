@@ -1,0 +1,353 @@
+{
+  "duration_s": 77.351,
+  "lufs_integrated": -14.09,
+  "true_peak_dbtp": -1.5,
+  "sample_peak_dbfs": -2.02,
+  "lra_lu": 2.97,
+  "shortterm_p10_lufs": -15.42,
+  "shortterm_p95_lufs": -12.45,
+  "crest_db": 12.71,
+  "clipping_samples": 0,
+  "silences_over_0.7s": [],
+  "silences_over_0.35s": [],
+  "onset_count": 409,
+  "onsets_per_s": 5.288,
+  "spectral_centroid_hz": 3077,
+  "low200_share": 0.47,
+  "stereo_correlation": 0.979,
+  "cue_count": 35,
+  "cue_gap_max_s": 3.508,
+  "events_per_min": 27.15,
+  "voice_input_lufs": -19.52,
+  "bed_states": [
+    "intro",
+    "calm",
+    "theme",
+    "tension",
+    "calm",
+    "drop",
+    "outro"
+  ],
+  "bed_under_voice_db": 9.3,
+  "duck_gr_db_median": 2.86,
+  "duck_gr_db_p90": 4.68,
+  "limiter_max_gr_db": 4.63,
+  "cues": [
+    {
+      "kind": "scanclank",
+      "sfx": "lock_clicks",
+      "at_word": "car#1",
+      "t_word_s": 2.015,
+      "t_start_s": 2.015,
+      "lead_s": 0.0,
+      "intensity": 1.15
+    },
+    {
+      "kind": "whooshes",
+      "sfx": "whoosh",
+      "at_word": "never#1",
+      "t_word_s": 3.321,
+      "t_start_s": 3.221,
+      "lead_s": 0.1,
+      "intensity": 1.0
+    },
+    {
+      "kind": "moduleclicks",
+      "sfx": "joint_ticks",
+      "at_word": "ninety-four#1",
+      "t_word_s": 6.367,
+      "t_start_s": 6.367,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "Engineer#1",
+      "t_word_s": 8.957,
+      "t_start_s": 8.957,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "more#1",
+      "t_word_s": 11.307,
+      "t_start_s": 11.307,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ticks",
+      "sfx": "path_ticks",
+      "at_word": "twenty#1",
+      "t_word_s": 13.251,
+      "t_start_s": 13.251,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "difficult#1",
+      "t_word_s": 16.759,
+      "t_start_s": 16.759,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "faster#1",
+      "t_word_s": 18.205,
+      "t_start_s": 18.205,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "They#1",
+      "t_word_s": 20.346,
+      "t_start_s": 20.346,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "oil#1",
+      "t_word_s": 22.196,
+      "t_start_s": 22.196,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "Japanese#1",
+      "t_word_s": 23.687,
+      "t_start_s": 23.687,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "actually#1",
+      "t_word_s": 25.587,
+      "t_start_s": 25.587,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "servo",
+      "sfx": "servo",
+      "at_word": "vertically#1",
+      "t_word_s": 27.559,
+      "t_start_s": 27.559,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "seven#1",
+      "t_word_s": 30.167,
+      "t_start_s": 30.167,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "Quick#1",
+      "t_word_s": 31.439,
+      "t_start_s": 31.439,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "scanning#2",
+      "t_word_s": 33.389,
+      "t_start_s": 33.389,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "hundred#1",
+      "t_word_s": 35.606,
+      "t_start_s": 35.606,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "automotive#2",
+      "t_word_s": 38.447,
+      "t_start_s": 38.447,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "contact-lens#1",
+      "t_word_s": 40.18,
+      "t_start_s": 40.18,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "products#1",
+      "t_word_s": 42.655,
+      "t_start_s": 42.655,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "openly#1",
+      "t_word_s": 45.584,
+      "t_start_s": 45.584,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "free#1",
+      "t_word_s": 48.1,
+      "t_start_s": 48.1,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "stamp",
+      "sfx": "stamp",
+      "at_word": "ISO#1",
+      "t_word_s": 50.537,
+      "t_start_s": 50.537,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "scan#1",
+      "t_word_s": 53.419,
+      "t_start_s": 53.419,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "websites#1",
+      "t_word_s": 55.371,
+      "t_start_s": 55.371,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "reflex#1",
+      "t_word_s": 58.86,
+      "t_start_s": 58.86,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "Payments#2",
+      "t_word_s": 59.621,
+      "t_start_s": 59.621,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "the#2",
+      "t_word_s": 61.746,
+      "t_start_s": 61.746,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "world#1",
+      "t_word_s": 63.777,
+      "t_start_s": 63.777,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "hum",
+      "sfx": "settle",
+      "at_word": "interface#1",
+      "t_word_s": 66.493,
+      "t_start_s": 66.493,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "trusts#1",
+      "t_word_s": 67.899,
+      "t_start_s": 67.899,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "hide#1",
+      "t_word_s": 70.689,
+      "t_start_s": 70.689,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "destination#1",
+      "t_word_s": 71.583,
+      "t_start_s": 71.583,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "code#5",
+      "t_word_s": 73.658,
+      "t_start_s": 73.658,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "entrance#1",
+      "t_word_s": 76.021,
+      "t_start_s": 76.021,
+      "lead_s": 0.0,
+      "intensity": 1.15
+    }
+  ],
+  "gates_failures": []
+}

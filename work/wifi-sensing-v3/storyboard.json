@@ -1,0 +1,734 @@
+{
+  "episode": "wifi-sensing",
+  "title": "Your Router Can Sense You",
+  "version": "v3",
+  "format": "vertical 1080x1920 master / 720x1280 preview, voice-first, v3 shot grammar + 3D signal scenes, captions bottom",
+  "hook_question": "WHO IS WATCHING?",
+  "anchor3d": "router",
+  "topic": "wifi",
+  "duration_s": 73.041,
+  "lines": [
+    {
+      "id": "L01",
+      "text_en": "Your router has no camera, yet it can notice you moving.",
+      "trigger_word": "moving",
+      "label": "NO CAMERA",
+      "hero": null,
+      "sound_cue": "soft_radio_pulse",
+      "start_s": 0.04,
+      "end_s": 2.517,
+      "trigger_at_s": 2.14,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L02",
+      "text_en": "Not your face. Not your name. Just your body disturbing radio waves.",
+      "trigger_word": "body",
+      "label": "NOT YOUR FACE",
+      "hero": null,
+      "sound_cue": "two_muted_stamps",
+      "start_s": 2.557,
+      "end_s": 5.802,
+      "trigger_at_s": 4.407,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L03",
+      "text_en": "Every Wi-Fi signal bounces off walls, furniture, floors, and people.",
+      "trigger_word": "bounces",
+      "label": "SIGNAL BOUNCES",
+      "hero": null,
+      "sound_cue": "path_ticks_stagger",
+      "start_s": 5.843,
+      "end_s": 9.43,
+      "trigger_at_s": 6.743,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L04",
+      "text_en": "Your receiver measures those reflections to decode data correctly.",
+      "trigger_word": "measures",
+      "label": "RECEIVER MEASURES",
+      "hero": null,
+      "sound_cue": "packet_lock_click",
+      "start_s": 9.469,
+      "end_s": 12.629,
+      "trigger_at_s": 10.219,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L05",
+      "text_en": "That measurement has a name: channel state information, or CSI.",
+      "trigger_word": "CSI",
+      "label": "CSI",
+      "hero": null,
+      "sound_cue": "grid_rise_tone",
+      "start_s": 12.669,
+      "end_s": 15.722,
+      "trigger_at_s": 15.219,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L06",
+      "text_en": "Walk through the room, and the pattern changes instantly.",
+      "trigger_word": "changes",
+      "label": "PATTERN CHANGES",
+      "hero": null,
+      "sound_cue": "footstep_wave_sweep",
+      "start_s": 15.763,
+      "end_s": 18.07,
+      "trigger_at_s": 17.213,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L07",
+      "text_en": "In lab systems, even breathing can alter that pattern.",
+      "trigger_word": "breathing",
+      "label": "EVEN BREATHING",
+      "hero": null,
+      "sound_cue": "breath_sine_soft",
+      "start_s": 18.109,
+      "end_s": 20.693,
+      "trigger_at_s": 19.409,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L08",
+      "text_en": "Some home gateways already turn those changes into motion alerts.",
+      "trigger_word": "alerts",
+      "label": "MOTION ALERT",
+      "hero": null,
+      "sound_cue": "alert_chime_soft",
+      "start_s": 20.755,
+      "end_s": 23.765,
+      "trigger_at_s": 23.38,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L09",
+      "text_en": "No lens. No microphone. Just disrupted signals between devices.",
+      "trigger_word": "disrupted",
+      "label": "NO LENS",
+      "hero": null,
+      "sound_cue": "icon_off_clicks",
+      "start_s": 23.83,
+      "end_s": 27.349,
+      "trigger_at_s": 25.68,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L10",
+      "text_en": "But researchers pushed much further than simple motion detection.",
+      "trigger_word": "further",
+      "label": "FURTHER THAN MOTION",
+      "hero": null,
+      "sound_cue": "riser_low",
+      "start_s": 27.386,
+      "end_s": 30.058,
+      "trigger_at_s": 28.611,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L11",
+      "text_en": "At MIT, a custom radio turned reflections into a walking skeleton.",
+      "trigger_word": "skeleton",
+      "label": "MIT SKELETON",
+      "hero": null,
+      "sound_cue": "joint_ticks",
+      "start_s": 30.099,
+      "end_s": 33.728,
+      "trigger_at_s": 33.299,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L12",
+      "text_en": "It kept working through a wall, where cameras saw nothing.",
+      "trigger_word": "wall",
+      "label": "THROUGH WALL",
+      "hero": null,
+      "sound_cue": "wall_thud_field_hum",
+      "start_s": 33.765,
+      "end_s": 35.989,
+      "trigger_at_s": 34.54,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L13",
+      "text_en": "At Carnegie Mellon, Wi-Fi signals mapped twenty-four body regions.",
+      "trigger_word": "twenty-four",
+      "label": "24 BODY REGIONS",
+      "hero": "24 regions",
+      "sound_cue": "count_up_ticks",
+      "start_s": 36.051,
+      "end_s": 39.253,
+      "trigger_at_s": 38.126,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L14",
+      "text_en": "Three transmitters and three receivers replaced the camera input.",
+      "trigger_word": "receivers",
+      "label": "3 + 3 ANTENNAS",
+      "hero": "3 TX + 3 RX",
+      "sound_cue": "node_pop_stagger",
+      "start_s": 39.315,
+      "end_s": 42.133,
+      "trigger_at_s": 40.54,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L15",
+      "text_en": "That was a controlled lab, not your living room.",
+      "trigger_word": "lab",
+      "label": "CONTROLLED LAB",
+      "hero": null,
+      "sound_cue": "marker_snap",
+      "start_s": 42.173,
+      "end_s": 44.16,
+      "trigger_at_s": 42.898,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L16",
+      "text_en": "Models need training, placement, and the right radio access.",
+      "trigger_word": "training",
+      "label": "NEEDS TRAINING",
+      "hero": null,
+      "sound_cue": "lock_clicks",
+      "start_s": 44.2,
+      "end_s": 47.147,
+      "trigger_at_s": 44.75,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L17",
+      "text_en": "So no, your router is not secretly filming you.",
+      "trigger_word": "not",
+      "label": "NOT FILMING",
+      "hero": null,
+      "sound_cue": "field_settle",
+      "start_s": 47.23,
+      "end_s": 49.28,
+      "trigger_at_s": 48.23,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L18",
+      "text_en": "But in September twenty twenty-five, sensing became an official standard.",
+      "trigger_word": "standard",
+      "label": "OFFICIAL STANDARD",
+      "hero": null,
+      "sound_cue": "paper_rise_seal_stamp",
+      "start_s": 49.295,
+      "end_s": 52.459,
+      "trigger_at_s": 52.02,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L19",
+      "text_en": "IEEE published a sensing amendment for wireless LANs.",
+      "trigger_word": "amendment",
+      "label": "IEEE 802.11bf",
+      "hero": "802.11bf",
+      "sound_cue": "plate_click",
+      "start_s": 52.503,
+      "end_s": 55.446,
+      "trigger_at_s": 53.778,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L20",
+      "text_en": "Devices can request sensing measurements and exchange feedback about presence.",
+      "trigger_word": "presence",
+      "label": "PRESENCE FEEDBACK",
+      "hero": null,
+      "sound_cue": "packet_pings",
+      "start_s": 55.482,
+      "end_s": 59.008,
+      "trigger_at_s": 58.532,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L21",
+      "text_en": "That could help wellness monitoring, security, and occupancy-aware homes.",
+      "trigger_word": "wellness",
+      "label": "WELLNESS + SECURITY",
+      "hero": null,
+      "sound_cue": "room_state_soft_hits",
+      "start_s": 59.048,
+      "end_s": 62.379,
+      "trigger_at_s": 59.548,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L22",
+      "text_en": "It also creates data about routines inside private spaces.",
+      "trigger_word": "routines",
+      "label": "ROUTINE DATA",
+      "hero": null,
+      "sound_cue": "timeline_ticks",
+      "start_s": 62.419,
+      "end_s": 65.43,
+      "trigger_at_s": 63.744,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L23",
+      "text_en": "The camera was never the only way to watch a room.",
+      "trigger_word": "never",
+      "label": "NOT ONLY CAMERA",
+      "hero": null,
+      "sound_cue": "icon_exit_whoosh",
+      "start_s": 65.466,
+      "end_s": 67.733,
+      "trigger_at_s": 66.241,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L24",
+      "text_en": "Sometimes, the room itself becomes the sensor.",
+      "trigger_word": "sensor",
+      "label": "ROOM = SENSOR",
+      "hero": null,
+      "sound_cue": "low_warm_hit",
+      "start_s": 67.795,
+      "end_s": 69.696,
+      "trigger_at_s": 69.32,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L25",
+      "text_en": "Check whether motion sensing is enabled on your gateway.",
+      "trigger_word": "Check",
+      "label": "CHECK YOUR GATEWAY",
+      "hero": null,
+      "sound_cue": "toggle_click_end",
+      "start_s": 69.754,
+      "end_s": 72.341,
+      "trigger_at_s": 69.754,
+      "trigger_occurrences": 1
+    }
+  ],
+  "shots": [
+    {
+      "index": 0,
+      "line_id": "L01",
+      "start_s": 0.04,
+      "end_s": 2.557,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 1,
+      "line_id": "L02",
+      "start_s": 2.557,
+      "end_s": 4.407,
+      "source": "wifi_multipath",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 2,
+      "line_id": "L02",
+      "start_s": 4.407,
+      "end_s": 5.843,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 3,
+      "line_id": "L03",
+      "start_s": 5.843,
+      "end_s": 9.469,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 4,
+      "line_id": "L04",
+      "start_s": 9.469,
+      "end_s": 12.669,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 5,
+      "line_id": "L05",
+      "start_s": 12.669,
+      "end_s": 15.763,
+      "source": "wifi_csi",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 6,
+      "line_id": "L06",
+      "start_s": 15.763,
+      "end_s": 18.109,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 7,
+      "line_id": "L07",
+      "start_s": 18.109,
+      "end_s": 20.755,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 8,
+      "line_id": "L08",
+      "start_s": 20.755,
+      "end_s": 23.83,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 9,
+      "line_id": "L09",
+      "start_s": 23.83,
+      "end_s": 25.68,
+      "source": "wifi_multipath",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 10,
+      "line_id": "L09",
+      "start_s": 25.68,
+      "end_s": 27.386,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 11,
+      "line_id": "L10",
+      "start_s": 27.386,
+      "end_s": 30.099,
+      "source": "wifi_body",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 12,
+      "line_id": "L11",
+      "start_s": 30.099,
+      "end_s": 33.765,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 13,
+      "line_id": "L12",
+      "start_s": 33.765,
+      "end_s": 36.051,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 14,
+      "line_id": "L13",
+      "start_s": 36.051,
+      "end_s": 38.126,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 15,
+      "line_id": "L13",
+      "start_s": 38.126,
+      "end_s": 39.315,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 16,
+      "line_id": "L14",
+      "start_s": 39.315,
+      "end_s": 42.173,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 17,
+      "line_id": "L15",
+      "start_s": 42.173,
+      "end_s": 44.2,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 18,
+      "line_id": "L16",
+      "start_s": 44.2,
+      "end_s": 47.23,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 19,
+      "line_id": "L17",
+      "start_s": 47.23,
+      "end_s": 49.295,
+      "source": "wifi_body",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 20,
+      "line_id": "L18",
+      "start_s": 49.295,
+      "end_s": 52.503,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 21,
+      "line_id": "L19",
+      "start_s": 52.503,
+      "end_s": 55.482,
+      "source": "wifi_wavefront",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 22,
+      "line_id": "L20",
+      "start_s": 55.482,
+      "end_s": 59.048,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 23,
+      "line_id": "L21",
+      "start_s": 59.048,
+      "end_s": 62.419,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 24,
+      "line_id": "L22",
+      "start_s": 62.419,
+      "end_s": 65.466,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 25,
+      "line_id": "L23",
+      "start_s": 65.466,
+      "end_s": 67.795,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 26,
+      "line_id": "L24",
+      "start_s": 67.795,
+      "end_s": 69.754,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 27,
+      "line_id": "L25",
+      "start_s": 69.754,
+      "end_s": 73.041,
+      "source": "wifi_body",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    }
+  ]
+}

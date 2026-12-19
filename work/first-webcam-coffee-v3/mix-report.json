@@ -1,0 +1,326 @@
+{
+  "duration_s": 76.327,
+  "lufs_integrated": -14.1,
+  "true_peak_dbtp": -1.96,
+  "sample_peak_dbfs": -2.06,
+  "lra_lu": 3.12,
+  "shortterm_p10_lufs": -15.61,
+  "shortterm_p95_lufs": -12.48,
+  "crest_db": 12.76,
+  "clipping_samples": 0,
+  "silences_over_0.7s": [],
+  "silences_over_0.35s": [],
+  "onset_count": 326,
+  "onsets_per_s": 4.271,
+  "spectral_centroid_hz": 3007,
+  "low200_share": 0.518,
+  "stereo_correlation": 0.978,
+  "cue_count": 32,
+  "cue_gap_max_s": 3.649,
+  "events_per_min": 25.16,
+  "voice_input_lufs": -19.6,
+  "bed_states": [
+    "intro",
+    "calm",
+    "theme",
+    "tension",
+    "calm",
+    "drop",
+    "outro"
+  ],
+  "bed_under_voice_db": 9.3,
+  "duck_gr_db_median": 2.92,
+  "duck_gr_db_p90": 4.62,
+  "limiter_max_gr_db": 3.97,
+  "cues": [
+    {
+      "kind": "drip",
+      "sfx": "pop",
+      "at_word": "coffee#1",
+      "t_word_s": 1.287,
+      "t_start_s": 1.287,
+      "lead_s": 0.0,
+      "intensity": 1.15
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "just#1",
+      "t_word_s": 3.545,
+      "t_start_s": 3.545,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "cuptap",
+      "sfx": "plate_click",
+      "at_word": "empty#1",
+      "t_word_s": 5.295,
+      "t_start_s": 5.295,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "murmur",
+      "sfx": "room_hits",
+      "at_word": "fifteen#1",
+      "t_word_s": 6.918,
+      "t_start_s": 6.918,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "Trojan#1",
+      "t_word_s": 9.713,
+      "t_start_s": 9.713,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "wasted#1",
+      "t_word_s": 13.162,
+      "t_start_s": 13.162,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "and#1",
+      "t_word_s": 15.615,
+      "t_start_s": 15.615,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "camera#1",
+      "t_word_s": 17.365,
+      "t_start_s": 17.365,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "grainy#1",
+      "t_word_s": 18.994,
+      "t_start_s": 18.994,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "three#1",
+      "t_word_s": 22.461,
+      "t_start_s": 22.461,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "click",
+      "sfx": "click",
+      "at_word": "XCoffee#1",
+      "t_word_s": 25.243,
+      "t_start_s": 25.243,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "answered#1",
+      "t_word_s": 27.511,
+      "t_start_s": 27.511,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "empty#2",
+      "t_word_s": 31.033,
+      "t_start_s": 31.033,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "whoosh",
+      "sfx": "whoosh",
+      "at_word": "browsers#1",
+      "t_word_s": 32.29,
+      "t_start_s": 32.19,
+      "lead_s": 0.1,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "ninety-three#1",
+      "t_word_s": 35.939,
+      "t_start_s": 35.939,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "Anyone#2",
+      "t_word_s": 37.949,
+      "t_start_s": 37.949,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "planet#1",
+      "t_word_s": 40.224,
+      "t_start_s": 40.224,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "dark#1",
+      "t_word_s": 42.72,
+      "t_start_s": 42.72,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "lamp#1",
+      "t_word_s": 44.122,
+      "t_start_s": 44.122,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "arrived#1",
+      "t_word_s": 46.001,
+      "t_start_s": 46.001,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "famous#1",
+      "t_word_s": 48.201,
+      "t_start_s": 48.201,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ticks",
+      "sfx": "path_ticks",
+      "at_word": "millionth#1",
+      "t_word_s": 50.109,
+      "t_start_s": 50.109,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "drip",
+      "sfx": "pop",
+      "at_word": "nothing#1",
+      "t_word_s": 52.323,
+      "t_start_s": 52.323,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "breakthrough#1",
+      "t_word_s": 55.042,
+      "t_start_s": 55.042,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "television#1",
+      "t_word_s": 58.631,
+      "t_start_s": 58.631,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "moved#1",
+      "t_word_s": 61.566,
+      "t_start_s": 61.566,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "off#1",
+      "t_word_s": 63.389,
+      "t_start_s": 63.389,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "pot#5",
+      "t_word_s": 65.851,
+      "t_start_s": 65.851,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "fifty#1",
+      "t_word_s": 67.626,
+      "t_start_s": 67.626,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "click",
+      "sfx": "click",
+      "at_word": "online#3",
+      "t_word_s": 69.903,
+      "t_start_s": 69.903,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "drip",
+      "sfx": "pop",
+      "at_word": "no#2",
+      "t_word_s": 72.426,
+      "t_start_s": 72.426,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "transform",
+      "sfx": "servo",
+      "at_word": "inherited#1",
+      "t_word_s": 73.643,
+      "t_start_s": 73.643,
+      "lead_s": 0.0,
+      "intensity": 1.15
+    }
+  ],
+  "gates_failures": []
+}

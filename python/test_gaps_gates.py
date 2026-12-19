@@ -55,23 +55,33 @@ def test_caption_rows_within_contract(tmp_path):
 
 # ---------- narration speed gate ----------
 def test_narration_old_qr_radar_fail():
+    # v3: old QR/Radar timings (~195-200wpm) are now INSIDE the band
+    # (they were "too slow" only under the retired >=211 rule).
     for name in ("bad-qr-old-timing.json", "bad-radar-old-timing.json"):
         words, dur = narration_speed.load_timing(FIX / name)
-        assert narration_speed.check(words, dur)["verdict"] == "FAIL", name
+        result = narration_speed.check(words, dur)
+        assert 190 <= result["measured"]["wpm"] <= 205, (name, result)
 
 
 def test_narration_v2_and_synthetic_pass():
+    # v3 band 190-200 (Thanasis 19/12): the old v2 211+ timings now
+    # FAIL as too fast; a 195wpm timing passes.
     for name in ("good-qr-v2-timing.json", "good-synthetic-212wpm.json"):
         words, dur = narration_speed.load_timing(FIX / name)
         result = narration_speed.check(words, dur)
-        assert result["verdict"] == "PASS", (name, result)
-        assert result["measured"]["wpm"] >= 211
+        assert result["verdict"] == "FAIL", (name, result)
+        assert any(f["code"] == "wpm_above_max" for f in result["findings"])
+    words = [(f"w{i}", i * 60 / 195, i * 60 / 195 + 0.2) for i in range(237)]
+    assert narration_speed.check(words, 237 / 195 * 60)["verdict"] == "PASS"
 
 
 def test_narration_warn_band_and_hook_floor():
-    # 208 wpm, plenty of hook words: WARN (below 211 target, above floor)
+    # 208 wpm: FAIL in v3 (above 200 ceiling, no warn band anymore)
     words = [(f"w{i}", i * 60 / 208, i * 60 / 208 + 0.2) for i in range(240)]
-    assert narration_speed.check(words, 240 / 208 * 60)["verdict"] == "WARN"
+    assert narration_speed.check(words, 240 / 208 * 60)["verdict"] == "FAIL"
+    # 185 wpm: FAIL below floor
+    words = [(f"w{i}", i * 60 / 185, i * 60 / 185 + 0.2) for i in range(240)]
+    assert narration_speed.check(words, 240 / 185 * 60)["verdict"] == "FAIL"
     # fast overall but slow hook: FAIL on hook words
     words = [(f"w{i}", 5.0 + i * 0.2, 5.2 + i * 0.2) for i in range(240)]
     result = narration_speed.check(words, 55.0)
@@ -83,8 +93,8 @@ def test_narration_warn_band_and_hook_floor():
 def test_narration_thresholds_from_config():
     cfg = json.loads((ROOT / "storyloom" / "config.json").read_text())
     t = narration_speed.thresholds_from_config(cfg)
-    assert (t.min_wpm, t.target_wpm, t.min_words_30s, t.min_words_6s) == \
-        (205, 211, 100, 21)
+    assert (t.min_wpm, t.target_wpm, t.max_wpm, t.min_words_30s,
+            t.min_words_6s) == (190, 195, 200, 90, 18)
 
 
 # ---------- ASR gate ----------

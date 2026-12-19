@@ -1,0 +1,833 @@
+{
+  "episode": "first-webcam-coffee",
+  "title": "First Webcam Watched Only Coffee",
+  "version": "v3",
+  "format": "vertical 1080x1920 master / 720x1280 preview, voice-first, v3 shot grammar + 3D signal scenes, captions bottom",
+  "hook_question": "IS IT EMPTY?",
+  "anchor3d": "webcam",
+  "topic": "webcam",
+  "duration_s": 76.327,
+  "lines": [
+    {
+      "id": "L01",
+      "text_en": "The first webcam watched shared coffee, not people or streets.",
+      "trigger_word": "coffee",
+      "label": "THE FIRST WEBCAM",
+      "hero": null,
+      "sound_cue": "drip",
+      "start_s": 0.037,
+      "end_s": 2.88,
+      "trigger_at_s": 1.287,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L02",
+      "text_en": "Researchers just wanted to know if the shared pot was empty.",
+      "trigger_word": "empty",
+      "label": "IS IT EMPTY?",
+      "hero": null,
+      "sound_cue": "cuptap",
+      "start_s": 2.92,
+      "end_s": 5.653,
+      "trigger_at_s": 5.295,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L03",
+      "text_en": "In nineteen ninety-one, fifteen Cambridge researchers shared one machine.",
+      "trigger_word": "fifteen",
+      "label": "CAMBRIDGE, 1991",
+      "hero": "15 people",
+      "sound_cue": "murmur",
+      "start_s": 5.693,
+      "end_s": 9.173,
+      "trigger_at_s": 6.918,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L04",
+      "text_en": "It sat in the Trojan Room, away from their scattered offices.",
+      "trigger_word": "Trojan",
+      "label": "THE TROJAN ROOM",
+      "hero": null,
+      "sound_cue": "steps",
+      "start_s": 9.213,
+      "end_s": 11.925,
+      "trigger_at_s": 9.713,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L05",
+      "text_en": "Fresh coffee mattered, but wasted trips mattered even more.",
+      "trigger_word": "wasted",
+      "label": "WASTED TRIPS",
+      "hero": null,
+      "sound_cue": "clink",
+      "start_s": 11.987,
+      "end_s": 14.528,
+      "trigger_at_s": 13.162,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L06",
+      "text_en": "Quentin Stafford-Fraser and Paul Jardetzky rigged a spare camera.",
+      "trigger_word": "camera",
+      "label": "A SPARE CAMERA",
+      "hero": null,
+      "sound_cue": "screwdriver",
+      "start_s": 14.565,
+      "end_s": 17.707,
+      "trigger_at_s": 17.365,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L07",
+      "text_en": "A frame grabber sent small grainy images across internal desktops.",
+      "trigger_word": "grainy",
+      "label": "FRAME GRABBER",
+      "hero": null,
+      "sound_cue": "crthum",
+      "start_s": 17.744,
+      "end_s": 21.099,
+      "trigger_at_s": 18.994,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L08",
+      "text_en": "The picture refreshed only about three times each minute.",
+      "trigger_word": "three",
+      "label": "REFRESH RATE",
+      "hero": "3 / min",
+      "sound_cue": "blips",
+      "start_s": 21.136,
+      "end_s": 23.382,
+      "trigger_at_s": 22.461,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L09",
+      "text_en": "Stafford-Fraser called his client program XCoffee for desktops.",
+      "trigger_word": "XCoffee",
+      "label": "XCOFFEE",
+      "hero": null,
+      "sound_cue": "click",
+      "start_s": 23.443,
+      "end_s": 26.624,
+      "trigger_at_s": 25.243,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L10",
+      "text_en": "That tiny window answered one question before anyone walked.",
+      "trigger_word": "answered",
+      "label": "ANSWERED FIRST",
+      "hero": null,
+      "sound_cue": "sip",
+      "start_s": 26.661,
+      "end_s": 29.568,
+      "trigger_at_s": 27.511,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L11",
+      "text_en": "Is there coffee left, or is the pot empty?",
+      "trigger_word": "empty",
+      "label": "LEFT, OR EMPTY?",
+      "hero": null,
+      "sound_cue": "slosh",
+      "start_s": 29.608,
+      "end_s": 31.403,
+      "trigger_at_s": 31.033,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L12",
+      "text_en": "Two years later, browsers finally learned to display images online.",
+      "trigger_word": "browsers",
+      "label": "BROWSERS LEARN IMAGES",
+      "hero": null,
+      "sound_cue": "whoosh",
+      "start_s": 31.465,
+      "end_s": 34.624,
+      "trigger_at_s": 32.29,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L13",
+      "text_en": "On twenty-two November nineteen ninety-three, the pot reached wider web.",
+      "trigger_word": "ninety-three",
+      "label": "22 NOV 1993",
+      "hero": "1993",
+      "sound_cue": "uplink",
+      "start_s": 34.689,
+      "end_s": 37.909,
+      "trigger_at_s": 35.939,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L14",
+      "text_en": "Anyone connected could watch coffee from across the planet.",
+      "trigger_word": "planet",
+      "label": "ACROSS THE PLANET",
+      "hero": null,
+      "sound_cue": "blips",
+      "start_s": 37.949,
+      "end_s": 40.554,
+      "trigger_at_s": 40.224,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L15",
+      "text_en": "An Australian viewer complained the image looked dark overnight.",
+      "trigger_word": "dark",
+      "label": "TOO DARK OVERNIGHT",
+      "hero": null,
+      "sound_cue": "darktone",
+      "start_s": 40.595,
+      "end_s": 43.435,
+      "trigger_at_s": 42.72,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L16",
+      "text_en": "The team added a lamp for Southern Hemisphere daytime.",
+      "trigger_word": "lamp",
+      "label": "THE LAMP",
+      "hero": null,
+      "sound_cue": "lampclick",
+      "start_s": 43.472,
+      "end_s": 45.611,
+      "trigger_at_s": 44.122,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L17",
+      "text_en": "Visitors arrived, newspapers noticed, and the pot became famous.",
+      "trigger_word": "famous",
+      "label": "IT BECAME FAMOUS",
+      "hero": null,
+      "sound_cue": "shutters",
+      "start_s": 45.651,
+      "end_s": 48.619,
+      "trigger_at_s": 48.201,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L18",
+      "text_en": "After three years, it reached its millionth view online.",
+      "trigger_word": "millionth",
+      "label": "MILLIONTH VIEW",
+      "hero": "1,000,000",
+      "sound_cue": "ticks",
+      "start_s": 48.659,
+      "end_s": 51.008,
+      "trigger_at_s": 50.109,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L19",
+      "text_en": "Yet the feed still showed almost nothing happening daily.",
+      "trigger_word": "nothing",
+      "label": "ALMOST NOTHING",
+      "hero": null,
+      "sound_cue": "drip",
+      "start_s": 51.048,
+      "end_s": 53.355,
+      "trigger_at_s": 52.323,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L20",
+      "text_en": "That ordinariness was exactly the breakthrough hiding in plain sight.",
+      "trigger_word": "breakthrough",
+      "label": "THE BREAKTHROUGH",
+      "hero": null,
+      "sound_cue": "lift",
+      "start_s": 53.392,
+      "end_s": 56.491,
+      "trigger_at_s": 55.042,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L21",
+      "text_en": "Live pictures no longer belonged only to television broadcasters.",
+      "trigger_word": "television",
+      "label": "NOT JUST TV",
+      "hero": null,
+      "sound_cue": "static",
+      "start_s": 56.531,
+      "end_s": 59.776,
+      "trigger_at_s": 58.631,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L22",
+      "text_en": "In two thousand one, the laboratory moved buildings finally.",
+      "trigger_word": "moved",
+      "label": "THE LAB MOVED",
+      "hero": "2001",
+      "sound_cue": "tape",
+      "start_s": 59.816,
+      "end_s": 62.677,
+      "trigger_at_s": 61.566,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L23",
+      "text_en": "The camera switched off during that clear-out that August.",
+      "trigger_word": "off",
+      "label": "SWITCHED OFF",
+      "hero": null,
+      "sound_cue": "poweroff",
+      "start_s": 62.714,
+      "end_s": 64.938,
+      "trigger_at_s": 63.389,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L24",
+      "text_en": "That longest-serving pot sold for three thousand three hundred fifty pounds.",
+      "trigger_word": "fifty",
+      "label": "LONGEST-SERVING POT",
+      "hero": "£3,350",
+      "sound_cue": "gavel",
+      "start_s": 64.976,
+      "end_s": 68.288,
+      "trigger_at_s": 67.626,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L25",
+      "text_en": "Der Spiegel bought it and put it back online.",
+      "trigger_word": "online",
+      "label": "BACK ONLINE",
+      "hero": null,
+      "sound_cue": "click",
+      "start_s": 68.328,
+      "end_s": 70.336,
+      "trigger_at_s": 69.903,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L26",
+      "text_en": "This time, however, the famous pot contained no coffee.",
+      "trigger_word": "no",
+      "label": "NO COFFEE NOW",
+      "hero": null,
+      "sound_cue": "drip",
+      "start_s": 70.376,
+      "end_s": 72.981,
+      "trigger_at_s": 72.426,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L27",
+      "text_en": "Video calls inherited a machine built to avoid walking.",
+      "trigger_word": "inherited",
+      "label": "BUILT TO AVOID WALKING",
+      "hero": null,
+      "sound_cue": "connect",
+      "start_s": 73.043,
+      "end_s": 75.626,
+      "trigger_at_s": 73.643,
+      "trigger_occurrences": 1
+    }
+  ],
+  "shots": [
+    {
+      "index": 0,
+      "line_id": "L01",
+      "start_s": 0.037,
+      "end_s": 1.287,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 1,
+      "line_id": "L01",
+      "start_s": 1.287,
+      "end_s": 2.92,
+      "source": "wifi_body",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 2,
+      "line_id": "L02",
+      "start_s": 2.92,
+      "end_s": 5.693,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 3,
+      "line_id": "L03",
+      "start_s": 5.693,
+      "end_s": 6.918,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 4,
+      "line_id": "L03",
+      "start_s": 6.918,
+      "end_s": 9.213,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 5,
+      "line_id": "L04",
+      "start_s": 9.213,
+      "end_s": 11.987,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 6,
+      "line_id": "L05",
+      "start_s": 11.987,
+      "end_s": 14.565,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 7,
+      "line_id": "L06",
+      "start_s": 14.565,
+      "end_s": 17.744,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 8,
+      "line_id": "L07",
+      "start_s": 17.744,
+      "end_s": 18.994,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 9,
+      "line_id": "L07",
+      "start_s": 18.994,
+      "end_s": 21.136,
+      "source": "wifi_body",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 10,
+      "line_id": "L08",
+      "start_s": 21.136,
+      "end_s": 23.443,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 11,
+      "line_id": "L09",
+      "start_s": 23.443,
+      "end_s": 25.243,
+      "source": "wifi_wavefront",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 12,
+      "line_id": "L09",
+      "start_s": 25.243,
+      "end_s": 26.661,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 13,
+      "line_id": "L10",
+      "start_s": 26.661,
+      "end_s": 29.608,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 14,
+      "line_id": "L11",
+      "start_s": 29.608,
+      "end_s": 31.465,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 15,
+      "line_id": "L12",
+      "start_s": 31.465,
+      "end_s": 34.689,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 16,
+      "line_id": "L13",
+      "start_s": 34.689,
+      "end_s": 35.939,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 17,
+      "line_id": "L13",
+      "start_s": 35.939,
+      "end_s": 37.949,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 18,
+      "line_id": "L14",
+      "start_s": 37.949,
+      "end_s": 40.595,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 19,
+      "line_id": "L15",
+      "start_s": 40.595,
+      "end_s": 43.472,
+      "source": "wifi_body",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 20,
+      "line_id": "L16",
+      "start_s": 43.472,
+      "end_s": 45.651,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 21,
+      "line_id": "L17",
+      "start_s": 45.651,
+      "end_s": 48.659,
+      "source": "wifi_wavefront",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 22,
+      "line_id": "L18",
+      "start_s": 48.659,
+      "end_s": 51.048,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 23,
+      "line_id": "L19",
+      "start_s": 51.048,
+      "end_s": 53.392,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 24,
+      "line_id": "L20",
+      "start_s": 53.392,
+      "end_s": 56.531,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 25,
+      "line_id": "L21",
+      "start_s": 56.531,
+      "end_s": 58.631,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 26,
+      "line_id": "L21",
+      "start_s": 58.631,
+      "end_s": 59.816,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 27,
+      "line_id": "L22",
+      "start_s": 59.816,
+      "end_s": 62.714,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 28,
+      "line_id": "L23",
+      "start_s": 62.714,
+      "end_s": 64.976,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 29,
+      "line_id": "L24",
+      "start_s": 64.976,
+      "end_s": 68.328,
+      "source": "wifi_body",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 30,
+      "line_id": "L25",
+      "start_s": 68.328,
+      "end_s": 70.376,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 31,
+      "line_id": "L26",
+      "start_s": 70.376,
+      "end_s": 73.043,
+      "source": "wifi_wavefront",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 32,
+      "line_id": "L27",
+      "start_s": 73.043,
+      "end_s": 76.327,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "zoom_through"
+    }
+  ]
+}

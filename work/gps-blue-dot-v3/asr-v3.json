@@ -1,0 +1,98 @@
+{
+  "media": "F:\\AI-PROJECTS\\longform-explainer\\work\\gps-blue-dot-v3\\gps-blue-dot-v3-en.mp4",
+  "model": "base.en",
+  "method": "per-utterance",
+  "hypothesis": "This blue dot only works because Einstein was right about time. Above it, satellite clocks gain 38 microseconds every single day. Your phone is not really asking satellites where you are. It listens to precise times broadcast from orbit overhead. Each signal travels at light speed toward your receiver below. tiny arrival differences become distances from several satellites above. Geometry turns those distances into one position on Earth. Satellites orbit about 20,000 kilometers above the Earth. Circle the planet roughly twice every single day. Each carries an atomic clock, built for nanosecond timing. Useful fixes need timing accurate within 30 nanoseconds. The motion makes satellite clocks take slightly slower data. weaker gravity makes those same clocks tick faster instead. Second effect wins by 38 microseconds every day. 38 microseconds equals 38,000 nanoseconds of error. That is enormous beside the precision navigation, actually needs. That sounds tiny, until light turns time into distance. nor relativity, and position errors pile up fast daily. One classic estimate reaches roughly 10 kilometers each day. So engineers set satellite clocks slow before launch day. In orbit, Relativity pushes them back toward correct time. Receivers also apply corrections using orbital data they receive. Ground stations monitor satellites and adjust their clocks too. that hidden maintenance keeps the whole timing system honest. Timingwood rot and every distance would rot too. A blue dot would wander away from your street. So navigation is relativity, hidden inside an everyday map.",
+  "per_utterance_hypothesis": [
+    "This blue dot only works because Einstein was right about time.",
+    "Above it, satellite clocks gain 38 microseconds every single day.",
+    "Your phone is not really asking satellites where you are.",
+    "It listens to precise times broadcast from orbit overhead.",
+    "Each signal travels at light speed toward your receiver below.",
+    "tiny arrival differences become distances from several satellites above.",
+    "Geometry turns those distances into one position on Earth.",
+    "Satellites orbit about 20,000 kilometers above the Earth.",
+    "Circle the planet roughly twice every single day.",
+    "Each carries an atomic clock, built for nanosecond timing.",
+    "Useful fixes need timing accurate within 30 nanoseconds.",
+    "The motion makes satellite clocks take slightly slower data.",
+    "weaker gravity makes those same clocks tick faster instead.",
+    "Second effect wins by 38 microseconds every day.",
+    "38 microseconds equals 38,000 nanoseconds of error.",
+    "That is enormous beside the precision navigation, actually needs.",
+    "That sounds tiny, until light turns time into distance.",
+    "nor relativity, and position errors pile up fast daily.",
+    "One classic estimate reaches roughly 10 kilometers each day.",
+    "So engineers set satellite clocks slow before launch day.",
+    "In orbit, Relativity pushes them back toward correct time.",
+    "Receivers also apply corrections using orbital data they receive.",
+    "Ground stations monitor satellites and adjust their clocks too.",
+    "that hidden maintenance keeps the whole timing system honest.",
+    "Timingwood rot and every distance would rot too.",
+    "A blue dot would wander away from your street.",
+    "So navigation is relativity, hidden inside an everyday map."
+  ],
+  "wer": 0.0369,
+  "wer_pct": 3.69,
+  "verdict": "PASS",
+  "substitutions": 6,
+  "deletions": 3,
+  "insertions": 0,
+  "ref_tokens": 244,
+  "errors": [
+    {
+      "type": "del",
+      "ref": "they",
+      "hyp": "",
+      "at": 76
+    },
+    {
+      "type": "sub",
+      "ref": "but",
+      "hyp": "the",
+      "at": 102
+    },
+    {
+      "type": "sub",
+      "ref": "tick",
+      "hyp": "take",
+      "at": 107
+    },
+    {
+      "type": "sub",
+      "ref": "daily",
+      "hyp": "data",
+      "at": 110
+    },
+    {
+      "type": "del",
+      "ref": "the",
+      "hyp": "",
+      "at": 120
+    },
+    {
+      "type": "sub",
+      "ref": "ignore",
+      "hyp": "nor",
+      "at": 154
+    },
+    {
+      "type": "del",
+      "ref": "timing",
+      "hyp": "",
+      "at": 217
+    },
+    {
+      "type": "sub",
+      "ref": "would",
+      "hyp": "timingwood",
+      "at": 218
+    },
+    {
+      "type": "sub",
+      "ref": "the",
+      "hyp": "a",
+      "at": 226
+    }
+  ]
+}
