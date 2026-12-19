@@ -1,0 +1,1141 @@
+{
+  "episode": "wifi-sensing",
+  "version": "v4-camera-plan",
+  "duration_s": 73.04,
+  "words": 237,
+  "wpm": 194.7,
+  "basis": "v3 script/timings unchanged (storyboard.json PC work/wifi-sensing-v3); camera only",
+  "stage_geography": {
+    "router_gateway": "left, anchor_screen_x~0.42 in CU",
+    "body_skeleton": "centre-right, same position body->skeleton",
+    "wall": "right/back plane",
+    "receiver": "right-low, chip CU",
+    "csi_plane": "rises from receiver chip, same position every appearance",
+    "lab_vs_home": "same room, dressing changes in place",
+    "signal_direction": "left_to_right",
+    "reflection_direction": "right_to_left"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "line": "L01",
+      "start_s": 0.04,
+      "end_s": 2.56,
+      "duration_s": 2.52,
+      "move_type": "REVEAL_PUSH",
+      "cause": {
+        "word": "camera,",
+        "word_t_s": 0.92,
+        "cause_type": "named_detail",
+        "detail_or_scope": "router front: absence of lens",
+        "move_start_s": 0.8,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 4.2,
+        "azimuth_deg": -8,
+        "elevation_deg": 8,
+        "look_at": "room",
+        "anchor_screen_x": 0.3
+      },
+      "to_state": {
+        "distance_m": 2.0,
+        "azimuth_deg": -4,
+        "elevation_deg": 6,
+        "look_at": "router_front",
+        "anchor_screen_x": 0.42
+      },
+      "direction": "into_screen",
+      "transition_in": "opening",
+      "mechanism_motion": "body moves in background on 'moving.' 2.14; camera holds after push",
+      "settle_hold_s": 0.7,
+      "zoom_ratio": 2.1,
+      "azimuth_rate_deg_s": 1.59,
+      "elevation_rate_deg_s": 0.79,
+      "distance_rate_pct_s": 29.4,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "opening"
+    },
+    {
+      "id": "S02",
+      "line": "L02",
+      "start_s": 2.56,
+      "end_s": 5.84,
+      "duration_s": 3.28,
+      "move_type": "FOLLOW_SIGNAL",
+      "cause": {
+        "word": "body",
+        "word_t_s": 4.41,
+        "cause_type": "wave_travel",
+        "detail_or_scope": "wavefront router->body",
+        "move_start_s": 4.29,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 2.0,
+        "azimuth_deg": -4,
+        "elevation_deg": 6,
+        "look_at": "router_front",
+        "anchor_screen_x": 0.42
+      },
+      "to_state": {
+        "distance_m": 2.6,
+        "azimuth_deg": 10,
+        "elevation_deg": 8,
+        "look_at": "body",
+        "anchor_screen_x": 0.62
+      },
+      "direction": "left_to_right",
+      "transition_in": "continuous",
+      "mechanism_motion": "negations settle 2.56-4.13 (no face/name); wave emits, body disturbs it 4.68-5.43",
+      "settle_hold_s": 1.5,
+      "zoom_ratio": 1.3,
+      "azimuth_rate_deg_s": 4.27,
+      "elevation_rate_deg_s": 0.61,
+      "distance_rate_pct_s": 8.0,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S03",
+      "line": "L03",
+      "start_s": 5.84,
+      "end_s": 9.47,
+      "duration_s": 3.63,
+      "move_type": "COUNT_SCAN",
+      "cause": {
+        "word": "bounces",
+        "word_t_s": 6.74,
+        "cause_type": "enumeration",
+        "detail_or_scope": "walls 7.29 / furniture 7.89 / floors 8.54 / people 9.07, one clockwise arc",
+        "move_start_s": 6.62,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 2.6,
+        "azimuth_deg": 10,
+        "elevation_deg": 8,
+        "look_at": "body",
+        "anchor_screen_x": 0.62
+      },
+      "to_state": {
+        "distance_m": 3.4,
+        "azimuth_deg": 26,
+        "elevation_deg": 14,
+        "look_at": "reflectors",
+        "anchor_screen_x": 0.55
+      },
+      "direction": "clockwise_arc",
+      "transition_in": "continuous",
+      "mechanism_motion": "each reflector flashes + bounce ray on its word; steps word-locked, same rotational direction",
+      "settle_hold_s": 0.3,
+      "zoom_ratio": 1.308,
+      "azimuth_rate_deg_s": 4.41,
+      "elevation_rate_deg_s": 1.65,
+      "distance_rate_pct_s": 7.4,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S04",
+      "line": "L04",
+      "start_s": 9.47,
+      "end_s": 12.67,
+      "duration_s": 3.2,
+      "move_type": "REFLECTION_TURN",
+      "cause": {
+        "word": "receiver",
+        "word_t_s": 9.62,
+        "cause_type": "reflection_return",
+        "detail_or_scope": "reflected wave people->receiver; chip detail on 'measures' 10.22",
+        "move_start_s": 9.5,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 3.4,
+        "azimuth_deg": 26,
+        "elevation_deg": 14,
+        "look_at": "reflectors",
+        "anchor_screen_x": 0.55
+      },
+      "to_state": {
+        "distance_m": 1.8,
+        "azimuth_deg": -2,
+        "elevation_deg": 6,
+        "look_at": "receiver_chip",
+        "anchor_screen_x": 0.45
+      },
+      "direction": "right_to_left",
+      "transition_in": "continuous",
+      "mechanism_motion": "direction reverses ONLY at reflector; decode bits count 11.54-12.17",
+      "settle_hold_s": 0.5,
+      "zoom_ratio": 1.889,
+      "azimuth_rate_deg_s": 8.75,
+      "elevation_rate_deg_s": 2.5,
+      "distance_rate_pct_s": 19.9,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S05",
+      "line": "L05",
+      "start_s": 12.67,
+      "end_s": 15.76,
+      "duration_s": 3.09,
+      "move_type": "REVEAL_PUSH",
+      "cause": {
+        "word": "channel",
+        "word_t_s": 13.89,
+        "cause_type": "named_detail",
+        "detail_or_scope": "CSI plane rising from receiver chip; channel/state/information build bars, CSI 15.22",
+        "move_start_s": 13.77,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 1.8,
+        "azimuth_deg": -2,
+        "elevation_deg": 6,
+        "look_at": "receiver_chip",
+        "anchor_screen_x": 0.45
+      },
+      "to_state": {
+        "distance_m": 1.4,
+        "azimuth_deg": 0,
+        "elevation_deg": 10,
+        "look_at": "csi_plane",
+        "anchor_screen_x": 0.5
+      },
+      "direction": "into_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "same axis push through chip plane into CSI bars; no cut, no new world",
+      "settle_hold_s": 0.5,
+      "zoom_ratio": 1.286,
+      "azimuth_rate_deg_s": 0.65,
+      "elevation_rate_deg_s": 1.29,
+      "distance_rate_pct_s": 8.1,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S06",
+      "line": "L06",
+      "start_s": 15.76,
+      "end_s": 18.11,
+      "duration_s": 2.35,
+      "move_type": "CONTEXT_PULL",
+      "cause": {
+        "word": "Walk",
+        "word_t_s": 15.76,
+        "cause_type": "scope_widening",
+        "detail_or_scope": "room + walking body revealed by reversing S05 axis",
+        "move_start_s": 15.76,
+        "anticipation_s": 0.0
+      },
+      "from_state": {
+        "distance_m": 1.4,
+        "azimuth_deg": 0,
+        "elevation_deg": 10,
+        "look_at": "csi_plane",
+        "anchor_screen_x": 0.5
+      },
+      "to_state": {
+        "distance_m": 3.0,
+        "azimuth_deg": 8,
+        "elevation_deg": 10,
+        "look_at": "room_body",
+        "anchor_screen_x": 0.58
+      },
+      "direction": "out_of_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "body walks L->R; CSI pattern deforms on 'changes' 17.21 in same plane position",
+      "settle_hold_s": 0.3,
+      "zoom_ratio": 2.143,
+      "azimuth_rate_deg_s": 3.4,
+      "elevation_rate_deg_s": 0.0,
+      "distance_rate_pct_s": 32.4,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S07",
+      "line": "L07",
+      "start_s": 18.11,
+      "end_s": 20.75,
+      "duration_s": 2.64,
+      "move_type": "SETTLE_HOLD",
+      "cause": {
+        "word": "breathing",
+        "word_t_s": 19.41,
+        "cause_type": "sensitivity_proof",
+        "detail_or_scope": "locked framing: chest + CSI move, camera does not",
+        "move_start_s": 19.29,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 3.0,
+        "azimuth_deg": 8,
+        "elevation_deg": 10,
+        "look_at": "room_body",
+        "anchor_screen_x": 0.58
+      },
+      "to_state": {
+        "distance_m": 2.9,
+        "azimuth_deg": 9,
+        "elevation_deg": 10,
+        "look_at": "body_chest_csi",
+        "anchor_screen_x": 0.6
+      },
+      "direction": "none",
+      "transition_in": "continuous",
+      "mechanism_motion": "breathing cycle deforms CSI 19.41-20.31; still camera IS the proof of sensitivity",
+      "settle_hold_s": 2.2,
+      "zoom_ratio": 1.034,
+      "azimuth_rate_deg_s": 0.38,
+      "elevation_rate_deg_s": 0.0,
+      "distance_rate_pct_s": 1.3,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S08",
+      "line": "L08",
+      "start_s": 20.75,
+      "end_s": 23.83,
+      "duration_s": 3.08,
+      "move_type": "FOLLOW_SIGNAL",
+      "cause": {
+        "word": "turn",
+        "word_t_s": 22.2,
+        "cause_type": "wave_travel",
+        "detail_or_scope": "CSI change travels body->gateway; alert detail on 'alerts.' 23.38",
+        "move_start_s": 22.08,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 2.9,
+        "azimuth_deg": 9,
+        "elevation_deg": 10,
+        "look_at": "body_chest_csi",
+        "anchor_screen_x": 0.6
+      },
+      "to_state": {
+        "distance_m": 2.0,
+        "azimuth_deg": -4,
+        "elevation_deg": 6,
+        "look_at": "gateway_alert",
+        "anchor_screen_x": 0.42
+      },
+      "direction": "right_to_left",
+      "transition_in": "continuous",
+      "mechanism_motion": "return path R->L (reflection direction); alert light/phone fires on word",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.45,
+      "azimuth_rate_deg_s": 4.22,
+      "elevation_rate_deg_s": 1.3,
+      "distance_rate_pct_s": 12.1,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S09",
+      "line": "L09",
+      "start_s": 23.83,
+      "end_s": 27.39,
+      "duration_s": 3.56,
+      "move_type": "COUNT_SCAN",
+      "cause": {
+        "word": "lens.",
+        "word_t_s": 24.05,
+        "cause_type": "enumeration",
+        "detail_or_scope": "lens position 24.05 -> microphone position 24.68 -> signal path between devices 25.68",
+        "move_start_s": 23.93,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 2.0,
+        "azimuth_deg": -4,
+        "elevation_deg": 6,
+        "look_at": "gateway_alert",
+        "anchor_screen_x": 0.42
+      },
+      "to_state": {
+        "distance_m": 3.2,
+        "azimuth_deg": 4,
+        "elevation_deg": 8,
+        "look_at": "device_path",
+        "anchor_screen_x": 0.5
+      },
+      "direction": "left_to_right",
+      "transition_in": "continuous",
+      "mechanism_motion": "two absences scanned in order, then pull reveals disrupted path; settle on each negation",
+      "settle_hold_s": 0.8,
+      "zoom_ratio": 1.6,
+      "azimuth_rate_deg_s": 2.25,
+      "elevation_rate_deg_s": 0.56,
+      "distance_rate_pct_s": 13.2,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S10",
+      "line": "L10",
+      "start_s": 27.39,
+      "end_s": 30.1,
+      "duration_s": 2.71,
+      "move_type": "DOLLY_PAST",
+      "cause": {
+        "word": "further",
+        "word_t_s": 28.61,
+        "cause_type": "escalation",
+        "detail_or_scope": "camera passes gateway into room depth toward body (research scale)",
+        "move_start_s": 28.49,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 3.2,
+        "azimuth_deg": 4,
+        "elevation_deg": 8,
+        "look_at": "device_path",
+        "anchor_screen_x": 0.5
+      },
+      "to_state": {
+        "distance_m": 2.8,
+        "azimuth_deg": 12,
+        "elevation_deg": 9,
+        "look_at": "body",
+        "anchor_screen_x": 0.6
+      },
+      "direction": "into_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "forward dolly = 'further'; gateway exits frame left, body grows; no cut",
+      "settle_hold_s": 0.2,
+      "zoom_ratio": 1.143,
+      "azimuth_rate_deg_s": 2.95,
+      "elevation_rate_deg_s": 0.37,
+      "distance_rate_pct_s": 4.9,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S11",
+      "line": "L11",
+      "start_s": 30.1,
+      "end_s": 33.77,
+      "duration_s": 3.67,
+      "move_type": "ORBIT_TO_SEE_AROUND",
+      "cause": {
+        "word": "skeleton.",
+        "word_t_s": 33.3,
+        "cause_type": "occluded_structure",
+        "detail_or_scope": "reflections converge; body transforms to walking skeleton in place",
+        "move_start_s": 33.18,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 2.8,
+        "azimuth_deg": 12,
+        "elevation_deg": 9,
+        "look_at": "body",
+        "anchor_screen_x": 0.6
+      },
+      "to_state": {
+        "distance_m": 2.6,
+        "azimuth_deg": 32,
+        "elevation_deg": 10,
+        "look_at": "skeleton",
+        "anchor_screen_x": 0.6
+      },
+      "direction": "clockwise_arc",
+      "transition_in": "continuous",
+      "mechanism_motion": "arc 20deg only to read 3D walking pose; skeleton at exact body position",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.077,
+      "azimuth_rate_deg_s": 5.45,
+      "elevation_rate_deg_s": 0.27,
+      "distance_rate_pct_s": 2.0,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S12",
+      "line": "L12",
+      "start_s": 33.77,
+      "end_s": 36.05,
+      "duration_s": 2.28,
+      "move_type": "PASS_THROUGH",
+      "cause": {
+        "word": "wall,",
+        "word_t_s": 34.54,
+        "cause_type": "through_barrier",
+        "detail_or_scope": "camera + wave pass through wall plane to same skeleton",
+        "move_start_s": 34.42,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 2.6,
+        "azimuth_deg": 32,
+        "elevation_deg": 10,
+        "look_at": "skeleton",
+        "anchor_screen_x": 0.6
+      },
+      "to_state": {
+        "distance_m": 2.8,
+        "azimuth_deg": 38,
+        "elevation_deg": 10,
+        "look_at": "skeleton_behind_wall",
+        "anchor_screen_x": 0.6
+      },
+      "direction": "into_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "no cut at wall; wall plane crosses frame 34.31-34.99; settle on 'nothing.' 35.64",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.077,
+      "azimuth_rate_deg_s": 2.63,
+      "elevation_rate_deg_s": 0.0,
+      "distance_rate_pct_s": 3.3,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S13",
+      "line": "L13",
+      "start_s": 36.05,
+      "end_s": 39.32,
+      "duration_s": 3.27,
+      "move_type": "RISE_TO_MAP",
+      "cause": {
+        "word": "mapped",
+        "word_t_s": 37.85,
+        "cause_type": "mapping",
+        "detail_or_scope": "rise to 3/4 top view; 24 regions light + count on 'twenty-four' 38.13",
+        "move_start_s": 37.73,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 2.8,
+        "azimuth_deg": 38,
+        "elevation_deg": 10,
+        "look_at": "skeleton_behind_wall",
+        "anchor_screen_x": 0.6
+      },
+      "to_state": {
+        "distance_m": 3.2,
+        "azimuth_deg": 30,
+        "elevation_deg": 38,
+        "look_at": "body_regions",
+        "anchor_screen_x": 0.55
+      },
+      "direction": "rise",
+      "transition_in": "match_cut",
+      "mechanism_motion": "ellipsis lab change declared; skeleton screen position preserved 0.60->0.55; regions count up",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.143,
+      "azimuth_rate_deg_s": 2.45,
+      "elevation_rate_deg_s": 8.56,
+      "distance_rate_pct_s": 4.1,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S14",
+      "line": "L14",
+      "start_s": 39.32,
+      "end_s": 42.17,
+      "duration_s": 2.85,
+      "move_type": "COUNT_SCAN",
+      "cause": {
+        "word": "transmitters",
+        "word_t_s": 39.54,
+        "cause_type": "enumeration",
+        "detail_or_scope": "3 TX left light on 'Three transmitters', 3 RX right on 'three receivers' 40.37; one L->R pan",
+        "move_start_s": 39.42,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 3.2,
+        "azimuth_deg": 30,
+        "elevation_deg": 38,
+        "look_at": "body_regions",
+        "anchor_screen_x": 0.55
+      },
+      "to_state": {
+        "distance_m": 4.0,
+        "azimuth_deg": 6,
+        "elevation_deg": 16,
+        "look_at": "tx_rx_array",
+        "anchor_screen_x": 0.5
+      },
+      "direction": "left_to_right",
+      "transition_in": "continuous",
+      "mechanism_motion": "pull+descend reveals array around same body; antennas replace camera input 41.16",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.25,
+      "azimuth_rate_deg_s": 8.42,
+      "elevation_rate_deg_s": 7.72,
+      "distance_rate_pct_s": 7.8,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S15",
+      "line": "L15",
+      "start_s": 42.17,
+      "end_s": 44.2,
+      "duration_s": 2.03,
+      "move_type": "CONTEXT_PULL",
+      "cause": {
+        "word": "lab,",
+        "word_t_s": 42.9,
+        "cause_type": "scope_contrast",
+        "detail_or_scope": "lab dressing -> living room in same room on 'not your living room' 43.40",
+        "move_start_s": 42.78,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 4.0,
+        "azimuth_deg": 6,
+        "elevation_deg": 16,
+        "look_at": "tx_rx_array",
+        "anchor_screen_x": 0.5
+      },
+      "to_state": {
+        "distance_m": 4.6,
+        "azimuth_deg": -6,
+        "elevation_deg": 10,
+        "look_at": "living_room",
+        "anchor_screen_x": 0.45
+      },
+      "direction": "out_of_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "grid markers/antennas fade, sofa returns in place; pull = scope correction",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.15,
+      "azimuth_rate_deg_s": 5.91,
+      "elevation_rate_deg_s": 2.96,
+      "distance_rate_pct_s": 6.9,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S16",
+      "line": "L16",
+      "start_s": 44.2,
+      "end_s": 47.23,
+      "duration_s": 3.03,
+      "move_type": "COUNT_SCAN",
+      "cause": {
+        "word": "training,",
+        "word_t_s": 44.75,
+        "cause_type": "enumeration",
+        "detail_or_scope": "training data 44.75 -> placement 45.33 -> radio access chip 46.40, one direction",
+        "move_start_s": 44.63,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 4.6,
+        "azimuth_deg": -6,
+        "elevation_deg": 10,
+        "look_at": "living_room",
+        "anchor_screen_x": 0.45
+      },
+      "to_state": {
+        "distance_m": 3.4,
+        "azimuth_deg": 14,
+        "elevation_deg": 10,
+        "look_at": "requirements",
+        "anchor_screen_x": 0.55
+      },
+      "direction": "left_to_right",
+      "transition_in": "continuous",
+      "mechanism_motion": "three requirement objects already in room, each highlights on its word",
+      "settle_hold_s": 0.3,
+      "zoom_ratio": 1.353,
+      "azimuth_rate_deg_s": 6.6,
+      "elevation_rate_deg_s": 0.0,
+      "distance_rate_pct_s": 10.0,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S17",
+      "line": "L17",
+      "start_s": 47.23,
+      "end_s": 49.3,
+      "duration_s": 2.07,
+      "move_type": "RETURN_HOME",
+      "cause": {
+        "word": "not",
+        "word_t_s": 48.23,
+        "cause_type": "denial_settle",
+        "detail_or_scope": "return to S01 router-front framing; hold on 'not secretly filming'",
+        "move_start_s": 48.11,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 3.4,
+        "azimuth_deg": 14,
+        "elevation_deg": 10,
+        "look_at": "requirements",
+        "anchor_screen_x": 0.55
+      },
+      "to_state": {
+        "distance_m": 2.0,
+        "azimuth_deg": -4,
+        "elevation_deg": 6,
+        "look_at": "router_front",
+        "anchor_screen_x": 0.42
+      },
+      "direction": "right_to_left",
+      "transition_in": "continuous",
+      "mechanism_motion": "retrace toward router then locked hold; no wave-to-lens, stillness = reassurance",
+      "settle_hold_s": 1.0,
+      "zoom_ratio": 1.7,
+      "azimuth_rate_deg_s": 8.7,
+      "elevation_rate_deg_s": 1.93,
+      "distance_rate_pct_s": 25.6,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S18",
+      "line": "L18",
+      "start_s": 49.3,
+      "end_s": 52.5,
+      "duration_s": 3.2,
+      "move_type": "CONTEXT_PULL",
+      "cause": {
+        "word": "standard.",
+        "word_t_s": 52.02,
+        "cause_type": "scope_widening",
+        "detail_or_scope": "standard plate rises behind router; date September 2025",
+        "move_start_s": 51.9,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 2.0,
+        "azimuth_deg": -4,
+        "elevation_deg": 6,
+        "look_at": "router_front",
+        "anchor_screen_x": 0.42
+      },
+      "to_state": {
+        "distance_m": 3.6,
+        "azimuth_deg": -2,
+        "elevation_deg": 12,
+        "look_at": "standard_plate",
+        "anchor_screen_x": 0.5
+      },
+      "direction": "out_of_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "pull reveals plate in room (not new world); settle on 'standard.'",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.8,
+      "azimuth_rate_deg_s": 0.62,
+      "elevation_rate_deg_s": 1.88,
+      "distance_rate_pct_s": 18.4,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S19",
+      "line": "L19",
+      "start_s": 52.5,
+      "end_s": 55.48,
+      "duration_s": 2.98,
+      "move_type": "REVEAL_PUSH",
+      "cause": {
+        "word": "amendment",
+        "word_t_s": 53.78,
+        "cause_type": "named_detail",
+        "detail_or_scope": "802.11bf hero detail on plate fills frame",
+        "move_start_s": 53.66,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 3.6,
+        "azimuth_deg": -2,
+        "elevation_deg": 12,
+        "look_at": "standard_plate",
+        "anchor_screen_x": 0.5
+      },
+      "to_state": {
+        "distance_m": 1.9,
+        "azimuth_deg": 0,
+        "elevation_deg": 10,
+        "look_at": "ieee_80211bf",
+        "anchor_screen_x": 0.5
+      },
+      "direction": "into_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "push along plate axis; hero count/label lands on amendment word",
+      "settle_hold_s": 0.6,
+      "zoom_ratio": 1.895,
+      "azimuth_rate_deg_s": 0.67,
+      "elevation_rate_deg_s": 0.67,
+      "distance_rate_pct_s": 21.4,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S20",
+      "line": "L20",
+      "start_s": 55.48,
+      "end_s": 59.05,
+      "duration_s": 3.57,
+      "move_type": "FOLLOW_SIGNAL",
+      "cause": {
+        "word": "request",
+        "word_t_s": 56.16,
+        "cause_type": "request_reply",
+        "detail_or_scope": "request router->device L->R 56.16; feedback returns R->L on 'feedback' 58.01; presence 58.53",
+        "move_start_s": 56.04,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 1.9,
+        "azimuth_deg": 0,
+        "elevation_deg": 10,
+        "look_at": "ieee_80211bf",
+        "anchor_screen_x": 0.5
+      },
+      "to_state": {
+        "distance_m": 3.4,
+        "azimuth_deg": 8,
+        "elevation_deg": 10,
+        "look_at": "presence_body",
+        "anchor_screen_x": 0.58
+      },
+      "direction": "left_then_right_reply",
+      "transition_in": "match_cut",
+      "mechanism_motion": "plate->room ellipsis declared, router screen pos preserved; reversal only at device reply point",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.789,
+      "azimuth_rate_deg_s": 2.24,
+      "elevation_rate_deg_s": 0.0,
+      "distance_rate_pct_s": 16.3,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S21",
+      "line": "L21",
+      "start_s": 59.05,
+      "end_s": 62.42,
+      "duration_s": 3.37,
+      "move_type": "COUNT_SCAN",
+      "cause": {
+        "word": "wellness",
+        "word_t_s": 59.55,
+        "cause_type": "enumeration",
+        "detail_or_scope": "wellness body 59.55 -> security door 60.62 -> occupancy room 61.30, one pan",
+        "move_start_s": 59.43,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 3.4,
+        "azimuth_deg": 8,
+        "elevation_deg": 10,
+        "look_at": "presence_body",
+        "anchor_screen_x": 0.58
+      },
+      "to_state": {
+        "distance_m": 4.2,
+        "azimuth_deg": 18,
+        "elevation_deg": 12,
+        "look_at": "room_zones",
+        "anchor_screen_x": 0.52
+      },
+      "direction": "left_to_right",
+      "transition_in": "continuous",
+      "mechanism_motion": "three zones of same room light in narration order",
+      "settle_hold_s": 0.3,
+      "zoom_ratio": 1.235,
+      "azimuth_rate_deg_s": 2.97,
+      "elevation_rate_deg_s": 0.59,
+      "distance_rate_pct_s": 6.3,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S22",
+      "line": "L22",
+      "start_s": 62.42,
+      "end_s": 65.47,
+      "duration_s": 3.05,
+      "move_type": "RISE_TO_MAP",
+      "cause": {
+        "word": "routines",
+        "word_t_s": 63.74,
+        "cause_type": "mapping",
+        "detail_or_scope": "rise top-down floorplan; routine trail draws inside private spaces 64.27",
+        "move_start_s": 63.62,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 4.2,
+        "azimuth_deg": 18,
+        "elevation_deg": 12,
+        "look_at": "room_zones",
+        "anchor_screen_x": 0.52
+      },
+      "to_state": {
+        "distance_m": 4.8,
+        "azimuth_deg": 10,
+        "elevation_deg": 55,
+        "look_at": "floorplan",
+        "anchor_screen_x": 0.5
+      },
+      "direction": "rise",
+      "transition_in": "continuous",
+      "mechanism_motion": "same room becomes plan by camera rise, not cut to diagram world",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.143,
+      "azimuth_rate_deg_s": 2.62,
+      "elevation_rate_deg_s": 14.1,
+      "distance_rate_pct_s": 4.4,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S23",
+      "line": "L23",
+      "start_s": 65.47,
+      "end_s": 67.8,
+      "duration_s": 2.33,
+      "move_type": "SETTLE_HOLD",
+      "cause": {
+        "word": "never",
+        "word_t_s": 66.24,
+        "cause_type": "thesis_settle",
+        "detail_or_scope": "descend back to room WS then hold: whole field visible",
+        "move_start_s": 66.12,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 4.8,
+        "azimuth_deg": 10,
+        "elevation_deg": 55,
+        "look_at": "floorplan",
+        "anchor_screen_x": 0.5
+      },
+      "to_state": {
+        "distance_m": 4.4,
+        "azimuth_deg": -4,
+        "elevation_deg": 10,
+        "look_at": "room_field",
+        "anchor_screen_x": 0.48
+      },
+      "direction": "descend_then_none",
+      "transition_in": "continuous",
+      "mechanism_motion": "descent reverses S22; hold on thesis, wave field keeps moving in frame",
+      "settle_hold_s": 0.9,
+      "zoom_ratio": 1.091,
+      "azimuth_rate_deg_s": 6.01,
+      "elevation_rate_deg_s": 19.31,
+      "distance_rate_pct_s": 3.7,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S24",
+      "line": "L24",
+      "start_s": 67.8,
+      "end_s": 69.75,
+      "duration_s": 1.95,
+      "move_type": "CONTEXT_PULL",
+      "cause": {
+        "word": "sensor.",
+        "word_t_s": 69.32,
+        "cause_type": "scope_widening",
+        "detail_or_scope": "widest room; walls become sensor surface on 'sensor.'",
+        "move_start_s": 69.2,
+        "anticipation_s": 0.12
+      },
+      "from_state": {
+        "distance_m": 4.4,
+        "azimuth_deg": -4,
+        "elevation_deg": 10,
+        "look_at": "room_field",
+        "anchor_screen_x": 0.48
+      },
+      "to_state": {
+        "distance_m": 5.2,
+        "azimuth_deg": -6,
+        "elevation_deg": 12,
+        "look_at": "room_sensor",
+        "anchor_screen_x": 0.48
+      },
+      "direction": "out_of_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "pull only as far as walls named by sentence; wall glow is mechanism event",
+      "settle_hold_s": 0.4,
+      "zoom_ratio": 1.182,
+      "azimuth_rate_deg_s": 1.03,
+      "elevation_rate_deg_s": 1.03,
+      "distance_rate_pct_s": 8.6,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    },
+    {
+      "id": "S25",
+      "line": "L25",
+      "start_s": 69.75,
+      "end_s": 73.04,
+      "duration_s": 3.29,
+      "move_type": "RETURN_HOME",
+      "cause": {
+        "word": "Check",
+        "word_t_s": 69.75,
+        "cause_type": "cta_bookend",
+        "detail_or_scope": "push back along opening axis to gateway; sensing toggle detail on 'enabled' 71.25",
+        "move_start_s": 69.75,
+        "anticipation_s": 0.0
+      },
+      "from_state": {
+        "distance_m": 5.2,
+        "azimuth_deg": -6,
+        "elevation_deg": 12,
+        "look_at": "room_sensor",
+        "anchor_screen_x": 0.48
+      },
+      "to_state": {
+        "distance_m": 2.0,
+        "azimuth_deg": -4,
+        "elevation_deg": 6,
+        "look_at": "gateway_toggle",
+        "anchor_screen_x": 0.42
+      },
+      "direction": "into_screen",
+      "transition_in": "continuous",
+      "mechanism_motion": "end framing = S01 router framing (bookend proof: same router); settle hold CTA",
+      "settle_hold_s": 1.0,
+      "zoom_ratio": 2.6,
+      "azimuth_rate_deg_s": 0.61,
+      "elevation_rate_deg_s": 1.82,
+      "distance_rate_pct_s": 29.0,
+      "easing": "accelerate_with_mechanism_then_decelerate_settle_0.35-0.50s",
+      "continuity_in": "from_state_equals_prev_to_state"
+    }
+  ],
+  "metrics": {
+    "shots": 25,
+    "real_cuts": 2,
+    "continuous_transitions": 22,
+    "moves_with_declared_cause_pct": 100.0,
+    "continuity_breaks": 0,
+    "continuity_break_pairs": [],
+    "zoom_without_named_detail": 0,
+    "reversals_without_reflection_reply_or_return": 0,
+    "teleports": 0,
+    "fake_orbits_2d_crop": 0,
+    "trigger_punch_zooms": 0,
+    "ping_pong_sources": 0,
+    "settle_hold_s": 15.1,
+    "settle_hold_share_pct": 20.7,
+    "camera_locked_shot_share_pct": 6.8,
+    "camera_moving_share_pct": 79.3,
+    "max_zoom_ratio_per_shot": 2.6,
+    "max_azimuth_rate_deg_s": 8.75,
+    "max_distance_rate_pct_s": 32.4,
+    "median_shot_s": 3.05
+  },
+  "gates": [
+    {
+      "gate": "moves_with_declared_cause_pct",
+      "op": "==",
+      "value": 100,
+      "how": "every shot cause.word in script + cause_type in grammar table"
+    },
+    {
+      "gate": "continuity_breaks",
+      "op": "==",
+      "value": 0,
+      "how": "from_state[i]==to_state[i-1] exact; match_cut preserves anchor_screen_x within 0.08"
+    },
+    {
+      "gate": "zoom_without_named_detail",
+      "op": "==",
+      "value": 0,
+      "how": "REVEAL_PUSH/RETURN_HOME detail named in same line; CONTEXT_PULL scope named in same line"
+    },
+    {
+      "gate": "reversals_without_reflection_reply_or_return",
+      "op": "==",
+      "value": 0,
+      "how": "direction sign change only REFLECTION_TURN/request_reply/RETURN_HOME"
+    },
+    {
+      "gate": "camera_moving_share_pct",
+      "op": "between",
+      "value": [
+        78,
+        90
+      ],
+      "how": "declared settle holds; not 100% filler"
+    },
+    {
+      "gate": "pixel_still_share_pct",
+      "op": "<=",
+      "value": 8,
+      "how": "REA on master; settle holds contain mechanism motion"
+    },
+    {
+      "gate": "max_pixel_still_s",
+      "op": "<=",
+      "value": 0.8,
+      "how": "REA on master"
+    },
+    {
+      "gate": "max_zoom_ratio_per_shot",
+      "op": "<=",
+      "value": 2.6,
+      "how": "plan audit; >1.7 only REVEAL_PUSH/CONTEXT_PULL/RETURN_HOME with named detail/scope"
+    },
+    {
+      "gate": "azimuth_rate_deg_s",
+      "op": "<=",
+      "value": 14,
+      "how": "plan audit per shot"
+    },
+    {
+      "gate": "distance_rate_pct_s",
+      "op": "<=",
+      "value": 35,
+      "how": "plan audit per shot (log distance)"
+    },
+    {
+      "gate": "move_start_minus_cause_word_s",
+      "op": "between",
+      "value": [
+        -0.15,
+        0.1
+      ],
+      "how": "anticipation <=0.15s, never starts a sentence early"
+    },
+    {
+      "gate": "end_hold_readable_s",
+      "op": ">=",
+      "value": 0.35,
+      "how": "settle before next cause, except continuous follow chains"
+    },
+    {
+      "gate": "strength_median_rea",
+      "op": ">=",
+      "value": 12,
+      "how": "keep v3 floor; mechanism events, not camera filler, carry strength"
+    },
+    {
+      "gate": "changed_area_p90_pct",
+      "op": ">=",
+      "value": 12,
+      "how": "REA extra-motion on master"
+    }
+  ],
+  "implementation_notes": [
+    "Replace modulo cycles in make_v3.plan_shots (zooms/focals/cameras by i%N, source parity, transition modulo) with consumption of this declared plan; no cycle may select a move.",
+    "True Blender camera keyframes in ONE scene required for ORBIT_TO_SEE_AROUND/PASS_THROUGH/RISE_TO_MAP; 2D _camera_crop cannot do them and must not fake them (sin-arc 'orbit' banned).",
+    "Remove trigger punch zoom (make_v3 frame(): punch on every trigger word) and ping-pong signal playback (tri reversal) and zoom-through blends to unrelated source.",
+    "Anchor explode timeline must be driven by mechanism state in plan, not episode-progress fraction.",
+    "If interim 2D crop retained: only FOLLOW_SIGNAL/REVEAL_PUSH/CONTEXT_PULL/COUNT_SCAN/SETTLE_HOLD allowed; orbit/pass-through/rise shots must be re-staged in Blender, not simulated."
+  ]
+}

@@ -1,0 +1,538 @@
+{
+ "project": "Storyloom v4 Wi-Fi ONLY",
+ "basis": "v3 master 73.04s, 237 words, 194.7wpm, LUFS -14.03, LRA 3.4, <200Hz 0.452, stereo 0.971 (publish pack)· demo mix 30 cues (25 storyboard + 5 ui_tick micro), bed 8 schedule points, 33 SFX kinds στην παλέτα",
+ "audit_summary": {
+  "v3_cues_in_mix": 30,
+  "keep_or_redesign": 16,
+  "cut": 14,
+  "cut_breakdown": "9 storyboard cues (stamps, riser, marker_snap, lock_clicks, field_settle, plate_click, room_hits, timeline_ticks, exit_whoosh) + 5 ui_tick micro-fillers",
+  "note": "Το '33' του v3 είναι kinds παλέτας· στο Wi-Fi mix ακούστηκαν 30 cues. Από τα 16 που μένουν, κανένα δεν μένει αυτούσιο ως ήχος: 11 επανασχεδιάζονται στη φυσική του γεγονότος, 5 είναι conditional σε οπτικό αντικείμενο"
+ },
+ "audit": [
+  {
+   "line": "L01",
+   "trigger": "moving",
+   "v3_kind": "soft_radio_pulse",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Εκπομπή+ανάκλαση είναι το γεγονός, αλλά ο router εκπέμπει συνεχώς — pulse μόνο ως εγκαθίδρυση γραμματικής TX→echo τη στιγμή που η κίνηση ανιχνεύεται."
+  },
+  {
+   "line": "L02",
+   "trigger": "body",
+   "v3_kind": "two_muted_stamps",
+   "verdict": "CUT",
+   "reason": "Κανένα αντικείμενο δεν σφραγίζει. Διακοσμητική έμφαση στη λέξη. Η διατάραξη πεδίου ήδη ακούστηκε L01· εδώ σιωπή SFX."
+  },
+  {
+   "line": "L03",
+   "trigger": "bounces",
+   "v3_kind": "path_ticks_stagger",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Ανακλάσεις σε τοίχους/έπιπλα/πάτωμα/ανθρώπους = πραγματικά γεγονότα, αν κάθε tick = μία επιφάνεια που χτυπάει η διαδρομή, με pan/υλικό ανά επιφάνεια."
+  },
+  {
+   "line": "L04",
+   "trigger": "measures",
+   "v3_kind": "packet_lock_click",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Μέτρηση CSI υπάρχει, ρελέ/κλείδωμα όχι. Γίνεται sample/phase-lock sonification: ο δέκτης παίρνει δείγμα καναλιού."
+  },
+  {
+   "line": "L05",
+   "trigger": "CSI",
+   "v3_kind": "grid_rise_tone",
+   "verdict": "KEEP-CONDITIONAL",
+   "reason": "Rise tone μόνος του = διακόσμηση. Μένει μόνο αν το CSI grid γεμίζει σειρά-σειρά και κάθε βήμα τόνου = μία σειρά δεδομένων."
+  },
+  {
+   "line": "L06",
+   "trigger": "changes",
+   "v3_kind": "footstep_wave_sweep",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Άνθρωπος περπατάει = βήματα στο πάτωμα είναι ο πραγματικός ήχος. Το whoosh sweep δεν έχει αντικείμενο· αντικαθίσταται."
+  },
+  {
+   "line": "L07",
+   "trigger": "breathing",
+   "v3_kind": "breath_sine_soft",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Αναπνοή = πραγματικός ήχος σώματος, αλλά sine ≠ αναπνοή. Φιλτραρισμένος θόρυβος εισπνοής/εκπνοής συγχρονισμένος με θώρακα+CSI ripple."
+  },
+  {
+   "line": "L08",
+   "trigger": "alerts",
+   "v3_kind": "alert_chime_soft",
+   "verdict": "KEEP-CONDITIONAL",
+   "reason": "Chime μόνο αν φαίνεται ειδοποίηση gateway/τηλεφώνου. Ήχος συσκευής, όχι έμφαση λέξης."
+  },
+  {
+   "line": "L09",
+   "trigger": "disrupted",
+   "v3_kind": "icon_off_clicks",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Κλικ εικονιδίων χωρίς UI = ψεύτικο. Το γεγονός είναι διακοπή/παραμόρφωση σήματος: carrier dropout, απουσία ήχου ως πληροφορία."
+  },
+  {
+   "line": "L10",
+   "trigger": "further",
+   "v3_kind": "riser_low",
+   "verdict": "CUT",
+   "reason": "Καθαρά διακοσμητική ένταση πριν από reveal. Τη στροφή νοήματος την κάνει η αλλαγή bed στο 'But', όχι riser."
+  },
+  {
+   "line": "L11",
+   "trigger": "skeleton",
+   "v3_kind": "joint_ticks",
+   "verdict": "KEEP-CONDITIONAL",
+   "reason": "Ticks μόνο αν κάθε tick = μία άρθρωση που τοποθετεί το μοντέλο στην οθόνη (sonification εκτίμησης πόζας), αραιά, όχι μηχανικό ρολόι."
+  },
+  {
+   "line": "L12",
+   "trigger": "wall",
+   "v3_kind": "wall_thud_field_hum",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Thud = πρόσκρουση, λάθος φυσική: το σήμα περνάει εξασθενημένο. Γίνεται A/B: καθαρό pulse → πνιγμένο (lowpass) πίσω από τοίχο."
+  },
+  {
+   "line": "L13",
+   "trigger": "twenty-four",
+   "v3_kind": "count_up_ticks",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Tick ανά περιοχή που φωτίζεται στο σώμα είναι χαρτογράφηση· 24 ticks = μπουκωμα. Μόνο ορόσημα/ομάδες περιοχών."
+  },
+  {
+   "line": "L14",
+   "trigger": "receivers",
+   "v3_kind": "node_pop_stagger",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "3 TX + 3 RX εμφανίζονται = 6 γεγονότα. Pop ανά κόμβο, διαφορετικός τόνος εκπομπής vs λήψης."
+  },
+  {
+   "line": "L15",
+   "trigger": "lab",
+   "v3_kind": "marker_snap",
+   "verdict": "CUT",
+   "reason": "Snap ετικέτας χωρίς αντικείμενο. Η επιφύλαξη (caveat) θέλει αφαίρεση ήχου, όχι χτύπημα."
+  },
+  {
+   "line": "L16",
+   "trigger": "training",
+   "v3_kind": "lock_clicks",
+   "verdict": "CUT",
+   "reason": "Κανένα κλείδωμα δεν συμβαίνει. Training/placement/access είναι προϋποθέσεις, όχι ηχητικό γεγονός."
+  },
+  {
+   "line": "L17",
+   "trigger": "not",
+   "v3_kind": "field_settle",
+   "verdict": "CUT",
+   "reason": "Settle πάνω σε άρνηση = διακόσμηση. Το 'δεν σε κινηματογραφεί' ακούγεται ως ησυχία πεδίου + bed pullback."
+  },
+  {
+   "line": "L18",
+   "trigger": "standard",
+   "v3_kind": "paper_rise_seal_stamp",
+   "verdict": "KEEP-CONDITIONAL",
+   "reason": "Σφραγίδα μόνο αν φαίνεται έγγραφο/πρότυπο που σφραγίζεται. Φυσικός ήχος χαρτιού+σφραγίδας, μία φορά."
+  },
+  {
+   "line": "L19",
+   "trigger": "amendment",
+   "v3_kind": "plate_click",
+   "verdict": "CUT",
+   "reason": "Πλάκα/κλικ χωρίς αντικείμενο, 1,8s μετά τη σφραγίδα: διπλό χτύπημα για το ίδιο νόημα. Μπουκωμα."
+  },
+  {
+   "line": "L20",
+   "trigger": "presence",
+   "v3_kind": "packet_pings",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Request→measurement→feedback είναι πραγματική ανταλλαγή συσκευών: ζεύγος ερώτηση/απάντηση, όχι τυχαία pings."
+  },
+  {
+   "line": "L21",
+   "trigger": "wellness",
+   "v3_kind": "room_state_soft_hits",
+   "verdict": "CUT",
+   "reason": "Hits σε λίστα χρήσεων χωρίς γεγονότα δωματίου. Λίστα ≠ ήχος."
+  },
+  {
+   "line": "L22",
+   "trigger": "routines",
+   "v3_kind": "timeline_ticks",
+   "verdict": "CUT",
+   "reason": "Ticks μόνο αν timeline/ρολόι προχωράει οπτικά· αλλιώς διακοσμητικό ρολόι. Στο v4 storyboard δεν προϋποτίθεται, άρα κόβεται (επανέρχεται μόνο με οπτικό timeline)."
+  },
+  {
+   "line": "L23",
+   "trigger": "never",
+   "v3_kind": "icon_exit_whoosh",
+   "verdict": "CUT",
+   "reason": "Whoosh εξόδου εικονιδίου πάνω στη θέση του βίντεο = θόρυβος πάνω στο νόημα. Σιωπή + bed strip."
+  },
+  {
+   "line": "L24",
+   "trigger": "sensor",
+   "v3_kind": "low_warm_hit",
+   "verdict": "KEEP-REDESIGN",
+   "reason": "Warm hit = διακοσμητική κορύφωση. Αντικαθίσταται από συντονισμό δωματίου που αναδύεται: αλλάζει η οπτική γωνία ακρόασης, το δωμάτιο 'ακούει'."
+  },
+  {
+   "line": "L25",
+   "trigger": "Check",
+   "v3_kind": "toggle_click_end",
+   "verdict": "KEEP-CONDITIONAL",
+   "reason": "Κλικ διακόπτη μόνο αν φαίνονται ρυθμίσεις gateway με toggle. Πραγματικός ήχος UI ως τελευταία πράξη θεατή."
+  },
+  {
+   "line": "micro",
+   "trigger": "That / gateways / a / request / occupancy-aware",
+   "v3_kind": "ui_tick x5",
+   "verdict": "CUT x5",
+   "reason": "Ρητά μπήκαν μόνο για να περάσει το cue-gap gate ≤4,5s (make_demo.py). Κανένα αντικείμενο, καμία λέξη-γεγονός. Ο ορισμός του μπουκώματος από gate."
+  }
+ ],
+ "v4_cues": [
+  {
+   "id": "S01",
+   "line": "L01",
+   "trigger_word": "moving",
+   "t_word_s_v3": 2.14,
+   "world_event": "Ο router εκπέμπει και η ανάκλαση από το κινούμενο σώμα επιστρέφει στον δέκτη",
+   "sound": "Ένα μαλακό TX pulse από τη θέση του router + χαμηλότερη, καθυστερημένη echo επιστροφή",
+   "physics": "Εκπομπή → ανάκλαση σε σώμα → λήψη. Δύο μέρη, γιατί δύο γεγονότα· η καθυστέρηση/πτώση τόνου = διαδρομή και απώλεια",
+   "visual_sync": "Wavefront φεύγει από router, επιστρέφει από σώμα — ίδιος χρόνος",
+   "continuity": "Εγκαθιδρύει τη γραμματική TX/echo που ξαναχρησιμοποιείται L03, L12, L20. Μία φορά πλήρης, μετά παραλλαγές",
+   "intensity": 0.85
+  },
+  {
+   "id": "S02",
+   "line": "L03",
+   "trigger_word": "bounces",
+   "t_word_s_v3": 6.74,
+   "world_event": "Το σήμα ανακλάται διαδοχικά σε τοίχο, έπιπλο, πάτωμα, άνθρωπο",
+   "sound": "4 σύντομα reflection ticks, ένα ανά επιφάνεια, pan στη θέση της επιφάνειας, θαμπός τόνος τοίχου/πατώματος, μαλακότερος στο σώμα",
+   "physics": "Κάθε ανάκλαση = γεγονός επαφής διαδρομής με επιφάνεια· υλικό και θέση αλλάζουν ήχο",
+   "visual_sync": "Κάθε tick στο frame που η διαδρομή αγγίζει τη συγκεκριμένη επιφάνεια",
+   "continuity": "Εφαρμογή της γραμματικής S01 σε πολλές διαδρομές (multipath)",
+   "intensity": 0.8
+  },
+  {
+   "id": "S03",
+   "line": "L04",
+   "trigger_word": "measures",
+   "t_word_s_v3": 10.22,
+   "world_event": "Ο δέκτης δειγματοληπτεί το κανάλι και εκτιμά την κατάσταση των ανακλάσεων",
+   "sound": "Ένα σύντομο sample blip που 'κλειδώνει' σε σταθερό τόνο (phase resolve), χωρίς μηχανικό κλικ",
+   "physics": "Μέτρηση = δειγματοληψία· η σύγκλιση τόνου χαρτογραφεί την εκτίμηση καναλιού",
+   "visual_sync": "CSI τιμή/κυματομορφή σταθεροποιείται",
+   "continuity": "Προετοιμάζει S04: πρώτα μέτρηση, μετά τα δεδομένα της",
+   "intensity": 0.65
+  },
+  {
+   "id": "S04",
+   "line": "L05",
+   "trigger_word": "CSI",
+   "t_word_s_v3": 15.22,
+   "world_event": "Οι μετρήσεις γίνονται πίνακας δεδομένων (CSI grid)",
+   "sound": "Βηματικοί τόνοι, ένας ανά σειρά grid που γεμίζει — όχι συνεχόμενο rise",
+   "physics": "Sonification δεδομένων: κάθε βήμα = μία σειρά μετρήσεων που καταγράφεται",
+   "visual_sync": "Σειρά-σειρά γέμισμα grid· αν το grid εμφανιστεί ολόκληρο μονομιάς, το cue κόβεται",
+   "continuity": "Ολοκληρώνει S03 (μέτρηση→δεδομένα)",
+   "intensity": 0.7,
+   "conditional_on_visual": "grid fills row by row"
+  },
+  {
+   "id": "S05",
+   "line": "L06",
+   "trigger_word": "changes",
+   "t_word_s_v3": 17.21,
+   "world_event": "Άνθρωπος περπατάει μέσα στο δωμάτιο και αλλάζει το μοτίβο ανακλάσεων",
+   "sound": "Δύο πραγματικά βήματα σε πάτωμα + λεπτή μετατόπιση του field tone μετά το δεύτερο βήμα",
+   "physics": "Βήμα = επαφή ποδιού/πατώματος· η αλλαγή μοτίβου είναι συνέπεια της κίνησης σώματος",
+   "visual_sync": "Βήματα στα frames επαφής ποδιού· field αλλάζει αφού κινηθεί το σώμα",
+   "continuity": "Πρώτος ήχος σώματος· προετοιμάζει αναπνοή S06 (μεγάλη→μικρή κίνηση)",
+   "intensity": 0.7
+  },
+  {
+   "id": "S06",
+   "line": "L07",
+   "trigger_word": "breathing",
+   "t_word_s_v3": 19.41,
+   "world_event": "Θώρακας ανεβοκατεβαίνει με αναπνοή και μεταβάλλει περιοδικά τις ανακλάσεις",
+   "sound": "Μία εισπνοή/εκπνοή φιλτραρισμένου θορύβου, συγχρονισμένη με θώρακα, με αχνό CSI ripple στον ίδιο ρυθμό",
+   "physics": "Αναπνοή = ροή αέρα (θόρυβος, όχι sine)· περιοδική μικρο-κίνηση = περιοδική μεταβολή CSI",
+   "visual_sync": "Θώρακας + CSI κυματομορφή στον ίδιο κύκλο",
+   "continuity": "Κλιμάκωση ευαισθησίας: βήματα S05 → αναπνοή S06",
+   "intensity": 0.8
+  },
+  {
+   "id": "S07",
+   "line": "L08",
+   "trigger_word": "alerts",
+   "t_word_s_v3": 23.38,
+   "world_event": "Το gateway στέλνει ειδοποίηση κίνησης",
+   "sound": "Ένα chime ειδοποίησης συσκευής, μία φορά",
+   "physics": "Ήχος που θα έκανε πραγματικά η συσκευή όταν ειδοποιεί",
+   "visual_sync": "Ειδοποίηση εμφανίζεται σε gateway/τηλέφωνο· χωρίς οπτική ειδοποίηση κόβεται",
+   "continuity": "Πρώτη οικιακή συνέπεια του μηχανισμού",
+   "intensity": 0.8,
+   "conditional_on_visual": "alert notification visible"
+  },
+  {
+   "id": "S08",
+   "line": "L09",
+   "trigger_word": "disrupted",
+   "t_word_s_v3": 25.68,
+   "world_event": "Το σήμα μεταξύ συσκευών διαταράσσεται από το σώμα",
+   "sound": "Σύντομο carrier dropout: ο τόνος σήματος σπάει/χάνεται και επανέρχεται παραμορφωμένος",
+   "physics": "Διατάραξη = απώλεια/παραμόρφωση φέροντος· η απουσία είναι η πληροφορία",
+   "visual_sync": "Διαδρομή σήματος σπάει στο σώμα",
+   "continuity": "Αντίστροφο S01: εκεί ανάκλαση, εδώ διακοπή",
+   "intensity": 0.55
+  },
+  {
+   "id": "S09",
+   "line": "L11",
+   "trigger_word": "skeleton",
+   "t_word_s_v3": 33.3,
+   "world_event": "Το μοντέλο εκτιμά αρθρώσεις σώματος από ανακλάσεις και χτίζει σκελετό",
+   "sound": "Αραιά μαλακά node blips, ένα ανά κύρια άρθρωση που τοποθετείται (όχι όλες)",
+   "physics": "Sonification εκτίμησης: κάθε blip = μία άρθρωση που το μοντέλο εντοπίζει",
+   "visual_sync": "Blip στο frame εμφάνισης κάθε άρθρωσης· αν ο σκελετός εμφανιστεί έτοιμος, κόβεται",
+   "continuity": "Από μοτίβο (S04) σε σώμα: τα δεδομένα γίνονται πόζα",
+   "intensity": 0.75,
+   "conditional_on_visual": "joints placed sequentially"
+  },
+  {
+   "id": "S10",
+   "line": "L12",
+   "trigger_word": "wall",
+   "t_word_s_v3": 34.54,
+   "world_event": "Το σήμα περνάει μέσα από τοίχο και φτάνει εξασθενημένο στην άλλη πλευρά",
+   "sound": "A/B: καθαρό pulse πριν τον τοίχο → ίδιο pulse πνιγμένο/lowpass μετά, χαμηλότερης έντασης",
+   "physics": "Διέλευση υλικού = εξασθένηση υψηλών συχνοτήτων και έντασης, όχι πρόσκρουση",
+   "visual_sync": "Pulse διασχίζει τοίχο, αλλάζει χροιά στο πέρασμα",
+   "continuity": "Παραλλαγή S01 με υλικό ανάμεσα",
+   "intensity": 0.65
+  },
+  {
+   "id": "S11",
+   "line": "L13",
+   "trigger_word": "twenty-four",
+   "t_word_s_v3": 38.13,
+   "world_event": "24 περιοχές σώματος χαρτογραφούνται από σήματα Wi-Fi",
+   "sound": "4 ορόσημα ticks καθώς ομάδες περιοχών φωτίζονται (π.χ. 6/12/18/24), τελευταίο σταθερό",
+   "physics": "Sonification χαρτογράφησης ανά ομάδα περιοχών· 24 ξεχωριστά ticks θα ήταν μπουκωμα χωρίς νέα πληροφορία",
+   "visual_sync": "Κάθε tick όταν φωτίζεται η αντίστοιχη ομάδα",
+   "continuity": "Κλιμάκωση S09: αρθρώσεις → πλήρης χάρτης σώματος",
+   "intensity": 0.65
+  },
+  {
+   "id": "S12",
+   "line": "L14",
+   "trigger_word": "receivers",
+   "t_word_s_v3": 40.54,
+   "world_event": "3 πομποί εκπέμπουν και 3 δέκτες λαμβάνουν, αντικαθιστώντας είσοδο κάμερας",
+   "sound": "3 TX pulses (υψηλότεροι) + 3 RX επιστροφές (χαμηλότερες), ένα ανά κόμβο που εμφανίζεται",
+   "physics": "Εκπομπή και λήψη είναι διαφορετικά γεγονότα, άρα διαφορετική χροιά",
+   "visual_sync": "Κόμβος-κόμβος εμφάνιση TX/RX",
+   "continuity": "Κλείνει την απόδειξη εργαστηρίου με τη διάταξη που την έκανε δυνατή",
+   "intensity": 0.7
+  },
+  {
+   "id": "S13",
+   "line": "L18",
+   "trigger_word": "standard",
+   "t_word_s_v3": 52.02,
+   "world_event": "Η ανίχνευση γίνεται επίσημο πρότυπο (έγγραφο IEEE)",
+   "sound": "Χαρτί + μία σφραγίδα σε έγγραφο",
+   "physics": "Φυσικός ήχος του αντικειμένου που φαίνεται: έγγραφο που επικυρώνεται",
+   "visual_sync": "Σφραγίδα αγγίζει έγγραφο· χωρίς οπτικό έγγραφο κόβεται",
+   "continuity": "Μοναδικός ήχος θεσμικού γεγονότος· γι' αυτό ξεχωρίζει",
+   "intensity": 0.85,
+   "conditional_on_visual": "document stamped on screen"
+  },
+  {
+   "id": "S14",
+   "line": "L20",
+   "trigger_word": "presence",
+   "t_word_s_v3": 58.53,
+   "world_event": "Συσκευή ζητά μέτρηση ανίχνευσης και λαμβάνει feedback παρουσίας",
+   "sound": "Ζεύγος request (σύντομο TX) → response (μαλακότερη επιστροφή), μία ανταλλαγή",
+   "physics": "Αίτημα και απάντηση είναι δύο γεγονότα πρωτοκόλλου με σειρά αιτίου-αποτελέσματος",
+   "visual_sync": "Αίτημα φεύγει, feedback επιστρέφει",
+   "continuity": "Η γραμματική S01 γίνεται πλέον πρωτόκολλο συσκευών",
+   "intensity": 0.7
+  },
+  {
+   "id": "S15",
+   "line": "L24",
+   "trigger_word": "sensor",
+   "t_word_s_v3": 69.32,
+   "world_event": "Το ίδιο το δωμάτιο λειτουργεί ως αισθητήρας",
+   "sound": "Χαμηλός συντονισμός δωματίου αναδύεται κάτω από τη φωνή και μένει — χωρίς hit",
+   "physics": "Αλλαγή οπτικής γωνίας ακρόασης: ακούμε τον χώρο που 'ακούει'. Συντονισμός χώρου, όχι κρούση",
+   "visual_sync": "Field του δωματίου γίνεται ορατό ως ενιαίος χώρος",
+   "continuity": "Τελευταία ηχητική ιδέα· οδηγεί στη σιωπή/CTA",
+   "intensity": 0.6
+  },
+  {
+   "id": "S16",
+   "line": "L25",
+   "trigger_word": "Check",
+   "t_word_s_v3": 69.75,
+   "world_event": "Ο θεατής ελέγχει τη ρύθμιση motion sensing στο gateway",
+   "sound": "Ένα κλικ toggle σε ρυθμίσεις, στο τέλος",
+   "physics": "Ήχος του πραγματικού χειριστηρίου που καλείται να αγγίξει ο θεατής",
+   "visual_sync": "Toggle ρυθμίσεων αλλάζει κατάσταση· χωρίς οπτικό toggle κόβεται",
+   "continuity": "Κλείσιμο με πράξη, όχι με έμφαση",
+   "intensity": 0.8,
+   "conditional_on_visual": "settings toggle visible"
+  }
+ ],
+ "intentional_silence": [
+  {
+   "lines": "L02",
+   "reason": "Διόρθωση παρανόησης (όχι πρόσωπο/όνομα): κανένα γεγονός, μόνο νόημα. Σιωπή SFX."
+  },
+  {
+   "lines": "L10",
+   "reason": "Στροφή 'But researchers pushed further': την κάνει η αλλαγή bed, όχι riser."
+  },
+  {
+   "lines": "L15-L17",
+   "reason": "Caveat/άρνηση: αφαίρεση ήχου = ειλικρίνεια. Bed pullback, κανένα SFX 11,5s — δηλωμένη σιωπή, όχι κενό για γέμισμα."
+  },
+  {
+   "lines": "L19,L21,L22",
+   "reason": "Λεπτομέρεια προτύπου / λίστα χρήσεων / routines: κανένα φυσικό γεγονός. Μόνο bed."
+  },
+  {
+   "lines": "L23",
+   "reason": "Θέση βίντεο: bed strip + φωνή μόνη. Κανένα whoosh πάνω στο νόημα."
+  }
+ ],
+ "bed_plan": [
+  {
+   "state": "intro",
+   "from_line": "L01",
+   "t_s_v3": 0.0,
+   "meaning_turn": "Hook/ερώτηση: router χωρίς κάμερα που 'βλέπει' κίνηση",
+   "change_reason": "Αρχή: pad+sub μόνο, χωρίς drums/arp — αβεβαιότητα, χώρος για φωνή και S01",
+   "layers": "pad 0.50, bass 0.22, arp 0.20, drums 0, sub 0.8 (v3 τιμές)"
+  },
+  {
+   "state": "calm",
+   "from_line": "L03",
+   "t_s_v3": 5.84,
+   "meaning_turn": "Μηχανισμός: ανακλάσεις και μέτρηση εξηγούνται",
+   "change_reason": "Το arp μπαίνει όταν αρχίζει η μέτρηση — το ρυθμικό μοτίβο χαρτογραφεί επαναλαμβανόμενη δειγματοληψία CSI, όχι διακόσμηση",
+   "layers": "pad 0.75, bass 0.5, arp 0.45, drums 0.2, sub 0.95"
+  },
+  {
+   "state": "tension",
+   "from_line": "L10",
+   "t_s_v3": 27.39,
+   "meaning_turn": "Απόδειξη/κλιμάκωση: 'But researchers pushed much further'",
+   "change_reason": "Μία μόνο άνοδος για όλο το εργαστηριακό τόξο L10-L14. Στο v3 theme L10 + tension L11 = δύο αλλαγές σε 2,7s χωρίς στροφή ανάμεσα",
+   "layers": "pad 0.8, bass 1.0, arp 0.95, drums 0.9, sub 1.1"
+  },
+  {
+   "state": "outro_pullback",
+   "from_line": "L15",
+   "t_s_v3": 42.17,
+   "meaning_turn": "Caveat: ελεγχόμενο εργαστήριο, όχι σαλόνι",
+   "change_reason": "Drums/arp φεύγουν μαζί με τον ισχυρισμό που αποσύρεται. Η αφαίρεση είναι το νόημα· δίνει και LRA χωρίς SFX",
+   "layers": "outro τιμές v3: pad 0.85, bass 0.5, arp 0.45, drums 0.15, sub 0.9, macro -5dB"
+  },
+  {
+   "state": "theme",
+   "from_line": "L18",
+   "t_s_v3": 49.3,
+   "meaning_turn": "Συνέπεια: επίσημο πρότυπο, πραγματικός κόσμος",
+   "change_reason": "Πλήρες bed επιστρέφει όταν η ανίχνευση γίνεται θεσμική/οικιακή πραγματικότητα",
+   "layers": "pad 0.85, bass 0.8, arp 0.8, drums 0.65, sub 1.05"
+  },
+  {
+   "state": "outro",
+   "from_line": "L23",
+   "t_s_v3": 65.47,
+   "meaning_turn": "Συμπέρασμα/CTA: η θέση και η πράξη ελέγχου",
+   "change_reason": "Strip σε pad+sub για θέση L23-L24 και CTA L25. Στο v3 drop L24 + outro L25 = κορύφωση και κατάρρευση σε 2s χωρίς νόημα· το drop καταργείται",
+   "layers": "pad 0.85, bass 0.5, arp 0.45, drums 0.15, sub 0.9"
+  }
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "rule": "SFX χωρίς γεγονός κόσμου = 0",
+   "check": "Κάθε cue έχει world_event + physics + visual_sync μη κενά· cue με conditional_on_visual κόβεται αν το οπτικό δεν υπάρχει στο storyboard"
+  },
+  {
+   "id": "G2",
+   "rule": "Music change χωρίς στροφή νοήματος = 0",
+   "check": "Κάθε bed change δηλώνει meaning_turn με trigger λέξη/πρόταση· αλλαγές ≤5, ελάχιστη παραμονή state ≥6s"
+  },
+  {
+   "id": "G3",
+   "rule": "Όχι μπουκωμα πυκνότητας",
+   "check": "SFX cues ≤16 σε ~73s (≤13,2/min)· ελάχιστη απόσταση onset ≥1,2s εκτός δηλωμένων ακολουθιών χαρτογράφησης (S02/S09/S11/S12) όπου κάθε υπο-ήχος = ένα οπτικό γεγονός"
+  },
+  {
+   "id": "G4",
+   "rule": "Cue gap χωρίς filler",
+   "check": "Μέγιστο κενό SFX ≤12s ΚΑΙ κάθε κενό >6s δηλωμένο ως intentional silence με λόγο. Απαγορεύεται micro-cue για να περάσει gate (το v3 ui_tick x5 είναι το αντιπαράδειγμα). Το παλιό cue_gap ≤4,5s + events/min ≥15 καταργούνται: προκαλούσαν μπουκωμα"
+  },
+  {
+   "id": "G5",
+   "rule": "Whoosh/click whitelist",
+   "check": "whoosh=0 εκτός πραγματικής κίνησης αέρα/αντικειμένου στην οθόνη· click μόνο σε ορατό χειριστήριο/συσκευή (S07,S13,S16). Servo/ratchet/stamp-έμφασης/riser/drop-hit απαγορευμένα χωρίς αντικείμενο"
+  },
+  {
+   "id": "G6",
+   "rule": "Loudness όπως v3",
+   "check": "-14,0 ±0,5 LUFS integrated, true peak ≤-1,0 dBTP, 0 clipping"
+  },
+  {
+   "id": "G7",
+   "rule": "Δυναμική όπως v3 master",
+   "check": "LRA ≥2,5 LU, στόχος ~3,4 (v3 master 3,4· v4 demo 2,79 με μισά SFX)· η δυναμική έρχεται από bed pullbacks/macro, όχι από πυκνότητα SFX"
+  },
+  {
+   "id": "G8",
+   "rule": "Stereo + sub όπως v3",
+   "check": "Stereo correlation ≤0,98 (v3 master 0,971, demo 0,936)· <200Hz μερίδιο ενέργειας ≥0,35 (v3 master 0,452), sub stem παρόν σε όλα τα states"
+  },
+  {
+   "id": "G9",
+   "rule": "Σιωπές με νόημα",
+   "check": "Καμία ακούσια νεκρή σιωπή >0,7s στο master (bed/φωνή συνεχίζουν)· δηλωμένες SFX-σιωπές ≥4 γραμμές (L02, L10, L15-L17, L23)"
+  },
+  {
+   "id": "G10",
+   "rule": "Word-lock",
+   "check": "Κάθε cue δεμένο σε trigger word με occurrence· missing/ambiguous = error, ποτέ guessed (κρατιέται από v3). Lead μόνο όπου η φυσική προηγείται της λέξης (S10 πέρασμα τοίχου)"
+  }
+ ],
+ "demo": {
+  "file": "wifi-v4-sound-demo.mp3/.wav",
+  "method": "Υπάρχον voice stem v3 + sound_v3.py (PC έκδοση) με τα 16 v4 cues προσεγγισμένα από υπάρχοντα kinds και v4 bed schedule· οι επανασχεδιασμένες χροιές (βήματα, αναπνοή θορύβου, dropout, A/B τοίχου, συντονισμός δωματίου) ΔΕΝ υπάρχουν ακόμη ως σύνθεση — το demo αποδεικνύει πυκνότητα/bed/στάθμες, όχι τελικές χροιές",
+  "measured": {
+   "duration_s": 73.041,
+   "lufs": -14.1,
+   "true_peak_dbtp": -2.01,
+   "lra_lu": 2.79,
+   "stereo_correlation": 0.977,
+   "low200_share": 0.519,
+   "cue_count": 16,
+   "cue_gap_max_s": 11.48,
+   "events_per_min": 13.14,
+   "old_v3_gates_failures": [
+    "cue gap 11.48s > 4.5s",
+    "events/min 13.14 < 15.0"
+   ],
+   "note": "Αποτυγχάνει ΜΟΝΟ στα παλιά gates πυκνότητας που το v4 καταργεί — απόδειξη ότι αυτά προκαλούσαν το μπουκωμα. Όλα τα gates ποιότητας (LUFS/TP/LRA/stereo/sub) περνούν."
+  }
+ }
+}
