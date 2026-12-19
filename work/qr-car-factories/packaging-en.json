@@ -1,0 +1,22 @@
+{
+  "title": "QR Codes Began In Car Factories",
+  "thumbnail_text": "7,000 CHARACTERS",
+  "thumbnail_sub": "BORN IN A CAR FACTORY",
+  "thumbnail_line": 11,
+  "promise": "contradiction 0-6s, answer key by ~12s, promise fulfilled <=30s",
+  "sources": [
+    "https://www.denso-wave.com/en/system/qr/qr30th/",
+    "https://www.denso-wave.com/en/adcd/info/detail__190808_01.html",
+    "https://www.denso-wave.com/en/adcd/info/detail__201007-01.html"
+  ],
+  "claim_notes": "'Open patents/free' does not mean the trademark is free or every use is standard-free; script avoids the legal generalisation. '7,000 characters' is about/up-to depending on character type and version; on-screen label says 'about 7,000'. The QR drawn is schematic, not a scannable code to an unknown destination.",
+  "language": "en",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "preview_canvas": [
+    720,
+    1280
+  ]
+}

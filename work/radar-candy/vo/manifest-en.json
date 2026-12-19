@@ -1,0 +1,224 @@
+{
+  "sampleRate": 24000,
+  "voice": "af_heart",
+  "speed": 1.335,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "A wartime radar tube melted candy inside an engineer's pocket.",
+      "samples": 74752,
+      "startSample": 0,
+      "endSample": 74752
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "That strange accident suddenly helped turn military radar into microwave cooking.",
+      "samples": 84480,
+      "startSample": 74752,
+      "endSample": 159232
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "Percy Spencer worked on magnetrons for Raytheon during wartime.",
+      "samples": 66560,
+      "startSample": 159232,
+      "endSample": 225792
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "Magnetrons generated the high-frequency waves powering essential Allied radar equipment.",
+      "samples": 101376,
+      "startSample": 225792,
+      "endSample": 327168
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "Spencer redesigned a British magnetron for faster mass manufacture.",
+      "samples": 80896,
+      "startSample": 327168,
+      "endSample": 408064
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "In nineteen forty-five, Spencer noticed his pocket candy melting.",
+      "samples": 69120,
+      "startSample": 408064,
+      "endSample": 477184
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "He next tested popcorn kernels beside the operating magnetron tube.",
+      "samples": 77312,
+      "startSample": 477184,
+      "endSample": 554496
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "The kernels popped, proving invisible energy could cook food.",
+      "samples": 59904,
+      "startSample": 554496,
+      "endSample": 614400
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "An egg test splattered a colleague, confirming the effect.",
+      "samples": 54272,
+      "startSample": 614400,
+      "endSample": 668672
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "Spencer filed his first microwave cooking patent that same year.",
+      "samples": 62464,
+      "startSample": 668672,
+      "endSample": 731136
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "Its title sounded plain: Method of Treating Foodstuffs.",
+      "samples": 57856,
+      "startSample": 731136,
+      "endSample": 788992
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "But the first commercial oven was really no kitchen appliance.",
+      "samples": 63488,
+      "startSample": 788992,
+      "endSample": 852480
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "Radaranges marketed from nineteen forty-seven stood almost six feet.",
+      "samples": 75264,
+      "startSample": 852480,
+      "endSample": 927744
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "They weighed close to seven hundred fifty pounds each.",
+      "samples": 48640,
+      "startSample": 927744,
+      "endSample": 976384
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "Restaurants, not homes, were their realistic first customers then.",
+      "samples": 67584,
+      "startSample": 976384,
+      "endSample": 1043968
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "His patent compared egg cooking against conventional electric heating.",
+      "samples": 69632,
+      "startSample": 1043968,
+      "endSample": 1113600
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "It also described a conveyor moving food through microwaves.",
+      "samples": 66048,
+      "startSample": 1113600,
+      "endSample": 1179648
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "A home model arrived in nineteen fifty-five, still bulky.",
+      "samples": 61952,
+      "startSample": 1179648,
+      "endSample": 1241600
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "It cost one thousand two hundred ninety-five dollars then.",
+      "samples": 51712,
+      "startSample": 1241600,
+      "endSample": 1293312
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "Smaller Japanese magnetrons later made compact ovens practical finally.",
+      "samples": 80384,
+      "startSample": 1293312,
+      "endSample": 1373696
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "Amana introduced a compact countertop model in nineteen sixty-seven.",
+      "samples": 75776,
+      "startSample": 1373696,
+      "endSample": 1449472
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "It sold for four hundred ninety-five dollars at launch.",
+      "samples": 51200,
+      "startSample": 1449472,
+      "endSample": 1500672
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "Even then, household adoption took another couple of decades.",
+      "samples": 60928,
+      "startSample": 1500672,
+      "endSample": 1561600
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "The candy story sounds too neat for real invention.",
+      "samples": 51712,
+      "startSample": 1561600,
+      "endSample": 1613312
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "The Library of Congress says no source named it.",
+      "samples": 49152,
+      "startSample": 1613312,
+      "endSample": 1662464
+    },
+    {
+      "id": "L26",
+      "file": "L26-en.wav",
+      "text": "But the patent, popcorn, and giant oven are documented.",
+      "samples": 62976,
+      "startSample": 1662464,
+      "endSample": 1725440
+    },
+    {
+      "id": "L27",
+      "file": "L27-en.wav",
+      "text": "Radar searched skies; its tube learned to heat dinner.",
+      "samples": 53248,
+      "startSample": 1725440,
+      "endSample": 1778688
+    }
+  ],
+  "totalSamples": 1778688
+}

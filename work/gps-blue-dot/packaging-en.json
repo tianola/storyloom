@@ -1,0 +1,21 @@
+{
+  "title": "Einstein Keeps Your Blue Dot Honest",
+  "thumbnail_text": "TIME DRIFTS",
+  "thumbnail_sub": "38 MICROSECONDS A DAY",
+  "thumbnail_line": 2,
+  "promise": "contradiction 0-6s, answer key by ~12s, promise fulfilled <=30s",
+  "sources": [
+    "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html?v=1",
+    "http://www.gps.gov/gps"
+  ],
+  "claim_notes": "The ~10 km/day figure is a classic simplified estimate (Ohio State/Ashby), labelled 'estimate' on screen; not a literal daily drift of every modern map. No claim Einstein designed GPS; no fake equation shown as proof.",
+  "language": "en",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "preview_canvas": [
+    720,
+    1280
+  ]
+}

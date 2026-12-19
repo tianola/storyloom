@@ -1,0 +1,224 @@
+{
+  "sampleRate": 24000,
+  "voice": "af_heart",
+  "speed": 1.335,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "This blue dot only works because Einstein was right about time.",
+      "samples": 65536,
+      "startSample": 0,
+      "endSample": 65536
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "Above it, satellite clocks gain thirty-eight microseconds every single day.",
+      "samples": 74752,
+      "startSample": 65536,
+      "endSample": 140288
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "Your phone is not really asking satellites where you are.",
+      "samples": 53760,
+      "startSample": 140288,
+      "endSample": 194048
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "It listens to precise times broadcast from orbit overhead.",
+      "samples": 63488,
+      "startSample": 194048,
+      "endSample": 257536
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "Each signal travels at light speed toward your receiver below.",
+      "samples": 62976,
+      "startSample": 257536,
+      "endSample": 320512
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "Tiny arrival differences become distances from several satellites above.",
+      "samples": 78336,
+      "startSample": 320512,
+      "endSample": 398848
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "Geometry turns those distances into one position on Earth.",
+      "samples": 65536,
+      "startSample": 398848,
+      "endSample": 464384
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "Satellites orbit about twenty thousand kilometres above the Earth.",
+      "samples": 65024,
+      "startSample": 464384,
+      "endSample": 529408
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "They circle the planet roughly twice every single day.",
+      "samples": 55296,
+      "startSample": 529408,
+      "endSample": 584704
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "Each carries an atomic clock built for nanosecond timing.",
+      "samples": 60928,
+      "startSample": 584704,
+      "endSample": 645632
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "Useful fixes need timing accurate within thirty nanoseconds.",
+      "samples": 70144,
+      "startSample": 645632,
+      "endSample": 715776
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "But motion makes satellite clocks tick slightly slower daily.",
+      "samples": 58880,
+      "startSample": 715776,
+      "endSample": 774656
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "Weaker gravity makes those same clocks tick faster instead.",
+      "samples": 57856,
+      "startSample": 774656,
+      "endSample": 832512
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "The second effect wins by thirty-eight microseconds every day.",
+      "samples": 68096,
+      "startSample": 832512,
+      "endSample": 900608
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "Thirty-eight microseconds equals thirty-eight thousand nanoseconds of error.",
+      "samples": 78336,
+      "startSample": 900608,
+      "endSample": 978944
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "That is enormous beside the precision navigation actually needs.",
+      "samples": 68096,
+      "startSample": 978944,
+      "endSample": 1047040
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "That sounds tiny until light turns time into distance.",
+      "samples": 58368,
+      "startSample": 1047040,
+      "endSample": 1105408
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "Ignore relativity, and position errors pile up fast daily.",
+      "samples": 64000,
+      "startSample": 1105408,
+      "endSample": 1169408
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "One classic estimate reaches roughly ten kilometres each day.",
+      "samples": 65024,
+      "startSample": 1169408,
+      "endSample": 1234432
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "So engineers set satellite clocks slow before launch day.",
+      "samples": 54784,
+      "startSample": 1234432,
+      "endSample": 1289216
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "In orbit, relativity pushes them back toward correct time.",
+      "samples": 62464,
+      "startSample": 1289216,
+      "endSample": 1351680
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "Receivers also apply corrections using orbital data they receive.",
+      "samples": 73216,
+      "startSample": 1351680,
+      "endSample": 1424896
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "Ground stations monitor satellites and adjust their clocks too.",
+      "samples": 64000,
+      "startSample": 1424896,
+      "endSample": 1488896
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "That hidden maintenance keeps the whole timing system honest.",
+      "samples": 58880,
+      "startSample": 1488896,
+      "endSample": 1547776
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "Timing would rot, and every distance would rot too.",
+      "samples": 48128,
+      "startSample": 1547776,
+      "endSample": 1595904
+    },
+    {
+      "id": "L26",
+      "file": "L26-en.wav",
+      "text": "The blue dot would wander away from your street.",
+      "samples": 44544,
+      "startSample": 1595904,
+      "endSample": 1640448
+    },
+    {
+      "id": "L27",
+      "file": "L27-en.wav",
+      "text": "So navigation is relativity, hidden inside an everyday map.",
+      "samples": 68608,
+      "startSample": 1640448,
+      "endSample": 1709056
+    }
+  ],
+  "totalSamples": 1709056
+}

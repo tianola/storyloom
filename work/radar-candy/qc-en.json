@@ -1,0 +1,265 @@
+{
+  "summary": {
+    "slug": "radar-candy",
+    "title": "Radar Melted Candy, Invented Microwave Cooking",
+    "file": "F:\\AI-PROJECTS\\longform-explainer\\work\\radar-candy\\radar-candy-en.mp4",
+    "duration_s": 74.8,
+    "words": 249,
+    "wpm": 199.7,
+    "words_first_6s": 20,
+    "words_first_30s": 94,
+    "events": 27,
+    "events_per_min": 21.66,
+    "word_sync": {
+      "median_dist_s": 0.056,
+      "within_0_3_pct": 100.0,
+      "words": 249
+    },
+    "max_still_s": 0.6,
+    "dark_median_pct": 55.3,
+    "loudness": {
+      "lufs_i": -14.07,
+      "true_peak_dbtp": -1.49,
+      "lra": 1.5
+    },
+    "hook": {
+      "events_first_6s": 2,
+      "events_first_12s": 4,
+      "first_event_t": 1.2
+    },
+    "qc_verdict": "PASS",
+    "qc_findings": [],
+    "density_verdict": "PASS",
+    "density_failed_gaps": [],
+    "density_gaps": {
+      "materials": {
+        "pass": true,
+        "detail": "12 anchor kinds with material textures (min 5)"
+      },
+      "depth_light_shadow_reflection": {
+        "pass": true,
+        "detail": "theme=lab_warm 3-layer parallax set, practicals, contact shadows, floor reflection"
+      },
+      "set_dressing": {
+        "pass": true,
+        "detail": "26 distinct overlay/dressing elements (min 10)"
+      },
+      "anchor_anatomy": {
+        "pass": true,
+        "detail": "12/27 lines open/explode anchor anatomy (44%, min 20%)"
+      },
+      "micro_animation": {
+        "pass": true,
+        "detail": "max still 0.6s (max 2.0s); continuous micro-motion declared every line"
+      },
+      "typography": {
+        "pass": true,
+        "detail": "labels 27/27 lines, 8 hero numbers, word-by-word captions"
+      },
+      "sound_hits": {
+        "pass": true,
+        "detail": "27/27 events carry a declared sound hit on the trigger word"
+      },
+      "human_scale": {
+        "pass": true,
+        "detail": "10/27 lines carry hand/figure/scale (37%, min 15%)"
+      },
+      "grade_grain_vignette": {
+        "pass": true,
+        "detail": "one shared finish pass: grade LUT + vignette + cycling grain (engine.Scene.frame)"
+      },
+      "event_density": {
+        "pass": true,
+        "detail": "21.66 motion events/min (min 15.0 for short)"
+      },
+      "word_lock": {
+        "pass": true,
+        "detail": "median 0.056s, 100.0% within 0.3s"
+      },
+      "loudness": {
+        "pass": true,
+        "detail": "-14.07 LUFS, TP -1.49 dBTP"
+      },
+      "dark_base": {
+        "pass": true,
+        "detail": "dark median 55.3% (min 40.0%)"
+      },
+      "packaging": {
+        "pass": true,
+        "detail": "title 6 words, thumbnail 2 words, 2 sources"
+      }
+    }
+  },
+  "measured": {
+    "file": "radar-candy-en.mp4",
+    "duration_s": 74.8,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_bit_rate": 253798,
+    "subtitle_streams": 1,
+    "subtitle_languages": [
+      "eng"
+    ],
+    "motion_events": [
+      {
+        "t": 1.2,
+        "strength": 12.94
+      },
+      {
+        "t": 3.2,
+        "strength": 5.32
+      },
+      {
+        "t": 7.0,
+        "strength": 12.52
+      },
+      {
+        "t": 11.2,
+        "strength": 14.55
+      },
+      {
+        "t": 13.7,
+        "strength": 6.2
+      },
+      {
+        "t": 16.3,
+        "strength": 5.62
+      },
+      {
+        "t": 19.6,
+        "strength": 6.14
+      },
+      {
+        "t": 20.7,
+        "strength": 6.82
+      },
+      {
+        "t": 23.7,
+        "strength": 7.43
+      },
+      {
+        "t": 25.1,
+        "strength": 5.81
+      },
+      {
+        "t": 26.2,
+        "strength": 9.4
+      },
+      {
+        "t": 28.0,
+        "strength": 5.6
+      },
+      {
+        "t": 29.7,
+        "strength": 13.31
+      },
+      {
+        "t": 32.9,
+        "strength": 10.6
+      },
+      {
+        "t": 40.8,
+        "strength": 6.64
+      },
+      {
+        "t": 43.6,
+        "strength": 10.25
+      },
+      {
+        "t": 47.3,
+        "strength": 8.81
+      },
+      {
+        "t": 50.4,
+        "strength": 13.42
+      },
+      {
+        "t": 51.8,
+        "strength": 6.86
+      },
+      {
+        "t": 54.0,
+        "strength": 14.83
+      },
+      {
+        "t": 59.9,
+        "strength": 10.02
+      },
+      {
+        "t": 62.6,
+        "strength": 9.45
+      },
+      {
+        "t": 65.1,
+        "strength": 12.63
+      },
+      {
+        "t": 66.2,
+        "strength": 8.3
+      },
+      {
+        "t": 69.0,
+        "strength": 13.45
+      },
+      {
+        "t": 71.4,
+        "strength": 21.71
+      },
+      {
+        "t": 73.9,
+        "strength": 21.39
+      }
+    ],
+    "events_per_min": 21.66,
+    "still_share_pct": 28.51,
+    "max_still_s": 0.6,
+    "still_runs": [
+      [
+        26.7,
+        27.0
+      ],
+      [
+        35.1,
+        35.5
+      ],
+      [
+        37.1,
+        37.6
+      ],
+      [
+        54.7,
+        55.3
+      ],
+      [
+        70.1,
+        70.5
+      ]
+    ],
+    "dark_median_pct": 55.3,
+    "loudness": {
+      "lufs_i": -14.07,
+      "true_peak_dbtp": -1.49,
+      "lra": 1.5
+    },
+    "color": {
+      "saturation_mean": 0.159,
+      "black_clip_pct": 0.0,
+      "white_clip_pct": 0.0
+    },
+    "word_sync": {
+      "median_dist_s": 0.056,
+      "within_0_3_pct": 100.0,
+      "words": 249
+    },
+    "hook": {
+      "events_first_6s": 2,
+      "events_first_12s": 4,
+      "first_event_t": 1.2
+    }
+  }
+}

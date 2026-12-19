@@ -1,0 +1,133 @@
+1
+00:00:00,037 --> 00:00:02,560
+The first webcam watched shared coffee,
+not people or streets.
+
+2
+00:00:02,600 --> 00:00:05,184
+Researchers just wanted to know if the
+shared pot was empty.
+
+3
+00:00:05,224 --> 00:00:08,256
+In nineteen ninety-one, fifteen Cambridge
+researchers shared one machine.
+
+4
+00:00:08,293 --> 00:00:10,901
+It sat in the Trojan Room, away from their
+scattered offices.
+
+5
+00:00:10,984 --> 00:00:13,333
+Fresh coffee mattered, but wasted trips
+mattered even more.
+
+6
+00:00:13,370 --> 00:00:16,128
+Quentin Stafford-Fraser and Paul Jardetzky
+rigged a spare camera.
+
+7
+00:00:16,165 --> 00:00:19,243
+A frame grabber sent small grainy images
+across internal desktops.
+
+8
+00:00:19,280 --> 00:00:21,376
+The picture refreshed only about three
+times each minute.
+
+9
+00:00:21,413 --> 00:00:24,320
+Stafford-Fraser called his client program
+XCoffee for desktops.
+
+10
+00:00:24,357 --> 00:00:27,072
+That tiny window answered one question
+before anyone walked.
+
+11
+00:00:27,112 --> 00:00:28,843
+Is there coffee left, or is the pot empty?
+
+12
+00:00:28,905 --> 00:00:31,830
+Two years later, browsers finally learned
+to display images online.
+
+13
+00:00:31,894 --> 00:00:34,986
+On twenty-two November nineteen
+ninety-three, the pot reached wider web.
+
+14
+00:00:35,027 --> 00:00:37,462
+Anyone connected could watch coffee from
+across the planet.
+
+15
+00:00:37,501 --> 00:00:40,106
+An Australian viewer complained the image
+looked dark overnight.
+
+16
+00:00:40,144 --> 00:00:42,176
+The team added a lamp for Southern
+Hemisphere daytime.
+
+17
+00:00:42,216 --> 00:00:44,992
+Visitors arrived, newspapers noticed, and
+the pot became famous.
+
+18
+00:00:45,032 --> 00:00:47,253
+After three years, it reached its
+millionth view online.
+
+19
+00:00:47,315 --> 00:00:49,344
+Yet the feed still showed almost nothing
+happening daily.
+
+20
+00:00:49,381 --> 00:00:52,011
+That mundanity was exactly the
+breakthrough hiding in plain sight.
+
+21
+00:00:52,051 --> 00:00:54,891
+Live pictures no longer belonged only to
+television broadcasters.
+
+22
+00:00:54,931 --> 00:00:57,494
+In two thousand one, the laboratory moved
+buildings finally.
+
+23
+00:00:57,530 --> 00:00:59,626
+The camera switched off during that
+clear-out that August.
+
+24
+00:00:59,664 --> 00:01:02,720
+That longest-serving pot sold for three
+thousand three hundred fifty pounds.
+
+25
+00:01:02,782 --> 00:01:04,619
+Der Spiegel bought it and put it back
+online.
+
+26
+00:01:04,659 --> 00:01:06,966
+This time, however, the famous pot
+contained no coffee.
+
+27
+00:01:07,027 --> 00:01:09,333
+Video calls inherited a machine built to
+avoid walking.

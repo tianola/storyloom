@@ -1,0 +1,20 @@
+{
+  "title": "First Webcam Watched Only Coffee",
+  "thumbnail_text": "EMPTY AGAIN?",
+  "thumbnail_sub": "THE FIRST WEBCAM",
+  "thumbnail_line": 2,
+  "promise": "contradiction 0-6s, answer key by ~12s, promise fulfilled <=30s",
+  "sources": [
+    "https://www.cai.cam.ac.uk/news/caian-coffee-pot-and-webcam-award-winning-combination"
+  ],
+  "claim_notes": "'First webcam' depends on definition: 1991 local network, 1993 web - script separates the two explicitly. The auctioned pot was the longest-serving one, not necessarily the original 1991 pot; script says 'longest-serving'. No fake newspaper headlines shown.",
+  "language": "en",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "preview_canvas": [
+    720,
+    1280
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "episode": "first-webcam-coffee",
+  "title": "First Webcam Watched Only Coffee",
+  "theme": "corridor",
+  "format": "vertical 1080x1920 master / 720x1280 preview, 60-90s short, voice-first",
+  "anchor": "one anchor transforms, 0 hard cuts, accent #d9822b = hidden layer",
+  "lines": [
+    {
+      "id": "L01",
+      "text_en": "The first webcam watched shared coffee, not people or streets.",
+      "trigger_word": "coffee",
+      "label": "THE FIRST WEBCAM",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "grainy_twin"
+      ],
+      "sound_cue": "drip",
+      "word_cue": {
+        "trigger_word": "coffee",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 0.037,
+      "end_s": 2.56,
+      "trigger_at_s": 1.062
+    },
+    {
+      "id": "L02",
+      "text_en": "Researchers just wanted to know if the shared pot was empty.",
+      "trigger_word": "empty",
+      "label": "IS IT EMPTY?",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "level_drop",
+        "cup"
+      ],
+      "sound_cue": "cuptap",
+      "word_cue": {
+        "trigger_word": "empty",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 2.6,
+      "end_s": 5.184,
+      "trigger_at_s": 4.825
+    },
+    {
+      "id": "L03",
+      "text_en": "In nineteen ninety-one, fifteen Cambridge researchers shared one machine.",
+      "trigger_word": "fifteen",
+      "label": "CAMBRIDGE, 1991",
+      "hero": "15 people",
+      "anchor": "corridor",
+      "overlays": [
+        "people",
+        "pot_small"
+      ],
+      "sound_cue": "murmur",
+      "word_cue": {
+        "trigger_word": "fifteen",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 5.224,
+      "end_s": 8.256,
+      "trigger_at_s": 6.399
+    },
+    {
+      "id": "L04",
+      "text_en": "It sat in the Trojan Room, away from their scattered offices.",
+      "trigger_word": "Trojan",
+      "label": "THE TROJAN ROOM",
+      "hero": null,
+      "anchor": "corridor",
+      "overlays": [
+        "doors",
+        "pot_small"
+      ],
+      "sound_cue": "steps",
+      "word_cue": {
+        "trigger_word": "Trojan",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 8.293,
+      "end_s": 10.901,
+      "trigger_at_s": 8.793
+    },
+    {
+      "id": "L05",
+      "text_en": "Fresh coffee mattered, but wasted trips mattered even more.",
+      "trigger_word": "wasted",
+      "label": "WASTED TRIPS",
+      "hero": null,
+      "anchor": "corridor",
+      "overlays": [
+        "walker",
+        "empty_cup"
+      ],
+      "sound_cue": "clink",
+      "word_cue": {
+        "trigger_word": "wasted",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 10.984,
+      "end_s": 13.333,
+      "trigger_at_s": 12.109
+    },
+    {
+      "id": "L06",
+      "text_en": "Quentin Stafford-Fraser and Paul Jardetzky rigged a spare camera.",
+      "trigger_word": "camera",
+      "label": "A SPARE CAMERA",
+      "hero": null,
+      "anchor": "rig",
+      "overlays": [
+        "hands",
+        "names"
+      ],
+      "sound_cue": "screwdriver",
+      "word_cue": {
+        "trigger_word": "camera",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 13.37,
+      "end_s": 16.128,
+      "trigger_at_s": 15.795
+    },
+    {
+      "id": "L07",
+      "text_en": "A frame grabber sent small grainy images across internal desktops.",
+      "trigger_word": "grainy",
+      "label": "FRAME GRABBER",
+      "hero": null,
+      "anchor": "crt",
+      "overlays": [
+        "cable",
+        "grainy_twin"
+      ],
+      "sound_cue": "crthum",
+      "word_cue": {
+        "trigger_word": "grainy",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 16.165,
+      "end_s": 19.243,
+      "trigger_at_s": 17.29
+    },
+    {
+      "id": "L08",
+      "text_en": "The picture refreshed only about three times each minute.",
+      "trigger_word": "three",
+      "label": "REFRESH RATE",
+      "hero": "3 / min",
+      "anchor": "crt",
+      "overlays": [
+        "refresh3"
+      ],
+      "sound_cue": "blips",
+      "word_cue": {
+        "trigger_word": "three",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 19.28,
+      "end_s": 21.376,
+      "trigger_at_s": 20.48
+    },
+    {
+      "id": "L09",
+      "text_en": "Stafford-Fraser called his client program XCoffee for desktops.",
+      "trigger_word": "XCoffee",
+      "label": "XCOFFEE",
+      "hero": null,
+      "anchor": "crt",
+      "overlays": [
+        "xwindow"
+      ],
+      "sound_cue": "click",
+      "word_cue": {
+        "trigger_word": "XCoffee",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 21.413,
+      "end_s": 24.32,
+      "trigger_at_s": 23.063
+    },
+    {
+      "id": "L10",
+      "text_en": "That tiny window answered one question before anyone walked.",
+      "trigger_word": "answered",
+      "label": "ANSWERED FIRST",
+      "hero": null,
+      "anchor": "crt",
+      "overlays": [
+        "seated",
+        "cup"
+      ],
+      "sound_cue": "sip",
+      "word_cue": {
+        "trigger_word": "answered",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 24.357,
+      "end_s": 27.072,
+      "trigger_at_s": 25.132
+    },
+    {
+      "id": "L11",
+      "text_en": "Is there coffee left, or is the pot empty?",
+      "trigger_word": "empty",
+      "label": "LEFT, OR EMPTY?",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "level_wave"
+      ],
+      "sound_cue": "slosh",
+      "word_cue": {
+        "trigger_word": "empty",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 27.112,
+      "end_s": 28.843,
+      "trigger_at_s": 28.462
+    },
+    {
+      "id": "L12",
+      "text_en": "Two years later, browsers finally learned to display images online.",
+      "trigger_word": "browsers",
+      "label": "BROWSERS LEARN IMAGES",
+      "hero": null,
+      "anchor": "browser",
+      "overlays": [
+        "pot_small"
+      ],
+      "sound_cue": "whoosh",
+      "word_cue": {
+        "trigger_word": "browsers",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 28.905,
+      "end_s": 31.83,
+      "trigger_at_s": 29.73
+    },
+    {
+      "id": "L13",
+      "text_en": "On twenty-two November nineteen ninety-three, the pot reached wider web.",
+      "trigger_word": "ninety-three",
+      "label": "22 NOV 1993",
+      "hero": "1993",
+      "anchor": "browser",
+      "overlays": [
+        "uplink",
+        "building"
+      ],
+      "sound_cue": "uplink",
+      "word_cue": {
+        "trigger_word": "ninety-three",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 31.894,
+      "end_s": 34.986,
+      "trigger_at_s": 33.069
+    },
+    {
+      "id": "L14",
+      "text_en": "Anyone connected could watch coffee from across the planet.",
+      "trigger_word": "planet",
+      "label": "ACROSS THE PLANET",
+      "hero": null,
+      "anchor": "world",
+      "overlays": [
+        "screens"
+      ],
+      "sound_cue": "blips",
+      "word_cue": {
+        "trigger_word": "planet",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 35.027,
+      "end_s": 37.462,
+      "trigger_at_s": 37.127
+    },
+    {
+      "id": "L15",
+      "text_en": "An Australian viewer complained the image looked dark overnight.",
+      "trigger_word": "dark",
+      "label": "TOO DARK OVERNIGHT",
+      "hero": null,
+      "anchor": "world",
+      "overlays": [
+        "dark_screen"
+      ],
+      "sound_cue": "darktone",
+      "word_cue": {
+        "trigger_word": "dark",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 37.501,
+      "end_s": 40.106,
+      "trigger_at_s": 39.426
+    },
+    {
+      "id": "L16",
+      "text_en": "The team added a lamp for Southern Hemisphere daytime.",
+      "trigger_word": "lamp",
+      "label": "THE LAMP",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "lamp"
+      ],
+      "sound_cue": "lampclick",
+      "word_cue": {
+        "trigger_word": "lamp",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 40.144,
+      "end_s": 42.176,
+      "trigger_at_s": 40.744
+    },
+    {
+      "id": "L17",
+      "text_en": "Visitors arrived, newspapers noticed, and the pot became famous.",
+      "trigger_word": "famous",
+      "label": "IT BECAME FAMOUS",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "visitors",
+        "papers"
+      ],
+      "sound_cue": "shutters",
+      "word_cue": {
+        "trigger_word": "famous",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 42.216,
+      "end_s": 44.992,
+      "trigger_at_s": 44.616
+    },
+    {
+      "id": "L18",
+      "text_en": "After three years, it reached its millionth view online.",
+      "trigger_word": "millionth",
+      "label": "MILLIONTH VIEW",
+      "hero": "1,000,000",
+      "anchor": "crt",
+      "overlays": [
+        "counter"
+      ],
+      "sound_cue": "ticks",
+      "word_cue": {
+        "trigger_word": "millionth",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 45.032,
+      "end_s": 47.253,
+      "trigger_at_s": 46.407
+    },
+    {
+      "id": "L19",
+      "text_en": "Yet the feed still showed almost nothing happening daily.",
+      "trigger_word": "nothing",
+      "label": "ALMOST NOTHING",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "steam_only"
+      ],
+      "sound_cue": "drip",
+      "word_cue": {
+        "trigger_word": "nothing",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 47.315,
+      "end_s": 49.344,
+      "trigger_at_s": 48.44
+    },
+    {
+      "id": "L20",
+      "text_en": "That mundanity was exactly the breakthrough hiding in plain sight.",
+      "trigger_word": "breakthrough",
+      "label": "THE BREAKTHROUGH",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "network"
+      ],
+      "sound_cue": "lift",
+      "word_cue": {
+        "trigger_word": "breakthrough",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 49.381,
+      "end_s": 52.011,
+      "trigger_at_s": 50.606
+    },
+    {
+      "id": "L21",
+      "text_en": "Live pictures no longer belonged only to television broadcasters.",
+      "trigger_word": "television",
+      "label": "NOT JUST TV",
+      "hero": null,
+      "anchor": "tv",
+      "overlays": [
+        "desktop_pot"
+      ],
+      "sound_cue": "static",
+      "word_cue": {
+        "trigger_word": "television",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 52.051,
+      "end_s": 54.891,
+      "trigger_at_s": 53.901
+    },
+    {
+      "id": "L22",
+      "text_en": "In two thousand one, the laboratory moved buildings finally.",
+      "trigger_word": "moved",
+      "label": "THE LAB MOVED",
+      "hero": "2001",
+      "anchor": "boxes",
+      "overlays": [
+        "pot_small"
+      ],
+      "sound_cue": "tape",
+      "word_cue": {
+        "trigger_word": "moved",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 54.931,
+      "end_s": 57.494,
+      "trigger_at_s": 56.531
+    },
+    {
+      "id": "L23",
+      "text_en": "The camera switched off during that clear-out that August.",
+      "trigger_word": "off",
+      "label": "SWITCHED OFF",
+      "hero": null,
+      "anchor": "rig",
+      "overlays": [
+        "power_off"
+      ],
+      "sound_cue": "poweroff",
+      "word_cue": {
+        "trigger_word": "off",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 57.53,
+      "end_s": 59.626,
+      "trigger_at_s": 58.155
+    },
+    {
+      "id": "L24",
+      "text_en": "That longest-serving pot sold for three thousand three hundred fifty pounds.",
+      "trigger_word": "fifty",
+      "label": "LONGEST-SERVING POT",
+      "hero": "£3,350",
+      "anchor": "auction",
+      "overlays": [
+        "gavel"
+      ],
+      "sound_cue": "gavel",
+      "word_cue": {
+        "trigger_word": "fifty",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 59.664,
+      "end_s": 62.72,
+      "trigger_at_s": 62.089
+    },
+    {
+      "id": "L25",
+      "text_en": "Der Spiegel bought it and put it back online.",
+      "trigger_word": "online",
+      "label": "BACK ONLINE",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "magazine",
+        "camera_on"
+      ],
+      "sound_cue": "click",
+      "word_cue": {
+        "trigger_word": "online",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 62.782,
+      "end_s": 64.619,
+      "trigger_at_s": 64.182
+    },
+    {
+      "id": "L26",
+      "text_en": "This time, however, the famous pot contained no coffee.",
+      "trigger_word": "no",
+      "label": "NO COFFEE NOW",
+      "hero": null,
+      "anchor": "pot",
+      "overlays": [
+        "empty_glass"
+      ],
+      "sound_cue": "drip",
+      "word_cue": {
+        "trigger_word": "no",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 64.659,
+      "end_s": 66.966,
+      "trigger_at_s": 66.434
+    },
+    {
+      "id": "L27",
+      "text_en": "Video calls inherited a machine built to avoid walking.",
+      "trigger_word": "inherited",
+      "label": "BUILT TO AVOID WALKING",
+      "hero": null,
+      "anchor": "phonecall",
+      "overlays": [
+        "pot_small"
+      ],
+      "sound_cue": "connect",
+      "word_cue": {
+        "trigger_word": "inherited",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 67.027,
+      "end_s": 69.333,
+      "trigger_at_s": 67.527
+    }
+  ]
+}
