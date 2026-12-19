@@ -1,0 +1,465 @@
+{
+  "summary": {
+    "slug": "qr-car-factories",
+    "version": "v2",
+    "title": "QR Codes Began In Car Factories",
+    "file": "F:\\AI-PROJECTS\\longform-explainer\\work\\qr-car-factories-v2\\qr-car-factories-v2-en.mp4",
+    "duration_s": 71.932,
+    "words": 253,
+    "wpm": 211.0,
+    "words_first_6s": 24,
+    "words_first_30s": 101,
+    "events": 40,
+    "events_per_min": 33.36,
+    "word_sync": {
+      "median_dist_s": 0.031,
+      "within_0_3_pct": 100.0,
+      "words": 253
+    },
+    "max_still_s": 0.0,
+    "dark_median_pct": 56.3,
+    "loudness": {
+      "lufs_i": -14.09,
+      "true_peak_dbtp": -1.49,
+      "lra": 1.2
+    },
+    "hook": {
+      "events_first_6s": 3,
+      "events_first_12s": 5,
+      "first_event_t": 1.9
+    },
+    "gates": {
+      "qc": "PASS",
+      "density": "PASS",
+      "narration": "PASS",
+      "three_d": "PASS",
+      "captions_tokens_equal_script": true,
+      "asr": "PASS"
+    },
+    "final_ok": true,
+    "qc_findings": [],
+    "density_failed_gaps": [],
+    "narration_findings": [],
+    "three_d_metrics": {
+      "width": 1080,
+      "height": 1920,
+      "detail_pct": 4.635,
+      "dark_pct": 48.7,
+      "median_luma": 0.1896,
+      "tonal_spread": 0.6303,
+      "colour_bins": 447,
+      "sparse_pct": 53.4,
+      "accent_pct": 6.606
+    },
+    "asr_wer_pct": 5.62
+  },
+  "measured": {
+    "file": "qr-car-factories-v2-en.mp4",
+    "duration_s": 71.932,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_bit_rate": 254625,
+    "subtitle_streams": 1,
+    "subtitle_languages": [
+      "eng"
+    ],
+    "motion_events": [
+      {
+        "t": 1.9,
+        "strength": 1.97
+      },
+      {
+        "t": 3.0,
+        "strength": 2.03
+      },
+      {
+        "t": 5.5,
+        "strength": 2.37
+      },
+      {
+        "t": 8.4,
+        "strength": 2.85
+      },
+      {
+        "t": 10.5,
+        "strength": 1.76
+      },
+      {
+        "t": 12.4,
+        "strength": 2.8
+      },
+      {
+        "t": 14.2,
+        "strength": 3.1
+      },
+      {
+        "t": 15.7,
+        "strength": 1.79
+      },
+      {
+        "t": 17.2,
+        "strength": 1.97
+      },
+      {
+        "t": 19.5,
+        "strength": 2.31
+      },
+      {
+        "t": 21.3,
+        "strength": 2.23
+      },
+      {
+        "t": 22.7,
+        "strength": 2.24
+      },
+      {
+        "t": 25.0,
+        "strength": 1.93
+      },
+      {
+        "t": 26.3,
+        "strength": 1.97
+      },
+      {
+        "t": 27.8,
+        "strength": 2.18
+      },
+      {
+        "t": 28.8,
+        "strength": 2.46
+      },
+      {
+        "t": 29.9,
+        "strength": 3.46
+      },
+      {
+        "t": 32.4,
+        "strength": 2.42
+      },
+      {
+        "t": 33.8,
+        "strength": 1.87
+      },
+      {
+        "t": 35.2,
+        "strength": 2.29
+      },
+      {
+        "t": 36.3,
+        "strength": 2.17
+      },
+      {
+        "t": 37.6,
+        "strength": 2.51
+      },
+      {
+        "t": 40.6,
+        "strength": 2.45
+      },
+      {
+        "t": 43.0,
+        "strength": 1.71
+      },
+      {
+        "t": 44.0,
+        "strength": 2.56
+      },
+      {
+        "t": 46.0,
+        "strength": 2.04
+      },
+      {
+        "t": 47.6,
+        "strength": 2.14
+      },
+      {
+        "t": 48.8,
+        "strength": 2.56
+      },
+      {
+        "t": 50.1,
+        "strength": 2.38
+      },
+      {
+        "t": 51.8,
+        "strength": 1.99
+      },
+      {
+        "t": 52.9,
+        "strength": 2.91
+      },
+      {
+        "t": 55.2,
+        "strength": 2.05
+      },
+      {
+        "t": 58.4,
+        "strength": 2.49
+      },
+      {
+        "t": 59.7,
+        "strength": 2.29
+      },
+      {
+        "t": 62.1,
+        "strength": 1.64
+      },
+      {
+        "t": 63.4,
+        "strength": 1.67
+      },
+      {
+        "t": 64.5,
+        "strength": 2.16
+      },
+      {
+        "t": 65.9,
+        "strength": 1.77
+      },
+      {
+        "t": 68.9,
+        "strength": 2.63
+      },
+      {
+        "t": 70.7,
+        "strength": 1.81
+      }
+    ],
+    "events_per_min": 33.36,
+    "still_share_pct": 37.19,
+    "max_still_s": 0.0,
+    "still_runs": [],
+    "dark_median_pct": 56.3,
+    "loudness": {
+      "lufs_i": -14.09,
+      "true_peak_dbtp": -1.49,
+      "lra": 1.2
+    },
+    "color": {
+      "saturation_mean": 0.284,
+      "black_clip_pct": 2.9,
+      "white_clip_pct": 0.0
+    },
+    "word_sync": {
+      "median_dist_s": 0.031,
+      "within_0_3_pct": 100.0,
+      "words": 253
+    },
+    "hook": {
+      "events_first_6s": 3,
+      "events_first_12s": 5,
+      "first_event_t": 1.9
+    }
+  },
+  "density": {
+    "verdict": "PASS",
+    "failed_gaps": [],
+    "gaps": {
+      "materials": {
+        "pass": true,
+        "detail": "13 anchor kinds / 51 procedural PBR materials in 3D manifest (min 5 kinds or 18 materials)"
+      },
+      "depth_light_shadow_reflection": {
+        "pass": true,
+        "detail": "theme=factory 3-layer parallax set, practicals, contact shadows, floor reflection; 3D layers ['foreground', 'midground', 'background']"
+      },
+      "set_dressing": {
+        "pass": true,
+        "detail": "30 distinct overlay/dressing elements / 183 3D set objects (min 10 overlays or 90 objects)"
+      },
+      "anchor_anatomy": {
+        "pass": true,
+        "detail": "8/28 lines open/explode anchor anatomy (29%, min 20%); 3D internal parts 10 (min 8)"
+      },
+      "micro_animation": {
+        "pass": true,
+        "detail": "max still 0.0s (max 2.0s); continuous micro-motion declared every line"
+      },
+      "typography": {
+        "pass": true,
+        "detail": "labels 28/28 lines, 6 hero numbers, word-by-word captions"
+      },
+      "sound_hits": {
+        "pass": true,
+        "detail": "28/28 events carry a declared sound hit on the trigger word"
+      },
+      "human_scale": {
+        "pass": true,
+        "detail": "9/28 lines carry hand/figure/scale (32%, min 15%); 3D human-scale set/dressing objects 75 (sofa/mug/car/cup scale cues, min 10)"
+      },
+      "grade_grain_vignette": {
+        "pass": true,
+        "detail": "one shared finish pass: grade + vignette + cycling grain (storyloom.finish, engine/hybrid)"
+      },
+      "event_density": {
+        "pass": true,
+        "detail": "33.36 motion events/min (min 15.0 for short)"
+      },
+      "word_lock": {
+        "pass": true,
+        "detail": "median 0.031s, 100.0% within 0.3s"
+      },
+      "loudness": {
+        "pass": true,
+        "detail": "-14.09 LUFS, TP -1.49 dBTP"
+      },
+      "dark_base": {
+        "pass": true,
+        "detail": "dark median 56.3% (min 40.0%)"
+      },
+      "packaging": {
+        "pass": true,
+        "detail": "title 6 words, thumbnail 2 words, 3 sources"
+      }
+    },
+    "mode": "short",
+    "lines": 28,
+    "anchor_kinds": [
+      "barcode",
+      "carpart",
+      "conveyor",
+      "destination",
+      "document",
+      "labels",
+      "lenspack",
+      "menu_qr",
+      "oldphone",
+      "qr",
+      "qrdoor",
+      "sticker",
+      "surfaces"
+    ],
+    "overlay_kinds": 30
+  },
+  "narration": {
+    "verdict": "PASS",
+    "findings": [],
+    "measured": {
+      "words": 253,
+      "duration_s": 71.932,
+      "wpm": 211.0,
+      "words_first_6s": 24,
+      "words_first_30s": 101,
+      "first_word_s": 0.037,
+      "last_word_end_s": 71.168,
+      "max_word_gap_s": 0.083
+    },
+    "thresholds": {
+      "min_wpm": 205.0,
+      "target_wpm": 211.0,
+      "min_words_30s": 100,
+      "min_words_6s": 21,
+      "max_first_word_s": 0.2
+    }
+  },
+  "three_d": {
+    "verdict": "PASS",
+    "profile": "final",
+    "checks": [
+      {
+        "name": "objects>=min",
+        "ok": true,
+        "value": 183,
+        "threshold": 90
+      },
+      {
+        "name": "materials>=min",
+        "ok": true,
+        "value": 51,
+        "threshold": 18
+      },
+      {
+        "name": "depth_layers>=3",
+        "ok": true,
+        "value": [
+          "foreground",
+          "midground",
+          "background"
+        ],
+        "threshold": 3
+      },
+      {
+        "name": "internal_parts>=min",
+        "ok": true,
+        "value": 10,
+        "threshold": 8
+      },
+      {
+        "name": "hidden_parts>=min",
+        "ok": true,
+        "value": 63,
+        "threshold": 3
+      },
+      {
+        "name": "animated>=min",
+        "ok": true,
+        "value": 14,
+        "threshold": 4
+      },
+      {
+        "name": "engine_is_eevee",
+        "ok": true,
+        "value": "BLENDER_EEVEE_NEXT",
+        "threshold": "BLENDER_EEVEE_NEXT"
+      },
+      {
+        "name": "resolution_final",
+        "ok": true,
+        "value": "1080x1920",
+        "threshold": "1080x1920"
+      },
+      {
+        "name": "detail_pct>=min",
+        "ok": true,
+        "value": 4.635,
+        "threshold": 2.2
+      },
+      {
+        "name": "tonal_spread>=min",
+        "ok": true,
+        "value": 0.6303,
+        "threshold": 0.28
+      },
+      {
+        "name": "colour_bins>=min",
+        "ok": true,
+        "value": 447,
+        "threshold": 140
+      },
+      {
+        "name": "dark_pct<=max",
+        "ok": true,
+        "value": 48.7,
+        "threshold": 88.0
+      },
+      {
+        "name": "sparse_pct<=max",
+        "ok": true,
+        "value": 53.4,
+        "threshold": 62.0
+      },
+      {
+        "name": "accent_in_band",
+        "ok": true,
+        "value": 6.606,
+        "threshold": "0.05-18.0"
+      }
+    ],
+    "metrics": {
+      "width": 1080,
+      "height": 1920,
+      "detail_pct": 4.635,
+      "dark_pct": 48.7,
+      "median_luma": 0.1896,
+      "tonal_spread": 0.6303,
+      "colour_bins": 447,
+      "sparse_pct": 53.4,
+      "accent_pct": 6.606
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "sampleRate": 24000,
+  "voice": "af_heart",
+  "speed": 1.338,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "This blue dot only works because Einstein was right about time.",
+      "spoken": "This blue dot only works because Einstein was right about time.",
+      "speed": 1.338,
+      "samples": 62976,
+      "startSample": 0,
+      "endSample": 62976
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "Above it, satellite clocks gain thirty-eight microseconds every single day.",
+      "spoken": "Above it, satellite clocks gain thirty-eight microseconds every single day.",
+      "speed": 1.338,
+      "samples": 69120,
+      "startSample": 62976,
+      "endSample": 132096
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "Your phone is not really asking satellites where you are.",
+      "spoken": "Your phone is not really asking satellites where you are.",
+      "speed": 1.338,
+      "samples": 51200,
+      "startSample": 132096,
+      "endSample": 183296
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "It listens to precise times broadcast from orbit overhead.",
+      "spoken": "It listens to precise times broadcast from orbit overhead.",
+      "speed": 1.338,
+      "samples": 62464,
+      "startSample": 183296,
+      "endSample": 245760
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "Each signal travels at light speed toward your receiver below.",
+      "spoken": "Each signal travels at light speed toward your receiver below.",
+      "speed": 1.338,
+      "samples": 60928,
+      "startSample": 245760,
+      "endSample": 306688
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "Tiny arrival differences become distances from several satellites above.",
+      "spoken": "Tiny arrival differences become distances from several satellites above.",
+      "speed": 1.338,
+      "samples": 75264,
+      "startSample": 306688,
+      "endSample": 381952
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "Geometry turns those distances into one position on Earth.",
+      "spoken": "Geometry turns those distances into one position on Earth.",
+      "speed": 1.338,
+      "samples": 62464,
+      "startSample": 381952,
+      "endSample": 444416
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "Satellites orbit about twenty thousand kilometres above the Earth.",
+      "spoken": "Satellites orbit about twenty thousand kilometres above the Earth.",
+      "speed": 1.338,
+      "samples": 62464,
+      "startSample": 444416,
+      "endSample": 506880
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "They circle the planet roughly twice every single day.",
+      "spoken": "They circle the planet roughly twice every single day.",
+      "speed": 1.338,
+      "samples": 52736,
+      "startSample": 506880,
+      "endSample": 559616
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "Each carries an atomic clock built for nanosecond timing.",
+      "spoken": "Each carries an atomic clock built for nanosecond timing.",
+      "speed": 1.338,
+      "samples": 55296,
+      "startSample": 559616,
+      "endSample": 614912
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "Useful fixes need timing accurate within thirty nanoseconds.",
+      "spoken": "Useful fixes need timing accurate within thirty nanoseconds.",
+      "speed": 1.338,
+      "samples": 67584,
+      "startSample": 614912,
+      "endSample": 682496
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "But motion makes satellite clocks tick slightly slower daily.",
+      "spoken": "But motion makes satellite clocks tick slightly slower daily.",
+      "speed": 1.338,
+      "samples": 56832,
+      "startSample": 682496,
+      "endSample": 739328
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "Weaker gravity makes those same clocks tick faster instead.",
+      "spoken": "Weaker gravity makes those same clocks tick faster instead.",
+      "speed": 1.338,
+      "samples": 53248,
+      "startSample": 739328,
+      "endSample": 792576
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "The second effect wins by thirty-eight microseconds every day.",
+      "spoken": "The second effect wins by thirty-eight microseconds every day.",
+      "speed": 1.338,
+      "samples": 62464,
+      "startSample": 792576,
+      "endSample": 855040
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "Thirty-eight microseconds equals thirty-eight thousand nanoseconds of error.",
+      "spoken": "Thirty-eight microseconds equals thirty-eight thousand nanoseconds of error.",
+      "speed": 1.338,
+      "samples": 75776,
+      "startSample": 855040,
+      "endSample": 930816
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "That is enormous beside the precision navigation actually needs.",
+      "spoken": "That is enormous beside the precision navigation actually needs.",
+      "speed": 1.338,
+      "samples": 66560,
+      "startSample": 930816,
+      "endSample": 997376
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "That sounds tiny until light turns time into distance.",
+      "spoken": "That sounds tiny until light turns time into distance.",
+      "speed": 1.338,
+      "samples": 55296,
+      "startSample": 997376,
+      "endSample": 1052672
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "Ignore relativity, and position errors pile up fast daily.",
+      "spoken": "Ignore relativity, and position errors pile up fast daily.",
+      "speed": 1.338,
+      "samples": 61440,
+      "startSample": 1052672,
+      "endSample": 1114112
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "One classic estimate reaches roughly ten kilometres each day.",
+      "spoken": "One classic estimate reaches roughly ten kilometres each day.",
+      "speed": 1.338,
+      "samples": 60928,
+      "startSample": 1114112,
+      "endSample": 1175040
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "So engineers set satellite clocks slow before launch day.",
+      "spoken": "So engineers set satellite clocks slow before launch day.",
+      "speed": 1.338,
+      "samples": 53760,
+      "startSample": 1175040,
+      "endSample": 1228800
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "In orbit, relativity pushes them back toward correct time.",
+      "spoken": "In orbit, relativity pushes them back toward correct time.",
+      "speed": 1.338,
+      "samples": 58368,
+      "startSample": 1228800,
+      "endSample": 1287168
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "Receivers also apply corrections using orbital data they receive.",
+      "spoken": "Receivers also apply corrections using orbital data they receive.",
+      "speed": 1.338,
+      "samples": 69120,
+      "startSample": 1287168,
+      "endSample": 1356288
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "Ground stations monitor satellites and adjust their clocks too.",
+      "spoken": "Ground stations monitor satellites and adjust their clocks too.",
+      "speed": 1.338,
+      "samples": 60416,
+      "startSample": 1356288,
+      "endSample": 1416704
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "That hidden maintenance keeps the whole timing system honest.",
+      "spoken": "That hidden maintenance keeps the whole timing system honest.",
+      "speed": 1.338,
+      "samples": 56320,
+      "startSample": 1416704,
+      "endSample": 1473024
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "Timing would rot, and every distance would rot too.",
+      "spoken": "Timing would rot, and every distance would rot too.",
+      "speed": 1.338,
+      "samples": 47104,
+      "startSample": 1473024,
+      "endSample": 1520128
+    },
+    {
+      "id": "L26",
+      "file": "L26-en.wav",
+      "text": "The blue dot would wander away from your street.",
+      "spoken": "The blue dot would wander away from your street.",
+      "speed": 1.338,
+      "samples": 43008,
+      "startSample": 1520128,
+      "endSample": 1563136
+    },
+    {
+      "id": "L27",
+      "file": "L27-en.wav",
+      "text": "So navigation is relativity, hidden inside an everyday map.",
+      "spoken": "So navigation is relativity, hidden inside an everyday map.",
+      "speed": 1.338,
+      "samples": 66048,
+      "startSample": 1563136,
+      "endSample": 1629184
+    }
+  ],
+  "totalSamples": 1629184
+}

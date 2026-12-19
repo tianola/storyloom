@@ -1,0 +1,16 @@
+{
+  "title": "First Webcam Watched Only Coffee",
+  "thumbnail_text": "EMPTY AGAIN?",
+  "thumbnail_sub": "THE FIRST WEBCAM",
+  "thumbnail_line": 2,
+  "language": "en",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "preview_canvas": [
+    720,
+    1280
+  ],
+  "version": "v2"
+}

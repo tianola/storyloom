@@ -1,0 +1,1238 @@
+{
+ "segments": [
+  {
+   "words": [
+    {
+     "w": "This",
+     "start": 0.04,
+     "end": 0.19
+    },
+    {
+     "w": "blue",
+     "start": 0.24,
+     "end": 0.365
+    },
+    {
+     "w": "dot",
+     "start": 0.39,
+     "end": 0.565
+    },
+    {
+     "w": "only",
+     "start": 0.615,
+     "end": 0.765
+    },
+    {
+     "w": "works",
+     "start": 0.815,
+     "end": 1.19
+    },
+    {
+     "w": "because",
+     "start": 1.24,
+     "end": 1.39
+    },
+    {
+     "w": "Einstein",
+     "start": 1.44,
+     "end": 1.84
+    },
+    {
+     "w": "was",
+     "start": 1.865,
+     "end": 1.965
+    },
+    {
+     "w": "right",
+     "start": 2.015,
+     "end": 2.14
+    },
+    {
+     "w": "about",
+     "start": 2.165,
+     "end": 2.315
+    },
+    {
+     "w": "time.",
+     "start": 2.34,
+     "end": 2.624
+    },
+    {
+     "w": "Above",
+     "start": 2.639,
+     "end": 2.814
+    },
+    {
+     "w": "it,",
+     "start": 2.864,
+     "end": 3.064
+    },
+    {
+     "w": "satellite",
+     "start": 3.114,
+     "end": 3.389
+    },
+    {
+     "w": "clocks",
+     "start": 3.414,
+     "end": 3.614
+    },
+    {
+     "w": "gain",
+     "start": 3.639,
+     "end": 3.789
+    },
+    {
+     "w": "thirty-eight",
+     "start": 3.864,
+     "end": 4.189
+    },
+    {
+     "w": "microseconds",
+     "start": 4.214,
+     "end": 4.789
+    },
+    {
+     "w": "every",
+     "start": 4.864,
+     "end": 5.014
+    },
+    {
+     "w": "single",
+     "start": 5.064,
+     "end": 5.239
+    },
+    {
+     "w": "day.",
+     "start": 5.264,
+     "end": 5.504
+    },
+    {
+     "w": "Your",
+     "start": 5.566,
+     "end": 5.641
+    },
+    {
+     "w": "phone",
+     "start": 5.691,
+     "end": 5.991
+    },
+    {
+     "w": "is",
+     "start": 6.041,
+     "end": 6.141
+    },
+    {
+     "w": "not",
+     "start": 6.191,
+     "end": 6.316
+    },
+    {
+     "w": "really",
+     "start": 6.341,
+     "end": 6.516
+    },
+    {
+     "w": "asking",
+     "start": 6.566,
+     "end": 6.791
+    },
+    {
+     "w": "satellites",
+     "start": 6.841,
+     "end": 7.166
+    },
+    {
+     "w": "where",
+     "start": 7.191,
+     "end": 7.291
+    },
+    {
+     "w": "you",
+     "start": 7.316,
+     "end": 7.391
+    },
+    {
+     "w": "are.",
+     "start": 7.441,
+     "end": 7.637
+    },
+    {
+     "w": "It",
+     "start": 7.699,
+     "end": 7.774
+    },
+    {
+     "w": "listens",
+     "start": 7.824,
+     "end": 8.124
+    },
+    {
+     "w": "to",
+     "start": 8.149,
+     "end": 8.174
+    },
+    {
+     "w": "precise",
+     "start": 8.224,
+     "end": 8.524
+    },
+    {
+     "w": "times",
+     "start": 8.574,
+     "end": 9.049
+    },
+    {
+     "w": "broadcast",
+     "start": 9.124,
+     "end": 9.474
+    },
+    {
+     "w": "from",
+     "start": 9.499,
+     "end": 9.599
+    },
+    {
+     "w": "orbit",
+     "start": 9.624,
+     "end": 9.799
+    },
+    {
+     "w": "overhead.",
+     "start": 9.824,
+     "end": 10.24
+    },
+    {
+     "w": "Each",
+     "start": 10.28,
+     "end": 10.43
+    },
+    {
+     "w": "signal",
+     "start": 10.48,
+     "end": 10.73
+    },
+    {
+     "w": "travels",
+     "start": 10.78,
+     "end": 11.005
+    },
+    {
+     "w": "at",
+     "start": 11.03,
+     "end": 11.08
+    },
+    {
+     "w": "light",
+     "start": 11.13,
+     "end": 11.255
+    },
+    {
+     "w": "speed",
+     "start": 11.305,
+     "end": 11.755
+    },
+    {
+     "w": "toward",
+     "start": 11.83,
+     "end": 12.03
+    },
+    {
+     "w": "your",
+     "start": 12.055,
+     "end": 12.13
+    },
+    {
+     "w": "receiver",
+     "start": 12.155,
+     "end": 12.405
+    },
+    {
+     "w": "below.",
+     "start": 12.43,
+     "end": 12.779
+    },
+    {
+     "w": "Tiny",
+     "start": 12.837,
+     "end": 13.112
+    },
+    {
+     "w": "arrival",
+     "start": 13.137,
+     "end": 13.387
+    },
+    {
+     "w": "differences",
+     "start": 13.412,
+     "end": 13.987
+    },
+    {
+     "w": "become",
+     "start": 14.062,
+     "end": 14.237
+    },
+    {
+     "w": "distances",
+     "start": 14.287,
+     "end": 14.787
+    },
+    {
+     "w": "from",
+     "start": 14.837,
+     "end": 14.937
+    },
+    {
+     "w": "several",
+     "start": 14.987,
+     "end": 15.162
+    },
+    {
+     "w": "satellites",
+     "start": 15.212,
+     "end": 15.512
+    },
+    {
+     "w": "above.",
+     "start": 15.562,
+     "end": 15.915
+    },
+    {
+     "w": "Geometry",
+     "start": 15.977,
+     "end": 16.502
+    },
+    {
+     "w": "turns",
+     "start": 16.552,
+     "end": 16.727
+    },
+    {
+     "w": "those",
+     "start": 16.752,
+     "end": 16.877
+    },
+    {
+     "w": "distances",
+     "start": 16.902,
+     "end": 17.477
+    },
+    {
+     "w": "into",
+     "start": 17.527,
+     "end": 17.652
+    },
+    {
+     "w": "one",
+     "start": 17.702,
+     "end": 17.802
+    },
+    {
+     "w": "position",
+     "start": 17.827,
+     "end": 18.102
+    },
+    {
+     "w": "on",
+     "start": 18.152,
+     "end": 18.202
+    },
+    {
+     "w": "Earth.",
+     "start": 18.252,
+     "end": 18.518
+    },
+    {
+     "w": "Satellites",
+     "start": 18.6,
+     "end": 18.9
+    },
+    {
+     "w": "orbit",
+     "start": 18.95,
+     "end": 19.325
+    },
+    {
+     "w": "about",
+     "start": 19.4,
+     "end": 19.55
+    },
+    {
+     "w": "twenty",
+     "start": 19.6,
+     "end": 19.825
+    },
+    {
+     "w": "thousand",
+     "start": 19.875,
+     "end": 20.1
+    },
+    {
+     "w": "kilometres",
+     "start": 20.125,
+     "end": 20.525
+    },
+    {
+     "w": "above",
+     "start": 20.575,
+     "end": 20.7
+    },
+    {
+     "w": "the",
+     "start": 20.725,
+     "end": 20.75
+    },
+    {
+     "w": "Earth.",
+     "start": 20.825,
+     "end": 21.12
+    },
+    {
+     "w": "They",
+     "start": 21.157,
+     "end": 21.232
+    },
+    {
+     "w": "circle",
+     "start": 21.282,
+     "end": 21.457
+    },
+    {
+     "w": "the",
+     "start": 21.482,
+     "end": 21.532
+    },
+    {
+     "w": "planet",
+     "start": 21.557,
+     "end": 21.882
+    },
+    {
+     "w": "roughly",
+     "start": 21.932,
+     "end": 22.132
+    },
+    {
+     "w": "twice",
+     "start": 22.182,
+     "end": 22.582
+    },
+    {
+     "w": "every",
+     "start": 22.657,
+     "end": 22.807
+    },
+    {
+     "w": "single",
+     "start": 22.857,
+     "end": 23.032
+    },
+    {
+     "w": "day.",
+     "start": 23.057,
+     "end": 23.317
+    },
+    {
+     "w": "Each",
+     "start": 23.357,
+     "end": 23.482
+    },
+    {
+     "w": "carries",
+     "start": 23.532,
+     "end": 23.732
+    },
+    {
+     "w": "an",
+     "start": 23.782,
+     "end": 23.807
+    },
+    {
+     "w": "atomic",
+     "start": 23.832,
+     "end": 24.107
+    },
+    {
+     "w": "clock",
+     "start": 24.157,
+     "end": 24.507
+    },
+    {
+     "w": "built",
+     "start": 24.557,
+     "end": 24.682
+    },
+    {
+     "w": "for",
+     "start": 24.707,
+     "end": 24.807
+    },
+    {
+     "w": "nanosecond",
+     "start": 24.832,
+     "end": 25.257
+    },
+    {
+     "w": "timing.",
+     "start": 25.307,
+     "end": 25.621
+    },
+    {
+     "w": "Useful",
+     "start": 25.686,
+     "end": 25.911
+    },
+    {
+     "w": "fixes",
+     "start": 25.961,
+     "end": 26.436
+    },
+    {
+     "w": "need",
+     "start": 26.486,
+     "end": 26.611
+    },
+    {
+     "w": "timing",
+     "start": 26.661,
+     "end": 26.911
+    },
+    {
+     "w": "accurate",
+     "start": 26.961,
+     "end": 27.361
+    },
+    {
+     "w": "within",
+     "start": 27.411,
+     "end": 27.586
+    },
+    {
+     "w": "thirty",
+     "start": 27.661,
+     "end": 27.836
+    },
+    {
+     "w": "nanoseconds.",
+     "start": 27.861,
+     "end": 28.437
+    },
+    {
+     "w": "But",
+     "start": 28.474,
+     "end": 28.574
+    },
+    {
+     "w": "motion",
+     "start": 28.599,
+     "end": 28.824
+    },
+    {
+     "w": "makes",
+     "start": 28.849,
+     "end": 28.999
+    },
+    {
+     "w": "satellite",
+     "start": 29.049,
+     "end": 29.324
+    },
+    {
+     "w": "clocks",
+     "start": 29.349,
+     "end": 29.724
+    },
+    {
+     "w": "tick",
+     "start": 29.774,
+     "end": 29.899
+    },
+    {
+     "w": "slightly",
+     "start": 29.974,
+     "end": 30.224
+    },
+    {
+     "w": "slower",
+     "start": 30.274,
+     "end": 30.474
+    },
+    {
+     "w": "daily.",
+     "start": 30.499,
+     "end": 30.805
+    },
+    {
+     "w": "Weaker",
+     "start": 30.845,
+     "end": 31.02
+    },
+    {
+     "w": "gravity",
+     "start": 31.045,
+     "end": 31.445
+    },
+    {
+     "w": "makes",
+     "start": 31.495,
+     "end": 31.645
+    },
+    {
+     "w": "those",
+     "start": 31.67,
+     "end": 31.77
+    },
+    {
+     "w": "same",
+     "start": 31.82,
+     "end": 31.945
+    },
+    {
+     "w": "clocks",
+     "start": 31.97,
+     "end": 32.195
+    },
+    {
+     "w": "tick",
+     "start": 32.245,
+     "end": 32.345
+    },
+    {
+     "w": "faster",
+     "start": 32.37,
+     "end": 32.595
+    },
+    {
+     "w": "instead.",
+     "start": 32.645,
+     "end": 33.024
+    },
+    {
+     "w": "The",
+     "start": 33.061,
+     "end": 33.111
+    },
+    {
+     "w": "second",
+     "start": 33.161,
+     "end": 33.336
+    },
+    {
+     "w": "effect",
+     "start": 33.361,
+     "end": 33.786
+    },
+    {
+     "w": "wins",
+     "start": 33.886,
+     "end": 34.136
+    },
+    {
+     "w": "by",
+     "start": 34.161,
+     "end": 34.286
+    },
+    {
+     "w": "thirty-eight",
+     "start": 34.361,
+     "end": 34.686
+    },
+    {
+     "w": "microseconds",
+     "start": 34.711,
+     "end": 35.186
+    },
+    {
+     "w": "every",
+     "start": 35.236,
+     "end": 35.361
+    },
+    {
+     "w": "day.",
+     "start": 35.386,
+     "end": 35.627
+    },
+    {
+     "w": "Thirty-eight",
+     "start": 35.689,
+     "end": 36.014
+    },
+    {
+     "w": "microseconds",
+     "start": 36.064,
+     "end": 36.839
+    },
+    {
+     "w": "equals",
+     "start": 36.914,
+     "end": 37.189
+    },
+    {
+     "w": "thirty-eight",
+     "start": 37.264,
+     "end": 37.589
+    },
+    {
+     "w": "thousand",
+     "start": 37.639,
+     "end": 37.914
+    },
+    {
+     "w": "nanoseconds",
+     "start": 37.939,
+     "end": 38.364
+    },
+    {
+     "w": "of",
+     "start": 38.389,
+     "end": 38.439
+    },
+    {
+     "w": "error.",
+     "start": 38.489,
+     "end": 38.784
+    },
+    {
+     "w": "That",
+     "start": 38.824,
+     "end": 38.974
+    },
+    {
+     "w": "is",
+     "start": 39.024,
+     "end": 39.099
+    },
+    {
+     "w": "enormous",
+     "start": 39.149,
+     "end": 39.574
+    },
+    {
+     "w": "beside",
+     "start": 39.624,
+     "end": 39.849
+    },
+    {
+     "w": "the",
+     "start": 39.874,
+     "end": 39.924
+    },
+    {
+     "w": "precision",
+     "start": 39.949,
+     "end": 40.224
+    },
+    {
+     "w": "navigation",
+     "start": 40.249,
+     "end": 40.799
+    },
+    {
+     "w": "actually",
+     "start": 40.899,
+     "end": 41.174
+    },
+    {
+     "w": "needs.",
+     "start": 41.199,
+     "end": 41.557
+    },
+    {
+     "w": "That",
+     "start": 41.594,
+     "end": 41.694
+    },
+    {
+     "w": "sounds",
+     "start": 41.719,
+     "end": 41.919
+    },
+    {
+     "w": "tiny",
+     "start": 41.969,
+     "end": 42.394
+    },
+    {
+     "w": "until",
+     "start": 42.469,
+     "end": 42.644
+    },
+    {
+     "w": "light",
+     "start": 42.694,
+     "end": 42.819
+    },
+    {
+     "w": "turns",
+     "start": 42.844,
+     "end": 43.019
+    },
+    {
+     "w": "time",
+     "start": 43.069,
+     "end": 43.269
+    },
+    {
+     "w": "into",
+     "start": 43.294,
+     "end": 43.419
+    },
+    {
+     "w": "distance.",
+     "start": 43.444,
+     "end": 43.861
+    },
+    {
+     "w": "Ignore",
+     "start": 43.901,
+     "end": 44.151
+    },
+    {
+     "w": "relativity,",
+     "start": 44.176,
+     "end": 44.801
+    },
+    {
+     "w": "and",
+     "start": 44.826,
+     "end": 44.901
+    },
+    {
+     "w": "position",
+     "start": 44.926,
+     "end": 45.201
+    },
+    {
+     "w": "errors",
+     "start": 45.251,
+     "end": 45.501
+    },
+    {
+     "w": "pile",
+     "start": 45.551,
+     "end": 45.776
+    },
+    {
+     "w": "up",
+     "start": 45.826,
+     "end": 45.876
+    },
+    {
+     "w": "fast",
+     "start": 45.901,
+     "end": 46.101
+    },
+    {
+     "w": "daily.",
+     "start": 46.126,
+     "end": 46.421
+    },
+    {
+     "w": "One",
+     "start": 46.461,
+     "end": 46.636
+    },
+    {
+     "w": "classic",
+     "start": 46.686,
+     "end": 46.936
+    },
+    {
+     "w": "estimate",
+     "start": 46.986,
+     "end": 47.486
+    },
+    {
+     "w": "reaches",
+     "start": 47.561,
+     "end": 47.761
+    },
+    {
+     "w": "roughly",
+     "start": 47.786,
+     "end": 47.986
+    },
+    {
+     "w": "ten",
+     "start": 48.036,
+     "end": 48.161
+    },
+    {
+     "w": "kilometres",
+     "start": 48.186,
+     "end": 48.536
+    },
+    {
+     "w": "each",
+     "start": 48.586,
+     "end": 48.711
+    },
+    {
+     "w": "day.",
+     "start": 48.736,
+     "end": 48.96
+    },
+    {
+     "w": "So",
+     "start": 49.022,
+     "end": 49.122
+    },
+    {
+     "w": "engineers",
+     "start": 49.147,
+     "end": 49.497
+    },
+    {
+     "w": "set",
+     "start": 49.547,
+     "end": 49.647
+    },
+    {
+     "w": "satellite",
+     "start": 49.697,
+     "end": 49.972
+    },
+    {
+     "w": "clocks",
+     "start": 49.997,
+     "end": 50.197
+    },
+    {
+     "w": "slow",
+     "start": 50.247,
+     "end": 50.472
+    },
+    {
+     "w": "before",
+     "start": 50.522,
+     "end": 50.722
+    },
+    {
+     "w": "launch",
+     "start": 50.747,
+     "end": 50.947
+    },
+    {
+     "w": "day.",
+     "start": 50.972,
+     "end": 51.2
+    },
+    {
+     "w": "In",
+     "start": 51.262,
+     "end": 51.337
+    },
+    {
+     "w": "orbit,",
+     "start": 51.387,
+     "end": 51.837
+    },
+    {
+     "w": "relativity",
+     "start": 51.887,
+     "end": 52.287
+    },
+    {
+     "w": "pushes",
+     "start": 52.337,
+     "end": 52.537
+    },
+    {
+     "w": "them",
+     "start": 52.562,
+     "end": 52.662
+    },
+    {
+     "w": "back",
+     "start": 52.687,
+     "end": 52.862
+    },
+    {
+     "w": "toward",
+     "start": 52.912,
+     "end": 53.112
+    },
+    {
+     "w": "correct",
+     "start": 53.137,
+     "end": 53.312
+    },
+    {
+     "w": "time.",
+     "start": 53.337,
+     "end": 53.632
+    },
+    {
+     "w": "Receivers",
+     "start": 53.672,
+     "end": 54.072
+    },
+    {
+     "w": "also",
+     "start": 54.122,
+     "end": 54.347
+    },
+    {
+     "w": "apply",
+     "start": 54.372,
+     "end": 54.597
+    },
+    {
+     "w": "corrections",
+     "start": 54.622,
+     "end": 55.222
+    },
+    {
+     "w": "using",
+     "start": 55.297,
+     "end": 55.522
+    },
+    {
+     "w": "orbital",
+     "start": 55.572,
+     "end": 55.797
+    },
+    {
+     "w": "data",
+     "start": 55.822,
+     "end": 56.022
+    },
+    {
+     "w": "they",
+     "start": 56.047,
+     "end": 56.122
+    },
+    {
+     "w": "receive.",
+     "start": 56.147,
+     "end": 56.512
+    },
+    {
+     "w": "Ground",
+     "start": 56.574,
+     "end": 56.774
+    },
+    {
+     "w": "stations",
+     "start": 56.799,
+     "end": 57.149
+    },
+    {
+     "w": "monitor",
+     "start": 57.224,
+     "end": 57.474
+    },
+    {
+     "w": "satellites",
+     "start": 57.524,
+     "end": 58.049
+    },
+    {
+     "w": "and",
+     "start": 58.124,
+     "end": 58.199
+    },
+    {
+     "w": "adjust",
+     "start": 58.224,
+     "end": 58.424
+    },
+    {
+     "w": "their",
+     "start": 58.449,
+     "end": 58.524
+    },
+    {
+     "w": "clocks",
+     "start": 58.549,
+     "end": 58.774
+    },
+    {
+     "w": "too.",
+     "start": 58.824,
+     "end": 59.029
+    },
+    {
+     "w": "That",
+     "start": 59.066,
+     "end": 59.166
+    },
+    {
+     "w": "hidden",
+     "start": 59.216,
+     "end": 59.366
+    },
+    {
+     "w": "maintenance",
+     "start": 59.391,
+     "end": 59.916
+    },
+    {
+     "w": "keeps",
+     "start": 59.991,
+     "end": 60.141
+    },
+    {
+     "w": "the",
+     "start": 60.166,
+     "end": 60.216
+    },
+    {
+     "w": "whole",
+     "start": 60.241,
+     "end": 60.391
+    },
+    {
+     "w": "timing",
+     "start": 60.441,
+     "end": 60.691
+    },
+    {
+     "w": "system",
+     "start": 60.716,
+     "end": 60.966
+    },
+    {
+     "w": "honest.",
+     "start": 61.016,
+     "end": 61.376
+    },
+    {
+     "w": "Timing",
+     "start": 61.434,
+     "end": 61.684
+    },
+    {
+     "w": "would",
+     "start": 61.709,
+     "end": 61.784
+    },
+    {
+     "w": "rot,",
+     "start": 61.809,
+     "end": 62.184
+    },
+    {
+     "w": "and",
+     "start": 62.209,
+     "end": 62.284
+    },
+    {
+     "w": "every",
+     "start": 62.334,
+     "end": 62.459
+    },
+    {
+     "w": "distance",
+     "start": 62.484,
+     "end": 62.759
+    },
+    {
+     "w": "would",
+     "start": 62.784,
+     "end": 62.859
+    },
+    {
+     "w": "rot",
+     "start": 62.884,
+     "end": 63.034
+    },
+    {
+     "w": "too.",
+     "start": 63.084,
+     "end": 63.339
+    },
+    {
+     "w": "The",
+     "start": 63.376,
+     "end": 63.426
+    },
+    {
+     "w": "blue",
+     "start": 63.476,
+     "end": 63.626
+    },
+    {
+     "w": "dot",
+     "start": 63.651,
+     "end": 63.951
+    },
+    {
+     "w": "would",
+     "start": 64.001,
+     "end": 64.076
+    },
+    {
+     "w": "wander",
+     "start": 64.126,
+     "end": 64.301
+    },
+    {
+     "w": "away",
+     "start": 64.351,
+     "end": 64.501
+    },
+    {
+     "w": "from",
+     "start": 64.526,
+     "end": 64.626
+    },
+    {
+     "w": "your",
+     "start": 64.651,
+     "end": 64.726
+    },
+    {
+     "w": "street.",
+     "start": 64.776,
+     "end": 65.131
+    },
+    {
+     "w": "So",
+     "start": 65.214,
+     "end": 65.314
+    },
+    {
+     "w": "navigation",
+     "start": 65.339,
+     "end": 65.814
+    },
+    {
+     "w": "is",
+     "start": 65.864,
+     "end": 65.939
+    },
+    {
+     "w": "relativity,",
+     "start": 65.964,
+     "end": 66.639
+    },
+    {
+     "w": "hidden",
+     "start": 66.689,
+     "end": 66.889
+    },
+    {
+     "w": "inside",
+     "start": 66.939,
+     "end": 67.239
+    },
+    {
+     "w": "an",
+     "start": 67.289,
+     "end": 67.314
+    },
+    {
+     "w": "everyday",
+     "start": 67.364,
+     "end": 67.589
+    },
+    {
+     "w": "map.",
+     "start": 67.614,
+     "end": 67.883
+    }
+   ]
+  }
+ ]
+}

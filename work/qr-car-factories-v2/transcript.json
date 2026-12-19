@@ -1,0 +1,1273 @@
+{
+ "segments": [
+  {
+   "words": [
+    {
+     "w": "This",
+     "start": 0.037,
+     "end": 0.162
+    },
+    {
+     "w": "little",
+     "start": 0.187,
+     "end": 0.337
+    },
+    {
+     "w": "restaurant",
+     "start": 0.362,
+     "end": 0.662
+    },
+    {
+     "w": "square",
+     "start": 0.687,
+     "end": 0.887
+    },
+    {
+     "w": "first",
+     "start": 0.937,
+     "end": 1.312
+    },
+    {
+     "w": "began",
+     "start": 1.362,
+     "end": 1.537
+    },
+    {
+     "w": "tracking",
+     "start": 1.562,
+     "end": 1.787
+    },
+    {
+     "w": "car",
+     "start": 1.837,
+     "end": 1.987
+    },
+    {
+     "w": "factory",
+     "start": 2.012,
+     "end": 2.237
+    },
+    {
+     "w": "parts.",
+     "start": 2.262,
+     "end": 2.581
+    },
+    {
+     "w": "It",
+     "start": 2.643,
+     "end": 2.868
+    },
+    {
+     "w": "was",
+     "start": 2.893,
+     "end": 2.968
+    },
+    {
+     "w": "never",
+     "start": 2.993,
+     "end": 3.118
+    },
+    {
+     "w": "ever",
+     "start": 3.168,
+     "end": 3.268
+    },
+    {
+     "w": "originally",
+     "start": 3.318,
+     "end": 3.618
+    },
+    {
+     "w": "designed",
+     "start": 3.643,
+     "end": 3.943
+    },
+    {
+     "w": "for",
+     "start": 3.968,
+     "end": 4.068
+    },
+    {
+     "w": "menus,",
+     "start": 4.093,
+     "end": 4.593
+    },
+    {
+     "w": "payments,",
+     "start": 4.618,
+     "end": 4.943
+    },
+    {
+     "w": "or",
+     "start": 4.968,
+     "end": 5.043
+    },
+    {
+     "w": "tickets.",
+     "start": 5.093,
+     "end": 5.44
+    },
+    {
+     "w": "In",
+     "start": 5.48,
+     "end": 5.53
+    },
+    {
+     "w": "nineteen",
+     "start": 5.555,
+     "end": 5.805
+    },
+    {
+     "w": "ninety-four,",
+     "start": 5.83,
+     "end": 6.455
+    },
+    {
+     "w": "DENSO",
+     "start": 6.505,
+     "end": 6.98
+    },
+    {
+     "w": "WAVE",
+     "start": 7.03,
+     "end": 7.405
+    },
+    {
+     "w": "announced",
+     "start": 7.455,
+     "end": 7.655
+    },
+    {
+     "w": "the",
+     "start": 7.68,
+     "end": 7.73
+    },
+    {
+     "w": "QR",
+     "start": 7.755,
+     "end": 7.98
+    },
+    {
+     "w": "Code.",
+     "start": 8.005,
+     "end": 8.299
+    },
+    {
+     "w": "Engineer",
+     "start": 8.339,
+     "end": 8.589
+    },
+    {
+     "w": "Masahiro",
+     "start": 8.614,
+     "end": 9.114
+    },
+    {
+     "w": "Hara",
+     "start": 9.139,
+     "end": 9.589
+    },
+    {
+     "w": "wanted",
+     "start": 9.639,
+     "end": 9.814
+    },
+    {
+     "w": "barcodes",
+     "start": 9.839,
+     "end": 10.164
+    },
+    {
+     "w": "to",
+     "start": 10.189,
+     "end": 10.214
+    },
+    {
+     "w": "carry",
+     "start": 10.264,
+     "end": 10.439
+    },
+    {
+     "w": "more",
+     "start": 10.489,
+     "end": 10.614
+    },
+    {
+     "w": "information.",
+     "start": 10.639,
+     "end": 11.158
+    },
+    {
+     "w": "Factory",
+     "start": 11.215,
+     "end": 11.44
+    },
+    {
+     "w": "barcodes",
+     "start": 11.465,
+     "end": 11.815
+    },
+    {
+     "w": "held",
+     "start": 11.865,
+     "end": 11.99
+    },
+    {
+     "w": "only",
+     "start": 12.015,
+     "end": 12.165
+    },
+    {
+     "w": "about",
+     "start": 12.19,
+     "end": 12.34
+    },
+    {
+     "w": "twenty",
+     "start": 12.365,
+     "end": 12.94
+    },
+    {
+     "w": "alphanumeric",
+     "start": 12.99,
+     "end": 13.54
+    },
+    {
+     "w": "characters",
+     "start": 13.565,
+     "end": 13.84
+    },
+    {
+     "w": "then.",
+     "start": 13.865,
+     "end": 14.101
+    },
+    {
+     "w": "Dirt",
+     "start": 14.163,
+     "end": 14.388
+    },
+    {
+     "w": "and",
+     "start": 14.413,
+     "end": 14.488
+    },
+    {
+     "w": "stains",
+     "start": 14.538,
+     "end": 15.088
+    },
+    {
+     "w": "also",
+     "start": 15.138,
+     "end": 15.338
+    },
+    {
+     "w": "made",
+     "start": 15.363,
+     "end": 15.488
+    },
+    {
+     "w": "them",
+     "start": 15.513,
+     "end": 15.613
+    },
+    {
+     "w": "difficult",
+     "start": 15.638,
+     "end": 15.863
+    },
+    {
+     "w": "to",
+     "start": 15.888,
+     "end": 15.913
+    },
+    {
+     "w": "read.",
+     "start": 15.963,
+     "end": 16.256
+    },
+    {
+     "w": "Automotive",
+     "start": 16.275,
+     "end": 16.7
+    },
+    {
+     "w": "parts",
+     "start": 16.75,
+     "end": 16.925
+    },
+    {
+     "w": "needed",
+     "start": 16.95,
+     "end": 17.175
+    },
+    {
+     "w": "faster",
+     "start": 17.225,
+     "end": 17.75
+    },
+    {
+     "w": "scanning",
+     "start": 17.8,
+     "end": 18.325
+    },
+    {
+     "w": "in",
+     "start": 18.375,
+     "end": 18.425
+    },
+    {
+     "w": "much",
+     "start": 18.45,
+     "end": 18.575
+    },
+    {
+     "w": "smaller",
+     "start": 18.625,
+     "end": 18.9
+    },
+    {
+     "w": "spaces.",
+     "start": 18.95,
+     "end": 19.435
+    },
+    {
+     "w": "They",
+     "start": 19.472,
+     "end": 19.547
+    },
+    {
+     "w": "also",
+     "start": 19.597,
+     "end": 19.822
+    },
+    {
+     "w": "needed",
+     "start": 19.847,
+     "end": 20.022
+    },
+    {
+     "w": "codes",
+     "start": 20.047,
+     "end": 20.322
+    },
+    {
+     "w": "readable",
+     "start": 20.372,
+     "end": 20.797
+    },
+    {
+     "w": "despite",
+     "start": 20.872,
+     "end": 21.197
+    },
+    {
+     "w": "oil",
+     "start": 21.247,
+     "end": 21.422
+    },
+    {
+     "w": "contamination.",
+     "start": 21.447,
+     "end": 22.016
+    },
+    {
+     "w": "It",
+     "start": 22.053,
+     "end": 22.078
+    },
+    {
+     "w": "also",
+     "start": 22.128,
+     "end": 22.328
+    },
+    {
+     "w": "supported",
+     "start": 22.353,
+     "end": 22.628
+    },
+    {
+     "w": "Japanese",
+     "start": 22.653,
+     "end": 23.253
+    },
+    {
+     "w": "characters",
+     "start": 23.303,
+     "end": 23.903
+    },
+    {
+     "w": "factories",
+     "start": 23.953,
+     "end": 24.303
+    },
+    {
+     "w": "actually",
+     "start": 24.353,
+     "end": 24.628
+    },
+    {
+     "w": "needed.",
+     "start": 24.653,
+     "end": 24.939
+    },
+    {
+     "w": "His",
+     "start": 25.001,
+     "end": 25.351
+    },
+    {
+     "w": "code",
+     "start": 25.401,
+     "end": 25.576
+    },
+    {
+     "w": "stored",
+     "start": 25.601,
+     "end": 25.776
+    },
+    {
+     "w": "information",
+     "start": 25.801,
+     "end": 26.201
+    },
+    {
+     "w": "vertically",
+     "start": 26.251,
+     "end": 26.701
+    },
+    {
+     "w": "and",
+     "start": 26.751,
+     "end": 26.826
+    },
+    {
+     "w": "horizontally",
+     "start": 26.876,
+     "end": 27.351
+    },
+    {
+     "w": "at",
+     "start": 27.426,
+     "end": 27.476
+    },
+    {
+     "w": "once.",
+     "start": 27.476,
+     "end": 27.776
+    },
+    {
+     "w": "That",
+     "start": 27.813,
+     "end": 27.913
+    },
+    {
+     "w": "code",
+     "start": 27.963,
+     "end": 28.163
+    },
+    {
+     "w": "could",
+     "start": 28.188,
+     "end": 28.263
+    },
+    {
+     "w": "hold",
+     "start": 28.288,
+     "end": 28.463
+    },
+    {
+     "w": "about",
+     "start": 28.488,
+     "end": 28.638
+    },
+    {
+     "w": "seven",
+     "start": 28.713,
+     "end": 28.863
+    },
+    {
+     "w": "thousand",
+     "start": 28.888,
+     "end": 29.113
+    },
+    {
+     "w": "characters",
+     "start": 29.138,
+     "end": 29.438
+    },
+    {
+     "w": "total.",
+     "start": 29.488,
+     "end": 29.803
+    },
+    {
+     "w": "Quick",
+     "start": 29.861,
+     "end": 29.986
+    },
+    {
+     "w": "Response",
+     "start": 30.011,
+     "end": 30.336
+    },
+    {
+     "w": "named",
+     "start": 30.361,
+     "end": 30.511
+    },
+    {
+     "w": "its",
+     "start": 30.536,
+     "end": 30.611
+    },
+    {
+     "w": "main",
+     "start": 30.636,
+     "end": 30.761
+    },
+    {
+     "w": "trick:",
+     "start": 30.786,
+     "end": 31.211
+    },
+    {
+     "w": "high-speed",
+     "start": 31.261,
+     "end": 31.611
+    },
+    {
+     "w": "scanning",
+     "start": 31.661,
+     "end": 31.886
+    },
+    {
+     "w": "itself.",
+     "start": 31.911,
+     "end": 32.299
+    },
+    {
+     "w": "DENSO",
+     "start": 32.361,
+     "end": 32.836
+    },
+    {
+     "w": "says",
+     "start": 32.886,
+     "end": 33.286
+    },
+    {
+     "w": "it",
+     "start": 33.336,
+     "end": 33.386
+    },
+    {
+     "w": "handled",
+     "start": 33.411,
+     "end": 33.636
+    },
+    {
+     "w": "two",
+     "start": 33.686,
+     "end": 33.786
+    },
+    {
+     "w": "hundred",
+     "start": 33.811,
+     "end": 34.011
+    },
+    {
+     "w": "times",
+     "start": 34.061,
+     "end": 34.311
+    },
+    {
+     "w": "barcode",
+     "start": 34.361,
+     "end": 34.636
+    },
+    {
+     "w": "information.",
+     "start": 34.661,
+     "end": 35.115
+    },
+    {
+     "w": "Its",
+     "start": 35.148,
+     "end": 35.223
+    },
+    {
+     "w": "first",
+     "start": 35.248,
+     "end": 35.398
+    },
+    {
+     "w": "mission",
+     "start": 35.423,
+     "end": 35.773
+    },
+    {
+     "w": "was",
+     "start": 35.823,
+     "end": 35.898
+    },
+    {
+     "w": "managing",
+     "start": 35.923,
+     "end": 36.248
+    },
+    {
+     "w": "automotive",
+     "start": 36.298,
+     "end": 36.673
+    },
+    {
+     "w": "parts",
+     "start": 36.698,
+     "end": 36.873
+    },
+    {
+     "w": "production",
+     "start": 36.898,
+     "end": 37.173
+    },
+    {
+     "w": "lines.",
+     "start": 37.198,
+     "end": 37.526
+    },
+    {
+     "w": "Then",
+     "start": 37.565,
+     "end": 37.84
+    },
+    {
+     "w": "contact-lens",
+     "start": 37.89,
+     "end": 38.34
+    },
+    {
+     "w": "packages",
+     "start": 38.365,
+     "end": 38.74
+    },
+    {
+     "w": "carried",
+     "start": 38.79,
+     "end": 38.965
+    },
+    {
+     "w": "it",
+     "start": 38.99,
+     "end": 39.015
+    },
+    {
+     "w": "onto",
+     "start": 39.065,
+     "end": 39.54
+    },
+    {
+     "w": "general",
+     "start": 39.59,
+     "end": 39.815
+    },
+    {
+     "w": "commercial",
+     "start": 39.84,
+     "end": 40.065
+    },
+    {
+     "w": "products.",
+     "start": 40.09,
+     "end": 40.512
+    },
+    {
+     "w": "DENSO",
+     "start": 40.574,
+     "end": 41.124
+    },
+    {
+     "w": "WAVE",
+     "start": 41.174,
+     "end": 41.449
+    },
+    {
+     "w": "made",
+     "start": 41.474,
+     "end": 41.599
+    },
+    {
+     "w": "specifications",
+     "start": 41.624,
+     "end": 42.274
+    },
+    {
+     "w": "and",
+     "start": 42.299,
+     "end": 42.374
+    },
+    {
+     "w": "patents",
+     "start": 42.424,
+     "end": 42.949
+    },
+    {
+     "w": "openly",
+     "start": 42.999,
+     "end": 43.249
+    },
+    {
+     "w": "available",
+     "start": 43.274,
+     "end": 43.524
+    },
+    {
+     "w": "worldwide.",
+     "start": 43.549,
+     "end": 43.989
+    },
+    {
+     "w": "Standardization",
+     "start": 44.026,
+     "end": 44.676
+    },
+    {
+     "w": "let",
+     "start": 44.726,
+     "end": 44.826
+    },
+    {
+     "w": "others",
+     "start": 44.851,
+     "end": 45.026
+    },
+    {
+     "w": "use",
+     "start": 45.051,
+     "end": 45.176
+    },
+    {
+     "w": "it",
+     "start": 45.201,
+     "end": 45.251
+    },
+    {
+     "w": "free",
+     "start": 45.301,
+     "end": 45.426
+    },
+    {
+     "w": "of",
+     "start": 45.451,
+     "end": 45.501
+    },
+    {
+     "w": "charge.",
+     "start": 45.526,
+     "end": 45.909
+    },
+    {
+     "w": "Global",
+     "start": 45.946,
+     "end": 46.146
+    },
+    {
+     "w": "standardization",
+     "start": 46.171,
+     "end": 46.671
+    },
+    {
+     "w": "followed,",
+     "start": 46.721,
+     "end": 47.271
+    },
+    {
+     "w": "reaching",
+     "start": 47.296,
+     "end": 47.496
+    },
+    {
+     "w": "ISO",
+     "start": 47.571,
+     "end": 47.896
+    },
+    {
+     "w": "in",
+     "start": 47.921,
+     "end": 47.971
+    },
+    {
+     "w": "two",
+     "start": 48.021,
+     "end": 48.121
+    },
+    {
+     "w": "thousand",
+     "start": 48.146,
+     "end": 48.371
+    },
+    {
+     "w": "finally.",
+     "start": 48.396,
+     "end": 48.725
+    },
+    {
+     "w": "In",
+     "start": 48.762,
+     "end": 48.812
+    },
+    {
+     "w": "two",
+     "start": 48.837,
+     "end": 48.937
+    },
+    {
+     "w": "thousand",
+     "start": 48.962,
+     "end": 49.187
+    },
+    {
+     "w": "two,",
+     "start": 49.237,
+     "end": 49.562
+    },
+    {
+     "w": "phones",
+     "start": 49.612,
+     "end": 49.837
+    },
+    {
+     "w": "learned",
+     "start": 49.862,
+     "end": 50.012
+    },
+    {
+     "w": "to",
+     "start": 50.037,
+     "end": 50.062
+    },
+    {
+     "w": "scan",
+     "start": 50.112,
+     "end": 50.287
+    },
+    {
+     "w": "them.",
+     "start": 50.312,
+     "end": 50.517
+    },
+    {
+     "w": "Suddenly",
+     "start": 50.6,
+     "end": 50.8
+    },
+    {
+     "w": "a",
+     "start": 50.8,
+     "end": 51.075
+    },
+    {
+     "w": "factory",
+     "start": 51.075,
+     "end": 51.3
+    },
+    {
+     "w": "label",
+     "start": 51.325,
+     "end": 51.525
+    },
+    {
+     "w": "could",
+     "start": 51.55,
+     "end": 51.625
+    },
+    {
+     "w": "open",
+     "start": 51.65,
+     "end": 51.8
+    },
+    {
+     "w": "websites",
+     "start": 51.825,
+     "end": 52.15
+    },
+    {
+     "w": "and",
+     "start": 52.2,
+     "end": 52.275
+    },
+    {
+     "w": "coupons.",
+     "start": 52.3,
+     "end": 52.757
+    },
+    {
+     "w": "Smartphones",
+     "start": 52.84,
+     "end": 53.365
+    },
+    {
+     "w": "later",
+     "start": 53.39,
+     "end": 53.69
+    },
+    {
+     "w": "turned",
+     "start": 53.74,
+     "end": 54.265
+    },
+    {
+     "w": "scanning",
+     "start": 54.34,
+     "end": 54.615
+    },
+    {
+     "w": "into",
+     "start": 54.64,
+     "end": 54.765
+    },
+    {
+     "w": "an",
+     "start": 54.815,
+     "end": 54.84
+    },
+    {
+     "w": "everyday",
+     "start": 54.89,
+     "end": 55.115
+    },
+    {
+     "w": "reflex",
+     "start": 55.14,
+     "end": 55.44
+    },
+    {
+     "w": "everywhere.",
+     "start": 55.49,
+     "end": 55.85
+    },
+    {
+     "w": "Payments,",
+     "start": 55.909,
+     "end": 56.209
+    },
+    {
+     "w": "tickets,",
+     "start": 56.259,
+     "end": 56.534
+    },
+    {
+     "w": "and",
+     "start": 56.559,
+     "end": 56.634
+    },
+    {
+     "w": "car",
+     "start": 56.659,
+     "end": 56.809
+    },
+    {
+     "w": "papers",
+     "start": 56.834,
+     "end": 57.359
+    },
+    {
+     "w": "moved",
+     "start": 57.409,
+     "end": 57.559
+    },
+    {
+     "w": "inside",
+     "start": 57.584,
+     "end": 57.909
+    },
+    {
+     "w": "the",
+     "start": 57.934,
+     "end": 57.984
+    },
+    {
+     "w": "square.",
+     "start": 58.009,
+     "end": 58.326
+    },
+    {
+     "w": "The",
+     "start": 58.358,
+     "end": 58.408
+    },
+    {
+     "w": "code",
+     "start": 58.433,
+     "end": 58.558
+    },
+    {
+     "w": "did",
+     "start": 58.583,
+     "end": 58.658
+    },
+    {
+     "w": "not",
+     "start": 58.658,
+     "end": 58.783
+    },
+    {
+     "w": "change;",
+     "start": 58.808,
+     "end": 59.233
+    },
+    {
+     "w": "its",
+     "start": 59.283,
+     "end": 59.358
+    },
+    {
+     "w": "surrounding",
+     "start": 59.383,
+     "end": 59.658
+    },
+    {
+     "w": "world",
+     "start": 59.683,
+     "end": 59.833
+    },
+    {
+     "w": "did.",
+     "start": 59.858,
+     "end": 60.117
+    },
+    {
+     "w": "Phones",
+     "start": 60.175,
+     "end": 60.4
+    },
+    {
+     "w": "became",
+     "start": 60.425,
+     "end": 60.625
+    },
+    {
+     "w": "scanners,",
+     "start": 60.675,
+     "end": 61.2
+    },
+    {
+     "w": "and",
+     "start": 61.225,
+     "end": 61.3
+    },
+    {
+     "w": "every",
+     "start": 61.35,
+     "end": 61.475
+    },
+    {
+     "w": "surface",
+     "start": 61.525,
+     "end": 61.775
+    },
+    {
+     "w": "became",
+     "start": 61.8,
+     "end": 62.0
+    },
+    {
+     "w": "an",
+     "start": 62.05,
+     "end": 62.075
+    },
+    {
+     "w": "interface.",
+     "start": 62.1,
+     "end": 62.528
+    },
+    {
+     "w": "But",
+     "start": 62.561,
+     "end": 62.661
+    },
+    {
+     "w": "every",
+     "start": 62.711,
+     "end": 62.836
+    },
+    {
+     "w": "scan",
+     "start": 62.886,
+     "end": 63.161
+    },
+    {
+     "w": "still",
+     "start": 63.211,
+     "end": 63.336
+    },
+    {
+     "w": "trusts",
+     "start": 63.361,
+     "end": 63.536
+    },
+    {
+     "w": "the",
+     "start": 63.561,
+     "end": 63.611
+    },
+    {
+     "w": "person",
+     "start": 63.636,
+     "end": 63.861
+    },
+    {
+     "w": "who",
+     "start": 63.886,
+     "end": 63.986
+    },
+    {
+     "w": "printed",
+     "start": 64.011,
+     "end": 64.211
+    },
+    {
+     "w": "it.",
+     "start": 64.261,
+     "end": 64.469
+    },
+    {
+     "w": "A",
+     "start": 64.506,
+     "end": 64.706
+    },
+    {
+     "w": "menu,",
+     "start": 64.756,
+     "end": 64.981
+    },
+    {
+     "w": "payment,",
+     "start": 65.006,
+     "end": 65.406
+    },
+    {
+     "w": "or",
+     "start": 65.431,
+     "end": 65.506
+    },
+    {
+     "w": "login",
+     "start": 65.531,
+     "end": 65.756
+    },
+    {
+     "w": "can",
+     "start": 65.781,
+     "end": 65.856
+    },
+    {
+     "w": "hide",
+     "start": 65.881,
+     "end": 66.006
+    },
+    {
+     "w": "behind",
+     "start": 66.031,
+     "end": 66.281
+    },
+    {
+     "w": "it.",
+     "start": 66.306,
+     "end": 66.432
+    },
+    {
+     "w": "Check",
+     "start": 66.465,
+     "end": 66.615
+    },
+    {
+     "w": "the",
+     "start": 66.64,
+     "end": 66.69
+    },
+    {
+     "w": "destination",
+     "start": 66.715,
+     "end": 67.315
+    },
+    {
+     "w": "before",
+     "start": 67.365,
+     "end": 67.54
+    },
+    {
+     "w": "tapping",
+     "start": 67.565,
+     "end": 67.79
+    },
+    {
+     "w": "through",
+     "start": 67.815,
+     "end": 67.915
+    },
+    {
+     "w": "any",
+     "start": 67.94,
+     "end": 68.09
+    },
+    {
+     "w": "unfamiliar",
+     "start": 68.14,
+     "end": 68.515
+    },
+    {
+     "w": "code.",
+     "start": 68.54,
+     "end": 68.821
+    },
+    {
+     "w": "The",
+     "start": 68.854,
+     "end": 68.904
+    },
+    {
+     "w": "factory",
+     "start": 68.929,
+     "end": 69.154
+    },
+    {
+     "w": "shortcut",
+     "start": 69.204,
+     "end": 69.679
+    },
+    {
+     "w": "became",
+     "start": 69.729,
+     "end": 69.929
+    },
+    {
+     "w": "the",
+     "start": 69.954,
+     "end": 69.979
+    },
+    {
+     "w": "internet's",
+     "start": 70.029,
+     "end": 70.279
+    },
+    {
+     "w": "smallest",
+     "start": 70.354,
+     "end": 70.629
+    },
+    {
+     "w": "entrance",
+     "start": 70.654,
+     "end": 70.854
+    },
+    {
+     "w": "today.",
+     "start": 70.879,
+     "end": 71.168
+    }
+   ]
+  }
+ ]
+}

@@ -96,17 +96,77 @@ def load_board(slug):
                       .read_text(encoding="utf-8"))
 
 
+# v2 script synonym swaps for words base.en ASR repeatedly loses at
+# 211+ wpm (measured, Gap 3): same claim, clearer word. v1 script and
+# masters untouched; trigger word updated when it was the swapped word.
+SCRIPT_OVERRIDES = {
+    ("radar-candy", "L04"): ("Magnetrons generated the high-frequency waves "
+                             "powering vital Allied radar equipment.", None),
+    ("radar-candy", "L09"): ("An egg test splashed a colleague, confirming "
+                             "the effect.", "splashed"),
+    ("radar-candy", "L11"): ("Its title sounded simple: Method of Treating "
+                             "Foodstuffs.", None),
+    ("radar-candy", "L13"): ("Radaranges sold from nineteen forty-seven "
+                             "stood almost six feet.", None),
+    ("radar-candy", "L22"): ("It sold for four hundred ninety-five dollars "
+                             "at its debut.", None),
+    ("radar-candy", "L25"): ("The Library of Congress notes no source "
+                             "named it.", None),
+    ("radar-candy", "L27"): ("Radar scanned skies; its tube came to heat "
+                             "dinner.", None),
+    ("qr-car-factories", "L22"): ("Payments, tickets, and car papers moved "
+                                  "inside the square.", None),
+    ("qr-car-factories", "L28"): ("The factory shortcut became the "
+                                  "internet's smallest entrance today.",
+                                  "entrance"),
+    ("first-webcam-coffee", "L20"): ("That ordinariness was exactly the "
+                                     "breakthrough hiding in plain sight.",
+                                     None),
+    ("qr-car-factories", "L24"): ("Phones became scanners, and every "
+                                  "surface became an interface.", None),
+    ("radar-candy", "L15"): ("Diners, not homes, were their realistic "
+                             "first customers then.", "Diners"),
+    ("radar-candy", "L08"): ("It popped, proving invisible energy could "
+                             "cook food.", None),
+    ("qr-car-factories", "L09"): ("It also supported Japanese characters "
+                                  "factories actually needed.", "Japanese"),
+    ("qr-car-factories", "L10"): ("His code stored information vertically "
+                                  "and horizontally at once.", None),
+    ("qr-car-factories", "L11"): ("That code could hold about seven "
+                                  "thousand characters total.", None),
+    ("qr-car-factories", "L12"): ("Quick Response named its main trick: "
+                                  "high-speed scanning itself.", None),
+    ("qr-car-factories", "L18"): ("Global standardization followed, "
+                                  "reaching ISO in two thousand finally.",
+                                  None),
+    ("qr-car-factories", "L25"): ("But every scan still trusts the person "
+                                  "who printed it.", None),
+    ("radar-candy", "L12"): ("But the first commercial oven was really no "
+                             "kitchen machine.", None),
+    ("radar-candy", "L13"): ("Those ovens sold from nineteen forty-seven "
+                             "stood almost six feet.", None),
+    ("radar-candy", "L14"): ("They came close to seven hundred fifty "
+                             "pounds each.", None),
+    ("radar-candy", "L15"): ("Diners, not homes, bought them first back "
+                             "then.", "Diners"),
+}
+
+
 def board_lines(slug):
     """Storyboard rows normalised: id/text/trigger/label/hero/anchor/
     overlays/cue (Wi-Fi rows predate the next-4 schema)."""
     out = []
     for row in load_board(slug)["lines"]:
+        override = SCRIPT_OVERRIDES.get((slug, row["id"]))
         out.append({
-            "id": row["id"], "text": row["text_en"],
-            "trigger_word": row.get("trigger_word")
-            or row["word_cue"]["trigger_word"],
+            "id": row["id"],
+            "text": override[0] if override else row["text_en"],
+            "trigger_word": (override[1] if override and override[1]
+                             else row.get("trigger_word")
+                             or row["word_cue"]["trigger_word"]),
             "label": row.get("label"),
-            "hero": row.get("hero") or WIFI_HERO.get(row["id"]),
+            "hero": row.get("hero") or (WIFI_HERO.get(row["id"])
+                             if slug == "wifi-sensing" else None),
             "anchor": row.get("anchor") or ANCHOR3D[slug],
             "overlays": row.get("overlays")
             or [row.get("move_preset", "transform")],
@@ -114,6 +174,11 @@ def board_lines(slug):
             "anchor3d": ANCHOR3D[slug],
         })
     return out
+
+
+# Bed level: 0.55 house; QR/Radar 0.32 measured (bed masking cost
+# ~2 WER points on those mixes, 19/12/2026).
+BED_VOL = {"qr-car-factories": 0.32, "radar-candy": 0.32}
 
 
 # ------------------------------------------------------------------ voice
@@ -126,9 +191,39 @@ SPOKEN_OVERRIDES = {
     ("qr-car-factories", "L05"):
         "Factory barcodes held only about twenty, alphanumeric, characters then.",
     ("qr-car-factories", "L16"):
-        "Dennso, Wave, made specifications and patents openly available worldwide.",
+        "Dennso, Wave, made specifications, and patents, openly available worldwide.",
     ("radar-candy", "L10"):
         "Spencer filed his first microwave cooking patent, that same year.",
+    ("qr-car-factories", "L04"):
+        "Engineer Masahiro, Hara, wanted barcodes to carry more information.",
+    ("qr-car-factories", "L13"):
+        "Dennso, says, it handled two hundred times barcode information.",
+    ("qr-car-factories", "L21"):
+        "Smartphones, later, turned, scanning into an everyday reflex everywhere.",
+    ("qr-car-factories", "L22"):
+        "Payments, tickets, and car papers, moved inside, the square.",
+    ("radar-candy", "L18"):
+        "A home model arrived in nineteen fifty-five, still, bulky.",
+    ("radar-candy", "L20"):
+        "Smaller Japanese magnetrons, later, made compact ovens practical finally.",
+    ("radar-candy", "L03"):
+        "Percy Spencer worked on magnetrons for Ray-theon during wartime.",
+    # Resume 19/12 09:01 A/B: comma prosody on QR error lines took
+    # final-mix ASR 10.44% WARN -> 5.62% PASS (bed 0.32, cand2).
+    ("qr-car-factories", "L02"):
+        "It, was never ever originally designed for menus, payments, or tickets.",
+    ("qr-car-factories", "L06"):
+        "Dirt, and stains, also made them difficult to read.",
+    ("qr-car-factories", "L07"):
+        "Automotive parts needed faster, scanning, in much smaller spaces.",
+    ("qr-car-factories", "L09"):
+        "It also supported Japanese, characters, factories actually needed.",
+    ("qr-car-factories", "L10"):
+        "His, code stored information vertically and horizontally at once.",
+    ("qr-car-factories", "L15"):
+        "Then, contact-lens packages carried it onto, general commercial products.",
+    ("qr-car-factories", "L26"):
+        "A, menu, payment, or login can hide behind it.",
 }
 
 
@@ -366,7 +461,11 @@ class HybridScene:
             # finish; 0.87 lands dark-base >=40% on all 5 anchors
             # (measured on expert stills, radar weakest at 41%).
             img = ImageEnhance.Brightness(img).enhance(0.87)
-            img = ImageEnhance.Color(img).enhance(1.04)
+            # measured QC: saturation WARN at 1.04 (wifi 0.541, gps
+            # 0.48 vs 0.45 ceiling) + gps black-clip 35.95% (>35):
+            # desaturate and lift shadows, dark-base stays >=40%.
+            img = ImageEnhance.Color(img).enhance(0.86)
+            img = img.point(lambda v: min(255, int(v * 0.94 + 9)))
             if len(self._cache) > 24:
                 self._cache.pop(next(iter(self._cache)))
             self._cache[frame] = img
@@ -548,7 +647,7 @@ def render(slug, canvas=(1080, 1920)):
            # trigger word (ASR gate, Gap 3; voice EQ/comp measured
            # no WER gain, so voice stays unprocessed).
            f"[1:a]aresample=48000,apad=whole_dur={duration}[voice];"
-           f"[2:a]volume=0.55[bed];[voice][bed]amix=inputs=2:duration=first:"
+           f"[2:a]volume={BED_VOL.get(slug, 0.55)}[bed];[voice][bed]amix=inputs=2:duration=first:"
            f"normalize=0,{loudnorm_filter(scene.mode)}[aout]",
            "-map", "0:v", "-map", "[aout]", "-map", "3:s",
            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
@@ -557,17 +656,24 @@ def render(slug, canvas=(1080, 1920)):
            "-metadata:s:s:0", "language=eng",
            "-metadata", f"title={ep_meta(slug)['title']}",
            "-t", str(duration), str(out)]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE,
-                            stderr=subprocess.PIPE)
-    total = int(duration * fps)
-    try:
-        for i in range(total):
-            proc.stdin.write(scene.frame(i / fps).tobytes())
-            if i % 300 == 0:
-                print(f"frame {i}/{total}", flush=True)
-    finally:
-        proc.stdin.close()
-    stderr = proc.stderr.read().decode("utf-8", "replace"); proc.wait()
+    err_path = d / "ffmpeg-v2.log"
+    with open(err_path, "wb") as err_fh:
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=err_fh)
+        total = int(duration * fps)
+        try:
+            for i in range(total):
+                proc.stdin.write(scene.frame(i / fps).tobytes())
+                if i % 300 == 0:
+                    print(f"frame {i}/{total}", flush=True)
+        except BrokenPipeError:
+            pass
+        finally:
+            try:
+                proc.stdin.close()
+            except BrokenPipeError:
+                pass
+        proc.wait()
+    stderr = err_path.read_text("utf-8", "replace")
     if proc.returncode != 0:
         raise RuntimeError(f"ffmpeg v2 render failed: {stderr[-2000:]}")
     _loudnorm_second_pass(out, scene.mode)

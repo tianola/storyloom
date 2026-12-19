@@ -1,0 +1,181 @@
+{
+  "voice": "af_heart",
+  "speed": 1.338,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "Your router has no camera, yet it can notice you moving.",
+      "spoken": "Your router has no camera, yet it can notice you moving.",
+      "speed": 1.338
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "Not your face. Not your name. Just your body disturbing radio waves.",
+      "spoken": "Not your face. Not your name. Just your body disturbing radio waves.",
+      "speed": 1.338
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "Every Wi-Fi signal bounces off walls, furniture, floors, and people.",
+      "spoken": "Every Wi-Fi signal bounces off walls, furniture, floors, and people.",
+      "speed": 1.338
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "Your receiver measures those reflections to decode data correctly.",
+      "spoken": "Your receiver measures those reflections to decode data correctly.",
+      "speed": 1.338
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "That measurement has a name: channel state information, or CSI.",
+      "spoken": "That measurement has a name: channel state information, or CSI.",
+      "speed": 1.338
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "Walk through the room, and the pattern changes instantly.",
+      "spoken": "Walk through the room, and the pattern changes instantly.",
+      "speed": 1.338
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "In lab systems, even breathing can alter that pattern.",
+      "spoken": "In lab systems, even breathing can alter that pattern.",
+      "speed": 1.338
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "Some home gateways already turn those changes into motion alerts.",
+      "spoken": "Some home gateways already turn those changes into motion alerts.",
+      "speed": 1.338
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "No lens. No microphone. Just disrupted signals between devices.",
+      "spoken": "No lens. No microphone. Just disrupted signals between devices.",
+      "speed": 1.338
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "But researchers pushed much further than simple motion detection.",
+      "spoken": "But researchers pushed much further than simple motion detection.",
+      "speed": 1.338
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "At MIT, a custom radio turned reflections into a walking skeleton.",
+      "spoken": "At MIT, a custom radio turned reflections into a walking skeleton.",
+      "speed": 1.338
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "It kept working through a wall, where cameras saw nothing.",
+      "spoken": "It kept working through a wall, where cameras saw nothing.",
+      "speed": 1.338
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "At Carnegie Mellon, Wi-Fi signals mapped twenty-four body regions.",
+      "spoken": "At Carnegie Mellon, Wi-Fi signals mapped twenty-four body regions.",
+      "speed": 1.338
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "Three transmitters and three receivers replaced the camera input.",
+      "spoken": "Three transmitters and three receivers replaced the camera input.",
+      "speed": 1.338
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "That was a controlled lab, not your living room.",
+      "spoken": "That was a controlled lab, not your living room.",
+      "speed": 1.338
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "Models need training, placement, and the right radio access.",
+      "spoken": "Models need training, placement, and the right radio access.",
+      "speed": 1.338
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "So no, your router is not secretly filming you.",
+      "spoken": "So no, your router is not secretly filming you.",
+      "speed": 1.338
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "But in September twenty twenty-five, sensing became an official standard.",
+      "spoken": "But in September twenty twenty-five, sensing became an official standard.",
+      "speed": 1.338
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "IEEE published a sensing amendment for wireless LANs.",
+      "spoken": "I-triple-E published a sensing amendment for wireless LANs.",
+      "speed": 1.338
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "Devices can request sensing measurements and exchange feedback about presence.",
+      "spoken": "Devices can request sensing measurements and exchange feedback about presence.",
+      "speed": 1.338
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "That could help wellness monitoring, security, and occupancy-aware homes.",
+      "spoken": "That could help wellness monitoring, security, and occupancy-aware homes.",
+      "speed": 1.338
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "It also creates data about routines inside private spaces.",
+      "spoken": "It also creates data about routines inside private spaces.",
+      "speed": 1.338
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "The camera was never the only way to watch a room.",
+      "spoken": "The camera was never the only way to watch a room.",
+      "speed": 1.338
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "Sometimes, the room itself becomes the sensor.",
+      "spoken": "Sometimes, the room itself becomes the sensor.",
+      "speed": 1.338
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "Check whether motion sensing is enabled on your gateway.",
+      "spoken": "Check whether motion sensing is enabled on your gateway.",
+      "speed": 1.338
+    }
+  ]
+}

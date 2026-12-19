@@ -1,0 +1,452 @@
+{
+  "summary": {
+    "slug": "gps-blue-dot",
+    "version": "v2",
+    "title": "Einstein Keeps Your Blue Dot Honest",
+    "file": "F:\\AI-PROJECTS\\longform-explainer\\work\\gps-blue-dot-v2\\gps-blue-dot-v2-en.mp4",
+    "duration_s": 68.617,
+    "words": 246,
+    "wpm": 215.1,
+    "words_first_6s": 23,
+    "words_first_30s": 110,
+    "events": 37,
+    "events_per_min": 32.35,
+    "word_sync": {
+      "median_dist_s": 0.034,
+      "within_0_3_pct": 100.0,
+      "words": 246
+    },
+    "max_still_s": 0.5,
+    "dark_median_pct": 66.1,
+    "loudness": {
+      "lufs_i": -14.07,
+      "true_peak_dbtp": -1.49,
+      "lra": 1.2
+    },
+    "hook": {
+      "events_first_6s": 4,
+      "events_first_12s": 6,
+      "first_event_t": 1.5
+    },
+    "gates": {
+      "qc": "PASS",
+      "density": "PASS",
+      "narration": "PASS",
+      "three_d": "PASS",
+      "captions_tokens_equal_script": true,
+      "asr": "PASS"
+    },
+    "final_ok": true,
+    "qc_findings": [],
+    "density_failed_gaps": [],
+    "narration_findings": [],
+    "three_d_metrics": {
+      "width": 1080,
+      "height": 1920,
+      "detail_pct": 9.192,
+      "dark_pct": 64.08,
+      "median_luma": 0.1092,
+      "tonal_spread": 0.5503,
+      "colour_bins": 515,
+      "sparse_pct": 34.53,
+      "accent_pct": 1.749
+    },
+    "asr_wer_pct": 3.69
+  },
+  "measured": {
+    "file": "gps-blue-dot-v2-en.mp4",
+    "duration_s": 68.617,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_bit_rate": 254745,
+    "subtitle_streams": 1,
+    "subtitle_languages": [
+      "eng"
+    ],
+    "motion_events": [
+      {
+        "t": 1.5,
+        "strength": 2.22
+      },
+      {
+        "t": 2.7,
+        "strength": 2.61
+      },
+      {
+        "t": 3.9,
+        "strength": 3.84
+      },
+      {
+        "t": 5.6,
+        "strength": 4.09
+      },
+      {
+        "t": 7.7,
+        "strength": 2.55
+      },
+      {
+        "t": 10.3,
+        "strength": 3.46
+      },
+      {
+        "t": 12.9,
+        "strength": 2.68
+      },
+      {
+        "t": 14.3,
+        "strength": 2.28
+      },
+      {
+        "t": 16.0,
+        "strength": 2.97
+      },
+      {
+        "t": 17.8,
+        "strength": 2.26
+      },
+      {
+        "t": 19.6,
+        "strength": 3.6
+      },
+      {
+        "t": 21.2,
+        "strength": 4.04
+      },
+      {
+        "t": 22.2,
+        "strength": 2.16
+      },
+      {
+        "t": 23.4,
+        "strength": 2.56
+      },
+      {
+        "t": 25.7,
+        "strength": 2.98
+      },
+      {
+        "t": 27.7,
+        "strength": 2.67
+      },
+      {
+        "t": 30.3,
+        "strength": 3.5
+      },
+      {
+        "t": 32.4,
+        "strength": 3.44
+      },
+      {
+        "t": 34.4,
+        "strength": 3.64
+      },
+      {
+        "t": 35.7,
+        "strength": 3.8
+      },
+      {
+        "t": 37.7,
+        "strength": 2.64
+      },
+      {
+        "t": 38.8,
+        "strength": 3.37
+      },
+      {
+        "t": 41.6,
+        "strength": 2.72
+      },
+      {
+        "t": 43.5,
+        "strength": 2.54
+      },
+      {
+        "t": 45.3,
+        "strength": 2.45
+      },
+      {
+        "t": 46.5,
+        "strength": 3.03
+      },
+      {
+        "t": 48.1,
+        "strength": 3.58
+      },
+      {
+        "t": 50.3,
+        "strength": 2.24
+      },
+      {
+        "t": 51.3,
+        "strength": 2.99
+      },
+      {
+        "t": 53.2,
+        "strength": 2.05
+      },
+      {
+        "t": 54.6,
+        "strength": 2.66
+      },
+      {
+        "t": 56.6,
+        "strength": 4.16
+      },
+      {
+        "t": 57.7,
+        "strength": 3.02
+      },
+      {
+        "t": 59.1,
+        "strength": 2.78
+      },
+      {
+        "t": 61.4,
+        "strength": 3.32
+      },
+      {
+        "t": 63.4,
+        "strength": 2.45
+      },
+      {
+        "t": 65.2,
+        "strength": 3.06
+      }
+    ],
+    "events_per_min": 32.35,
+    "still_share_pct": 34.01,
+    "max_still_s": 0.5,
+    "still_runs": [
+      [
+        4.3,
+        4.8
+      ]
+    ],
+    "dark_median_pct": 66.1,
+    "loudness": {
+      "lufs_i": -14.07,
+      "true_peak_dbtp": -1.49,
+      "lra": 1.2
+    },
+    "color": {
+      "saturation_mean": 0.403,
+      "black_clip_pct": 30.74,
+      "white_clip_pct": 0.0
+    },
+    "word_sync": {
+      "median_dist_s": 0.034,
+      "within_0_3_pct": 100.0,
+      "words": 246
+    },
+    "hook": {
+      "events_first_6s": 4,
+      "events_first_12s": 6,
+      "first_event_t": 1.5
+    }
+  },
+  "density": {
+    "verdict": "PASS",
+    "failed_gaps": [],
+    "gaps": {
+      "materials": {
+        "pass": true,
+        "detail": "7 anchor kinds / 47 procedural PBR materials in 3D manifest (min 5 kinds or 18 materials)"
+      },
+      "depth_light_shadow_reflection": {
+        "pass": true,
+        "detail": "theme=night_city 3-layer parallax set, practicals, contact shadows, floor reflection; 3D layers ['foreground', 'midground', 'background']"
+      },
+      "set_dressing": {
+        "pass": true,
+        "detail": "30 distinct overlay/dressing elements / 233 3D set objects (min 10 overlays or 90 objects)"
+      },
+      "anchor_anatomy": {
+        "pass": true,
+        "detail": "18/27 lines open/explode anchor anatomy (67%, min 20%); 3D internal parts 30 (min 8)"
+      },
+      "micro_animation": {
+        "pass": true,
+        "detail": "max still 0.5s (max 2.0s); continuous micro-motion declared every line"
+      },
+      "typography": {
+        "pass": true,
+        "detail": "labels 27/27 lines, 8 hero numbers, word-by-word captions"
+      },
+      "sound_hits": {
+        "pass": true,
+        "detail": "27/27 events carry a declared sound hit on the trigger word"
+      },
+      "human_scale": {
+        "pass": true,
+        "detail": "6/27 lines carry hand/figure/scale (22%, min 15%); 3D human-scale set/dressing objects 175 (sofa/mug/car/cup scale cues, min 10)"
+      },
+      "grade_grain_vignette": {
+        "pass": true,
+        "detail": "one shared finish pass: grade + vignette + cycling grain (storyloom.finish, engine/hybrid)"
+      },
+      "event_density": {
+        "pass": true,
+        "detail": "32.35 motion events/min (min 15.0 for short)"
+      },
+      "word_lock": {
+        "pass": true,
+        "detail": "median 0.034s, 100.0% within 0.3s"
+      },
+      "loudness": {
+        "pass": true,
+        "detail": "-14.07 LUFS, TP -1.49 dBTP"
+      },
+      "dark_base": {
+        "pass": true,
+        "detail": "dark median 66.1% (min 40.0%)"
+      },
+      "packaging": {
+        "pass": true,
+        "detail": "title 6 words, thumbnail 2 words, 2 sources"
+      }
+    },
+    "mode": "short",
+    "lines": 27,
+    "anchor_kinds": [
+      "citymap",
+      "clock",
+      "earth",
+      "groundstation",
+      "labclock",
+      "phone",
+      "satellite"
+    ],
+    "overlay_kinds": 30
+  },
+  "narration": {
+    "verdict": "PASS",
+    "findings": [],
+    "measured": {
+      "words": 246,
+      "duration_s": 68.617,
+      "wpm": 215.1,
+      "words_first_6s": 23,
+      "words_first_30s": 110,
+      "first_word_s": 0.04,
+      "last_word_end_s": 67.883,
+      "max_word_gap_s": 0.1
+    },
+    "thresholds": {
+      "min_wpm": 205.0,
+      "target_wpm": 211.0,
+      "min_words_30s": 100,
+      "min_words_6s": 21,
+      "max_first_word_s": 0.2
+    }
+  },
+  "three_d": {
+    "verdict": "PASS",
+    "profile": "final",
+    "checks": [
+      {
+        "name": "objects>=min",
+        "ok": true,
+        "value": 233,
+        "threshold": 90
+      },
+      {
+        "name": "materials>=min",
+        "ok": true,
+        "value": 47,
+        "threshold": 18
+      },
+      {
+        "name": "depth_layers>=3",
+        "ok": true,
+        "value": [
+          "foreground",
+          "midground",
+          "background"
+        ],
+        "threshold": 3
+      },
+      {
+        "name": "internal_parts>=min",
+        "ok": true,
+        "value": 30,
+        "threshold": 8
+      },
+      {
+        "name": "hidden_parts>=min",
+        "ok": true,
+        "value": 15,
+        "threshold": 3
+      },
+      {
+        "name": "animated>=min",
+        "ok": true,
+        "value": 14,
+        "threshold": 4
+      },
+      {
+        "name": "engine_is_eevee",
+        "ok": true,
+        "value": "BLENDER_EEVEE_NEXT",
+        "threshold": "BLENDER_EEVEE_NEXT"
+      },
+      {
+        "name": "resolution_final",
+        "ok": true,
+        "value": "1080x1920",
+        "threshold": "1080x1920"
+      },
+      {
+        "name": "detail_pct>=min",
+        "ok": true,
+        "value": 9.192,
+        "threshold": 2.2
+      },
+      {
+        "name": "tonal_spread>=min",
+        "ok": true,
+        "value": 0.5503,
+        "threshold": 0.28
+      },
+      {
+        "name": "colour_bins>=min",
+        "ok": true,
+        "value": 515,
+        "threshold": 140
+      },
+      {
+        "name": "dark_pct<=max",
+        "ok": true,
+        "value": 64.08,
+        "threshold": 88.0
+      },
+      {
+        "name": "sparse_pct<=max",
+        "ok": true,
+        "value": 34.53,
+        "threshold": 62.0
+      },
+      {
+        "name": "accent_in_band",
+        "ok": true,
+        "value": 1.749,
+        "threshold": "0.05-18.0"
+      }
+    ],
+    "metrics": {
+      "width": 1080,
+      "height": 1920,
+      "detail_pct": 9.192,
+      "dark_pct": 64.08,
+      "median_luma": 0.1092,
+      "tonal_spread": 0.5503,
+      "colour_bins": 515,
+      "sparse_pct": 34.53,
+      "accent_pct": 1.749
+    }
+  }
+}

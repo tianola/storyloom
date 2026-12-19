@@ -1,0 +1,16 @@
+{
+  "title": "Your Router Can Sense You",
+  "thumbnail_text": "NO CAMERA",
+  "thumbnail_sub": "IT STILL SENSES MOVEMENT",
+  "thumbnail_line": 12,
+  "language": "en",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "preview_canvas": [
+    720,
+    1280
+  ],
+  "version": "v2"
+}

@@ -168,3 +168,23 @@ def test_asr_spoken_form_equivalences():
     assert asr_gate.normalize("I triple E") == ["ieee"]
     assert asr_gate.normalize("ex coffee") == ["xcoffee"]
     assert asr_gate.normalize("radar ranges") == ["radaranges"]
+
+
+# ---------- hero numbers must not leak across episodes ----------
+def test_wifi_hero_numbers_only_on_wifi_episode():
+    # Regression 19/12 resume: WIFI_HERO fallback applied to every slug,
+    # so QR L14 and Webcam L14/L19 rendered Wi-Fi heroes on unrelated
+    # lines. Caught on contact-sheet review.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "make_v2", ROOT / "work" / "shorts-v2" / "make_v2.py")
+    make_v2 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(make_v2)
+    wifi = {ln["id"]: ln["hero"] for ln in make_v2.board_lines("wifi-sensing")}
+    assert wifi["L14"] == "3 TX + 3 RX"
+    for slug in ("qr-car-factories", "first-webcam-coffee",
+                 "gps-blue-dot", "radar-candy"):
+        heroes = [ln["hero"] for ln in make_v2.board_lines(slug)]
+        assert "3 TX + 3 RX" not in heroes, slug
+        assert "802.11bf" not in heroes, slug
+        assert "24 regions" not in heroes, slug

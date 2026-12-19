@@ -1,0 +1,195 @@
+{
+  "voice": "af_heart",
+  "speed": 1.4,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "A wartime radar tube melted candy inside an engineer's pocket.",
+      "spoken": "A wartime radar tube melted candy inside an engineer's pocket.",
+      "speed": 1.34
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "That strange accident suddenly helped turn military radar into microwave cooking.",
+      "spoken": "That strange accident suddenly helped turn military radar into microwave cooking.",
+      "speed": 1.36
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "Percy Spencer worked on magnetrons for Raytheon during wartime.",
+      "spoken": "Percy Spencer worked on magnetrons for Ray-theon during wartime.",
+      "speed": 1.34
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "Magnetrons generated the high-frequency waves powering vital Allied radar equipment.",
+      "spoken": "Magnetrons generated the high-frequency waves powering vital Allied radar equipment.",
+      "speed": 1.34
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "Spencer redesigned a British magnetron for faster mass manufacture.",
+      "spoken": "Spencer redesigned a British magnetron for faster mass manufacture.",
+      "speed": 1.34
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "In nineteen forty-five, Spencer noticed his pocket candy melting.",
+      "spoken": "In nineteen forty-five, Spencer noticed his pocket candy melting.",
+      "speed": 1.34
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "He next tested popcorn kernels beside the operating magnetron tube.",
+      "spoken": "He next tested popcorn kernels beside the operating magnetron tube.",
+      "speed": 1.43
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "It popped, proving invisible energy could cook food.",
+      "spoken": "It popped, proving invisible energy could cook food.",
+      "speed": 1.43
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "An egg test splashed a colleague, confirming the effect.",
+      "spoken": "An egg test splashed a colleague, confirming the effect.",
+      "speed": 1.34
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "Spencer filed his first microwave cooking patent that same year.",
+      "spoken": "Spencer filed his first microwave cooking patent, that same year.",
+      "speed": 1.34
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "Its title sounded simple: Method of Treating Foodstuffs.",
+      "spoken": "Its title sounded simple: Method of Treating Foodstuffs.",
+      "speed": 1.34
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "But the first commercial oven was really no kitchen machine.",
+      "spoken": "But the first commercial oven was really no kitchen machine.",
+      "speed": 1.43
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "Those ovens sold from nineteen forty-seven stood almost six feet.",
+      "spoken": "Those ovens sold from nineteen forty-seven stood almost six feet.",
+      "speed": 1.35
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "They came close to seven hundred fifty pounds each.",
+      "spoken": "They came close to seven hundred fifty pounds each.",
+      "speed": 1.43
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "Diners, not homes, bought them first back then.",
+      "spoken": "Diners, not homes, bought them first back then.",
+      "speed": 1.36
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "His patent compared egg cooking against conventional electric heating.",
+      "spoken": "His patent compared egg cooking against conventional electric heating.",
+      "speed": 1.34
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "It also described a conveyor moving food through microwaves.",
+      "spoken": "It also described a conveyor moving food through microwaves.",
+      "speed": 1.43
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "A home model arrived in nineteen fifty-five, still bulky.",
+      "spoken": "A home model arrived in nineteen fifty-five, still, bulky.",
+      "speed": 1.35
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "It cost one thousand two hundred ninety-five dollars then.",
+      "spoken": "It cost one thousand two hundred ninety-five dollars then.",
+      "speed": 1.43
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "Smaller Japanese magnetrons later made compact ovens practical finally.",
+      "spoken": "Smaller Japanese magnetrons, later, made compact ovens practical finally.",
+      "speed": 1.34
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "Amana introduced a compact countertop model in nineteen sixty-seven.",
+      "spoken": "Amana introduced a compact countertop model in nineteen sixty-seven.",
+      "speed": 1.34
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "It sold for four hundred ninety-five dollars at its debut.",
+      "spoken": "It sold for four hundred ninety-five dollars at its debut.",
+      "speed": 1.34
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "Even then, household adoption took another couple of decades.",
+      "spoken": "Even then, household adoption took another couple of decades.",
+      "speed": 1.35
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "The candy story sounds too neat for real invention.",
+      "spoken": "The candy story sounds too neat for real invention.",
+      "speed": 1.43
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "The Library of Congress notes no source named it.",
+      "spoken": "The Library of Congress notes no source named it.",
+      "speed": 1.34
+    },
+    {
+      "id": "L26",
+      "file": "L26-en.wav",
+      "text": "But the patent, popcorn, and giant oven are documented.",
+      "spoken": "But the patent, popcorn, and giant oven are documented.",
+      "speed": 1.34
+    },
+    {
+      "id": "L27",
+      "file": "L27-en.wav",
+      "text": "Radar scanned skies; its tube came to heat dinner.",
+      "spoken": "Radar scanned skies; its tube came to heat dinner.",
+      "speed": 1.32
+    }
+  ]
+}

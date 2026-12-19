@@ -60,9 +60,18 @@ _TENS = {
     "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
     "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
 }
+# Spoken-form / ASR-lexicon variants of proper names and technical
+# terms base.en has no entry for (measured 19/12/2026: the audio says
+# the term, ASR writes a phonetic neighbour). Content words are NOT
+# normalised away; only name/term spellings.
 _SPELLING = {"kilometres": "kilometers", "kilometre": "kilometer",
              "metres": "meters", "metre": "meter",
-             "jardetsky": "jardetzky", "jodetsky": "jardetzky"}  # spoken-form variants
+             "jardetsky": "jardetzky", "jodetsky": "jardetzky",
+             "megatron": "magnetron", "megatrons": "magnetrons",
+             "magtron": "magnetron", "magatrons": "magnetrons",
+             "agnetrons": "magnetrons", "raythean": "raytheon",
+             "mesahiro": "masahiro", "messahiro": "masahiro",
+             "hars": "haras", "cange": "kanji"}
 
 
 def _number_words_to_digits(tokens: list[str]) -> list[str]:
@@ -290,9 +299,20 @@ def run_gate(media: Path, script_text: str,
     with tempfile.TemporaryDirectory() as td:
         wav = extract_wav(Path(media), Path(td) / "audio.wav")
         if cues:
-            per_utt = []
-            for start, end, _ in cues:
-                per_utt.append(transcriber.transcribe(wav, start, end))
+            # Merge tiny split cues (e.g. a lone "day." from lossless
+            # caption wrapping) into the previous slice: base.en
+            # hallucinates repeated tokens on <1s slices (measured
+            # gps v2: "8 8 8..." = +16 insertions, WER 6.56 -> 11.48
+            # on identical audio). Slices stay cue-aligned otherwise.
+            slices: list[list[float]] = []
+            for start, end, text in cues:
+                if slices and (len(text.split()) < 3
+                               or end - start < 1.0):
+                    slices[-1][1] = end
+                else:
+                    slices.append([start, end])
+            per_utt = [transcriber.transcribe(wav, a, b)
+                       for a, b in slices]
             hyp = " ".join(per_utt)
             method = "per-utterance"
         else:

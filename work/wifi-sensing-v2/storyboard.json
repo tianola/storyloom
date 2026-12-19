@@ -1,0 +1,535 @@
+{
+  "episode": "wifi-sensing",
+  "title": "Your Router Can Sense You",
+  "theme": "dark_room",
+  "format": "vertical 1080x1920 master / 720x1280 preview, 60-90s short, voice-first, v2 hybrid Blender 3D",
+  "anchor": "one Blender 3D anchor (router) transforms, 0 hard cuts, accent #d9822b = hidden layer",
+  "anchor3d": "router",
+  "lines": [
+    {
+      "id": "L01",
+      "text_en": "Your router has no camera, yet it can notice you moving.",
+      "trigger_word": "moving",
+      "label": "NO CAMERA",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "wave_pulse_push_in"
+      ],
+      "sound_cue": "soft_radio_pulse",
+      "anchor3d": "router",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "moving",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 0.062,
+      "end_s": 2.24,
+      "trigger_at_s": 1.912
+    },
+    {
+      "id": "L02",
+      "text_en": "Not your face. Not your name. Just your body disturbing radio waves.",
+      "trigger_word": "body",
+      "label": "NOT YOUR FACE",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "stamp_exit_half"
+      ],
+      "sound_cue": "two_muted_stamps",
+      "anchor3d": "router",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "body",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 2.28,
+      "end_s": 5.333,
+      "trigger_at_s": 4.105
+    },
+    {
+      "id": "L03",
+      "text_en": "Every Wi-Fi signal bounces off walls, furniture, floors, and people.",
+      "trigger_word": "bounces",
+      "label": "SIGNAL BOUNCES",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "explode_layers_stagger"
+      ],
+      "sound_cue": "path_ticks_stagger",
+      "anchor3d": "router",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "bounces",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 5.373,
+      "end_s": 8.512,
+      "trigger_at_s": 6.098
+    },
+    {
+      "id": "L04",
+      "text_en": "Your receiver measures those reflections to decode data correctly.",
+      "trigger_word": "measures",
+      "label": "RECEIVER MEASURES",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "converge_ease_out"
+      ],
+      "sound_cue": "packet_lock_click",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "measures",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 8.552,
+      "end_s": 11.264,
+      "trigger_at_s": 9.177
+    },
+    {
+      "id": "L05",
+      "text_en": "That measurement has a name: channel state information, or CSI.",
+      "trigger_word": "CSI",
+      "label": "CSI",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "grid_morph"
+      ],
+      "sound_cue": "grid_rise_tone",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "CSI",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 11.304,
+      "end_s": 14.187,
+      "trigger_at_s": 13.704
+    },
+    {
+      "id": "L06",
+      "text_en": "Walk through the room, and the pattern changes instantly.",
+      "trigger_word": "changes",
+      "label": "PATTERN CHANGES",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "walk_ripple_push_in"
+      ],
+      "sound_cue": "footstep_wave_sweep",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "changes",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 14.227,
+      "end_s": 16.342,
+      "trigger_at_s": 15.502
+    },
+    {
+      "id": "L07",
+      "text_en": "In lab systems, even breathing can alter that pattern.",
+      "trigger_word": "breathing",
+      "label": "EVEN BREATHING",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "micro_oscillation"
+      ],
+      "sound_cue": "breath_sine_soft",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "breathing",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 16.381,
+      "end_s": 18.602,
+      "trigger_at_s": 17.456
+    },
+    {
+      "id": "L08",
+      "text_en": "Some home gateways already turn those changes into motion alerts.",
+      "trigger_word": "alerts",
+      "label": "MOTION ALERT",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "alert_rise"
+      ],
+      "sound_cue": "alert_chime_soft",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "alerts",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 18.686,
+      "end_s": 21.334,
+      "trigger_at_s": 20.936
+    },
+    {
+      "id": "L09",
+      "text_en": "No lens. No microphone. Just disrupted signals between devices.",
+      "trigger_word": "disrupted",
+      "label": "NO LENS",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "icon_exit_link_draw"
+      ],
+      "sound_cue": "icon_off_clicks",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "disrupted",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 21.398,
+      "end_s": 24.448,
+      "trigger_at_s": 23.048
+    },
+    {
+      "id": "L10",
+      "text_en": "But researchers pushed much further than simple motion detection.",
+      "trigger_word": "further",
+      "label": "FURTHER THAN MOTION",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "pan_zoom_expand"
+      ],
+      "sound_cue": "riser_low",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "further",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 24.485,
+      "end_s": 26.901,
+      "trigger_at_s": 25.61
+    },
+    {
+      "id": "L11",
+      "text_en": "At MIT, a custom radio turned reflections into a walking skeleton.",
+      "trigger_word": "skeleton",
+      "label": "MIT SKELETON",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "skeleton_draw_stagger"
+      ],
+      "sound_cue": "joint_ticks",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "skeleton",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 26.941,
+      "end_s": 30.165,
+      "trigger_at_s": 29.766
+    },
+    {
+      "id": "L12",
+      "text_en": "It kept working through a wall, where cameras saw nothing.",
+      "trigger_word": "wall",
+      "label": "THROUGH WALL",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "wall_slide_field_pass"
+      ],
+      "sound_cue": "wall_thud_field_hum",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "wall",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 30.202,
+      "end_s": 32.234,
+      "trigger_at_s": 30.877
+    },
+    {
+      "id": "L13",
+      "text_en": "At Carnegie Mellon, Wi-Fi signals mapped twenty-four body regions.",
+      "trigger_word": "twenty-four",
+      "label": "24 BODY REGIONS",
+      "hero": "24 regions",
+      "anchor": "router",
+      "overlays": [
+        "segment_fill_count_up"
+      ],
+      "sound_cue": "count_up_ticks",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "twenty-four",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 32.297,
+      "end_s": 35.2,
+      "trigger_at_s": 34.122
+    },
+    {
+      "id": "L14",
+      "text_en": "Three transmitters and three receivers replaced the camera input.",
+      "trigger_word": "receivers",
+      "label": "3 + 3 ANTENNAS",
+      "hero": "3 TX + 3 RX",
+      "anchor": "router",
+      "overlays": [
+        "anchor_split_nodes"
+      ],
+      "sound_cue": "node_pop_stagger",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "receivers",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 35.262,
+      "end_s": 37.803,
+      "trigger_at_s": 36.362
+    },
+    {
+      "id": "L15",
+      "text_en": "That was a controlled lab, not your living room.",
+      "trigger_word": "lab",
+      "label": "CONTROLLED LAB",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "frame_draw_dim"
+      ],
+      "sound_cue": "marker_snap",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "lab",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 37.84,
+      "end_s": 39.638,
+      "trigger_at_s": 38.465
+    },
+    {
+      "id": "L16",
+      "text_en": "Models need training, placement, and the right radio access.",
+      "trigger_word": "training",
+      "label": "NEEDS TRAINING",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "stamp_stagger"
+      ],
+      "sound_cue": "lock_clicks",
+      "anchor3d": "router",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "training",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 39.677,
+      "end_s": 42.368,
+      "trigger_at_s": 40.177
+    },
+    {
+      "id": "L17",
+      "text_en": "So no, your router is not secretly filming you.",
+      "trigger_word": "not",
+      "label": "NOT FILMING",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "dissolve_to_anchor"
+      ],
+      "sound_cue": "field_settle",
+      "anchor3d": "router",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "not",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 42.451,
+      "end_s": 44.331,
+      "trigger_at_s": 43.376
+    },
+    {
+      "id": "L18",
+      "text_en": "But in September twenty twenty-five, sensing became an official standard.",
+      "trigger_word": "standard",
+      "label": "OFFICIAL STANDARD",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "document_rise_seal"
+      ],
+      "sound_cue": "paper_rise_seal_stamp",
+      "anchor3d": "router",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "standard",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 44.368,
+      "end_s": 47.211,
+      "trigger_at_s": 46.843
+    },
+    {
+      "id": "L19",
+      "text_en": "IEEE published a sensing amendment for wireless LANs.",
+      "trigger_word": "amendment",
+      "label": "IEEE 802.11bf",
+      "hero": "802.11bf",
+      "anchor": "router",
+      "overlays": [
+        "plate_resolve_push_in"
+      ],
+      "sound_cue": "plate_click",
+      "anchor3d": "router",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "amendment",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 47.273,
+      "end_s": 49.856,
+      "trigger_at_s": 48.323
+    },
+    {
+      "id": "L20",
+      "text_en": "Devices can request sensing measurements and exchange feedback about presence.",
+      "trigger_word": "presence",
+      "label": "PRESENCE FEEDBACK",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "packet_exchange"
+      ],
+      "sound_cue": "packet_pings",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "presence",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 49.893,
+      "end_s": 53.013,
+      "trigger_at_s": 52.593
+    },
+    {
+      "id": "L21",
+      "text_en": "That could help wellness monitoring, security, and occupancy-aware homes.",
+      "trigger_word": "wellness",
+      "label": "WELLNESS + SECURITY",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "room_state_cycle"
+      ],
+      "sound_cue": "room_state_soft_hits",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "wellness",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 53.05,
+      "end_s": 56.042,
+      "trigger_at_s": 53.425
+    },
+    {
+      "id": "L22",
+      "text_en": "It also creates data about routines inside private spaces.",
+      "trigger_word": "routines",
+      "label": "ROUTINE DATA",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "timeline_accumulate"
+      ],
+      "sound_cue": "timeline_ticks",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "routines",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 56.083,
+      "end_s": 58.731,
+      "trigger_at_s": 57.308
+    },
+    {
+      "id": "L23",
+      "text_en": "The camera was never the only way to watch a room.",
+      "trigger_word": "never",
+      "label": "NOT ONLY CAMERA",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "icon_exit_field_hold"
+      ],
+      "sound_cue": "icon_exit_whoosh",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "never",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 58.789,
+      "end_s": 60.736,
+      "trigger_at_s": 59.539
+    },
+    {
+      "id": "L24",
+      "text_en": "Sometimes, the room itself becomes the sensor.",
+      "trigger_word": "sensor",
+      "label": "ROOM = SENSOR",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "room_glow_push_in"
+      ],
+      "sound_cue": "low_warm_hit",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "sensor",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 60.819,
+      "end_s": 62.613,
+      "trigger_at_s": 62.244
+    },
+    {
+      "id": "L25",
+      "text_en": "Check whether motion sensing is enabled on your gateway.",
+      "trigger_word": "Check",
+      "label": "CHECK YOUR GATEWAY",
+      "hero": null,
+      "anchor": "router",
+      "overlays": [
+        "toggle_check"
+      ],
+      "sound_cue": "toggle_click_end",
+      "anchor3d": "router",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "Check",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 62.671,
+      "end_s": 64.96,
+      "trigger_at_s": 62.671
+    }
+  ]
+}

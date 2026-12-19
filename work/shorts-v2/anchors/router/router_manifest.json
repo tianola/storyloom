@@ -1,0 +1,1518 @@
+{
+ "anchor": "router",
+ "engine": "BLENDER_EEVEE_NEXT",
+ "blender_version": "4.5.15 LTS",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "samples": 32,
+ "raytracing": true,
+ "fps": 30,
+ "frame_range": [
+  1,
+  90
+ ],
+ "build_seconds": 1.607,
+ "renders": [
+  {
+   "frame": 1,
+   "file": "router_f001.png",
+   "render_seconds": 12.06,
+   "bytes": 2729118
+  },
+  {
+   "frame": 2,
+   "file": "router_f002.png",
+   "render_seconds": 2.362,
+   "bytes": 2729685
+  },
+  {
+   "frame": 3,
+   "file": "router_f003.png",
+   "render_seconds": 2.337,
+   "bytes": 2727720
+  },
+  {
+   "frame": 4,
+   "file": "router_f004.png",
+   "render_seconds": 2.386,
+   "bytes": 2728611
+  },
+  {
+   "frame": 5,
+   "file": "router_f005.png",
+   "render_seconds": 2.313,
+   "bytes": 2728687
+  },
+  {
+   "frame": 6,
+   "file": "router_f006.png",
+   "render_seconds": 2.342,
+   "bytes": 2729201
+  },
+  {
+   "frame": 7,
+   "file": "router_f007.png",
+   "render_seconds": 2.348,
+   "bytes": 2728285
+  },
+  {
+   "frame": 8,
+   "file": "router_f008.png",
+   "render_seconds": 2.322,
+   "bytes": 2728864
+  },
+  {
+   "frame": 9,
+   "file": "router_f009.png",
+   "render_seconds": 2.311,
+   "bytes": 2727851
+  },
+  {
+   "frame": 10,
+   "file": "router_f010.png",
+   "render_seconds": 2.33,
+   "bytes": 2727756
+  },
+  {
+   "frame": 11,
+   "file": "router_f011.png",
+   "render_seconds": 2.32,
+   "bytes": 2725824
+  },
+  {
+   "frame": 12,
+   "file": "router_f012.png",
+   "render_seconds": 2.316,
+   "bytes": 2722758
+  },
+  {
+   "frame": 13,
+   "file": "router_f013.png",
+   "render_seconds": 2.339,
+   "bytes": 2720008
+  },
+  {
+   "frame": 14,
+   "file": "router_f014.png",
+   "render_seconds": 2.354,
+   "bytes": 2720808
+  },
+  {
+   "frame": 15,
+   "file": "router_f015.png",
+   "render_seconds": 2.38,
+   "bytes": 2720882
+  },
+  {
+   "frame": 16,
+   "file": "router_f016.png",
+   "render_seconds": 2.326,
+   "bytes": 2720746
+  },
+  {
+   "frame": 17,
+   "file": "router_f017.png",
+   "render_seconds": 2.328,
+   "bytes": 2721556
+  },
+  {
+   "frame": 18,
+   "file": "router_f018.png",
+   "render_seconds": 2.333,
+   "bytes": 2722641
+  },
+  {
+   "frame": 19,
+   "file": "router_f019.png",
+   "render_seconds": 2.378,
+   "bytes": 2725364
+  },
+  {
+   "frame": 20,
+   "file": "router_f020.png",
+   "render_seconds": 2.361,
+   "bytes": 2727125
+  },
+  {
+   "frame": 21,
+   "file": "router_f021.png",
+   "render_seconds": 2.349,
+   "bytes": 2726611
+  },
+  {
+   "frame": 22,
+   "file": "router_f022.png",
+   "render_seconds": 2.379,
+   "bytes": 2726304
+  },
+  {
+   "frame": 23,
+   "file": "router_f023.png",
+   "render_seconds": 2.381,
+   "bytes": 2728456
+  },
+  {
+   "frame": 24,
+   "file": "router_f024.png",
+   "render_seconds": 2.344,
+   "bytes": 2727302
+  },
+  {
+   "frame": 25,
+   "file": "router_f025.png",
+   "render_seconds": 2.349,
+   "bytes": 2728871
+  },
+  {
+   "frame": 26,
+   "file": "router_f026.png",
+   "render_seconds": 2.335,
+   "bytes": 2728943
+  },
+  {
+   "frame": 27,
+   "file": "router_f027.png",
+   "render_seconds": 2.333,
+   "bytes": 2727315
+  },
+  {
+   "frame": 28,
+   "file": "router_f028.png",
+   "render_seconds": 2.332,
+   "bytes": 2726910
+  },
+  {
+   "frame": 29,
+   "file": "router_f029.png",
+   "render_seconds": 2.346,
+   "bytes": 2722893
+  },
+  {
+   "frame": 30,
+   "file": "router_f030.png",
+   "render_seconds": 2.335,
+   "bytes": 2724738
+  },
+  {
+   "frame": 31,
+   "file": "router_f031.png",
+   "render_seconds": 2.337,
+   "bytes": 2726087
+  },
+  {
+   "frame": 32,
+   "file": "router_f032.png",
+   "render_seconds": 2.384,
+   "bytes": 2726494
+  },
+  {
+   "frame": 33,
+   "file": "router_f033.png",
+   "render_seconds": 2.381,
+   "bytes": 2727293
+  },
+  {
+   "frame": 34,
+   "file": "router_f034.png",
+   "render_seconds": 2.392,
+   "bytes": 2728024
+  },
+  {
+   "frame": 35,
+   "file": "router_f035.png",
+   "render_seconds": 2.367,
+   "bytes": 2726905
+  },
+  {
+   "frame": 36,
+   "file": "router_f036.png",
+   "render_seconds": 2.369,
+   "bytes": 2729404
+  },
+  {
+   "frame": 37,
+   "file": "router_f037.png",
+   "render_seconds": 2.326,
+   "bytes": 2730744
+  },
+  {
+   "frame": 38,
+   "file": "router_f038.png",
+   "render_seconds": 2.35,
+   "bytes": 2732182
+  },
+  {
+   "frame": 39,
+   "file": "router_f039.png",
+   "render_seconds": 2.308,
+   "bytes": 2735324
+  },
+  {
+   "frame": 40,
+   "file": "router_f040.png",
+   "render_seconds": 2.312,
+   "bytes": 2736978
+  },
+  {
+   "frame": 41,
+   "file": "router_f041.png",
+   "render_seconds": 2.323,
+   "bytes": 2737231
+  },
+  {
+   "frame": 42,
+   "file": "router_f042.png",
+   "render_seconds": 2.338,
+   "bytes": 2741618
+  },
+  {
+   "frame": 43,
+   "file": "router_f043.png",
+   "render_seconds": 2.328,
+   "bytes": 2741428
+  },
+  {
+   "frame": 44,
+   "file": "router_f044.png",
+   "render_seconds": 2.331,
+   "bytes": 2738348
+  },
+  {
+   "frame": 45,
+   "file": "router_f045.png",
+   "render_seconds": 2.317,
+   "bytes": 2739789
+  },
+  {
+   "frame": 46,
+   "file": "router_f046.png",
+   "render_seconds": 2.305,
+   "bytes": 2750256
+  },
+  {
+   "frame": 47,
+   "file": "router_f047.png",
+   "render_seconds": 2.317,
+   "bytes": 2759867
+  },
+  {
+   "frame": 48,
+   "file": "router_f048.png",
+   "render_seconds": 2.314,
+   "bytes": 2768621
+  },
+  {
+   "frame": 49,
+   "file": "router_f049.png",
+   "render_seconds": 2.319,
+   "bytes": 2770968
+  },
+  {
+   "frame": 50,
+   "file": "router_f050.png",
+   "render_seconds": 2.324,
+   "bytes": 2772688
+  },
+  {
+   "frame": 51,
+   "file": "router_f051.png",
+   "render_seconds": 2.354,
+   "bytes": 2775974
+  },
+  {
+   "frame": 52,
+   "file": "router_f052.png",
+   "render_seconds": 2.298,
+   "bytes": 2778055
+  },
+  {
+   "frame": 53,
+   "file": "router_f053.png",
+   "render_seconds": 2.34,
+   "bytes": 2777935
+  },
+  {
+   "frame": 54,
+   "file": "router_f054.png",
+   "render_seconds": 2.351,
+   "bytes": 2779301
+  },
+  {
+   "frame": 55,
+   "file": "router_f055.png",
+   "render_seconds": 2.317,
+   "bytes": 2779967
+  },
+  {
+   "frame": 56,
+   "file": "router_f056.png",
+   "render_seconds": 2.297,
+   "bytes": 2781043
+  },
+  {
+   "frame": 57,
+   "file": "router_f057.png",
+   "render_seconds": 2.3,
+   "bytes": 2782643
+  },
+  {
+   "frame": 58,
+   "file": "router_f058.png",
+   "render_seconds": 2.31,
+   "bytes": 2781725
+  },
+  {
+   "frame": 59,
+   "file": "router_f059.png",
+   "render_seconds": 2.31,
+   "bytes": 2783448
+  },
+  {
+   "frame": 60,
+   "file": "router_f060.png",
+   "render_seconds": 2.309,
+   "bytes": 2783538
+  },
+  {
+   "frame": 61,
+   "file": "router_f061.png",
+   "render_seconds": 2.312,
+   "bytes": 2783763
+  },
+  {
+   "frame": 62,
+   "file": "router_f062.png",
+   "render_seconds": 2.331,
+   "bytes": 2784502
+  },
+  {
+   "frame": 63,
+   "file": "router_f063.png",
+   "render_seconds": 2.319,
+   "bytes": 2784063
+  },
+  {
+   "frame": 64,
+   "file": "router_f064.png",
+   "render_seconds": 2.311,
+   "bytes": 2783739
+  },
+  {
+   "frame": 65,
+   "file": "router_f065.png",
+   "render_seconds": 2.365,
+   "bytes": 2784899
+  },
+  {
+   "frame": 66,
+   "file": "router_f066.png",
+   "render_seconds": 2.327,
+   "bytes": 2783882
+  },
+  {
+   "frame": 67,
+   "file": "router_f067.png",
+   "render_seconds": 2.321,
+   "bytes": 2783214
+  },
+  {
+   "frame": 68,
+   "file": "router_f068.png",
+   "render_seconds": 2.309,
+   "bytes": 2784081
+  },
+  {
+   "frame": 69,
+   "file": "router_f069.png",
+   "render_seconds": 2.366,
+   "bytes": 2783409
+  },
+  {
+   "frame": 70,
+   "file": "router_f070.png",
+   "render_seconds": 2.37,
+   "bytes": 2783036
+  },
+  {
+   "frame": 71,
+   "file": "router_f071.png",
+   "render_seconds": 2.32,
+   "bytes": 2783217
+  },
+  {
+   "frame": 72,
+   "file": "router_f072.png",
+   "render_seconds": 2.342,
+   "bytes": 2783011
+  },
+  {
+   "frame": 73,
+   "file": "router_f073.png",
+   "render_seconds": 2.361,
+   "bytes": 2784612
+  },
+  {
+   "frame": 74,
+   "file": "router_f074.png",
+   "render_seconds": 2.365,
+   "bytes": 2782953
+  },
+  {
+   "frame": 75,
+   "file": "router_f075.png",
+   "render_seconds": 2.334,
+   "bytes": 2783485
+  },
+  {
+   "frame": 76,
+   "file": "router_f076.png",
+   "render_seconds": 2.328,
+   "bytes": 2782817
+  },
+  {
+   "frame": 77,
+   "file": "router_f077.png",
+   "render_seconds": 2.368,
+   "bytes": 2781765
+  },
+  {
+   "frame": 78,
+   "file": "router_f078.png",
+   "render_seconds": 2.318,
+   "bytes": 2785016
+  },
+  {
+   "frame": 79,
+   "file": "router_f079.png",
+   "render_seconds": 2.336,
+   "bytes": 2785150
+  },
+  {
+   "frame": 80,
+   "file": "router_f080.png",
+   "render_seconds": 2.352,
+   "bytes": 2785279
+  },
+  {
+   "frame": 81,
+   "file": "router_f081.png",
+   "render_seconds": 2.319,
+   "bytes": 2785263
+  },
+  {
+   "frame": 82,
+   "file": "router_f082.png",
+   "render_seconds": 2.316,
+   "bytes": 2784819
+  },
+  {
+   "frame": 83,
+   "file": "router_f083.png",
+   "render_seconds": 2.321,
+   "bytes": 2785520
+  },
+  {
+   "frame": 84,
+   "file": "router_f084.png",
+   "render_seconds": 2.338,
+   "bytes": 2787553
+  },
+  {
+   "frame": 85,
+   "file": "router_f085.png",
+   "render_seconds": 2.311,
+   "bytes": 2789748
+  },
+  {
+   "frame": 86,
+   "file": "router_f086.png",
+   "render_seconds": 2.314,
+   "bytes": 2793222
+  },
+  {
+   "frame": 87,
+   "file": "router_f087.png",
+   "render_seconds": 2.312,
+   "bytes": 2794869
+  },
+  {
+   "frame": 88,
+   "file": "router_f088.png",
+   "render_seconds": 2.319,
+   "bytes": 2798154
+  },
+  {
+   "frame": 89,
+   "file": "router_f089.png",
+   "render_seconds": 2.346,
+   "bytes": 2799016
+  },
+  {
+   "frame": 90,
+   "file": "router_f090.png",
+   "render_seconds": 2.368,
+   "bytes": 2800112
+  }
+ ],
+ "object_count": 156,
+ "material_count": 60,
+ "layers": {
+  "background": 43,
+  "midground": 99,
+  "foreground": 14
+ },
+ "roles": {
+  "set": 40,
+  "practical": 2,
+  "dressing": 29,
+  "shell": 16,
+  "internal": 62,
+  "hidden": 7
+ },
+ "animated_count": 20,
+ "internal_parts": 62,
+ "hidden_parts": 7,
+ "accent": "#d9822b",
+ "grade": "AgX Medium High Contrast exposure +0.15; vignette/grain/final grade left to finish.py",
+ "assets": "100% procedural (node materials + primitive geometry), no external files",
+ "parts": [
+  {
+   "name": "floor",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "back_wall",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "skirting",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_pane",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_v",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_v.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_v.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_h",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_h.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_h.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "moon",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.003",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.004",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.005",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.006",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.007",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.008",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.009",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.010",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.011",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.012",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.013",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "sofa_base",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "sofa_back",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "sofa_cushion",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "sofa_cushion.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "lamp_pole",
+   "role": "practical",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "lamp_shade",
+   "role": "practical",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "shelf",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "book",
+   "role": "dressing",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "book.001",
+   "role": "dressing",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "book.002",
+   "role": "dressing",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "book.003",
+   "role": "dressing",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "book.004",
+   "role": "dressing",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "book.005",
+   "role": "dressing",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "book.006",
+   "role": "dressing",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "book.007",
+   "role": "dressing",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "picture_frame",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "picture_art",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "picture_sun",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "rug",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "table_top",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "table_leg",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "table_leg.001",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "table_leg.002",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "table_leg.003",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "book.008",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "book.009",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "book.010",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "book.011",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "mug",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "mug_handle",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "router_base",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "router_front_strip",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "router_led_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "router_led_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "router_led_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "router_led_3",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "router_led_4",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "router_led_5",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "eth_port_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "eth_glow_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "eth_port_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "eth_glow_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "eth_port_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "eth_glow_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "eth_port_3",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "eth_glow_3",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "pcb_board",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "hidden_soc",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.005",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.006",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.007",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.008",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.009",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.010",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.011",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.012",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.013",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.014",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_3",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.015",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.016",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.017",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.018",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.019",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_3",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_4",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_5",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_6",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.005",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.005",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.006",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.007",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.008",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.009",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "router_lid",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lid_vent",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lid_vent.001",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lid_vent.002",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lid_vent.003",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lid_vent.004",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lid_vent.005",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lid_vent.006",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "antenna_0",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "antenna_joint_0",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "antenna_tip_0",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "antenna_1",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "antenna_joint_1",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "antenna_tip_1",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "antenna_2",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "antenna_joint_2",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "antenna_tip_2",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "cable_power",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "cable_eth",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "wifi_ring_0",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "wifi_ring_1",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "wifi_ring_2",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "plant_pot",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "plant_stem",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.001",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.002",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.003",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.004",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.005",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.006",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.007",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.008",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.009",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "leaf.010",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "fg_sofa_arm",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  }
+ ]
+}

@@ -1,0 +1,1938 @@
+{
+ "anchor": "webcam",
+ "engine": "BLENDER_EEVEE_NEXT",
+ "blender_version": "4.5.15 LTS",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "samples": 32,
+ "raytracing": true,
+ "fps": 30,
+ "frame_range": [
+  1,
+  90
+ ],
+ "build_seconds": 2.805,
+ "renders": [
+  {
+   "frame": 1,
+   "file": "webcam_f001.png",
+   "render_seconds": 13.063,
+   "bytes": 2613749
+  },
+  {
+   "frame": 2,
+   "file": "webcam_f002.png",
+   "render_seconds": 2.835,
+   "bytes": 2613898
+  },
+  {
+   "frame": 3,
+   "file": "webcam_f003.png",
+   "render_seconds": 2.801,
+   "bytes": 2613351
+  },
+  {
+   "frame": 4,
+   "file": "webcam_f004.png",
+   "render_seconds": 2.81,
+   "bytes": 2613290
+  },
+  {
+   "frame": 5,
+   "file": "webcam_f005.png",
+   "render_seconds": 2.801,
+   "bytes": 2612413
+  },
+  {
+   "frame": 6,
+   "file": "webcam_f006.png",
+   "render_seconds": 2.821,
+   "bytes": 2611115
+  },
+  {
+   "frame": 7,
+   "file": "webcam_f007.png",
+   "render_seconds": 2.818,
+   "bytes": 2609745
+  },
+  {
+   "frame": 8,
+   "file": "webcam_f008.png",
+   "render_seconds": 2.832,
+   "bytes": 2609829
+  },
+  {
+   "frame": 9,
+   "file": "webcam_f009.png",
+   "render_seconds": 2.833,
+   "bytes": 2609542
+  },
+  {
+   "frame": 10,
+   "file": "webcam_f010.png",
+   "render_seconds": 2.832,
+   "bytes": 2608163
+  },
+  {
+   "frame": 11,
+   "file": "webcam_f011.png",
+   "render_seconds": 2.784,
+   "bytes": 2608360
+  },
+  {
+   "frame": 12,
+   "file": "webcam_f012.png",
+   "render_seconds": 2.81,
+   "bytes": 2607052
+  },
+  {
+   "frame": 13,
+   "file": "webcam_f013.png",
+   "render_seconds": 2.807,
+   "bytes": 2604878
+  },
+  {
+   "frame": 14,
+   "file": "webcam_f014.png",
+   "render_seconds": 2.832,
+   "bytes": 2602622
+  },
+  {
+   "frame": 15,
+   "file": "webcam_f015.png",
+   "render_seconds": 2.842,
+   "bytes": 2599799
+  },
+  {
+   "frame": 16,
+   "file": "webcam_f016.png",
+   "render_seconds": 2.827,
+   "bytes": 2602871
+  },
+  {
+   "frame": 17,
+   "file": "webcam_f017.png",
+   "render_seconds": 2.849,
+   "bytes": 2599943
+  },
+  {
+   "frame": 18,
+   "file": "webcam_f018.png",
+   "render_seconds": 2.848,
+   "bytes": 2599372
+  },
+  {
+   "frame": 19,
+   "file": "webcam_f019.png",
+   "render_seconds": 2.837,
+   "bytes": 2598497
+  },
+  {
+   "frame": 20,
+   "file": "webcam_f020.png",
+   "render_seconds": 2.832,
+   "bytes": 2597156
+  },
+  {
+   "frame": 21,
+   "file": "webcam_f021.png",
+   "render_seconds": 2.829,
+   "bytes": 2595640
+  },
+  {
+   "frame": 22,
+   "file": "webcam_f022.png",
+   "render_seconds": 2.858,
+   "bytes": 2595465
+  },
+  {
+   "frame": 23,
+   "file": "webcam_f023.png",
+   "render_seconds": 2.845,
+   "bytes": 2596405
+  },
+  {
+   "frame": 24,
+   "file": "webcam_f024.png",
+   "render_seconds": 2.838,
+   "bytes": 2595297
+  },
+  {
+   "frame": 25,
+   "file": "webcam_f025.png",
+   "render_seconds": 2.835,
+   "bytes": 2596586
+  },
+  {
+   "frame": 26,
+   "file": "webcam_f026.png",
+   "render_seconds": 2.836,
+   "bytes": 2594061
+  },
+  {
+   "frame": 27,
+   "file": "webcam_f027.png",
+   "render_seconds": 2.863,
+   "bytes": 2594946
+  },
+  {
+   "frame": 28,
+   "file": "webcam_f028.png",
+   "render_seconds": 2.787,
+   "bytes": 2593148
+  },
+  {
+   "frame": 29,
+   "file": "webcam_f029.png",
+   "render_seconds": 2.784,
+   "bytes": 2591979
+  },
+  {
+   "frame": 30,
+   "file": "webcam_f030.png",
+   "render_seconds": 2.782,
+   "bytes": 2589916
+  },
+  {
+   "frame": 31,
+   "file": "webcam_f031.png",
+   "render_seconds": 2.804,
+   "bytes": 2588835
+  },
+  {
+   "frame": 32,
+   "file": "webcam_f032.png",
+   "render_seconds": 2.802,
+   "bytes": 2588441
+  },
+  {
+   "frame": 33,
+   "file": "webcam_f033.png",
+   "render_seconds": 2.797,
+   "bytes": 2585445
+  },
+  {
+   "frame": 34,
+   "file": "webcam_f034.png",
+   "render_seconds": 2.787,
+   "bytes": 2586773
+  },
+  {
+   "frame": 35,
+   "file": "webcam_f035.png",
+   "render_seconds": 2.776,
+   "bytes": 2585094
+  },
+  {
+   "frame": 36,
+   "file": "webcam_f036.png",
+   "render_seconds": 2.749,
+   "bytes": 2584876
+  },
+  {
+   "frame": 37,
+   "file": "webcam_f037.png",
+   "render_seconds": 2.742,
+   "bytes": 2588075
+  },
+  {
+   "frame": 38,
+   "file": "webcam_f038.png",
+   "render_seconds": 2.741,
+   "bytes": 2589533
+  },
+  {
+   "frame": 39,
+   "file": "webcam_f039.png",
+   "render_seconds": 2.785,
+   "bytes": 2589980
+  },
+  {
+   "frame": 40,
+   "file": "webcam_f040.png",
+   "render_seconds": 2.758,
+   "bytes": 2591053
+  },
+  {
+   "frame": 41,
+   "file": "webcam_f041.png",
+   "render_seconds": 2.742,
+   "bytes": 2593410
+  },
+  {
+   "frame": 42,
+   "file": "webcam_f042.png",
+   "render_seconds": 2.765,
+   "bytes": 2594420
+  },
+  {
+   "frame": 43,
+   "file": "webcam_f043.png",
+   "render_seconds": 2.751,
+   "bytes": 2596269
+  },
+  {
+   "frame": 44,
+   "file": "webcam_f044.png",
+   "render_seconds": 2.807,
+   "bytes": 2597125
+  },
+  {
+   "frame": 45,
+   "file": "webcam_f045.png",
+   "render_seconds": 2.773,
+   "bytes": 2602965
+  },
+  {
+   "frame": 46,
+   "file": "webcam_f046.png",
+   "render_seconds": 2.78,
+   "bytes": 2604596
+  },
+  {
+   "frame": 47,
+   "file": "webcam_f047.png",
+   "render_seconds": 2.831,
+   "bytes": 2606059
+  },
+  {
+   "frame": 48,
+   "file": "webcam_f048.png",
+   "render_seconds": 2.869,
+   "bytes": 2607468
+  },
+  {
+   "frame": 49,
+   "file": "webcam_f049.png",
+   "render_seconds": 2.858,
+   "bytes": 2609813
+  },
+  {
+   "frame": 50,
+   "file": "webcam_f050.png",
+   "render_seconds": 2.869,
+   "bytes": 2611482
+  },
+  {
+   "frame": 51,
+   "file": "webcam_f051.png",
+   "render_seconds": 2.874,
+   "bytes": 2613103
+  },
+  {
+   "frame": 52,
+   "file": "webcam_f052.png",
+   "render_seconds": 2.868,
+   "bytes": 2613325
+  },
+  {
+   "frame": 53,
+   "file": "webcam_f053.png",
+   "render_seconds": 2.86,
+   "bytes": 2611744
+  },
+  {
+   "frame": 54,
+   "file": "webcam_f054.png",
+   "render_seconds": 2.883,
+   "bytes": 2612757
+  },
+  {
+   "frame": 55,
+   "file": "webcam_f055.png",
+   "render_seconds": 2.877,
+   "bytes": 2614351
+  },
+  {
+   "frame": 56,
+   "file": "webcam_f056.png",
+   "render_seconds": 2.863,
+   "bytes": 2615731
+  },
+  {
+   "frame": 57,
+   "file": "webcam_f057.png",
+   "render_seconds": 2.863,
+   "bytes": 2615184
+  },
+  {
+   "frame": 58,
+   "file": "webcam_f058.png",
+   "render_seconds": 2.914,
+   "bytes": 2616233
+  },
+  {
+   "frame": 59,
+   "file": "webcam_f059.png",
+   "render_seconds": 2.898,
+   "bytes": 2616324
+  },
+  {
+   "frame": 60,
+   "file": "webcam_f060.png",
+   "render_seconds": 2.921,
+   "bytes": 2617504
+  },
+  {
+   "frame": 61,
+   "file": "webcam_f061.png",
+   "render_seconds": 2.909,
+   "bytes": 2615321
+  },
+  {
+   "frame": 62,
+   "file": "webcam_f062.png",
+   "render_seconds": 2.892,
+   "bytes": 2614899
+  },
+  {
+   "frame": 63,
+   "file": "webcam_f063.png",
+   "render_seconds": 2.886,
+   "bytes": 2613676
+  },
+  {
+   "frame": 64,
+   "file": "webcam_f064.png",
+   "render_seconds": 2.898,
+   "bytes": 2614910
+  },
+  {
+   "frame": 65,
+   "file": "webcam_f065.png",
+   "render_seconds": 2.94,
+   "bytes": 2613841
+  },
+  {
+   "frame": 66,
+   "file": "webcam_f066.png",
+   "render_seconds": 2.92,
+   "bytes": 2612853
+  },
+  {
+   "frame": 67,
+   "file": "webcam_f067.png",
+   "render_seconds": 2.877,
+   "bytes": 2610963
+  },
+  {
+   "frame": 68,
+   "file": "webcam_f068.png",
+   "render_seconds": 2.893,
+   "bytes": 2611944
+  },
+  {
+   "frame": 69,
+   "file": "webcam_f069.png",
+   "render_seconds": 2.894,
+   "bytes": 2610921
+  },
+  {
+   "frame": 70,
+   "file": "webcam_f070.png",
+   "render_seconds": 2.889,
+   "bytes": 2612808
+  },
+  {
+   "frame": 71,
+   "file": "webcam_f071.png",
+   "render_seconds": 2.9,
+   "bytes": 2612758
+  },
+  {
+   "frame": 72,
+   "file": "webcam_f072.png",
+   "render_seconds": 2.893,
+   "bytes": 2613278
+  },
+  {
+   "frame": 73,
+   "file": "webcam_f073.png",
+   "render_seconds": 2.903,
+   "bytes": 2612213
+  },
+  {
+   "frame": 74,
+   "file": "webcam_f074.png",
+   "render_seconds": 2.898,
+   "bytes": 2611609
+  },
+  {
+   "frame": 75,
+   "file": "webcam_f075.png",
+   "render_seconds": 2.909,
+   "bytes": 2610942
+  },
+  {
+   "frame": 76,
+   "file": "webcam_f076.png",
+   "render_seconds": 2.909,
+   "bytes": 2609162
+  },
+  {
+   "frame": 77,
+   "file": "webcam_f077.png",
+   "render_seconds": 2.895,
+   "bytes": 2611165
+  },
+  {
+   "frame": 78,
+   "file": "webcam_f078.png",
+   "render_seconds": 2.911,
+   "bytes": 2612314
+  },
+  {
+   "frame": 79,
+   "file": "webcam_f079.png",
+   "render_seconds": 2.891,
+   "bytes": 2612244
+  },
+  {
+   "frame": 80,
+   "file": "webcam_f080.png",
+   "render_seconds": 2.896,
+   "bytes": 2611888
+  },
+  {
+   "frame": 81,
+   "file": "webcam_f081.png",
+   "render_seconds": 2.889,
+   "bytes": 2612301
+  },
+  {
+   "frame": 82,
+   "file": "webcam_f082.png",
+   "render_seconds": 2.945,
+   "bytes": 2612569
+  },
+  {
+   "frame": 83,
+   "file": "webcam_f083.png",
+   "render_seconds": 2.915,
+   "bytes": 2610596
+  },
+  {
+   "frame": 84,
+   "file": "webcam_f084.png",
+   "render_seconds": 2.95,
+   "bytes": 2613825
+  },
+  {
+   "frame": 85,
+   "file": "webcam_f085.png",
+   "render_seconds": 2.901,
+   "bytes": 2615658
+  },
+  {
+   "frame": 86,
+   "file": "webcam_f086.png",
+   "render_seconds": 2.904,
+   "bytes": 2618202
+  },
+  {
+   "frame": 87,
+   "file": "webcam_f087.png",
+   "render_seconds": 2.874,
+   "bytes": 2621098
+  },
+  {
+   "frame": 88,
+   "file": "webcam_f088.png",
+   "render_seconds": 2.875,
+   "bytes": 2622651
+  },
+  {
+   "frame": 89,
+   "file": "webcam_f089.png",
+   "render_seconds": 2.899,
+   "bytes": 2623318
+  },
+  {
+   "frame": 90,
+   "file": "webcam_f090.png",
+   "render_seconds": 2.914,
+   "bytes": 2624109
+  }
+ ],
+ "object_count": 226,
+ "material_count": 48,
+ "layers": {
+  "background": 35,
+  "midground": 118,
+  "foreground": 73
+ },
+ "roles": {
+  "set": 35,
+  "dressing": 88,
+  "shell": 27,
+  "hidden": 5,
+  "internal": 68,
+  "practical": 3
+ },
+ "animated_count": 12,
+ "internal_parts": 68,
+ "hidden_parts": 5,
+ "accent": "#d9822b",
+ "grade": "AgX Medium High Contrast exposure +0.15; vignette/grain/final grade left to finish.py",
+ "assets": "100% procedural (node materials + primitive geometry), no external files",
+ "parts": [
+  {
+   "name": "floor",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "back_wall",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "skirting",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_pane",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_v",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_v.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_v.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_h",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_h.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "window_mullion_h.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat.003",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat.004",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat.005",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat.006",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat.007",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "blind_slat.008",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "monitor",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "monitor_screen",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "code_line",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "code_line.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "code_line.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "code_line.003",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "code_line.004",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "code_line.005",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "code_line.006",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "monitor_stand",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "poster",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "poster_circle",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "poster_bar",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "desk_top",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "desk_leg",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "desk_leg.001",
+   "role": "set",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "keyboard",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.001",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.002",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.003",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.004",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.005",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.006",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.007",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.008",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.009",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.010",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.011",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.012",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.013",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.014",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.015",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.016",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.017",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.018",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.019",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.020",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.021",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.022",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.023",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.024",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.025",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.026",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.027",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.028",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.029",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.030",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.031",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.032",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.033",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.034",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.035",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.036",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.037",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.038",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.039",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.040",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.041",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.042",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.043",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.044",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.045",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.046",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.047",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.048",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.049",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.050",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "key_cap.051",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "mouse",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "notebook",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "note_line",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "note_line.001",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "note_line.002",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "note_line.003",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "note_line.004",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "note_line.005",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "pen",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "tripod_leg_0",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "tripod_leg_1",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "tripod_leg_2",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "tripod_head",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "webcam_body",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "webcam_shell_top",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lens_barrel",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.001",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.002",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.003",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.004",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.005",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.006",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.007",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.008",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.009",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.010",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.011",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.012",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.013",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.014",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.015",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.016",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "focus_ridge.017",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "lens_ring_accent",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "lens_glass",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "lens_pupil",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "lens_glint",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "mic_hole",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "mic_hole.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "mic_hole.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "mic_hole.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "mic_hole.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "webcam_led",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "pcb_board",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "hidden_soc",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.005",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.006",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.007",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.008",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.009",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.010",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.011",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.012",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.013",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.014",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_3",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.015",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.016",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.017",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.018",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "chip_pin.019",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_3",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_4",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_5",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "capacitor_6",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "heatsink_fin.005",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.005",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.006",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.007",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.008",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "smd.009",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "lens_element_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lens_element_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "lens_element_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "sensor_chip",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "webcam_cable",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "saucer",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "coffee_cup",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "coffee_surface",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "crema_ring",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "crema_heart",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "cup_handle",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "steam_0",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "steam_1",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "steam_2",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "steam_3",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "steam_4",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "steam_5",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "steam_6",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "spoon",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "spoon_bowl",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean.001",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean.002",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean.003",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean.004",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean.005",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean.006",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean.007",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "coffee_bean.008",
+   "role": "dressing",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "plant_pot",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "plant_stem",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.001",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.002",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.003",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.004",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.005",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.006",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.007",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.008",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.009",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "leaf.010",
+   "role": "dressing",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "desk_lamp_arm",
+   "role": "practical",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "desk_lamp_shade",
+   "role": "practical",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "desk_lamp_bulb",
+   "role": "practical",
+   "layer": "background",
+   "animated": false
+  }
+ ]
+}

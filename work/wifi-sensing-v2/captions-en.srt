@@ -1,0 +1,124 @@
+1
+00:00:00,062 --> 00:00:02,240
+Your router has no camera, yet it can
+notice you moving.
+
+2
+00:00:02,280 --> 00:00:05,333
+Not your face. Not your name. Just your
+body disturbing radio waves.
+
+3
+00:00:05,373 --> 00:00:08,512
+Every Wi-Fi signal bounces off walls,
+furniture, floors, and people.
+
+4
+00:00:08,552 --> 00:00:11,264
+Your receiver measures those reflections
+to decode data correctly.
+
+5
+00:00:11,304 --> 00:00:14,187
+That measurement has a name: channel state
+information, or CSI.
+
+6
+00:00:14,227 --> 00:00:16,342
+Walk through the room, and the pattern
+changes instantly.
+
+7
+00:00:16,381 --> 00:00:18,602
+In lab systems, even breathing can alter
+that pattern.
+
+8
+00:00:18,686 --> 00:00:21,334
+Some home gateways already turn those
+changes into motion alerts.
+
+9
+00:00:21,398 --> 00:00:24,448
+No lens. No microphone. Just disrupted
+signals between devices.
+
+10
+00:00:24,485 --> 00:00:26,901
+But researchers pushed much further than
+simple motion detection.
+
+11
+00:00:26,941 --> 00:00:30,165
+At MIT, a custom radio turned reflections
+into a walking skeleton.
+
+12
+00:00:30,202 --> 00:00:32,234
+It kept working through a wall, where
+cameras saw nothing.
+
+13
+00:00:32,297 --> 00:00:35,200
+At Carnegie Mellon, Wi-Fi signals mapped
+twenty-four body regions.
+
+14
+00:00:35,262 --> 00:00:37,803
+Three transmitters and three receivers
+replaced the camera input.
+
+15
+00:00:37,840 --> 00:00:39,638
+That was a controlled lab, not your living
+room.
+
+16
+00:00:39,677 --> 00:00:42,368
+Models need training, placement, and the
+right radio access.
+
+17
+00:00:42,451 --> 00:00:44,331
+So no, your router is not secretly filming
+you.
+
+18
+00:00:44,368 --> 00:00:47,211
+But in September twenty twenty-five,
+sensing became an official standard.
+
+19
+00:00:47,273 --> 00:00:49,856
+IEEE published a sensing amendment for
+wireless LANs.
+
+20
+00:00:49,893 --> 00:00:53,013
+Devices can request sensing measurements
+and exchange feedback about presence.
+
+21
+00:00:53,050 --> 00:00:56,042
+That could help wellness monitoring,
+security, and occupancy-aware homes.
+
+22
+00:00:56,083 --> 00:00:58,731
+It also creates data about routines inside
+private spaces.
+
+23
+00:00:58,789 --> 00:01:00,736
+The camera was never the only way to watch
+a room.
+
+24
+00:01:00,819 --> 00:01:02,613
+Sometimes, the room itself becomes the
+sensor.
+
+25
+00:01:02,671 --> 00:01:04,960
+Check whether motion sensing is enabled on
+your gateway.

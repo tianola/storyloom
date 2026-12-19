@@ -1,0 +1,586 @@
+{
+  "episode": "gps-blue-dot",
+  "title": "Einstein Keeps Your Blue Dot Honest",
+  "theme": "night_city",
+  "format": "vertical 1080x1920 master / 720x1280 preview, 60-90s short, voice-first, v2 hybrid Blender 3D",
+  "anchor": "one Blender 3D anchor (gps) transforms, 0 hard cuts, accent #d9822b = hidden layer",
+  "anchor3d": "gps",
+  "lines": [
+    {
+      "id": "L01",
+      "text_en": "This blue dot only works because Einstein was right about time.",
+      "trigger_word": "Einstein",
+      "label": "THE BLUE DOT",
+      "hero": null,
+      "anchor": "phone",
+      "overlays": [
+        "ring"
+      ],
+      "sound_cue": "pulse",
+      "anchor3d": "gps",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "Einstein",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 0.04,
+      "end_s": 2.624,
+      "trigger_at_s": 1.44
+    },
+    {
+      "id": "L02",
+      "text_en": "Above it, satellite clocks gain thirty-eight microseconds every single day.",
+      "trigger_word": "thirty-eight",
+      "label": "SATELLITE CLOCKS",
+      "hero": "+38 µs/day",
+      "anchor": "satellite",
+      "overlays": [
+        "count"
+      ],
+      "sound_cue": "ticks",
+      "anchor3d": "gps",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "thirty-eight",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 2.639,
+      "end_s": 5.504,
+      "trigger_at_s": 3.864
+    },
+    {
+      "id": "L03",
+      "text_en": "Your phone is not really asking satellites where you are.",
+      "trigger_word": "not",
+      "label": "NOT ASKING",
+      "hero": null,
+      "anchor": "phone",
+      "overlays": [
+        "question",
+        "signals"
+      ],
+      "sound_cue": "reverse",
+      "anchor3d": "gps",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "not",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 5.566,
+      "end_s": 7.637,
+      "trigger_at_s": 6.191
+    },
+    {
+      "id": "L04",
+      "text_en": "It listens to precise times broadcast from orbit overhead.",
+      "trigger_word": "times",
+      "label": "BROADCAST TIMES",
+      "hero": null,
+      "anchor": "phone",
+      "overlays": [
+        "pulses4"
+      ],
+      "sound_cue": "blips",
+      "anchor3d": "gps",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "times",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 7.699,
+      "end_s": 10.24,
+      "trigger_at_s": 8.574
+    },
+    {
+      "id": "L05",
+      "text_en": "Each signal travels at light speed toward your receiver below.",
+      "trigger_word": "light",
+      "label": "LIGHT SPEED",
+      "hero": null,
+      "anchor": "satellite",
+      "overlays": [
+        "trail"
+      ],
+      "sound_cue": "riser",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "light",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 10.28,
+      "end_s": 12.779,
+      "trigger_at_s": 11.13
+    },
+    {
+      "id": "L06",
+      "text_en": "Tiny arrival differences become distances from several satellites above.",
+      "trigger_word": "distances",
+      "label": "TIME = DISTANCE",
+      "hero": null,
+      "anchor": "phone",
+      "overlays": [
+        "spheres"
+      ],
+      "sound_cue": "glass",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "distances",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 12.837,
+      "end_s": 15.915,
+      "trigger_at_s": 14.287
+    },
+    {
+      "id": "L07",
+      "text_en": "Geometry turns those distances into one position on Earth.",
+      "trigger_word": "position",
+      "label": "ONE POSITION",
+      "hero": null,
+      "anchor": "citymap",
+      "overlays": [
+        "spheres",
+        "lock"
+      ],
+      "sound_cue": "thock",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "position",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 15.977,
+      "end_s": 18.518,
+      "trigger_at_s": 17.827
+    },
+    {
+      "id": "L08",
+      "text_en": "Satellites orbit about twenty thousand kilometres above the Earth.",
+      "trigger_word": "twenty",
+      "label": "ABOUT 20,000 KM",
+      "hero": "20,000 km",
+      "anchor": "earth",
+      "overlays": [
+        "orbitring"
+      ],
+      "sound_cue": "hum",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "twenty",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 18.6,
+      "end_s": 21.12,
+      "trigger_at_s": 19.6
+    },
+    {
+      "id": "L09",
+      "text_en": "They circle the planet roughly twice every single day.",
+      "trigger_word": "twice",
+      "label": "TWICE A DAY",
+      "hero": null,
+      "anchor": "earth",
+      "overlays": [
+        "orbitring",
+        "twoorbits"
+      ],
+      "sound_cue": "sweep",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "twice",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 21.157,
+      "end_s": 23.317,
+      "trigger_at_s": 22.182
+    },
+    {
+      "id": "L10",
+      "text_en": "Each carries an atomic clock built for nanosecond timing.",
+      "trigger_word": "atomic",
+      "label": "ATOMIC CLOCK",
+      "hero": null,
+      "anchor": "satellite",
+      "overlays": [
+        "openpanels",
+        "clockface"
+      ],
+      "sound_cue": "servo",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "atomic",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 23.357,
+      "end_s": 25.621,
+      "trigger_at_s": 23.832
+    },
+    {
+      "id": "L11",
+      "text_en": "Useful fixes need timing accurate within thirty nanoseconds.",
+      "trigger_word": "thirty",
+      "label": "FIX PRECISION",
+      "hero": "30 ns",
+      "anchor": "clock",
+      "overlays": [
+        "scalebar"
+      ],
+      "sound_cue": "tick",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "thirty",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 25.686,
+      "end_s": 28.437,
+      "trigger_at_s": 27.661
+    },
+    {
+      "id": "L12",
+      "text_en": "But motion makes satellite clocks tick slightly slower daily.",
+      "trigger_word": "slower",
+      "label": "MOTION: SLOWER",
+      "hero": "-7 µs/day",
+      "anchor": "clock",
+      "overlays": [
+        "arrow_slow",
+        "streaks"
+      ],
+      "sound_cue": "pitchdown",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "slower",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 28.474,
+      "end_s": 30.805,
+      "trigger_at_s": 30.274
+    },
+    {
+      "id": "L13",
+      "text_en": "Weaker gravity makes those same clocks tick faster instead.",
+      "trigger_word": "faster",
+      "label": "GRAVITY: FASTER",
+      "hero": "+45 µs/day",
+      "anchor": "clock",
+      "overlays": [
+        "arrow_fast",
+        "grid"
+      ],
+      "sound_cue": "pitchup",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "faster",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 30.845,
+      "end_s": 33.024,
+      "trigger_at_s": 32.37
+    },
+    {
+      "id": "L14",
+      "text_en": "The second effect wins by thirty-eight microseconds every day.",
+      "trigger_word": "thirty-eight",
+      "label": "NET EFFECT",
+      "hero": "+38 µs/day",
+      "anchor": "clock",
+      "overlays": [
+        "merge"
+      ],
+      "sound_cue": "merge",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "thirty-eight",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 33.061,
+      "end_s": 35.627,
+      "trigger_at_s": 34.361
+    },
+    {
+      "id": "L15",
+      "text_en": "Thirty-eight microseconds equals thirty-eight thousand nanoseconds of error.",
+      "trigger_word": "thousand",
+      "label": "THE ERROR",
+      "hero": "38,000 ns",
+      "anchor": "clock",
+      "overlays": [
+        "microdots"
+      ],
+      "sound_cue": "cascade",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "thousand",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 35.689,
+      "end_s": 38.784,
+      "trigger_at_s": 37.639
+    },
+    {
+      "id": "L16",
+      "text_en": "That is enormous beside the precision navigation actually needs.",
+      "trigger_word": "enormous",
+      "label": "BESIDE 30 NS",
+      "hero": null,
+      "anchor": "clock",
+      "overlays": [
+        "flood"
+      ],
+      "sound_cue": "swell",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "enormous",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 38.824,
+      "end_s": 41.557,
+      "trigger_at_s": 39.149
+    },
+    {
+      "id": "L17",
+      "text_en": "That sounds tiny until light turns time into distance.",
+      "trigger_word": "distance",
+      "label": "TIME INTO DISTANCE",
+      "hero": null,
+      "anchor": "citymap",
+      "overlays": [
+        "stretch"
+      ],
+      "sound_cue": "shimmer",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "distance",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 41.594,
+      "end_s": 43.861,
+      "trigger_at_s": 43.444
+    },
+    {
+      "id": "L18",
+      "text_en": "Ignore relativity, and position errors pile up fast daily.",
+      "trigger_word": "errors",
+      "label": "WITHOUT CORRECTION",
+      "hero": null,
+      "anchor": "citymap",
+      "overlays": [
+        "drift"
+      ],
+      "sound_cue": "detune",
+      "anchor3d": "gps",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "errors",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 43.901,
+      "end_s": 46.421,
+      "trigger_at_s": 45.251
+    },
+    {
+      "id": "L19",
+      "text_en": "One classic estimate reaches roughly ten kilometres each day.",
+      "trigger_word": "ten",
+      "label": "CLASSIC ESTIMATE",
+      "hero": "~10 km/day",
+      "anchor": "citymap",
+      "overlays": [
+        "ghost"
+      ],
+      "sound_cue": "whoosh",
+      "anchor3d": "gps",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "ten",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 46.461,
+      "end_s": 48.96,
+      "trigger_at_s": 48.036
+    },
+    {
+      "id": "L20",
+      "text_en": "So engineers set satellite clocks slow before launch day.",
+      "trigger_word": "slow",
+      "label": "SET SLOW FIRST",
+      "hero": null,
+      "anchor": "labclock",
+      "overlays": [
+        "dial"
+      ],
+      "sound_cue": "clicks",
+      "anchor3d": "gps",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "slow",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 49.022,
+      "end_s": 51.2,
+      "trigger_at_s": 50.247
+    },
+    {
+      "id": "L21",
+      "text_en": "In orbit, relativity pushes them back toward correct time.",
+      "trigger_word": "correct",
+      "label": "BACK TO CORRECT",
+      "hero": null,
+      "anchor": "earth",
+      "overlays": [
+        "orbitring",
+        "sync"
+      ],
+      "sound_cue": "chime",
+      "anchor3d": "gps",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "correct",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 51.262,
+      "end_s": 53.632,
+      "trigger_at_s": 53.137
+    },
+    {
+      "id": "L22",
+      "text_en": "Receivers also apply corrections using orbital data they receive.",
+      "trigger_word": "corrections",
+      "label": "RECEIVER CORRECTIONS",
+      "hero": null,
+      "anchor": "phone",
+      "overlays": [
+        "layers"
+      ],
+      "sound_cue": "dataticks",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "corrections",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 53.672,
+      "end_s": 56.512,
+      "trigger_at_s": 54.622
+    },
+    {
+      "id": "L23",
+      "text_en": "Ground stations monitor satellites and adjust their clocks too.",
+      "trigger_word": "monitor",
+      "label": "GROUND CONTROL",
+      "hero": null,
+      "anchor": "groundstation",
+      "overlays": [
+        "beam"
+      ],
+      "sound_cue": "uplink",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "monitor",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 56.574,
+      "end_s": 59.029,
+      "trigger_at_s": 57.224
+    },
+    {
+      "id": "L24",
+      "text_en": "That hidden maintenance keeps the whole timing system honest.",
+      "trigger_word": "hidden",
+      "label": "HIDDEN MAINTENANCE",
+      "hero": null,
+      "anchor": "satellite",
+      "overlays": [
+        "unison"
+      ],
+      "sound_cue": "unison",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "hidden",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 59.066,
+      "end_s": 61.376,
+      "trigger_at_s": 59.216
+    },
+    {
+      "id": "L25",
+      "text_en": "Timing would rot, and every distance would rot too.",
+      "trigger_word": "rot",
+      "label": "IF IT ROTTED",
+      "hero": null,
+      "anchor": "phone",
+      "overlays": [
+        "spheres",
+        "crack"
+      ],
+      "sound_cue": "stress",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "rot",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 61.434,
+      "end_s": 63.339,
+      "trigger_at_s": 61.809
+    },
+    {
+      "id": "L26",
+      "text_en": "The blue dot would wander away from your street.",
+      "trigger_word": "wander",
+      "label": "THE DOT WANDERS",
+      "hero": null,
+      "anchor": "citymap",
+      "overlays": [
+        "wander"
+      ],
+      "sound_cue": "lost",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "wander",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 63.376,
+      "end_s": 65.131,
+      "trigger_at_s": 64.126
+    },
+    {
+      "id": "L27",
+      "text_en": "So navigation is relativity, hidden inside an everyday map.",
+      "trigger_word": "relativity",
+      "label": "RELATIVITY, HIDDEN",
+      "hero": null,
+      "anchor": "phone",
+      "overlays": [
+        "ring",
+        "lock"
+      ],
+      "sound_cue": "resolve",
+      "anchor3d": "gps",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "relativity",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 65.214,
+      "end_s": 67.883,
+      "trigger_at_s": 65.964
+    }
+  ]
+}

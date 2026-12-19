@@ -1,0 +1,25 @@
+Your router has no camera, yet it can notice you moving.
+Not your face. Not your name. Just your body disturbing radio waves.
+Every Wi-Fi signal bounces off walls, furniture, floors, and people.
+Your receiver measures those reflections to decode data correctly.
+That measurement has a name: channel state information, or CSI.
+Walk through the room, and the pattern changes instantly.
+In lab systems, even breathing can alter that pattern.
+Some home gateways already turn those changes into motion alerts.
+No lens. No microphone. Just disrupted signals between devices.
+But researchers pushed much further than simple motion detection.
+At MIT, a custom radio turned reflections into a walking skeleton.
+It kept working through a wall, where cameras saw nothing.
+At Carnegie Mellon, Wi-Fi signals mapped twenty-four body regions.
+Three transmitters and three receivers replaced the camera input.
+That was a controlled lab, not your living room.
+Models need training, placement, and the right radio access.
+So no, your router is not secretly filming you.
+But in September twenty twenty-five, sensing became an official standard.
+IEEE published a sensing amendment for wireless LANs.
+Devices can request sensing measurements and exchange feedback about presence.
+That could help wellness monitoring, security, and occupancy-aware homes.
+It also creates data about routines inside private spaces.
+The camera was never the only way to watch a room.
+Sometimes, the room itself becomes the sensor.
+Check whether motion sensing is enabled on your gateway.

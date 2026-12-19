@@ -1,0 +1,27 @@
+This blue dot only works because Einstein was right about time.
+Above it, satellite clocks gain thirty-eight microseconds every single day.
+Your phone is not really asking satellites where you are.
+It listens to precise times broadcast from orbit overhead.
+Each signal travels at light speed toward your receiver below.
+Tiny arrival differences become distances from several satellites above.
+Geometry turns those distances into one position on Earth.
+Satellites orbit about twenty thousand kilometres above the Earth.
+They circle the planet roughly twice every single day.
+Each carries an atomic clock built for nanosecond timing.
+Useful fixes need timing accurate within thirty nanoseconds.
+But motion makes satellite clocks tick slightly slower daily.
+Weaker gravity makes those same clocks tick faster instead.
+The second effect wins by thirty-eight microseconds every day.
+Thirty-eight microseconds equals thirty-eight thousand nanoseconds of error.
+That is enormous beside the precision navigation actually needs.
+That sounds tiny until light turns time into distance.
+Ignore relativity, and position errors pile up fast daily.
+One classic estimate reaches roughly ten kilometres each day.
+So engineers set satellite clocks slow before launch day.
+In orbit, relativity pushes them back toward correct time.
+Receivers also apply corrections using orbital data they receive.
+Ground stations monitor satellites and adjust their clocks too.
+That hidden maintenance keeps the whole timing system honest.
+Timing would rot, and every distance would rot too.
+The blue dot would wander away from your street.
+So navigation is relativity, hidden inside an everyday map.
