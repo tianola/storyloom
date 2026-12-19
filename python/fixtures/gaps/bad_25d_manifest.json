@@ -1,0 +1,17 @@
+{
+ "anchor": "bad_25d",
+ "engine": "PILLOW_2D",
+ "object_count": 14,
+ "material_count": 5,
+ "layers": {
+  "background": 12,
+  "midground": 2
+ },
+ "internal_parts": 0,
+ "hidden_parts": 0,
+ "animated_count": 1,
+ "resolution": [
+  1080,
+  1920
+ ]
+}

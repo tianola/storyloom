@@ -854,26 +854,13 @@ def _mix_wav(path, duration, lines, sr=48000):
 
 
 def _captions_srt(lines, out_srt):
-    """Soft caption stream from exact word marks: one cue per line,
-    <=2 lines x 42 chars (skill caption contract). Burned captions stay too."""
-    def stamp(s):
-        ms = int(round(s * 1000))
-        return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}"
-    cues = []
-    for i, line in enumerate(lines, 1):
-        text = " ".join(w.text for w in line["words"])
-        wrapped, cur = [], ""
-        for word in text.split():
-            if len(cur) + len(word) + 1 > 42 and cur:
-                wrapped.append(cur); cur = word
-            else:
-                cur = f"{cur} {word}".strip()
-        if cur:
-            wrapped.append(cur)
-        cues.append(f"{i}\n{stamp(line['start'])} --> {stamp(line['end'])}\n"
-                    + "\n".join(wrapped[:2]) + "\n")
-    Path(out_srt).write_text("\n".join(cues), encoding="utf-8")
-    return out_srt
+    """Soft caption stream from exact word marks (storyloom.captions):
+    <=2 lines x 42 chars, long lines split into consecutive cues, no
+    word ever dropped (caption tokens == script tokens, asserted)."""
+    from .captions import captions_srt
+    return captions_srt(
+        [{"words": [(w.text, w.start, w.end) for w in line["words"]]}
+         for line in lines], out_srt)
 
 
 def render_episode(ep_dir, out, mode, canvas=None):

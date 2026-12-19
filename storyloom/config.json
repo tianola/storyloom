@@ -233,5 +233,58 @@
     "grade_saturation": 1.06,
     "grade_contrast": 1.03,
     "single_shared_pass": true
+  },
+  "gates": {
+    "basis": "Gaps closure 19/12/2026: measured thresholds, docs/GAPS-GATES.md. Final profile: FAIL blocks, ASR WARN blocks final, narration WARN blocks final v2 sign-off, 3D gate cuts 2.5D-only.",
+    "narration_speed": {
+      "min_wpm": 205,
+      "target_wpm": 211,
+      "min_words_30s": 100,
+      "min_words_6s": 21,
+      "max_first_word_s": 0.2
+    },
+    "asr": {
+      "model": "base.en",
+      "pass_max_wer": 0.08,
+      "warn_max_wer": 0.12,
+      "final_warn_blocks": true
+    },
+    "three_d": {
+      "min_objects": 90,
+      "min_materials": 18,
+      "min_layers": 3,
+      "min_internal_parts": 8,
+      "min_hidden_parts": 3,
+      "min_animated": 4,
+      "min_detail_pct": 2.2,
+      "min_tonal_spread": 0.28,
+      "min_colour_bins": 140,
+      "max_dark_pct": 88.0,
+      "max_sparse_pct": 62.0,
+      "accent_min_pct": 0.05,
+      "accent_max_pct": 18.0
+    },
+    "captions": {
+      "max_chars": 42,
+      "max_lines": 2,
+      "tokens_must_equal_script": true
+    },
+    "blender_anchor": {
+      "builder": "workflow/blender_anchors.py",
+      "anchors": [
+        "router",
+        "gps",
+        "radar",
+        "webcam",
+        "qr"
+      ],
+      "samples_final": 32,
+      "raytracing": true,
+      "frames": [
+        1,
+        90
+      ],
+      "hybrid": "anchor sequence per beat-state + captions/labels/hero/finish per frame"
+    }
   }
 }

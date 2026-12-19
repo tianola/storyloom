@@ -227,21 +227,10 @@ def mix_wav(path, duration, lines, voice_pcm, sr=48000):
     return path
 
 def captions_srt(lines, out):
-    def stamp(s):
-        ms = int(round(s * 1000))
-        return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}"
-    cues = []
-    for i, ln in enumerate(lines, 1):
-        wrapped, cur = [], ""
-        for word in ln["text"].split():
-            if len(cur) + len(word) + 1 > 42 and cur:
-                wrapped.append(cur); cur = word
-            else:
-                cur = f"{cur} {word}".strip()
-        if cur: wrapped.append(cur)
-        cues.append(f"{i}\n{stamp(ln['start'])} --> {stamp(ln['end'])}\n" + "\n".join(wrapped[:2]) + "\n")
-    Path(out).write_text("\n".join(cues), encoding="utf-8")
-    return out
+    """Soft captions via storyloom.captions: <=2x42, split never truncate
+    (the old wrapped[:2] dropped the last word of 3 cues, Gap 3)."""
+    from storyloom.captions import captions_srt as _core_captions
+    return _core_captions(lines, out)
 
 def render(ep, canvas=(1080, 1920), ss=1.5):
     from storyloom import config as config_mod
@@ -331,6 +320,9 @@ def qc(ep, out, lines):
     board_lines = [{"anchor": ln["anchor"], "overlays": ln["overlays"], "cue": ln["cue"],
                     "label": ln["label"], "hero": ln["hero"]} for ln in lines]
     dens = audit(ep, board_lines, measured, mode="short")
+    from storyloom.narration_speed import check as _narration_check
+    narration = _narration_check(
+        [(w.text, w.start, w.end) for w in words], measured["duration_s"])
     words_n = len(words)
     dur = measured["duration_s"]
     summary = {"slug": ep["slug"], "title": ep["title"], "file": str(out),
@@ -345,7 +337,9 @@ def qc(ep, out, lines):
                "loudness": measured["loudness"], "hook": measured["hook"],
                "qc_verdict": result["verdict"], "qc_findings": result["findings"],
                "density_verdict": dens["verdict"], "density_failed_gaps": dens["failed_gaps"],
-               "density_gaps": dens["gaps"]}
+               "density_gaps": dens["gaps"],
+               "narration_gate": narration["verdict"],
+               "narration_findings": narration["findings"]}
     d = ep_dir(ep)
     (d / "qc-en.json").write_text(json.dumps(
         {"summary": summary, "measured": measured}, ensure_ascii=False, indent=2), encoding="utf-8")

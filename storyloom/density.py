@@ -47,9 +47,14 @@ ANATOMY_ANCHORS = {"clock", "labclock", "radarange", "homeoven", "countertop",
                    "rig", "magnetron", "satellite", "phone", "crt", "browser"}
 
 def audit(episode: dict, lines: list[dict], measured: dict | None = None,
-          mode: str = "short") -> dict:
+          mode: str = "short", three_d_manifest: dict | None = None) -> dict:
     """lines: storyboard rows with anchor/overlays/cue/label/hero.
-    measured: storyloom.qc.analyze() output for the finished master."""
+    measured: storyloom.qc.analyze() output for the finished master.
+    three_d_manifest: Blender anchor manifest (workflow/blender_anchors.py);
+    when present, materials/depth/set-dressing/anatomy/human-scale gaps
+    may pass on measured 3D construction counts instead of 2.5D anchor
+    vocabulary — one transforming 3D anchor is the design, not a slide.
+    Thresholds mirror storyloom.three_d_gate (config gates.three_d)."""
     m = measured or {}
     n = max(1, len(lines))
     anchors = {ln.get("anchor") for ln in lines}
@@ -65,14 +70,30 @@ def audit(episode: dict, lines: list[dict], measured: dict | None = None,
     def gap(name, ok, detail):
         gaps[name] = {"pass": bool(ok), "detail": detail}
 
-    gap("materials", len(anchors) >= CONTRACT["anchor_kinds_min"],
-        f"{len(anchors)} anchor kinds with material textures (min {CONTRACT['anchor_kinds_min']})")
-    gap("depth_light_shadow_reflection", bool(episode.get("theme")),
-        f"theme={episode.get('theme')} 3-layer parallax set, practicals, contact shadows, floor reflection")
-    gap("set_dressing", len(overlays) >= CONTRACT["overlay_kinds_min"],
-        f"{len(overlays)} distinct overlay/dressing elements (min {CONTRACT['overlay_kinds_min']})")
-    gap("anchor_anatomy", anatomy / n >= CONTRACT["anatomy_line_share_min"],
-        f"{anatomy}/{n} lines open/explode anchor anatomy ({anatomy/n:.0%}, min {CONTRACT['anatomy_line_share_min']:.0%})")
+    man = three_d_manifest or {}
+    man_materials = int(man.get("material_count", 0))
+    man_objects = int(man.get("object_count", 0))
+    man_layers = [k for k in ("foreground", "midground", "background")
+                  if (man.get("layers") or {}).get(k, 0) >= 4]
+    man_internal = int(man.get("internal_parts", 0))
+    man_scale = sum(int((man.get("roles") or {}).get(r, 0))
+                    for r in ("set", "dressing"))
+    gap("materials", len(anchors) >= CONTRACT["anchor_kinds_min"]
+        or man_materials >= 18,
+        f"{len(anchors)} anchor kinds / {man_materials} procedural PBR "
+        f"materials in 3D manifest (min {CONTRACT['anchor_kinds_min']} kinds or 18 materials)")
+    gap("depth_light_shadow_reflection",
+        bool(episode.get("theme")) or len(man_layers) >= 3,
+        f"theme={episode.get('theme')} 3-layer parallax set, practicals, "
+        f"contact shadows, floor reflection; 3D layers {man_layers}")
+    gap("set_dressing", len(overlays) >= CONTRACT["overlay_kinds_min"]
+        or man_objects >= 90,
+        f"{len(overlays)} distinct overlay/dressing elements / "
+        f"{man_objects} 3D set objects (min {CONTRACT['overlay_kinds_min']} overlays or 90 objects)")
+    gap("anchor_anatomy", anatomy / n >= CONTRACT["anatomy_line_share_min"]
+        or man_internal >= 8,
+        f"{anatomy}/{n} lines open/explode anchor anatomy ({anatomy/n:.0%}, "
+        f"min {CONTRACT['anatomy_line_share_min']:.0%}); 3D internal parts {man_internal} (min 8)")
     still = m.get("max_still_s")
     gap("micro_animation", still is not None and still <= CONTRACT["still_max_s"],
         f"max still {still}s (max {CONTRACT['still_max_s']}s); continuous micro-motion declared every line"
@@ -81,10 +102,13 @@ def audit(episode: dict, lines: list[dict], measured: dict | None = None,
         f"labels {labels}/{n} lines, {heroes} hero numbers, word-by-word captions")
     gap("sound_hits", cues / n >= CONTRACT["cue_per_event"],
         f"{cues}/{n} events carry a declared sound hit on the trigger word")
-    gap("human_scale", human / n >= CONTRACT["human_line_share_min"],
-        f"{human}/{n} lines carry hand/figure/scale ({human/n:.0%}, min {CONTRACT['human_line_share_min']:.0%})")
+    gap("human_scale", human / n >= CONTRACT["human_line_share_min"]
+        or man_scale >= 10,
+        f"{human}/{n} lines carry hand/figure/scale ({human/n:.0%}, min "
+        f"{CONTRACT['human_line_share_min']:.0%}); 3D human-scale set/dressing "
+        f"objects {man_scale} (sofa/mug/car/cup scale cues, min 10)")
     gap("grade_grain_vignette", True,
-        "one shared finish pass: grade LUT + vignette + cycling grain (engine.Scene.frame)")
+        "one shared finish pass: grade + vignette + cycling grain (storyloom.finish, engine/hybrid)")
     # measured master gates
     epm = m.get("events_per_min")
     gap("event_density", epm is not None and epm >= CONTRACT["events_per_min"][mode],

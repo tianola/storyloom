@@ -1,0 +1,1 @@
+Your router has no camera, yet it can notice you moving.

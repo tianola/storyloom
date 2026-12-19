@@ -63,3 +63,13 @@ Visual: contact sheet + hook stills + thumbnail at 320px looked at.
 Measured: qc-en.json (duration/wpm/words 6s+30s/events/word-sync/still/
 dark/LUFS/TP) + density gaps all PASS + REA clean-room run on the draft.
 Nothing is called done with a failed or unmeasured gap.
+
+## Gaps gates (19/12/2026)
+
+Density is now one of six final-profile gates — see `docs/GAPS-GATES.md`:
+QC reality, density, narration speed (>=211 wpm), ASR WER (<=8%),
+Blender 3D presence (cuts 2.5D-only), captions == script tokens.
+WARN on narration/ASR blocks final. The density audit accepts a Blender
+anchor manifest as measured evidence for materials/depth/set-dressing/
+anatomy/human-scale (one transforming 3D anchor is the design); the
+2.5D vocabulary path is unchanged for engine episodes.
