@@ -154,7 +154,7 @@ def test_video_system_lint():
             "moves": ["arrival-dolly", "hard-cut"],
             "lufs": -14.0, "true_peak_dbtp": -1.4,
             "taa_samples": 8, "profile": "lean",
-            "narration_wpm": 180, "hard_cuts": 5,
+            "narration_wpm": 150,  # v10 voice performance band 145-160 "hard_cuts": 5,
             "soft_subtitle_stream": False, "time_stretch": None}
     assert vs.lint_spec(good)["passed"]
     bad = vs.lint_spec(vs.fixture_off_system())

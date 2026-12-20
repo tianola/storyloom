@@ -67,7 +67,7 @@ TOKENS = {
         "greek_glyphs_required": True,
     },
     "timing": {
-        "narration_wpm_short": (172, 188),   # ~180, -8% vs v3, no stretch
+        "narration_wpm_short": (145, 160),   # v10 voice performance: Thanasis judged ~180 confusing/tiring; directed pauses, emotion per beat
         "first_word_max_s": 0.2,
         "word_lock_median_max_ms": 100,
         "word_lock_within_300ms_min": 0.90,
