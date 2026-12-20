@@ -135,7 +135,21 @@ class V7:
                         pass
         sc.view_settings.view_transform = 'AgX'
         sc.view_settings.look = 'AgX - Medium High Contrast'
-        sc.view_settings.exposure = 0.0
+        # v8: giant dark router/table removed -> frame brightened
+        # (mean lum 0.244 vs v7 0.223); -0.35 stops restores the
+        # protected dark realistic grade, measured by vis gates.
+        sc.view_settings.exposure = -0.32
+        # v8 grade: slight desaturation (realistic scale revealed
+        # more warm wall; sat gate vs v6fixed)
+        sc.use_nodes = True
+        _nt = sc.node_tree
+        _nt.nodes.clear()
+        _rl = _nt.nodes.new('CompositorNodeRLayers')
+        _hs = _nt.nodes.new('CompositorNodeHueSat')
+        _hs.inputs['Saturation'].default_value = 0.88
+        _out = _nt.nodes.new('CompositorNodeComposite')
+        _nt.links.new(_rl.outputs['Image'], _hs.inputs['Image'])
+        _nt.links.new(_hs.outputs['Image'], _out.inputs['Image'])
         self.sc = sc
         S = se.Scene('wifi_v7')
         self.S = S
@@ -157,7 +171,7 @@ class V7:
                             emit=(1.0, 0.62, 0.25, 1), emit_strength=1.6,
                             noise_scale=12, noise_amt=0.08, bump=0.02, seed=74)
         P['bone'] = se.mat('v5_bone', (0.65, 0.78, 0.85, 1), 0.35,
-                           emit=(0.45, 0.70, 0.85, 1), emit_strength=0.9,
+                           emit=(0.10, 0.65, 0.95, 1), emit_strength=1.7,
                            alpha=0.92, noise_scale=12, noise_amt=0.08,
                            bump=0.02, seed=75)
         P['paper_dark'] = se.mat('v5_paper_dark', (0.16, 0.145, 0.12, 1), 0.85,
@@ -215,17 +229,41 @@ class V7:
             S.box(f'wall_art_{i}', (x, 2.43, 2.95), (1.08, 0.05, 1.38),
                   P['wall_cool'], 'dressing', 'background', bevel=0.01)
         # door slab back-left (security state disturbs a beam at the door)
-        S.box('door', (-2.75, 2.44, 1.45), (0.95, 0.09, 2.9),
+        S.box('door', (-2.75, 2.44, 1.05), (0.90, 0.09, 2.10),
               P['wood_walnut'], 'set', 'background', bevel=0.02)
         S.sphere('door_knob', (-2.42, 2.36, 1.42), 0.045, P['alu'],
                  'dressing', 'background')
+        # v8 realistic furniture: desk 3.0x1.55 -> 1.35x0.70 m,
+        # mug r0.13 -> r0.06 (scale x/y about router, height kept)
+        for o in list(bpy.data.objects):
+            if o.name.startswith('table_'):
+                o.location.x = -1.45 + (o.location.x + 1.45) * 0.45
+                o.location.y = 0.05 + (o.location.y - 0.05) * 0.45
+                o.scale = (o.scale[0] * 0.45, o.scale[1] * 0.45, o.scale[2])
+            if o.name == 'table_top':
+                o.data.materials.clear(); o.data.materials.append(P['fabric'])
+            if o.name == 'mug':
+                o.scale = tuple(v * 0.45 for v in o.scale)
+                o.location.z = 0.96 + 0.06
         # TX router anchor (v3, lid held open statically: PCB anatomy visible,
         # no explode-by-progress animation)
         tips = S.router(cx=-1.45, cy=0.05, cz=1.13, lid_open=False)
         lid = bpy.data.objects['router_lid']
         lid.location = (-1.45, 1.02, 1.62)
         lid.rotation_euler = (math.radians(-62), 0, 0)
-        self.tx = (-1.45, 0.62, 2.42)          # centre antenna tip area
+        # v8 realistic scale (Thanasis 2026-12-20): router was
+        # 2.35x1.30x0.34 m; real home router ~0.28x0.16x0.04 m.
+        # Scale whole device group x0.12 about tabletop pivot;
+        # explainer magnification happens with CAMERA zoom in
+        # V7-01 (declared), never by giant object in wide shots.
+        _pivot = Vector((-1.45, 0.05, 0.96)); _k = 0.12
+        for o in list(bpy.data.objects):
+            if o.name.startswith(('router_', 'pcb_board', 'hidden_soc',
+                                  'heatsink', 'capacitor', 'smd',
+                                  'eth_port', 'antenna_', 'cable_')):
+                o.location = _pivot + (Vector(o.location) - _pivot) * _k
+                o.scale = tuple(v * _k for v in o.scale)
+        self.tx = (-1.45, 0.12, 1.14)          # centre antenna tip, real scale
         self.tx_tips = tips
         # RX device right: same material family, smaller, on side table
         S.box('rx_table', (1.98, 0.55, 0.46), (1.15, 0.95, 0.08),
@@ -252,7 +290,22 @@ class V7:
                   rot=(math.radians(-10), 0, math.radians(10 if dx > 0 else -10)))
             S.cyl(f'rx_tip_{i}', (1.98 + dx * 1.18, 0.98, 1.98), 0.04, 0.09,
                   P['hidden'], 'hidden', 'midground')
-        self.rx = (1.98, 0.95, 1.95)
+        # v8: RX device 0.95 m -> real ~0.21 m (x0.22 about tabletop)
+        _pivot = Vector((1.98, 0.62, 0.50)); _k = 0.22
+        for o in list(bpy.data.objects):
+            if o.name.startswith(('rx_body', 'rx_pcb', 'rx_cap',
+                                  'rx_led', 'rx_antenna', 'rx_tip')):
+                o.location = _pivot + (Vector(o.location) - _pivot) * _k
+                o.scale = tuple(v * _k for v in o.scale)
+        self.rx = (1.98, 0.69, 0.82)
+        # explainer internal analysis: base locations of machine
+        # internals; exploded offsets applied only inside declared
+        # explainer segments, zero (realistic) everywhere else
+        self._exploded_base = {
+            o.name: tuple(o.location) for o in bpy.data.objects
+            if o.name.startswith(('router_lid', 'pcb_board', 'hidden_soc',
+                                  'heatsink', 'capacitor', 'eth_port',
+                                  'rx_pcb', 'rx_cap'))}
         # gateway display foreground right (alert UI + toggle CTA)
         S.box('gw_stand', (2.08, -1.02, 0.55), (0.55, 0.4, 1.1),
               P['wood_walnut'], 'set', 'foreground', bevel=0.02)
@@ -398,8 +451,8 @@ class V7:
         for n in ('direct', 'wall', 'sofa', 'floor', 'people'):
             self.pulses[n] = S.sphere(f'pulse_{n}', (0, 0, -5), 0.055,
                                       P['hidden'], 'hidden', 'midground', animated=True)
-        self.packet = S.sphere('packet_ball', (0, 0, -5), 0.055, P['hidden'],
-                               'hidden', 'midground', animated=True)
+        self.packet = S.sphere('packet_ball', (0, 0, -5), 0.055, P['packet'],
+                               'signal', 'midground', animated=True)
         # skeleton estimation overlay (joints + bones)
         self.joint_names = ['pelvis', 'chest', 'neck', 'head',
                             'sh_n', 'el_n', 'wr_n', 'sh_f', 'el_f', 'wr_f',
@@ -459,7 +512,7 @@ class V7:
         # shared mesh spheres, deterministic positions from v6_core)
         self.particles = []
         for i in range(96):
-            o = S.sphere(f'packet_p_{i:02d}', (0, 0, -5), 0.042,
+            o = S.sphere(f'packet_p_{i:02d}', (0, 0, -5), 0.028,
                          P['packet'], 'signal', 'midground', animated=True)
             self.particles.append(o)
         # surface highlight plates burned white in v5 (audit 9s): the
@@ -636,12 +689,12 @@ class V7:
     # is a 0.45 s motivated dolly from the previous framing, except
     # declared hard cuts which cut. Walk shots track the body.
     CAM = {
-        'V7-01': ((-0.85, -4.20, 2.00), (-1.40, 0.30, 1.50), 21),
+        'V7-01': ((-1.45, -2.40, 1.70), (-1.45, 0.08, 1.00), 30),  # realistic room scale; explainer entry on 'router'
         'V7-02': ((0.85, -3.10, 1.75), (0.85, 0.75, 1.25), 26),
         'V7-03': (None, None, 41),          # track body
         'V7-04': ((-1.15, -2.15, 2.05), (-1.85, 2.42, 1.95), 30),
         'V7-05': ((0.25, -2.45, 1.15), (0.05, 0.45, 0.55), 34),
-        'V7-06': ((1.70, -2.30, 1.60), (1.95, 0.70, 0.95), 28),
+        'V7-06': ((1.98, -1.60, 1.20), (1.98, 0.66, 0.68), 32),  # realistic scale; explainer entry on 'measures'
         'V7-07': ((1.62, -1.90, 1.55), (1.62, 1.40, 1.25), 38),
         'V7-08': (None, None, 40),          # track body, CSI behind
         'V7-09': ((1.85, -1.15, 1.50), (1.85, 0.95, 1.22), 52),
@@ -663,6 +716,11 @@ class V7:
     # sub-framings inside a shot, each on its naming word:
     # (t_start, pos, look, lens) dolly 0.4 s from previous sub-frame
     SUBCAM = {
+        # explainer entry: zoom INTO the machine on its naming
+        # word, internal exploded analysis inside, exit to wide
+        # realistic scale next shot (Thanasis 2026-12-20 13:40)
+        'V7-01': [(W['router'], (-1.45, -0.95, 1.45), (-1.45, 0.08, 1.00), 40)],
+        'V7-06': [(10.95, (1.98, -0.45, 0.98), (1.98, 0.66, 0.68), 40)],
         'V7-04': [(W['furniture'], (1.55, -2.15, 1.75), (2.15, 1.80, 1.15), 30)],
         'V7-05': [(W['people'], (-0.10, -2.35, 1.55), (-0.35, 0.95, 0.80), 41)],
         'V7-16': [(W['receivers'], (1.94, -2.60, 1.75), (1.94, 1.15, 1.30), 32)],
@@ -829,8 +887,14 @@ class V7:
                     bob = core.bob_z(t, t0)
                     yaw = core.pelvis_yaw_deg(t, t0)
                     rig.location = (bx, by + sway * direction, bob)
+                    # v8 biomechanics: pelvis roll toward stance leg
+                    # (+-2.5 deg), forward lean 1.6 deg, breath-coupled
+                    # chest rise; head stabilised by counter-roll on rig
+                    roll = 2.5 * math.sin(2 * math.pi * core.walk_phase(t, t0))
                     rig.rotation_euler = (
-                        math.radians(1.6), 0, math.radians(rz + yaw))
+                        math.radians(1.6 + 0.5 * breath),
+                        math.radians(roll * 0.4),
+                        math.radians(rz + yaw))
                     # IK foot planting (v6_core.foot_target): stance
                     # foot world-stationary, swing arc with clearance.
                     # Compensate bob/sway/yaw so the planted foot does
@@ -879,7 +943,7 @@ class V7:
         self._set(self.lights['fill'].data, 'energy', se.RIG['fill'][1] * 1.05 * (1 - 0.15 * privacy))
         self._set(self.lights['rim'].data, 'energy', se.RIG['rim'][1] * 1.15 * (1 + 0.35 * lab) * (1 - 0.15 * privacy))
         self._set(self.lights['practical'].data, 'energy', se.RIG['practical'][1] * 1.35 * (1 + 1.15 * occ) * (1 - 0.25 * privacy))
-        self._set(self.lights['key'].data, 'color', lerp3((1.0, 0.88, 0.72), (0.82, 0.90, 1.0), lab))
+        self._set(self.lights['key'].data, 'color', lerp3((1.0, 0.93, 0.85), (0.88, 0.93, 1.0), lab))  # v8 desaturated key
         cue = 0.0
         for k in ('moving', 'body', 'csi', 'walk', 'alerts', 'skeleton',
                   'wall', 'twentyfour', 'standard', 'sensor', 'enabled',
@@ -894,6 +958,33 @@ class V7:
                                        look[1] + (pos[1] - look[1]) * 0.30,
                                        look[2] + 0.55)
         self._set(self.lights['cue'].data, 'energy', 150.0 * cue)
+        # ---- explainer internal analysis (overengineered inside
+        # the machine, word-bound steps; realistic outside)
+        if hasattr(self, '_exploded_base'):
+            for _name, _base in self._exploded_base.items():
+                _o = bpy.data.objects.get(_name)
+                if _o is None:
+                    continue
+                _dz = 0.0
+                if shot[0] == 'V7-01':
+                    if _name == 'router_lid':
+                        _dz = 0.10 * seg(t, W['router'], W['router'] + 0.4)
+                    elif _name == 'pcb_board':
+                        _dz = 0.05 * seg(t, W['camera'] - 0.3, W['camera'] + 0.1)
+                    elif _name == 'hidden_soc':
+                        _dz = 0.11 * seg(t, W['camera'], W['camera'] + 0.4)
+                    elif _name.startswith('heatsink'):
+                        _dz = 0.15 * seg(t, W['camera'] + 0.15, W['camera'] + 0.55)
+                    elif _name.startswith('capacitor'):
+                        _dz = 0.08 * seg(t, W['camera'] - 0.15, W['camera'] + 0.25)
+                    elif _name.startswith('eth_port'):
+                        _dz = 0.03 * seg(t, W['router'] + 0.2, W['router'] + 0.6)
+                elif shot[0] == 'V7-06':
+                    if _name == 'rx_pcb':
+                        _dz = 0.06 * seg(t, W['measures'] - 0.5, W['measures'])
+                    elif _name.startswith('rx_cap'):
+                        _dz = 0.10 * seg(t, W['measures'], W['measures'] + 0.4)
+                _o.location = (_base[0], _base[1], _base[2] + _dz)
         # ---- signal asset v6: one ray set, three layers.
         # Layer C ray tubes: ONE named path at a time (payoff <=4),
         # core radius >=3px at 1080 wide in shot framing, attenuated
@@ -967,6 +1058,17 @@ class V7:
             self._hide(self.packet, False)
             self.packet.location = (p[0], p[1] - 0.35, p[2] - 0.25)
             self.set_beam('packet', self.rx, self.packet.location, 0, 1)
+        elif shot[0] in {'V7-01', 'V7-06', 'V7-14'}:
+            # device close-up: packet arrival/departure glow at the
+            # antenna so the field is visible at real scale
+            self._hide(self.packet, False)
+            self.packet.hide_viewport = False
+            _a = (self.tx if shot[0] == 'V7-01' else
+                  self.rx if shot[0] == 'V7-06' else (0.45, 0.10, 1.35))
+            self.packet.location = _a
+            _p = 0.9 + 0.3 * math.sin(t * 2 * math.pi * 2.0)
+            self.packet.scale = (_p, _p, _p)
+            self.set_beam('packet', self.tx, self.rx, 0)
         else:
             self._hide(self.packet, True)
             self.set_beam('packet', self.tx, self.rx, 0)
@@ -982,13 +1084,17 @@ class V7:
             d = Vector(self.rx) - Vector(self.tx)
             self.fresnel.location = mid
             r = core.fresnel_radius_m(self.tx, self.rx)
-            self.fresnel.scale = (d.length / 2, r * 0.62, r * 0.62)
+            self.fresnel.scale = (d.length / 2, r * 0.45, r * 0.45)
             self.fresnel.rotation_mode = 'QUATERNION'
             self.fresnel.rotation_quaternion = \
                 Vector((1, 0, 0)).rotation_difference(d.normalized())
             shadow = 1 - 0.55 * disturb - 0.35 * seg(t, W['wall'] - 0.78, W['wall'])
-            self.fresnel_vol.inputs['Density'].default_value = \
-                max(0.035, 0.10 * shadow)
+            _dens = max(0.045, 0.13 * shadow)
+            if shot[0] in {'V7-01', 'V7-06'}:
+                _dens *= 3.2  # explainer close-up: field emanation visible
+            if shot[0] == 'V7-14':
+                _dens *= 6.0  # through-wall field must stay readable
+            self.fresnel_vol.inputs['Density'].default_value = _dens
         else:
             self._hide(self.fresnel, True)
         # Layer B: wave packets travelling the active path(s) TX->RX
@@ -1003,6 +1109,8 @@ class V7:
             if i < n_pkt:
                 self._hide(o, False)
                 o.location = packet_pts[i]
+                _ps = 3.0 if shot[0] == 'V7-14' else 1.0
+                o.scale = (_ps, _ps, _ps)
             else:
                 self._hide(o, True)
         self._prev_pkt = n_pkt
@@ -1263,7 +1371,7 @@ class V7:
         """(centre, size) of the named subject, for framing gates."""
         person = ((bx, 0.95, core.HEIGHT_M / 2), (0.58, 0.45, core.HEIGHT_M))
         boxes = {
-            'V7-01': ((-1.45, 0.30, 1.72), (2.60, 1.30, 1.75)),
+            'V7-01': ((-1.45, 0.08, 1.05), (0.34, 0.22, 0.30)),
             'V7-02': ((0.95, 0.80, 1.45), (1.35, 0.80, 1.60)),
             'V7-03': person,
             'V7-04': (((-1.85, 2.42, 2.15) if t < W['furniture']
@@ -1272,7 +1380,7 @@ class V7:
                        else (bx, 0.95, core.HEIGHT_M / 2)),
                       ((1.30, 1.10, 0.70) if t < W['people']
                        else (0.58, 0.45, core.HEIGHT_M))),
-            'V7-06': ((1.98, 0.70, 1.20), (1.15, 0.80, 1.55)),
+            'V7-06': ((1.98, 0.66, 0.68), (0.30, 0.20, 0.36)),
             'V7-07': ((1.62, 1.40, 1.32), (1.40, 0.70, 0.85)),
             'V7-08': person,
             'V7-09': ((1.85, 0.95, 1.28), (0.62, 0.40, 0.85)),

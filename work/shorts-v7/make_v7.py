@@ -31,7 +31,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(HERE))
 import beats_v7 as beats  # noqa: E402
 
-OUT = REPO / "work/wifi-sensing-v7"
+OUT = REPO / "work/wifi-sensing-v8"
 FRAMES = Path(os.environ.get("STORYLOOM_V7_FRAMES", r"G:\storyloom-v7\frames"))
 FPS, W, H = 30, 1080, 1920
 TAIL_S = 0.85  # resolve hold on the toggle after the last word
@@ -731,7 +731,7 @@ def encode(timing: dict, frames: Path) -> dict:
     fonts = REPO / "tools/fonts"
     ass_esc = str(ass_path).replace("\\", "/").replace(":", "\\:")
     fonts_esc = str(fonts).replace("\\", "/").replace(":", "\\:")
-    full = OUT / "wifi-sensing-v7-en.mp4"
+    full = OUT / "wifi-sensing-v8-en.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS),
          "-i", str(frames / "f_%04d.png"), "-i", str(OUT / "mix-en.wav"),
          "-vf", f"ass='{ass_esc}':fontsdir='{fonts_esc}'",
@@ -743,7 +743,7 @@ def encode(timing: dict, frames: Path) -> dict:
          "-metadata", "title=Wi-Fi Can Estimate a Skeleton - With Limits",
          "-movflags", "+faststart", "-t", str(timing["duration_s"]),
          str(full)])
-    preview = OUT / "wifi-sensing-v7-preview-720x1280.mp4"
+    preview = OUT / "wifi-sensing-v8-preview-720x1280.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-i", str(full),
          "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "medium",
          "-crf", "20", "-c:a", "copy", str(preview)])

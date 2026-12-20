@@ -288,7 +288,7 @@ def _point_along(pts, lengths, dist):
 # (world-stationary), swing foot arcs forward with toe clearance.
 # Arms/torso keep the FK clip (counter-swing measured corr -0.71).
 STRIDE_M = ROOT_SPEED / RIG_SCALE * STANCE_FRAC * WALK_CYCLE_S  # local
-TOE_CLEARANCE_M = 0.07
+TOE_CLEARANCE_M = 0.045  # v8: real toe clearance 2-5 cm
 FOOT_PHASE_OFFSET = -0.182  # measured: arm clip lags foot by 6 frames
 
 
@@ -303,13 +303,20 @@ def foot_target(phase, side):
         v = u / STANCE_FRAC
         y = -half + STRIDE_M * v            # constant speed = root speed
         z = 0.0
-        # heel strike toe-up -> flat -> toe-off heel-up
-        pitch = -18.0 + 36.0 * v if v < 0.5 else 18.0 * (v - 0.5) * 2
-        pitch = max(-18.0, min(24.0, pitch))
+        # v8 heel-toe roll phases: loading toe-up -12 -> flat
+        # midstance -> heel rise +20 -> toe-off +32 (joint limits)
+        if v < 0.15:
+            pitch = -12.0 + 12.0 * (v / 0.15)
+        elif v < 0.55:
+            pitch = 4.0 * math.sin(math.pi * (v - 0.15) / 0.40)
+        elif v < 0.85:
+            pitch = 20.0 * ((v - 0.55) / 0.30) ** 1.5
+        else:
+            pitch = 20.0 + 12.0 * ((v - 0.85) / 0.15)
     else:
         v = (u - STANCE_FRAC) / (1.0 - STANCE_FRAC)
         s = v * v * (3 - 2 * v)
         y = half - STRIDE_M * s
         z = TOE_CLEARANCE_M * math.sin(math.pi * v)
-        pitch = 24.0 - 42.0 * s
+        pitch = 32.0 - 44.0 * s
     return x, y, z, pitch
