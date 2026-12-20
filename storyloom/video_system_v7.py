@@ -129,6 +129,12 @@ TOKENS = {
         "png_compression": 15,
         "blender_version": "4.5.15",   # A/B vs 5.3.1 documented in v7 report
     },
+    "hud": {  # v9 promise clock: encode-only ASS, top, muted
+        "position": "top", "size_px_1080w": 44, "margin_v_px": 54,
+        "font_family": "Inter", "colour": "#ffb02e",
+        "salient_exempt": "muted, fixed position, outside cue area",
+        "fake_progress_banned": True,
+    },
     "captions": {
         "burned_word_highlight": True,
         "soft_stream_muxed": False,    # double display banned
@@ -197,6 +203,12 @@ def lint_spec(spec: dict) -> dict:
     if spec.get("soft_subtitle_stream"):
         f.append("T8 soft subtitle stream muxed alongside burned "
                  "captions (double display)")
+    hud = spec.get("hud")
+    if hud is not None:
+        tok = TOKENS["hud"]
+        if hud.get("position") != tok["position"] \
+                or hud.get("size_px") != tok["size_px_1080w"]:
+            f.append(f"T10 HUD {hud} off token {tok}")
     if spec.get("time_stretch"):
         f.append("T9 time-stretch/atempo used; narration speed must "
                  "come from the voice model speed parameter")

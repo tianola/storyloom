@@ -29,3 +29,4 @@ storyloom-fern-grade, storyloom-remake, storyloom-v6-production (SKILL.md αντ
 - Modal/Kaggle tokens/credentials: ποτέ στο archive.
 - keyframes-phase-ab-report-2026-12-18.md, rea-cleanroom-report-2026-12-18.md: αναφέρονται στο memory topic αλλά δεν βρέθηκαν στο your_files κατά τη μεταφορά — missing.
 - v7 report: REPORTS/storyloom-v7-4reels-report-2026-12-20.md προστίθεται με το v7 proof commit.
+- v9 story architecture report 2026-12-20: REPORTS/storyloom-v9-report-2026-12-20.md (branch v9-story-architecture, Wi-Fi proof PASS, no publication/merge)
