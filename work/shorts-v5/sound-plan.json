@@ -1,0 +1,178 @@
+{
+ "cues": [
+  {
+   "id": "C1",
+   "kind": "field_disturb",
+   "word": "moving",
+   "t": 2.14,
+   "target_st_lufs": -12.0,
+   "pan": 0.15,
+   "peak": false
+  },
+  {
+   "id": "C2",
+   "kind": "body_thump",
+   "word": "body",
+   "t": 4.407,
+   "target_st_lufs": -6.0,
+   "pan": 0.0,
+   "peak": true
+  },
+  {
+   "id": "C3",
+   "kind": "reflection_ticks4",
+   "word": "bounces",
+   "t": 6.743,
+   "target_st_lufs": -16.0,
+   "pan": 0.0,
+   "peak": false
+  },
+  {
+   "id": "C4",
+   "kind": "csi_rows",
+   "word": "CSI",
+   "t": 15.219,
+   "target_st_lufs": -14.0,
+   "pan": 0.35,
+   "peak": false
+  },
+  {
+   "id": "C5",
+   "kind": "footsteps4",
+   "word": "Walk",
+   "t": 15.763,
+   "target_st_lufs": -14.0,
+   "pan": 0.1,
+   "peak": false
+  },
+  {
+   "id": "C6",
+   "kind": "breath_noise",
+   "word": "breathing",
+   "t": 20.309,
+   "target_st_lufs": -16.5,
+   "pan": 0.0,
+   "peak": false
+  },
+  {
+   "id": "C7",
+   "kind": "alert_chime",
+   "word": "alerts",
+   "t": 23.38,
+   "target_st_lufs": -13.0,
+   "pan": 0.55,
+   "peak": false
+  },
+  {
+   "id": "C8",
+   "kind": "joint_blips",
+   "word": "skeleton",
+   "t": 33.699,
+   "target_st_lufs": -9.0,
+   "pan": 0.0,
+   "peak": true
+  },
+  {
+   "id": "C9",
+   "kind": "wall_ab",
+   "word": "wall",
+   "t": 34.54,
+   "target_st_lufs": -12.0,
+   "pan": 0.2,
+   "peak": false
+  },
+  {
+   "id": "C10",
+   "kind": "region_count24",
+   "word": "twenty-four",
+   "t": 38.126,
+   "target_st_lufs": -14.0,
+   "pan": 0.0,
+   "peak": false
+  },
+  {
+   "id": "C11",
+   "kind": "array_nodes",
+   "word": "receivers",
+   "t": 40.54,
+   "target_st_lufs": -15.0,
+   "pan": 0.0,
+   "peak": false
+  },
+  {
+   "id": "C12",
+   "kind": "paper_stamp",
+   "word": "standard",
+   "t": 52.02,
+   "target_st_lufs": -12.0,
+   "pan": -0.2,
+   "peak": false
+  },
+  {
+   "id": "C13",
+   "kind": "room_resonance",
+   "word": "sensor",
+   "t": 69.32,
+   "target_st_lufs": -6.0,
+   "pan": 0.0,
+   "peak": true
+  },
+  {
+   "id": "C14",
+   "kind": "toggle_click",
+   "word": "Check",
+   "t": 70.554,
+   "target_st_lufs": -16.0,
+   "pan": 0.5,
+   "peak": false
+  }
+ ],
+ "bed_schedule": [
+  [
+   0.0,
+   "intro"
+  ],
+  [
+   5.843,
+   "calm"
+  ],
+  [
+   27.386,
+   "tension"
+  ],
+  [
+   42.173,
+   "outro"
+  ],
+  [
+   49.295,
+   "theme"
+  ],
+  [
+   65.466,
+   "outro"
+  ]
+ ],
+ "declared_silences": [
+  {
+   "lines": "L02 negations",
+   "reason": "face/name negations have no physical sound; silence is the negation"
+  },
+  {
+   "lines": "L09-L10 recap",
+   "reason": "recap without a new world event takes no new sound"
+  },
+  {
+   "lines": "L15-L17 caveat",
+   "reason": "expectations lowered; sound removal is the honesty"
+  },
+  {
+   "lines": "L19-L22 detail/uses/routines",
+   "reason": "no physical event; privacy darkens music, does not hit"
+  },
+  {
+   "lines": "L23 thesis",
+   "reason": "statement carried by bed resolve and voice only"
+  }
+ ]
+}

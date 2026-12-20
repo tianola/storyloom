@@ -1,0 +1,405 @@
+{
+ "file": "F:\\AI-PROJECTS\\longform-explainer\\work\\wifi-sensing-v5\\wifi-sensing-v5-en.mp4",
+ "probe": {
+  "width": 1080,
+  "height": 1920,
+  "duration_s": 73.041,
+  "audio_channels": 2
+ },
+ "manifest_counts": {
+  "camera": 9,
+  "cut": 3,
+  "hero": 3,
+  "label": 3,
+  "music": 6,
+  "sfx": 14,
+  "visual": 26
+ },
+ "audio": {
+  "lufs_integrated": -14.07,
+  "true_peak_dbtp": -1.7,
+  "lra_lu": 4.24,
+  "stereo_correlation": 0.871,
+  "side_mid_pct": 6.96,
+  "lr_balance_db": -0.39,
+  "mono_fold_loss_lu": 0.48,
+  "low200_share": 0.501,
+  "cue_count": 14,
+  "st_p95_p5_lu": 4.4,
+  "below_minus40_pct": 2.09,
+  "gates_failures": []
+ },
+ "cue_measurements": [
+  {
+   "id": "C1",
+   "kind": "field_disturb",
+   "at_word": "moving",
+   "t_word_s": 2.14,
+   "target_st_lufs": -12.0,
+   "pan": 0.15,
+   "peak": false,
+   "stem_st_lufs": -14.63,
+   "final_st_lufs": -13.22,
+   "spectral_centroid_hz": 267
+  },
+  {
+   "id": "C2",
+   "kind": "body_thump",
+   "at_word": "body",
+   "t_word_s": 4.407,
+   "target_st_lufs": -6.0,
+   "pan": 0.0,
+   "peak": true,
+   "stem_st_lufs": -11.77,
+   "final_st_lufs": -12.32,
+   "spectral_centroid_hz": 142
+  },
+  {
+   "id": "C3",
+   "kind": "reflection_ticks4",
+   "at_word": "bounces",
+   "t_word_s": 6.743,
+   "target_st_lufs": -16.0,
+   "pan": 0.0,
+   "peak": false,
+   "stem_st_lufs": -14.76,
+   "final_st_lufs": -14.4,
+   "spectral_centroid_hz": 473
+  },
+  {
+   "id": "C4",
+   "kind": "csi_rows",
+   "at_word": "CSI",
+   "t_word_s": 15.219,
+   "target_st_lufs": -14.0,
+   "pan": 0.35,
+   "peak": false,
+   "stem_st_lufs": -12.79,
+   "final_st_lufs": -11.73,
+   "spectral_centroid_hz": 775
+  },
+  {
+   "id": "C5",
+   "kind": "footsteps4",
+   "at_word": "Walk",
+   "t_word_s": 15.763,
+   "target_st_lufs": -14.0,
+   "pan": 0.1,
+   "peak": false,
+   "stem_st_lufs": -14.42,
+   "final_st_lufs": -12.55,
+   "spectral_centroid_hz": 751
+  },
+  {
+   "id": "C6",
+   "kind": "breath_noise",
+   "at_word": "breathing",
+   "t_word_s": 20.309,
+   "target_st_lufs": -16.5,
+   "pan": 0.0,
+   "peak": false,
+   "stem_st_lufs": -17.89,
+   "final_st_lufs": -13.7,
+   "spectral_centroid_hz": 3468
+  },
+  {
+   "id": "C7",
+   "kind": "alert_chime",
+   "at_word": "alerts",
+   "t_word_s": 23.38,
+   "target_st_lufs": -13.0,
+   "pan": 0.55,
+   "peak": false,
+   "stem_st_lufs": -13.73,
+   "final_st_lufs": -11.94,
+   "spectral_centroid_hz": 3612
+  },
+  {
+   "id": "C8",
+   "kind": "joint_blips",
+   "at_word": "skeleton",
+   "t_word_s": 33.699,
+   "target_st_lufs": -9.0,
+   "pan": 0.0,
+   "peak": true,
+   "stem_st_lufs": -9.8,
+   "final_st_lufs": -9.68,
+   "spectral_centroid_hz": 1613
+  },
+  {
+   "id": "C9",
+   "kind": "wall_ab",
+   "at_word": "wall",
+   "t_word_s": 34.54,
+   "target_st_lufs": -12.0,
+   "pan": 0.2,
+   "peak": false,
+   "stem_st_lufs": -14.22,
+   "final_st_lufs": -12.21,
+   "spectral_centroid_hz": 1456
+  },
+  {
+   "id": "C10",
+   "kind": "region_count24",
+   "at_word": "twenty-four",
+   "t_word_s": 38.126,
+   "target_st_lufs": -14.0,
+   "pan": 0.0,
+   "peak": false,
+   "stem_st_lufs": -15.53,
+   "final_st_lufs": -13.07,
+   "spectral_centroid_hz": 8273
+  },
+  {
+   "id": "C11",
+   "kind": "array_nodes",
+   "at_word": "receivers",
+   "t_word_s": 40.54,
+   "target_st_lufs": -15.0,
+   "pan": 0.0,
+   "peak": false,
+   "stem_st_lufs": -14.32,
+   "final_st_lufs": -12.47,
+   "spectral_centroid_hz": 1278
+  },
+  {
+   "id": "C12",
+   "kind": "paper_stamp",
+   "at_word": "standard",
+   "t_word_s": 52.02,
+   "target_st_lufs": -12.0,
+   "pan": -0.2,
+   "peak": false,
+   "stem_st_lufs": -17.14,
+   "final_st_lufs": -14.94,
+   "spectral_centroid_hz": 2907
+  },
+  {
+   "id": "C13",
+   "kind": "room_resonance",
+   "at_word": "sensor",
+   "t_word_s": 69.32,
+   "target_st_lufs": -6.0,
+   "pan": 0.0,
+   "peak": true,
+   "stem_st_lufs": -7.07,
+   "final_st_lufs": -9.72,
+   "spectral_centroid_hz": 126
+  },
+  {
+   "id": "C14",
+   "kind": "toggle_click",
+   "at_word": "Check",
+   "t_word_s": 70.554,
+   "target_st_lufs": -16.0,
+   "pan": 0.5,
+   "peak": false,
+   "stem_st_lufs": -10.84,
+   "final_st_lufs": -12.39,
+   "spectral_centroid_hz": 2993
+  }
+ ],
+ "bed_states": [
+  {
+   "state": "intro",
+   "from_s": 0.0,
+   "stem_lufs": -27.96
+  },
+  {
+   "state": "calm",
+   "from_s": 5.843,
+   "stem_lufs": -25.39
+  },
+  {
+   "state": "tension",
+   "from_s": 27.386,
+   "stem_lufs": -22.51
+  },
+  {
+   "state": "outro",
+   "from_s": 42.173,
+   "stem_lufs": -26.43
+  },
+  {
+   "state": "theme",
+   "from_s": 49.295,
+   "stem_lufs": -24.27
+  },
+  {
+   "state": "outro",
+   "from_s": 65.466,
+   "stem_lufs": -25.76
+  }
+ ],
+ "rea": {
+  "duration_s": 73.0,
+  "event_strength_median": 16.25,
+  "changed_area_p90_pct": 17.75,
+  "changed_area_median_pct": 4.27,
+  "still_share_pct": 9.89,
+  "max_still_s": 0.6,
+  "frame_diff_p90": 13.26,
+  "first_strong_event_s": 5.8
+ },
+ "visual": {
+  "mean_lum_median": 0.166,
+  "median_lum_median": 0.133,
+  "dark_pct_median": 67.7,
+  "bright_pct_median": 2.1,
+  "pastel_pct_median": 2.05,
+  "mean_sat_median": 0.06,
+  "p1_lum": 0.032,
+  "laplacian_var_median": 1288.5,
+  "setup_mean_lum_max": 0.281
+ },
+ "visual_v3_reference": {
+  "mean_lum_median": 0.188,
+  "median_lum_median": 0.129,
+  "dark_pct_median": 55.0,
+  "bright_pct_median": 2.58,
+  "pastel_pct_median": 2.5,
+  "mean_sat_median": 0.109,
+  "p1_lum": 0.02,
+  "laplacian_var_median": 1574.0,
+  "setup_mean_lum_max": 0.283
+ },
+ "asr": {
+  "media": "F:\\AI-PROJECTS\\longform-explainer\\work\\wifi-sensing-v5\\wifi-sensing-v5-en.mp4",
+  "model": "base.en",
+  "method": "per-utterance",
+  "hypothesis": "Your router has no camera, yet it can notice you moving. Not your face, not your name, just your body disturbing radio waves. Every Wi-Fi signal bounces off walls, furniture, floors, and people. Your receiver measures those reflections to decode data correctly. that measurement has a name, Channel State Information, or CSI. Walk through the room and the pattern changes instantly. and lab systems, even breathing can alter that pattern. Some home gateways already turn those changes into motion alerts. No lens, no microphone, just disrupted signals between devices. but researchers pushed much further than simple motion detection. At MIT, a custom radio turned reflections into a walking skeleton. Kept working through a wall, where cameras saw nothing. Carnegie Mellon, Wi-Fi signals map 24 body",
+  "per_utterance_hypothesis": "['Your router has no camera, yet it can notice you moving.', 'Not your face, not your name, just your body disturbing radio waves.', 'Every Wi-Fi signal bounces off walls, furniture, floors, and people.', 'Your receiver measures those reflections to decode data correctly.', 'that measurement has a name, Channel State Information, or CSI.', 'Walk through the room and the pattern changes instantly.', 'and lab systems, even breathing can alter that pattern.', 'Some home gateways already turn those changes into motion alerts.', 'No lens, no microphone, just disrupted signals between devices.', 'but researchers pushed much further than simple motion detection.', 'At MIT, a custom radio turned reflections into a walking skeleton.', 'Kept working through a wall, where cameras saw nothing.', 'Carn",
+  "wer": "0.0295",
+  "wer_pct": "2.95",
+  "verdict": "PASS",
+  "substitutions": "5",
+  "deletions": "2",
+  "insertions": "0",
+  "ref_tokens": "237",
+  "errors": "[{'type': 'sub', 'ref': 'in', 'hyp': 'and', 'at': 61}, {'type': 'del', 'ref': 'it', 'hyp': '', 'at': 109}, {'type': 'del', 'ref': 'at', 'hyp': '', 'at': 119}, {'type': 'sub', 'ref': 'mapped', 'hyp': 'map', 'at': 124}, {'type': 'sub', 'ref': 'replaced', 'hyp': 'replace', 'at': 133}, {'type': 'sub', 'ref': 'ieee', 'hyp': 'iaee', 'at': 173}, {'type': 'sub', 'ref': 'about', 'hyp': 'but', 'at': 205}]"
+ },
+ "wpm": 198.8,
+ "gates": [
+  {
+   "gate": "motivation_manifest",
+   "pass": true,
+   "detail": "{'camera': 9, 'cut': 3, 'hero': 3, 'label': 3, 'music': 6, 'sfx': 14, 'visual': 26}"
+  },
+  {
+   "gate": "resolution",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "gate": "duration",
+   "pass": true,
+   "detail": "73.041000"
+  },
+  {
+   "gate": "audio_stereo",
+   "pass": true,
+   "detail": "2"
+  },
+  {
+   "gate": "lufs",
+   "pass": true,
+   "detail": "-14.07"
+  },
+  {
+   "gate": "true_peak",
+   "pass": true,
+   "detail": "-1.7"
+  },
+  {
+   "gate": "lra_hard",
+   "pass": true,
+   "detail": "4.24"
+  },
+  {
+   "gate": "stereo_corr",
+   "pass": true,
+   "detail": "0.871"
+  },
+  {
+   "gate": "side_mid",
+   "pass": true,
+   "detail": "6.96"
+  },
+  {
+   "gate": "sound_gates",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "rea_strength",
+   "pass": true,
+   "detail": "16.25"
+  },
+  {
+   "gate": "rea_changed_p90",
+   "pass": true,
+   "detail": "17.75"
+  },
+  {
+   "gate": "rea_still_share",
+   "pass": true,
+   "detail": "9.89"
+  },
+  {
+   "gate": "rea_max_still",
+   "pass": true,
+   "detail": "0.6"
+  },
+  {
+   "gate": "vis_mean_lum",
+   "pass": true,
+   "detail": "0.166"
+  },
+  {
+   "gate": "vis_median_lum",
+   "pass": true,
+   "detail": "0.133"
+  },
+  {
+   "gate": "vis_dark",
+   "pass": true,
+   "detail": "67.7"
+  },
+  {
+   "gate": "vis_bright",
+   "pass": true,
+   "detail": "2.1"
+  },
+  {
+   "gate": "vis_pastel",
+   "pass": true,
+   "detail": "2.05"
+  },
+  {
+   "gate": "vis_sat",
+   "pass": true,
+   "detail": "0.06"
+  },
+  {
+   "gate": "vis_detail_vs_v3",
+   "pass": true,
+   "detail": "1288.5 vs v3 1574.0"
+  },
+  {
+   "gate": "captions_equal_script",
+   "pass": true,
+   "detail": "242 vs 242 tokens"
+  },
+  {
+   "gate": "asr_wer_le4pct",
+   "pass": true,
+   "detail": "{'media': 'F:\\\\AI-PROJECTS\\\\longform-explainer\\\\work\\\\wifi-sensing-v5\\\\wifi-sensing-v5-en.mp4', 'model': 'base.en', 'method': 'per-utterance', 'hypothesis': 'Your router has no camera, yet it can notice you moving. Not your face, not your name, just your body disturbing radio waves. Every Wi-Fi signal bounces off walls, furniture, floors, and people. Your receiver measures those reflections to decode data correctly. that measurement has a name, Channel State Information, or CSI. Walk through the room and the pattern changes instantly. and lab systems, even breathing can alter that pattern. Som"
+  },
+  {
+   "gate": "narration_wpm",
+   "pass": true,
+   "detail": "198.8"
+  }
+ ],
+ "pass": true
+}

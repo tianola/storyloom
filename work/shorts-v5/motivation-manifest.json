@@ -1,0 +1,752 @@
+{
+ "version": "v5",
+ "episode": "wifi-sensing",
+ "duration_s": 73.041,
+ "setups": [
+  {
+   "id": "V5-01",
+   "start_s": 0.0,
+   "end_s": 5.843,
+   "cause": "locked hook, body reveal"
+  },
+  {
+   "id": "V5-02",
+   "start_s": 5.843,
+   "end_s": 12.669,
+   "cause": "track along signal path to RX"
+  },
+  {
+   "id": "V5-03",
+   "start_s": 12.669,
+   "end_s": 15.763,
+   "cause": "push-in to CSI naming"
+  },
+  {
+   "id": "V5-04",
+   "start_s": 15.763,
+   "end_s": 27.386,
+   "cause": "locked walk/breath/alert/recap"
+  },
+  {
+   "id": "V5-05",
+   "start_s": 27.386,
+   "end_s": 36.051,
+   "cause": "MIT track, skeleton, wall no-cut"
+  },
+  {
+   "id": "V5-06",
+   "start_s": 36.051,
+   "end_s": 42.173,
+   "cause": "CMU locked 24 regions, pull-back 3+3"
+  },
+  {
+   "id": "V5-07",
+   "start_s": 42.173,
+   "end_s": 49.295,
+   "cause": "caveat locked, lab withdraws"
+  },
+  {
+   "id": "V5-08",
+   "start_s": 49.295,
+   "end_s": 59.048,
+   "cause": "standard document, request/feedback"
+  },
+  {
+   "id": "V5-09",
+   "start_s": 59.048,
+   "end_s": 65.466,
+   "cause": "uses locked, privacy darken + timeline"
+  },
+  {
+   "id": "V5-10",
+   "start_s": 65.466,
+   "end_s": 73.041,
+   "cause": "payoff pull-back, gateway toggle locked"
+  }
+ ],
+ "locked_camera_share": 0.569,
+ "declared_silences": [
+  {
+   "lines": "L02 negations",
+   "reason": "face/name negations have no physical sound; silence is the negation"
+  },
+  {
+   "lines": "L09-L10 recap",
+   "reason": "recap without a new world event takes no new sound"
+  },
+  {
+   "lines": "L15-L17 caveat",
+   "reason": "expectations lowered; sound removal is the honesty"
+  },
+  {
+   "lines": "L19-L22 detail/uses/routines",
+   "reason": "no physical event; privacy darkens music, does not hit"
+  },
+  {
+   "lines": "L23 thesis",
+   "reason": "statement carried by bed resolve and voice only"
+  }
+ ],
+ "events": [
+  {
+   "id": "cam01",
+   "type": "camera",
+   "word": "camera",
+   "t": 0.915,
+   "cause": "Because the hook is a router with no camera, the camera stays locked and the world moves instead",
+   "visible_event": "router left, body enters the TX-RX path",
+   "form": "locked WS",
+   "peak": false
+  },
+  {
+   "id": "cam02",
+   "type": "camera",
+   "word": "Every",
+   "t": 5.843,
+   "cause": "Because the sentence lists reflection surfaces, the camera tracks along the signal path TX to RX",
+   "visible_event": "beams hit wall, furniture, floor, people in named order",
+   "form": "track L->R",
+   "peak": false
+  },
+  {
+   "id": "cam03",
+   "type": "camera",
+   "word": "CSI",
+   "t": 15.219,
+   "cause": "Because the measurement is named CSI, the camera pushes in to the CSI bars and stops on the word",
+   "visible_event": "glass CSI bars rise and lock above the receiver",
+   "form": "push-in then locked",
+   "peak": false
+  },
+  {
+   "id": "cam04",
+   "type": "camera",
+   "word": "Walk",
+   "t": 15.763,
+   "cause": "Because walk, breathing and alert must contrast in scale, one pull-back reframes then the camera locks",
+   "visible_event": "body walks, then breathes, then alert UI lights in one frame",
+   "form": "pull-back once, locked",
+   "peak": false
+  },
+  {
+   "id": "cut05",
+   "type": "cut",
+   "word": "But",
+   "t": 27.386,
+   "cause": "Because researchers pushing further is a change of world, a hard cut enters the MIT lab state",
+   "visible_event": "same room, cooler lab light, MIT LAB label",
+   "form": "hard cut",
+   "peak": false
+  },
+  {
+   "id": "cam05",
+   "type": "camera",
+   "word": "further",
+   "t": 28.611,
+   "cause": "Because the body walks in the lab, the camera tracks laterally with the walking body",
+   "visible_event": "skeleton estimate builds and continues behind the wall",
+   "form": "lateral track",
+   "peak": false
+  },
+  {
+   "id": "cut06",
+   "type": "cut",
+   "word": "Carnegie",
+   "t": 36.176,
+   "cause": "Because Carnegie Mellon is a different study, a hard cut changes the lab setup to 3 TX and 3 RX",
+   "visible_event": "body centre, antenna columns left and right",
+   "form": "hard cut",
+   "peak": false
+  },
+  {
+   "id": "cam06",
+   "type": "camera",
+   "word": "transmitters",
+   "t": 39.54,
+   "cause": "Because three transmitters and three receivers must be counted in frame, the camera pulls back to reveal both columns",
+   "visible_event": "six antenna units light in named order",
+   "form": "pull-back reveal",
+   "peak": false
+  },
+  {
+   "id": "cut08",
+   "type": "cut",
+   "word": "September",
+   "t": 49.545,
+   "cause": "Because the official standard is a new act, a hard cut moves to the document beside the router",
+   "visible_event": "dark document plate, stamp, seal imprint",
+   "form": "hard cut",
+   "peak": false
+  },
+  {
+   "id": "cam08",
+   "type": "camera",
+   "word": "standard",
+   "t": 52.02,
+   "cause": "Because the stamp falling is the milestone event, the camera pushes to the document and holds",
+   "visible_event": "stamp falls on standard, seal appears",
+   "form": "push-in hold",
+   "peak": false
+  },
+  {
+   "id": "cam10",
+   "type": "camera",
+   "word": "room",
+   "t": 68.47,
+   "cause": "Because the room itself becomes the sensor, one pull-back reveals all multipath routes at once",
+   "visible_event": "all reflection paths active in the whole room",
+   "form": "pull-back payoff",
+   "peak": false
+  },
+  {
+   "id": "cam11",
+   "type": "camera",
+   "word": "Check",
+   "t": 69.754,
+   "cause": "Because the viewer must check a real toggle, the final push ends locked on the gateway display",
+   "visible_event": "toggle knob flips on enabled and holds",
+   "form": "push then locked",
+   "peak": false
+  },
+  {
+   "id": "vis_moving",
+   "type": "visual",
+   "word": "moving",
+   "t": 2.14,
+   "cause": "Because the body steps at the edge of the field, the direct beam bends and brightens at the torso",
+   "visible_event": "beam disturbance at the moving body",
+   "form": "beam bend",
+   "peak": false
+  },
+  {
+   "id": "vis_body",
+   "type": "visual",
+   "word": "body",
+   "t": 4.407,
+   "cause": "Because the body is named as the disturber, it walks into the centre of the TX-RX path",
+   "visible_event": "body reveal centre frame, beams scatter on it",
+   "form": "body entrance",
+   "peak": true
+  },
+  {
+   "id": "vis_walls",
+   "type": "visual",
+   "word": "walls",
+   "t": 7.293,
+   "cause": "Because walls are named first, the wall reflection path grows and the wall surface lights",
+   "visible_event": "beam TX-wall-RX with surface highlight",
+   "form": "path grow",
+   "peak": false
+  },
+  {
+   "id": "vis_furniture",
+   "type": "visual",
+   "word": "furniture",
+   "t": 7.893,
+   "cause": "Because furniture is named second, the sofa reflection path grows and the sofa lights",
+   "visible_event": "beam TX-sofa-RX with surface highlight",
+   "form": "path grow",
+   "peak": false
+  },
+  {
+   "id": "vis_floors",
+   "type": "visual",
+   "word": "floors",
+   "t": 8.543,
+   "cause": "Because floors are named third, the floor reflection path grows and the floor lights",
+   "visible_event": "beam TX-floor-RX with surface highlight",
+   "form": "path grow",
+   "peak": false
+  },
+  {
+   "id": "vis_people",
+   "type": "visual",
+   "word": "people",
+   "t": 9.068,
+   "cause": "Because people are named last, the warm body reflection path completes the multipath fan",
+   "visible_event": "beam TX-body-RX warm path",
+   "form": "path grow",
+   "peak": false
+  },
+  {
+   "id": "vis_measures",
+   "type": "visual",
+   "word": "measures",
+   "t": 10.219,
+   "cause": "Because the receiver measures reflections, its LEDs respond as the paths arrive",
+   "visible_event": "receiver LEDs brighten in sequence",
+   "form": "LED response",
+   "peak": false
+  },
+  {
+   "id": "vis_walk",
+   "type": "visual",
+   "word": "Walk",
+   "t": 15.763,
+   "cause": "Because walking changes the pattern, the body crosses the room and CSI bars rearrange violently",
+   "visible_event": "walking body plus CSI disturbance",
+   "form": "walk + bars",
+   "peak": false
+  },
+  {
+   "id": "vis_breath",
+   "type": "visual",
+   "word": "breathing",
+   "t": 19.409,
+   "cause": "Because breathing is periodic and tiny, a CSI bar group pulses at the breathing rhythm while camera locks",
+   "visible_event": "periodic CSI pulse, body still",
+   "form": "periodic pulse",
+   "peak": false
+  },
+  {
+   "id": "vis_alert",
+   "type": "visual",
+   "word": "alerts",
+   "t": 23.38,
+   "cause": "Because gateways turn changes into alerts, the gateway display alert bar lights for the first time",
+   "visible_event": "alert bar and dot on gateway screen",
+   "form": "UI light",
+   "peak": false
+  },
+  {
+   "id": "vis_skeleton",
+   "type": "visual",
+   "word": "skeleton",
+   "t": 33.299,
+   "cause": "Because reflections became a walking skeleton, the skeleton estimate builds joint by joint with lag",
+   "visible_event": "glowing joints and bones walking",
+   "form": "joint build",
+   "peak": true
+  },
+  {
+   "id": "vis_wall",
+   "type": "visual",
+   "word": "wall",
+   "t": 34.54,
+   "cause": "Because it kept working through a wall, the partition occludes the body while the skeleton continues",
+   "visible_event": "wall panel front, skeleton readout continues, beams attenuate",
+   "form": "occlusion no-cut",
+   "peak": false
+  },
+  {
+   "id": "vis_24",
+   "type": "visual",
+   "word": "twenty-four",
+   "t": 38.126,
+   "cause": "Because twenty-four body regions were mapped, twenty-four markers light one by one on the body",
+   "visible_event": "region markers counted on torso and limbs",
+   "form": "count-up",
+   "peak": false
+  },
+  {
+   "id": "vis_33",
+   "type": "visual",
+   "word": "receivers",
+   "t": 40.54,
+   "cause": "Because three transmitters and three receivers replaced the camera, six antenna tips light in order",
+   "visible_event": "3 TX left and 3 RX right counted",
+   "form": "antenna count",
+   "peak": false
+  },
+  {
+   "id": "vis_lab",
+   "type": "visual",
+   "word": "lab",
+   "t": 42.898,
+   "cause": "Because that was a controlled lab not a living room, lab columns withdraw inside the same frame",
+   "visible_event": "antenna columns sink away, home room remains",
+   "form": "withdraw",
+   "peak": false
+  },
+  {
+   "id": "vis_training",
+   "type": "visual",
+   "word": "training",
+   "t": 44.75,
+   "cause": "Because models need training, the first condition plate lights beside the router when named",
+   "visible_event": "condition plate one lights",
+   "form": "plate light",
+   "peak": false
+  },
+  {
+   "id": "vis_placement",
+   "type": "visual",
+   "word": "placement",
+   "t": 45.325,
+   "cause": "Because placement is the second requirement, the second condition plate lights when named",
+   "visible_event": "condition plate two lights",
+   "form": "plate light",
+   "peak": false
+  },
+  {
+   "id": "vis_access",
+   "type": "visual",
+   "word": "access",
+   "t": 46.725,
+   "cause": "Because radio access is the third requirement, the third condition plate lights when named",
+   "visible_event": "condition plate three lights",
+   "form": "plate light",
+   "peak": false
+  },
+  {
+   "id": "vis_standard",
+   "type": "visual",
+   "word": "standard",
+   "t": 52.02,
+   "cause": "Because sensing became an official standard, the stamp falls and leaves a seal on the document",
+   "visible_event": "stamp fall and seal imprint",
+   "form": "stamp",
+   "peak": true
+  },
+  {
+   "id": "vis_request",
+   "type": "visual",
+   "word": "request",
+   "t": 56.157,
+   "cause": "Because devices request sensing measurements, a packet travels from TX to RX",
+   "visible_event": "packet ball with beam trail left to right",
+   "form": "packet travel",
+   "peak": false
+  },
+  {
+   "id": "vis_feedback",
+   "type": "visual",
+   "word": "feedback",
+   "t": 57.557,
+   "cause": "Because feedback is exchanged back, the packet direction reverses from RX to TX",
+   "visible_event": "packet ball returns right to left",
+   "form": "packet return",
+   "peak": false
+  },
+  {
+   "id": "vis_security",
+   "type": "visual",
+   "word": "security",
+   "t": 60.623,
+   "cause": "Because security is a named use, a beam disturbs at the door and the alert lights",
+   "visible_event": "door beam plus alert bar",
+   "form": "door disturbance",
+   "peak": false
+  },
+  {
+   "id": "vis_occupancy",
+   "type": "visual",
+   "word": "occupancy-aware",
+   "t": 61.298,
+   "cause": "Because occupancy-aware homes respond to presence, the practical lamp brightens",
+   "visible_event": "lamp light rises in the room",
+   "form": "lamp response",
+   "peak": false
+  },
+  {
+   "id": "vis_routines",
+   "type": "visual",
+   "word": "routines",
+   "t": 63.744,
+   "cause": "Because routines become data, a timeline writes itself tick by tick on the back wall as light darkens",
+   "visible_event": "timeline ticks accumulate",
+   "form": "timeline write",
+   "peak": false
+  },
+  {
+   "id": "vis_sensor",
+   "type": "visual",
+   "word": "sensor",
+   "t": 69.32,
+   "cause": "Because the room itself becomes the sensor, every multipath route activates together",
+   "visible_event": "all reflection paths on in whole room",
+   "form": "all paths",
+   "peak": true
+  },
+  {
+   "id": "vis_toggle",
+   "type": "visual",
+   "word": "enabled",
+   "t": 71.254,
+   "cause": "Because motion sensing may be enabled on the gateway, the toggle knob flips and glows",
+   "visible_event": "toggle state change on gateway display",
+   "form": "toggle flip",
+   "peak": false
+  },
+  {
+   "id": "lab_mit",
+   "type": "label",
+   "word": "MIT",
+   "t": 30.274,
+   "cause": "Because the lab name is not visible in the room, a dark chip adds MIT LAB information only",
+   "visible_event": "MIT lab state",
+   "form": "dark chip",
+   "peak": false,
+   "text": "MIT LAB"
+  },
+  {
+   "id": "lab_cmu",
+   "type": "label",
+   "word": "Carnegie",
+   "t": 36.176,
+   "cause": "Because the university name is not visible in the room, a dark chip adds CARNEGIE MELLON only",
+   "visible_event": "CMU lab state",
+   "form": "dark chip",
+   "peak": false,
+   "text": "CARNEGIE MELLON"
+  },
+  {
+   "id": "lab_sep",
+   "type": "label",
+   "word": "September",
+   "t": 49.545,
+   "cause": "Because the date is not visible on the document, a dark chip adds SEP 2025 only",
+   "visible_event": "standard document",
+   "form": "dark chip",
+   "peak": false,
+   "text": "SEP 2025"
+  },
+  {
+   "id": "hero_24",
+   "type": "hero",
+   "word": "twenty-four",
+   "t": 38.126,
+   "cause": "Because the count completes at twenty-four, a single 24/24 hold confirms the finished count",
+   "visible_event": "24 markers lit on body",
+   "form": "hero hold",
+   "peak": false,
+   "text": "24/24"
+  },
+  {
+   "id": "hero_33",
+   "type": "hero",
+   "word": "receivers",
+   "t": 40.54,
+   "cause": "Because three plus three is an equation the voice does not state, 3 TX + 3 RX adds information",
+   "visible_event": "six antenna tips lit",
+   "form": "hero hold",
+   "peak": false,
+   "text": "3 TX + 3 RX"
+  },
+  {
+   "id": "hero_bf",
+   "type": "hero",
+   "word": "amendment",
+   "t": 53.778,
+   "cause": "Because the standard number is never spoken, 802.11bf is the one hero that adds information",
+   "visible_event": "sealed document",
+   "form": "hero hold",
+   "peak": false,
+   "text": "802.11bf"
+  },
+  {
+   "id": "C1",
+   "type": "sfx",
+   "word": "moving",
+   "t": 2.14,
+   "cause": "Because field tone breaks as the moving body disturbs the beam, this sound form follows the visible event",
+   "visible_event": "beam bends at torso",
+   "form": "field_disturb",
+   "peak": false,
+   "target_st_lufs": -12.0
+  },
+  {
+   "id": "C2",
+   "type": "sfx",
+   "word": "body",
+   "t": 4.407,
+   "cause": "Because deep field thump as the body enters the path, peak one, this sound form follows the visible event",
+   "visible_event": "body reveal centre frame",
+   "form": "body_thump",
+   "peak": false,
+   "target_st_lufs": -6.0
+  },
+  {
+   "id": "C3",
+   "type": "sfx",
+   "word": "bounces",
+   "t": 6.743,
+   "cause": "Because one tick per named surface reflection, timbre by surface, this sound form follows the visible event",
+   "visible_event": "four reflection paths hit surfaces",
+   "form": "reflection_ticks4",
+   "peak": false,
+   "target_st_lufs": -16.0
+  },
+  {
+   "id": "C4",
+   "type": "sfx",
+   "word": "CSI",
+   "t": 15.219,
+   "cause": "Because grid rise stops when CSI bars lock on the naming, this sound form follows the visible event",
+   "visible_event": "CSI bars rise and lock",
+   "form": "csi_rows",
+   "peak": false,
+   "target_st_lufs": -14.0
+  },
+  {
+   "id": "C5",
+   "type": "sfx",
+   "word": "Walk",
+   "t": 15.763,
+   "cause": "Because four footsteps, one per visible step across the room, this sound form follows the visible event",
+   "visible_event": "body walks through the room",
+   "form": "footsteps4",
+   "peak": false,
+   "target_st_lufs": -14.0
+  },
+  {
+   "id": "C6",
+   "type": "sfx",
+   "word": "breathing",
+   "t": 20.309,
+   "cause": "Because soft periodic breath at the visible CSI pulse rhythm, this sound form follows the visible event",
+   "visible_event": "CSI group pulses, body still",
+   "form": "breath_noise",
+   "peak": false,
+   "target_st_lufs": -16.5
+  },
+  {
+   "id": "C7",
+   "type": "sfx",
+   "word": "alerts",
+   "t": 23.38,
+   "cause": "Because single alert chime when the gateway alert UI lights, this sound form follows the visible event",
+   "visible_event": "alert bar on gateway screen",
+   "form": "alert_chime",
+   "peak": false,
+   "target_st_lufs": -13.0
+  },
+  {
+   "id": "C8",
+   "type": "sfx",
+   "word": "skeleton",
+   "t": 33.699,
+   "cause": "Because joint ticks only for joints appearing, peak two, this sound form follows the visible event",
+   "visible_event": "skeleton builds joint by joint",
+   "form": "joint_blips",
+   "peak": false,
+   "target_st_lufs": -9.0
+  },
+  {
+   "id": "C9",
+   "type": "sfx",
+   "word": "wall",
+   "t": 34.54,
+   "cause": "Because wall thud and muffled hum as signal passes through material, this sound form follows the visible event",
+   "visible_event": "wall occludes body, skeleton continues",
+   "form": "wall_ab",
+   "peak": false,
+   "target_st_lufs": -12.0
+  },
+  {
+   "id": "C10",
+   "type": "sfx",
+   "word": "twenty-four",
+   "t": 38.126,
+   "cause": "Because twenty-four count ticks stopping exactly at twenty-four, this sound form follows the visible event",
+   "visible_event": "24 region markers light",
+   "form": "region_count24",
+   "peak": false,
+   "target_st_lufs": -14.0
+  },
+  {
+   "id": "C11",
+   "type": "sfx",
+   "word": "receivers",
+   "t": 40.54,
+   "cause": "Because six node pops, three left TX and three right RX, this sound form follows the visible event",
+   "visible_event": "six antenna tips light",
+   "form": "array_nodes",
+   "peak": false,
+   "target_st_lufs": -15.0
+  },
+  {
+   "id": "C12",
+   "type": "sfx",
+   "word": "standard",
+   "t": 52.02,
+   "cause": "Because document stamp on standard, nothing on amendment, this sound form follows the visible event",
+   "visible_event": "stamp falls, seal appears",
+   "form": "paper_stamp",
+   "peak": false,
+   "target_st_lufs": -12.0
+  },
+  {
+   "id": "C13",
+   "type": "sfx",
+   "word": "sensor",
+   "t": 69.32,
+   "cause": "Because low warm hit opening to full stereo width, peak three, this sound form follows the visible event",
+   "visible_event": "all paths activate, room is sensor",
+   "form": "room_resonance",
+   "peak": false,
+   "target_st_lufs": -6.0
+  },
+  {
+   "id": "C14",
+   "type": "sfx",
+   "word": "Check",
+   "t": 70.554,
+   "cause": "Because toggle click as the gateway toggle flips state, this sound form follows the visible event",
+   "visible_event": "toggle knob flips and glows",
+   "form": "toggle_click",
+   "peak": false,
+   "target_st_lufs": -16.0
+  },
+  {
+   "id": "M1",
+   "type": "music",
+   "word": "camera",
+   "t": 0.0,
+   "cause": "Music changes because hook tension because a router without a camera sensing you is a contradiction",
+   "visible_event": "bed state audible under voice",
+   "form": "bed state",
+   "peak": false
+  },
+  {
+   "id": "M2",
+   "type": "music",
+   "word": "Every",
+   "t": 5.843,
+   "cause": "Music changes because mechanism rhythm because the explanation moves from question to reflection geometry",
+   "visible_event": "bed state audible under voice",
+   "form": "bed state",
+   "peak": false
+  },
+  {
+   "id": "M3",
+   "type": "music",
+   "word": "But",
+   "t": 27.386,
+   "cause": "Music changes because rise because researchers pushing further raises the stakes toward MIT and CMU",
+   "visible_event": "bed state audible under voice",
+   "form": "bed state",
+   "peak": false
+  },
+  {
+   "id": "M4",
+   "type": "music",
+   "word": "controlled",
+   "t": 42.173,
+   "cause": "Music changes because caveat drop because the narration lowers expectations to a controlled lab",
+   "visible_event": "bed state audible under voice",
+   "form": "bed state",
+   "peak": false
+  },
+  {
+   "id": "M5",
+   "type": "music",
+   "word": "standard",
+   "t": 52.02,
+   "cause": "Music changes because standard rise because sensing became official, darkening inside the state at routines",
+   "visible_event": "bed state audible under voice",
+   "form": "bed state",
+   "peak": false
+  },
+  {
+   "id": "M6",
+   "type": "music",
+   "word": "never",
+   "t": 66.241,
+   "cause": "Music changes because payoff resolve because the camera was never the only way to watch a room",
+   "visible_event": "bed state audible under voice",
+   "form": "bed state",
+   "peak": false
+  }
+ ]
+}
