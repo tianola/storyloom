@@ -1,0 +1,142 @@
+Instagram Saved — Production, Coding & Software Engineering Techniques
+Account: thanasyss
+Date compiled: 2026-12-08
+Range reviewed: saved posts 2026-07-08 to 2026-12-08
+Reviewed: 75 posts (first 50 + next 25). Total in-window saves: 483.
+Relevant reels found: 41 in total (21 from the first review + 12 new beyond the first 50 + 8 found on re-reading).
+Nothing here has been applied to Storyloom yet — this is a reference file only.
+
+Note: creators' claims (view counts, percentages, token savings, prices, star counts) are unverified. Treat them as things to test, not facts.
+
+================================================================
+SUMMARY
+================================================================
+- The collection is heavily weighted toward Claude / Claude Code workflows, free open-source tools, motion and video systems, and storytelling frameworks.
+- The single most repeated idea: raw AI output is generic because it has no system. A named "video system" (look, fonts, colours, timing, every move per beat) is what makes output look designed.
+- Model routing is the most repeated cost-saving technique: Opus plans, Sonnet executes, Haiku for subagents/searches.
+- Free-tier stacking and free open-source tools appear again and again, but "unlimited free" claims are unverified, and curl-piped-to-bash installs are a security risk — inspect before running.
+- Storytelling frameworks are presented as checklists to run per beat, not as replacements for documentary truth — facts first, hype second.
+- QC is a loop, not a one-shot: frame-diff / pixel-diff, build-check-repeat, play-test-and-review, and a pre-ship checklist.
+- Most AAA-game repos are Godot-specific and do not belong in a Blender pipeline; Effekseer is the most transferable.
+
+================================================================
+KEY POINTS BY TOPIC
+================================================================
+
+Storytelling & Script
+- Illusion of Novelty (quinn.tests.ai): make a boring topic feel new — new reveal, contrast against what viewers believe, urgency, proof.
+- Dopamine Addiction Loop (many.talks.biz): stakes (character, risk, urgency), a big question in the viewer's mind, a head fake, then payoff.
+- Storytelling frameworks are checklists per beat, not replacements for documentary truth.
+- Thumbnail CTR (oksitaine): readability at actual small size, one large face, max three words, thick outlines, A/B test — applies to episode posters too.
+
+AI Coding & Tools
+- Model routing: Opus plans, Sonnet executes, Haiku for subagents/searches. Claimed savings ~50% tokens, Opus input ~40x Haiku — measure, don't trust.
+- Claude Code experimental code mode (agentic.james): the model writes short JavaScript to run tool calls in parallel and filter results before context. Experimental.
+- Free-tier stacking (darveloff / FreeLLMAPI): stacks free tiers of 34 AI providers, claimed ~7.4B tokens/month. "Unlimited free" unverified; curl-piped-to-bash install is a security risk.
+- Claude for Open Source (auraguy.ai): claimed 6 months of Claude Max/Ultra ($200/mo) free for qualifying GitHub maintainers/contributors (500+ dependent repos, or 100+ merged PRs in 12 months, up to 10,000 spots claimed). Verify on Anthropic's official page.
+- Audit before adding features (griffinwooldridge1 / Fable 5.2): ask Claude to find unnecessary complexity, duplicated logic and outdated assumptions, propose minimal removals with evidence.
+
+Video System & Graphics
+- Core lesson (Keyframes, motionmaxxing, motion-prompt libraries): raw AI output is generic because it has no system. A named "video system" is what makes output look designed.
+- motionmaxxing (dailyfindsdev, github_god_eng): open-source agent skill, Apache-2.0, claimed 53 pro clips decoded frame-by-frame into ~150 designer rules, plus a lint that catches corner labels/counters and gates that must pass before shipping. Renders locally from plain HTML.
+- Cinecode (aiwithbibek): free skill for Claude Code/Cursor that turns one idea into a finished film, every frame built in code in headless Chrome — script, sound, MP4. Needs Node 22+, Python, ffmpeg and Chrome; approve the first two scenes first. Directly relevant to Storyloom's Python/ffmpeg stack.
+- Klad (githubsignals): open-source painting app where human and coding agent share one canvas, agent paints with real brushes/layers via terminal; strokes stay editable data, no image generator; animates via keyframes.
+- OKLCH gradients (designmotionhq): mix gradients in OKLCH (linear-gradient(in oklch, …)) instead of sRGB so colour survives the midpoint.
+- Unlimited SVG Works (gitfinds.dev): convert photos to clean editable SVG locally on GPU, 2048px, tiny text preserved.
+- Name the effect explicitly (ryannaghib): 10 advanced interactive website effects AI won't add unless you ask for them by name — glass shatter, silk page, flashlight mode, pour scroll, and six more.
+
+Render & 3D
+- Scenario 3D OS (partnerinai): open-sourced 3D studio giving a coding agent 6 departments and 80 skills — animation, art, modelling, look-dev/lighting, worlds, pipeline (retopology, UV baking, game-ready export). Blender, Maya, ZBrush, Unreal, Unity, Godot, Roblox; runs inside Claude Code, Codex or Cursor.
+- AAA-game building blocks (nick_saraev): 10 free GitHub repos — Jolt Physics, Terrain3D, Effekseer particles, Voxel Tools, Recast Navigation and five more. Most are Godot-specific; Effekseer is the most transferable.
+- Claude Code Game Studios (sebastianhardy_): 49 agents in director/lead/specialist tiers, Unreal/Godot connectors, music in ~10 seconds (claimed), faces that lip-sync to any voice line. Tiered specialist agents is the transferable pattern.
+- Topcoat (peter_griffin_ai): Rust full-stack framework by the Tokio team, server-rendered components, type-checked Rust-to-JS without Wasm, Tailwind, LLMs.txt. A project-building option, not a Storyloom component.
+
+Sound & Assemble
+- Free SFX libraries (hugomxnning): Bencho (140+ sounds, only 24 free), uisfx (900+ free sounds), TypeUI (120 sounds, only 2 prompts per category free). Check licence per sound; free-only rule applies.
+- Motion carries, don't cut (theglidestudio): a tapped card grows into its detail page and shrinks back; menus start at the button; nothing just appears, everything comes from somewhere.
+- Live clipping (aiverse.pranav): Claude Code-built Twitch clipper — Streamlink records from second one, chat explosion per 10 seconds triggers an FFmpeg 30-second cut, Whisper adds captions, clip ready before the stream ends. Tools claimed $0/free; live-only, no rewind.
+- Clips Kitty (max_onmac): free open-source clipping tool — paste a long video, it finds the best moments, makes them vertical, adds captions. Verify licence and local-only operation before use.
+- 12 animation principles (charles.unemployed): squash and stretch, anticipation, staging, pose-to-pose, follow-through, slow in/out, arcs, secondary action, snappy timing, exaggerated feedback, solid drawing, appeal, plus Fitts's law and related UX rules.
+
+QC & Workflow
+- Frame-diff verification loop (songnotfoundd / Reanimate; chase.h.ai / Craft Anything): film/rebuild the original, compare frame-by-frame or pixel-by-pixel, fix only the biggest difference, repeat 2–5 rounds. Reanimate claims 417/417 identical frames on a Vercel toolbar test; Craft Anything claims 35,000 GitHub stars in two weeks — both unverified.
+- Play-test loop (yetilearnsai / Patch): build, auto-play-test, record, let the agent review the footage and fix bugs before publishing; keep a CREDITS.md for asset licences. Windows-only for now, Mac is a waitlist; a passed test means it runs, not that it is fun.
+- Vibe coding is not software engineering (rollins.io): real engineering means CI/CD plus unit, integration, end-to-end and performance tests to ship reliable production code.
+- Legal/compliance checklists for AI-built apps (niki.aroca; adilet.fndr): privacy policy, terms, cookie policy/consent, refund policy, form consent, data minimisation, analytics, third-party embeds, accessibility, alt text; plus age gates (COPPA), Google Fonts GDPR exposure, session-replay wiretapping risk, CAN-SPAM, renewal terms, DMCA agent. Dollar figures are claims, not legal advice.
+- Fable 5.2 workflow optimisations (sheni_icg): progressive disclosure (three instruction levels), regular Claude Code Insights runs, auditing conflicting files, structuring work as user stories. Note: its "loosen hard rules" tip directly conflicts with Storyloom's rule not to loosen QC gates — reject that part.
+- PhoneBox (frames.explains): free open-source (MIT, 7,000+ stars claimed) app turning an old Android phone into a PC control panel — 120+ widgets, 30 ready-made pages, shortcuts, focus timer, calendar, music, kill resource-heavy apps, Claude Code notifications. A second screen for render monitoring.
+
+Projects & Repos
+- Vibe-coding a mobile app in 60 seconds (ayoships): Lean Canvas first, pick the tool by skill level (a0.dev for beginners, Cursor/Codex for technical users), backend Supabase or Convex, deploy via App Store ($99/year claimed) / Google Play ($25 one-time claimed) or Lance.app ($40 claimed).
+- TikTok Live bot (zerojsx_, Spanish-language): Python TikTokLive library + direct WebSocket (not Playwright) to read live gifts/comments/likes and trigger choreographies in real time.
+- Krypt Marketo (yuhgoai): free AI tool with a Styles library for auto-generating and auto-posting social reels, with an autopilot scheduler. Social auto-posting, not episode production — marginal.
+- Fable 5.2 game prompts (godofprompt): 7 prompts to build a Skyrim-scale RPG solo with Claude Fable 5.2; claims of $10,000/month earnings are unverified hype.
+
+================================================================
+HIGHLIGHTS — REEL BY REEL
+================================================================
+
+Original 21 (first 50 saved):
+- @getkeyframes — 2026-12-05 — https://www.instagram.com/reel/Dgk_TxyuXDT/ — Wrap the AI in a "video system" (look, fonts, colours, timing, every move); raw Claude output is generic. Plan / render. Keyframes itself is paid — take the technique, not the purchase.
+- @quinn.tests.ai — 2026-12-05 — https://www.instagram.com/reel/DgkV4--xUDj/ — "Illusion of Novelty": new reveal, contrast, urgency, proof. Script. Key points: boring topics need to feel new, not be exciting; proof from a real source.
+- @nick_saraev — 2026-12-04 — https://www.instagram.com/reel/DgjWcLvh2iY/ — 10 free GitHub repos for AAA-style games (Jolt Physics, Terrain3D, Effekseer, Voxel Tools, Recast Navigation + 5 more). Render. Key points: proven open-source blocks; most are Godot-specific.
+- @studyingwithjake — 2026-12-04 — https://www.instagram.com/reel/Dgis35ShrZf/ — Claude advisor setup: Sonnet codes, Opus plans/solves hard problems, Haiku does small searches; claimed ~50% token saving. Plan. Key points: route by model, not one model for everything.
+- @many.talks.biz — 2026-12-04 — https://www.instagram.com/reel/Dgh0T2_KxNa/ — "Dopamine Addiction Loop": stakes, big question, head fake, payoff. Script. Key points: stakes = character + risk + urgency.
+- @agi_point — 2026-12-02 — https://www.instagram.com/reel/Dgdlkdcz1UP/ — Five free Claude design plugins: Hallmark, Astryx, Hairline, 21st Dev MCP, Unslop. Plan / graphics. Key points: reusable design system instead of one-off prompting.
+- @designmotionhq — 2026-12-02 — https://www.instagram.com/reel/DgcnJ3KT7vM/ — Mix gradients in OKLCH, not sRGB, so colour survives the midpoint. Assemble / graphics. Key points: one-line fix, linear-gradient(in oklch, …).
+- @gitfinds.dev — 2026-12-01 — https://www.instagram.com/reel/DgZqexdOeJa/ — "Unlimited SVG Works": photos to clean editable SVG locally on GPU, 2048px, tiny text preserved. Plan / graphics. Key points: local, editable vector output.
+- @uday.posia — 2026-11-30 — https://www.instagram.com/reel/DgZOd9eTzWO/ — Why Claude animations look generic: fix is a detailed prompt naming font, colours, timing and every move; five free motion-prompt libraries, 1,000+ prompts claimed. Plan / render. Key points: prompt specificity beats model switching.
+- @songnotfoundd — 2026-11-25 — https://www.instagram.com/reel/DgK5_3cxekd/ — "Reanimate" free Claude skill: film the original, rebuild in your stack, frame-by-frame diff, fix the biggest difference, 2-5 rounds. QC / render. Key points: 417/417 identical frames claimed on a Vercel toolbar test.
+- @gixeppe.bit — 2026-11-19 — https://www.instagram.com/reel/Df8bTven_yz/ — Claude token routing: Opus plans (/model opusplan), Sonnet executes, Haiku for subagents; Opus 5.5 input claimed ~40x Haiku 5.5. Plan. Key points: never use the expensive model for grunt work.
+- @sebastianhardy_ — 2026-11-19 — https://www.instagram.com/reel/Df75iENRMu5/ — "Claude Code Game Studios": 49 agents in director/lead/specialist tiers, Unreal/Godot connectors, music in ~10 seconds claimed, lip-sync faces. Render / narration. Key points: tiered specialist agents is the transferable pattern.
+- @hugomxnning — 2026-11-18 — https://www.instagram.com/reel/Df6ee43gYZZ/ — Three UI sound-effect sources: Bencho (140+), uisfx (900+ free), TypeUI (120). Assemble (sound). Key points: ready SFX library instead of silent or stock-only sound; check free tiers.
+- @max_onmac — 2026-11-18 — https://www.instagram.com/reel/Df6SKvEErvI/ — "Clips Kitty" free open-source clipping tool: finds best moments, makes them vertical, adds captions. Assemble. Key points: free, local, no per-clip fee claimed.
+- @theglidestudio — 2026-11-15 — https://www.instagram.com/reel/DfwhC1riuuO/ — "Motion carries, don't cut": tapped card grows into its detail page and shrinks back; menus start at the button. Assemble. Key points: nothing just appears, everything comes from somewhere.
+- @agentic.james — 2026-11-18 — https://www.instagram.com/reel/Df5QaemDt53/ — Claude Code experimental code mode (CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1): model writes short JavaScript to run tool calls in parallel and filter results before context. Plan / tooling. Key points: experimental; still goes through permission rules and hooks.
+- @murphmaxxing — 2026-11-17 — https://www.instagram.com/reel/Df2rodDhDzy/ — Top 5 Claude skills: Ponytail (~50% fewer tokens claimed), Condom (pre-ship security/privacy/accessibility checker), mattpocock/skills, Karpathy skills, Impeccable. QC / plan. Key points: Ponytail and Condom are the two with direct Storyloom value.
+- @chase.h.ai — 2026-11-17 — https://www.instagram.com/reel/Df2auq3Ecu8/ — "Craft Anything" open-source plugin: rebuild a target, pixel-by-pixel compare, grade likeness, repeat Build/Check until it matches; 35,000 stars in two weeks claimed. QC / render. Key points: self-checking loop, not one-shot generation.
+- @oksitaine — 2026-11-13 — https://www.instagram.com/reel/Dfsp0ROydJ6/ — Thumbnail CTR from 2% to 4.7% (claimed): readability at small size, study 500+ top thumbnails, one large face, max three words, thick outlines, AI drafts from real assets, A/B test as ads. Assemble / QC. Key points: design at actual display size.
+- @charles.unemployed — 2026-11-12 — https://www.instagram.com/reel/DfphRvFBx54/ — 20 UX/animation principles in 30 seconds: the classic twelve (squash and stretch, anticipation, staging, pose-to-pose, follow-through, slow in/out, arcs, secondary action, snappy timing, exaggerated feedback, solid drawing, appeal) plus Fitts's law and related UX rules. Render / assemble. Key points: a checklist for card and title motion.
+- @sheni_icg — 2026-11-10 — https://www.instagram.com/reel/DfkyVD2MWT4/ — Fable 5.2 workflow optimisations: progressive disclosure (three instruction levels), regular Claude Code Insights runs, auditing conflicting files, structuring work as user stories. Plan / tooling. Key points: reject its "loosen hard rules" tip — it conflicts with Storyloom's QC rules.
+
+New beyond the first 50 (posts 51-75):
+- @aiverse.pranav — 2026-11-16 — https://www.instagram.com/reel/DfzXVKJIKou/ — Live Twitch clipping tool built with Claude Code: Streamlink records from second one, chat explosion per 10 seconds triggers an FFmpeg 30-second cut, Whisper adds captions, clip ready before the stream ends. Assemble / AI coding. Key points: signal-triggered clipping (chat), not post-hoc scanning; tools claimed $0/free; live-only, no rewind.
+- @griffinwooldridge1 — 2026-11-15 — https://www.instagram.com/reel/Dfw2hqaBDOT/ — Fable 5.2 audit prompt: ask Claude to find unnecessary complexity, duplicated logic and outdated assumptions, suggest removals with evidence, propose minimal changes preserving behaviour. QC / workflow. Key points: asking what to remove is as useful as asking what to add.
+- @ayoships — 2026-08-31 — https://www.instagram.com/reel/DctYzH0RGP9/ — Vibe-code a mobile app in 60 seconds: Lean Canvas first, pick tool by skill level (a0.dev beginners, Cursor/Codex technical), backend Supabase or Convex, deploy via App Store / Google Play / Lance.app. Projects. Key points: plan before tooling; backend choice first.
+- @githubsignals — 2026-11-13 — https://www.instagram.com/reel/DftH3D4gbR1/ — Klad (klad-app/klad, open source): human and coding agent share one canvas, agent paints with real brushes/layers via terminal, strokes stay editable, animates via keyframes, no image model. Video System & Graphics. Key points: editable strokes, not raster; tweak one part without re-rolling.
+- @darveloff — 2026-11-11 — https://www.instagram.com/reel/DfnkYAoBJgR/ — FreeLLMAPI: open-source tool stacking free tiers of 34 AI providers, claimed ~7.4B tokens/month, 50.6k stars claimed, one-line curl install. AI Coding & Tools. Key points: "unlimited free" is an unverified claim; curl-piped-to-bash install is a security risk — inspect first.
+- @partnerinai — 2026-10-31 — https://www.instagram.com/reel/DfKG9Ycwtk_/ — Scenario 3D OS: open-sourced 3D studio, 6 departments, 80 skills (animation, art, modelling, look-dev/lighting, worlds, pipeline), Blender/Maya/ZBrush/Unreal/Unity/Godot/Roblox, runs in Claude Code/Codex/Cursor. Render & 3D. Key points: department handoffs from sketch to game-ready asset.
+- @dailyfindsdev — 2026-10-30 — https://www.instagram.com/reel/DfJJGp2j0H-/ — motionmaxxing (Tejashmakwana/motionmaxxing, Apache-2.0, 1.1k stars claimed): agent skill turning flat AI videos into polished motion films, timing from 53 professional moments, renders locally from plain HTML. Video System & Graphics. Key points: measured rules, not opinions; before/after comparisons.
+- @auraguy.ai — 2026-11-11 — https://www.instagram.com/reel/DfoNxoaNDyr/ — Anthropic "Claude for Open Source": claimed 6 months of Claude Max/Ultra ($200/mo, $1,200 value) free for qualifying maintainers/contributors, up to 10,000 spots claimed. AI Coding & Tools. Key points: verify eligibility on the official page; models named Opus 5.5, Sonnet 5.5, Fable 5.2.
+- @peter_griffin_ai — 2026-11-11 — https://www.instagram.com/reel/DfmLk3EgqQl/ — Topcoat: Rust full-stack framework by the Tokio team, 7 months old, 6,700+ stars claimed, server-rendered components, type-checked Rust-to-JS without Wasm, Tailwind, LLMs.txt. Projects. Key points: batteries-included, LLM-friendly docs.
+- @github_god_eng — 2026-11-10 — https://www.instagram.com/reel/DfllbUEk0Nr/ — motionmaxxing, second source for the same repo: 53 pro clips decoded into ~150 designer rules, lint catches corner labels/counters, gates must pass before shipping, 1.5k stars claimed, Apache-2.0. Video System & Graphics. Key points: corroborates the dailyfindsdev entry; the lint/gate idea transfers directly to Storyloom QC.
+- @yetilearnsai — 2026-11-10 — https://www.instagram.com/reel/Dfk9KuQSfkk/ — Patch: game-dev tool with 50,000 open-source assets for a coding agent; build, auto-play-test, record, agent reviews footage and fixes bugs; keeps CREDITS.md licences. QC & Workflow. Key points: record-and-review loop; Windows-only for now, Mac waitlist; a passed test means it runs, not that it is fun.
+- @aiwithbibek — 2026-11-06 — https://www.instagram.com/reel/DfZjd6BD8sE/ — Cinecode (sarpstar/cinecode, free): Claude Code/Cursor turns one idea into a finished film, every frame built in code in headless Chrome — script, sound, MP4; styles include 3D, 2D, paint, clay, paper, pixels; approve first two scenes first. Video System & Graphics. Key points: needs Node 22+, Python, ffmpeg, Chrome — all already in Storyloom's stack.
+
+Found on re-reading pages 2-4 of the first 50 (missed by the earlier review):
+- @ryannaghib — 2026-12-02 — https://www.instagram.com/reel/DgdHVLmujGV/ — 10 advanced interactive website effects AI won't add unless you ASK: glass shatter, silk page, flashlight mode, pour scroll, and six more. Video System & Graphics. Key points: name the effect explicitly in the prompt.
+- @yuhgoai — 2026-11-28 — https://www.instagram.com/reel/DgTFQbsPO6G/ — Krypt Marketo: free AI tool with a Styles library for auto-generating and auto-posting social reels, autopilot scheduler. Assemble (marginal). Key points: social auto-posting, not episode production.
+- @frames.explains — 2026-11-27 — https://www.instagram.com/reel/DgQf9EcoOE5/ — PhoneBox: free open-source (MIT, 7,000+ stars claimed) app turning an old Android phone into a PC control panel — 120+ widgets, 30 ready-made pages, shortcuts, focus timer, calendar, music, kill resource-heavy apps, Claude Code notifications. Projects / workflow. Key points: a second screen for render monitoring.
+- @zerojsx_ — 2026-11-30 — https://www.instagram.com/reel/DgXWY3BR9dF/ — TikTok Live bot in Python (Spanish-language reel): TikTokLive library + direct WebSocket to read live gifts/comments/likes and trigger choreographies, explicitly not Playwright. AI Coding. Key points: direct protocol connection beats browser automation for live events.
+- @godofprompt — 2026-11-23 — https://www.instagram.com/p/DgGDejhjjDA/ — Claude Fable 5.2 prompts to build a Skyrim-scale RPG solo (7 prompts); claims of $10,000/month earnings are unverified hype. AI Coding / Projects. Key points: prompt-pack pattern for a big build; ignore the earnings claims.
+- @niki.aroca — 2026-11-12 — https://www.instagram.com/reel/DfqOgGco3yg/ — 20 legal/compliance items to ask Claude when building a website: privacy, terms, cookies, refund, form consent, data minimisation, analytics, embeds, accessibility, alt text, and more. QC & Workflow. Key points: a pre-ship checklist, not legal advice.
+- @adilet.fndr — 2026-09-27 — https://www.instagram.com/reel/DdyqycEINNe/ — Legal traps in vibe-coded apps: missing age gate (COPPA), Google Fonts GDPR exposure, session replay as wiretapping, CAN-SPAM, hidden renewal terms, unregistered DMCA agent; $261k+ liability claimed. QC & Workflow. Key points: dollar figures are claims, not legal advice; the checklist itself is the value.
+- @rollins.io — 2026-11-07 — https://www.instagram.com/reel/DfdtXLfAim5/ — Vibe coding is not software engineering: real engineering means CI/CD plus unit, integration, end-to-end and performance tests. QC & Workflow. Key points: tests are what make a release production-quality; directly relevant to Storyloom's pytest/ruff gates.
+
+Dashboard-only note (not episode creation, kept for completeness):
+- @griffinwooldridge1 — 2026-11-17 — https://www.instagram.com/reel/Df2EkPZsQKF/ — Cleaning up an AI-styled dashboard: even spacing, drop purple glow, emojis to clean icons, label every metric with its comparison. Applies to the Storyloom dashboard just built, not to episode creation.
+
+================================================================
+UNCLEAR TERMS — "rippers" / "excess" / "access"
+================================================================
+- "rippers": one match. @remonbiz, 2026-11-21, https://www.instagram.com/reel/DgCQB-Ih9ef/ — a reel about how people hack video games without AI; its narrative lists reverse-engineering tools including Cheat Engine, x64dbg, Frida, Ghidra, IDA Pro and "asset rippers". This is a hacking-education reel, not a production technique, and the tools are for reverse-engineering games — do not use them on material without permission. No other "rippers" match was found in the 75 reviewed posts. It is unclear whether you meant this reel, game-asset ripping in general, or something else entirely.
+- "excess": no match. Nothing in the 75 reviewed posts was about "excess" as a topic, tool or technique.
+- "access": no post was specifically about "access" as a topic. The word appears only in passing (e.g. access to models/plans in the Claude for Open Source and FreeLLMAPI reels). It is unclear what you meant — possibly "access" to tools/models, or a mishearing of "excess". No separate finding to report.
+
+================================================================
+METHOD NOTE
+================================================================
+- Source: Instagram saved posts, account thanasyss, 2026-07-08 to 2026-12-08.
+- Reviewed 75 posts; stopped at 75 because returns were diminishing — later pages were mostly lifestyle posts, and post creation dates were drifting older (down to Feb 2026 in one case, even though the save itself was in-window).
+- No Instagram state was changed.
+- Storyloom rules kept in mind throughout: free only, no keys in code, do not loosen QC gates, never run two Blender / make_episode runs at once.
