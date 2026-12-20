@@ -1,0 +1,27 @@
+Your router has no camera, yet it notices you moving.
+So what does it hear back at home?
+Not your face or name: just your body disturbing radio waves.
+Every signal bounces off walls, furniture, floors, and people.
+Your receiver measures those reflections to decode data.
+That measurement is channel state information, or CSI.
+Walk across the room, and the pattern changes instantly.
+Even breathing can bend that pattern in lab systems.
+Some gateways already turn those changes into motion alerts.
+No lens, no microphone, just disrupted signals between devices.
+But researchers pushed much further than motion alerts.
+At MIT, reflections became a walking skeleton.
+It worked through a wall, where cameras saw nothing.
+But not with your router: a custom radio, a thousand times weaker.
+At Carnegie Mellon, real Wi-Fi mapped twenty-four body regions.
+Three transmitters and three receivers replaced the camera input.
+Same room, controlled lab, not your living room.
+Models need training, placement, and radio access.
+So no, your router is not secretly filming you.
+But in September twenty twenty-five, sensing became an official standard.
+IEEE published the 802.11bf sensing amendment.
+Devices can request measurements and exchange feedback about presence.
+That could help wellness, security, and occupancy-aware homes.
+It also creates data about routines inside private spaces.
+A camera was never the only way to watch a room.
+Sometimes, the room itself becomes the sensor.
+So who reads that fingerprint, and who controls the switch?

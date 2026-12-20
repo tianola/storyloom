@@ -1,0 +1,1655 @@
+{
+ "voice": "af_heart",
+ "speed": 1.225,
+ "wpm": 180.67,
+ "sample_rate": 24000,
+ "duration_s": 79.083,
+ "marks": [
+  {
+   "word": "Your",
+   "start_s": 0.044,
+   "end_s": 0.194,
+   "line": 1
+  },
+  {
+   "word": "router",
+   "start_s": 0.244,
+   "end_s": 0.544,
+   "line": 1
+  },
+  {
+   "word": "has",
+   "start_s": 0.594,
+   "end_s": 0.744,
+   "line": 1
+  },
+  {
+   "word": "no",
+   "start_s": 0.794,
+   "end_s": 0.919,
+   "line": 1
+  },
+  {
+   "word": "camera,",
+   "start_s": 0.969,
+   "end_s": 1.519,
+   "line": 1
+  },
+  {
+   "word": "yet",
+   "start_s": 1.569,
+   "end_s": 1.669,
+   "line": 1
+  },
+  {
+   "word": "it",
+   "start_s": 1.694,
+   "end_s": 1.744,
+   "line": 1
+  },
+  {
+   "word": "notices",
+   "start_s": 1.794,
+   "end_s": 2.119,
+   "line": 1
+  },
+  {
+   "word": "you",
+   "start_s": 2.169,
+   "end_s": 2.244,
+   "line": 1
+  },
+  {
+   "word": "moving.",
+   "start_s": 2.294,
+   "end_s": 2.688,
+   "line": 1
+  },
+  {
+   "word": "So",
+   "start_s": 2.775,
+   "end_s": 2.95,
+   "line": 2
+  },
+  {
+   "word": "what",
+   "start_s": 3.0,
+   "end_s": 3.125,
+   "line": 2
+  },
+  {
+   "word": "does",
+   "start_s": 3.15,
+   "end_s": 3.25,
+   "line": 2
+  },
+  {
+   "word": "it",
+   "start_s": 3.275,
+   "end_s": 3.325,
+   "line": 2
+  },
+  {
+   "word": "hear",
+   "start_s": 3.35,
+   "end_s": 3.475,
+   "line": 2
+  },
+  {
+   "word": "back",
+   "start_s": 3.525,
+   "end_s": 3.725,
+   "line": 2
+  },
+  {
+   "word": "at",
+   "start_s": 3.75,
+   "end_s": 3.8,
+   "line": 2
+  },
+  {
+   "word": "home?",
+   "start_s": 3.85,
+   "end_s": 4.181,
+   "line": 2
+  },
+  {
+   "word": "Not",
+   "start_s": 4.246,
+   "end_s": 4.396,
+   "line": 3
+  },
+  {
+   "word": "your",
+   "start_s": 4.421,
+   "end_s": 4.521,
+   "line": 3
+  },
+  {
+   "word": "face",
+   "start_s": 4.596,
+   "end_s": 4.846,
+   "line": 3
+  },
+  {
+   "word": "or",
+   "start_s": 4.896,
+   "end_s": 4.971,
+   "line": 3
+  },
+  {
+   "word": "name:",
+   "start_s": 5.021,
+   "end_s": 5.546,
+   "line": 3
+  },
+  {
+   "word": "just",
+   "start_s": 5.596,
+   "end_s": 5.746,
+   "line": 3
+  },
+  {
+   "word": "your",
+   "start_s": 5.771,
+   "end_s": 5.846,
+   "line": 3
+  },
+  {
+   "word": "body",
+   "start_s": 5.896,
+   "end_s": 6.146,
+   "line": 3
+  },
+  {
+   "word": "disturbing",
+   "start_s": 6.196,
+   "end_s": 6.571,
+   "line": 3
+  },
+  {
+   "word": "radio",
+   "start_s": 6.621,
+   "end_s": 6.921,
+   "line": 3
+  },
+  {
+   "word": "waves.",
+   "start_s": 6.971,
+   "end_s": 7.36,
+   "line": 3
+  },
+  {
+   "word": "Every",
+   "start_s": 7.4,
+   "end_s": 7.65,
+   "line": 4
+  },
+  {
+   "word": "signal",
+   "start_s": 7.7,
+   "end_s": 7.925,
+   "line": 4
+  },
+  {
+   "word": "bounces",
+   "start_s": 7.975,
+   "end_s": 8.275,
+   "line": 4
+  },
+  {
+   "word": "off",
+   "start_s": 8.325,
+   "end_s": 8.475,
+   "line": 4
+  },
+  {
+   "word": "walls,",
+   "start_s": 8.525,
+   "end_s": 9.05,
+   "line": 4
+  },
+  {
+   "word": "furniture,",
+   "start_s": 9.1,
+   "end_s": 9.7,
+   "line": 4
+  },
+  {
+   "word": "floors,",
+   "start_s": 9.75,
+   "end_s": 10.125,
+   "line": 4
+  },
+  {
+   "word": "and",
+   "start_s": 10.15,
+   "end_s": 10.225,
+   "line": 4
+  },
+  {
+   "word": "people.",
+   "start_s": 10.275,
+   "end_s": 10.645,
+   "line": 4
+  },
+  {
+   "word": "Your",
+   "start_s": 10.689,
+   "end_s": 10.814,
+   "line": 5
+  },
+  {
+   "word": "receiver",
+   "start_s": 10.864,
+   "end_s": 11.464,
+   "line": 5
+  },
+  {
+   "word": "measures",
+   "start_s": 11.539,
+   "end_s": 11.889,
+   "line": 5
+  },
+  {
+   "word": "those",
+   "start_s": 11.914,
+   "end_s": 12.089,
+   "line": 5
+  },
+  {
+   "word": "reflections",
+   "start_s": 12.114,
+   "end_s": 12.839,
+   "line": 5
+  },
+  {
+   "word": "to",
+   "start_s": 12.914,
+   "end_s": 12.939,
+   "line": 5
+  },
+  {
+   "word": "decode",
+   "start_s": 12.989,
+   "end_s": 13.339,
+   "line": 5
+  },
+  {
+   "word": "data.",
+   "start_s": 13.389,
+   "end_s": 13.738,
+   "line": 5
+  },
+  {
+   "word": "That",
+   "start_s": 13.779,
+   "end_s": 13.904,
+   "line": 6
+  },
+  {
+   "word": "measurement",
+   "start_s": 13.929,
+   "end_s": 14.279,
+   "line": 6
+  },
+  {
+   "word": "is",
+   "start_s": 14.329,
+   "end_s": 14.404,
+   "line": 6
+  },
+  {
+   "word": "channel",
+   "start_s": 14.454,
+   "end_s": 14.729,
+   "line": 6
+  },
+  {
+   "word": "state",
+   "start_s": 14.779,
+   "end_s": 14.954,
+   "line": 6
+  },
+  {
+   "word": "information,",
+   "start_s": 14.979,
+   "end_s": 15.779,
+   "line": 6
+  },
+  {
+   "word": "or",
+   "start_s": 15.829,
+   "end_s": 15.979,
+   "line": 6
+  },
+  {
+   "word": "CSI.",
+   "start_s": 16.054,
+   "end_s": 16.662,
+   "line": 6
+  },
+  {
+   "word": "Walk",
+   "start_s": 16.705,
+   "end_s": 16.905,
+   "line": 7
+  },
+  {
+   "word": "across",
+   "start_s": 16.93,
+   "end_s": 17.23,
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start_s": 17.28,
+   "end_s": 17.33,
+   "line": 7
+  },
+  {
+   "word": "room,",
+   "start_s": 17.38,
+   "end_s": 17.83,
+   "line": 7
+  },
+  {
+   "word": "and",
+   "start_s": 17.88,
+   "end_s": 17.955,
+   "line": 7
+  },
+  {
+   "word": "the",
+   "start_s": 17.98,
+   "end_s": 18.03,
+   "line": 7
+  },
+  {
+   "word": "pattern",
+   "start_s": 18.08,
+   "end_s": 18.38,
+   "line": 7
+  },
+  {
+   "word": "changes",
+   "start_s": 18.43,
+   "end_s": 18.83,
+   "line": 7
+  },
+  {
+   "word": "instantly.",
+   "start_s": 18.88,
+   "end_s": 19.392,
+   "line": 7
+  },
+  {
+   "word": "Even",
+   "start_s": 19.436,
+   "end_s": 19.661,
+   "line": 8
+  },
+  {
+   "word": "breathing",
+   "start_s": 19.711,
+   "end_s": 20.211,
+   "line": 8
+  },
+  {
+   "word": "can",
+   "start_s": 20.261,
+   "end_s": 20.361,
+   "line": 8
+  },
+  {
+   "word": "bend",
+   "start_s": 20.411,
+   "end_s": 20.611,
+   "line": 8
+  },
+  {
+   "word": "that",
+   "start_s": 20.636,
+   "end_s": 20.761,
+   "line": 8
+  },
+  {
+   "word": "pattern",
+   "start_s": 20.811,
+   "end_s": 21.136,
+   "line": 8
+  },
+  {
+   "word": "in",
+   "start_s": 21.186,
+   "end_s": 21.261,
+   "line": 8
+  },
+  {
+   "word": "lab",
+   "start_s": 21.311,
+   "end_s": 21.536,
+   "line": 8
+  },
+  {
+   "word": "systems.",
+   "start_s": 21.586,
+   "end_s": 22.037,
+   "line": 8
+  },
+  {
+   "word": "Some",
+   "start_s": 22.124,
+   "end_s": 22.324,
+   "line": 9
+  },
+  {
+   "word": "gateways",
+   "start_s": 22.374,
+   "end_s": 22.974,
+   "line": 9
+  },
+  {
+   "word": "already",
+   "start_s": 23.049,
+   "end_s": 23.299,
+   "line": 9
+  },
+  {
+   "word": "turn",
+   "start_s": 23.349,
+   "end_s": 23.524,
+   "line": 9
+  },
+  {
+   "word": "those",
+   "start_s": 23.549,
+   "end_s": 23.724,
+   "line": 9
+  },
+  {
+   "word": "changes",
+   "start_s": 23.774,
+   "end_s": 24.224,
+   "line": 9
+  },
+  {
+   "word": "into",
+   "start_s": 24.249,
+   "end_s": 24.424,
+   "line": 9
+  },
+  {
+   "word": "motion",
+   "start_s": 24.474,
+   "end_s": 24.699,
+   "line": 9
+  },
+  {
+   "word": "alerts.",
+   "start_s": 24.749,
+   "end_s": 25.152,
+   "line": 9
+  },
+  {
+   "word": "No",
+   "start_s": 25.221,
+   "end_s": 25.396,
+   "line": 10
+  },
+  {
+   "word": "lens,",
+   "start_s": 25.446,
+   "end_s": 25.896,
+   "line": 10
+  },
+  {
+   "word": "no",
+   "start_s": 25.946,
+   "end_s": 26.046,
+   "line": 10
+  },
+  {
+   "word": "microphone,",
+   "start_s": 26.096,
+   "end_s": 26.871,
+   "line": 10
+  },
+  {
+   "word": "just",
+   "start_s": 26.921,
+   "end_s": 27.096,
+   "line": 10
+  },
+  {
+   "word": "disrupted",
+   "start_s": 27.121,
+   "end_s": 27.596,
+   "line": 10
+  },
+  {
+   "word": "signals",
+   "start_s": 27.646,
+   "end_s": 27.996,
+   "line": 10
+  },
+  {
+   "word": "between",
+   "start_s": 28.046,
+   "end_s": 28.296,
+   "line": 10
+  },
+  {
+   "word": "devices.",
+   "start_s": 28.321,
+   "end_s": 28.907,
+   "line": 10
+  },
+  {
+   "word": "But",
+   "start_s": 28.947,
+   "end_s": 29.047,
+   "line": 11
+  },
+  {
+   "word": "researchers",
+   "start_s": 29.097,
+   "end_s": 29.697,
+   "line": 11
+  },
+  {
+   "word": "pushed",
+   "start_s": 29.747,
+   "end_s": 29.997,
+   "line": 11
+  },
+  {
+   "word": "much",
+   "start_s": 30.047,
+   "end_s": 30.247,
+   "line": 11
+  },
+  {
+   "word": "further",
+   "start_s": 30.297,
+   "end_s": 30.547,
+   "line": 11
+  },
+  {
+   "word": "than",
+   "start_s": 30.572,
+   "end_s": 30.647,
+   "line": 11
+  },
+  {
+   "word": "motion",
+   "start_s": 30.697,
+   "end_s": 30.922,
+   "line": 11
+  },
+  {
+   "word": "alerts.",
+   "start_s": 30.947,
+   "end_s": 31.339,
+   "line": 11
+  },
+  {
+   "word": "At",
+   "start_s": 31.408,
+   "end_s": 31.458,
+   "line": 12
+  },
+  {
+   "word": "MIT,",
+   "start_s": 31.558,
+   "end_s": 32.358,
+   "line": 12
+  },
+  {
+   "word": "reflections",
+   "start_s": 32.408,
+   "end_s": 32.933,
+   "line": 12
+  },
+  {
+   "word": "became",
+   "start_s": 32.958,
+   "end_s": 33.208,
+   "line": 12
+  },
+  {
+   "word": "a",
+   "start_s": 33.208,
+   "end_s": 33.358,
+   "line": 12
+  },
+  {
+   "word": "walking",
+   "start_s": 33.358,
+   "end_s": 33.658,
+   "line": 12
+  },
+  {
+   "word": "skeleton.",
+   "start_s": 33.708,
+   "end_s": 34.24,
+   "line": 12
+  },
+  {
+   "word": "It",
+   "start_s": 34.302,
+   "end_s": 34.377,
+   "line": 13
+  },
+  {
+   "word": "worked",
+   "start_s": 34.427,
+   "end_s": 34.627,
+   "line": 13
+  },
+  {
+   "word": "through",
+   "start_s": 34.677,
+   "end_s": 34.752,
+   "line": 13
+  },
+  {
+   "word": "a",
+   "start_s": 34.752,
+   "end_s": 34.877,
+   "line": 13
+  },
+  {
+   "word": "wall,",
+   "start_s": 34.877,
+   "end_s": 35.327,
+   "line": 13
+  },
+  {
+   "word": "where",
+   "start_s": 35.352,
+   "end_s": 35.452,
+   "line": 13
+  },
+  {
+   "word": "cameras",
+   "start_s": 35.502,
+   "end_s": 35.827,
+   "line": 13
+  },
+  {
+   "word": "saw",
+   "start_s": 35.877,
+   "end_s": 35.977,
+   "line": 13
+  },
+  {
+   "word": "nothing.",
+   "start_s": 36.002,
+   "end_s": 36.395,
+   "line": 13
+  },
+  {
+   "word": "But",
+   "start_s": 36.435,
+   "end_s": 36.535,
+   "line": 14
+  },
+  {
+   "word": "not",
+   "start_s": 36.585,
+   "end_s": 36.735,
+   "line": 14
+  },
+  {
+   "word": "with",
+   "start_s": 36.76,
+   "end_s": 36.86,
+   "line": 14
+  },
+  {
+   "word": "your",
+   "start_s": 36.885,
+   "end_s": 36.96,
+   "line": 14
+  },
+  {
+   "word": "router:",
+   "start_s": 37.01,
+   "end_s": 37.56,
+   "line": 14
+  },
+  {
+   "word": "a",
+   "start_s": 37.56,
+   "end_s": 37.81,
+   "line": 14
+  },
+  {
+   "word": "custom",
+   "start_s": 37.81,
+   "end_s": 38.135,
+   "line": 14
+  },
+  {
+   "word": "radio,",
+   "start_s": 38.185,
+   "end_s": 38.635,
+   "line": 14
+  },
+  {
+   "word": "a",
+   "start_s": 38.635,
+   "end_s": 38.835,
+   "line": 14
+  },
+  {
+   "word": "thousand",
+   "start_s": 38.835,
+   "end_s": 39.185,
+   "line": 14
+  },
+  {
+   "word": "times",
+   "start_s": 39.235,
+   "end_s": 39.51,
+   "line": 14
+  },
+  {
+   "word": "weaker.",
+   "start_s": 39.56,
+   "end_s": 39.915,
+   "line": 14
+  },
+  {
+   "word": "At",
+   "start_s": 39.98,
+   "end_s": 40.055,
+   "line": 15
+  },
+  {
+   "word": "Carnegie",
+   "start_s": 40.105,
+   "end_s": 40.48,
+   "line": 15
+  },
+  {
+   "word": "Mellon,",
+   "start_s": 40.53,
+   "end_s": 41.08,
+   "line": 15
+  },
+  {
+   "word": "real",
+   "start_s": 41.13,
+   "end_s": 41.355,
+   "line": 15
+  },
+  {
+   "word": "Wi-Fi",
+   "start_s": 41.405,
+   "end_s": 41.83,
+   "line": 15
+  },
+  {
+   "word": "mapped",
+   "start_s": 41.88,
+   "end_s": 42.105,
+   "line": 15
+  },
+  {
+   "word": "twenty-four",
+   "start_s": 42.155,
+   "end_s": 42.605,
+   "line": 15
+  },
+  {
+   "word": "body",
+   "start_s": 42.655,
+   "end_s": 42.88,
+   "line": 15
+  },
+  {
+   "word": "regions.",
+   "start_s": 42.93,
+   "end_s": 43.435,
+   "line": 15
+  },
+  {
+   "word": "Three",
+   "start_s": 43.5,
+   "end_s": 43.675,
+   "line": 16
+  },
+  {
+   "word": "transmitters",
+   "start_s": 43.725,
+   "end_s": 44.375,
+   "line": 16
+  },
+  {
+   "word": "and",
+   "start_s": 44.425,
+   "end_s": 44.5,
+   "line": 16
+  },
+  {
+   "word": "three",
+   "start_s": 44.55,
+   "end_s": 44.725,
+   "line": 16
+  },
+  {
+   "word": "receivers",
+   "start_s": 44.75,
+   "end_s": 45.4,
+   "line": 16
+  },
+  {
+   "word": "replaced",
+   "start_s": 45.45,
+   "end_s": 45.825,
+   "line": 16
+  },
+  {
+   "word": "the",
+   "start_s": 45.85,
+   "end_s": 45.9,
+   "line": 16
+  },
+  {
+   "word": "camera",
+   "start_s": 45.95,
+   "end_s": 46.225,
+   "line": 16
+  },
+  {
+   "word": "input.",
+   "start_s": 46.25,
+   "end_s": 46.55,
+   "line": 16
+  },
+  {
+   "word": "Same",
+   "start_s": 46.661,
+   "end_s": 46.886,
+   "line": 17
+  },
+  {
+   "word": "room,",
+   "start_s": 46.936,
+   "end_s": 47.261,
+   "line": 17
+  },
+  {
+   "word": "controlled",
+   "start_s": 47.311,
+   "end_s": 47.661,
+   "line": 17
+  },
+  {
+   "word": "lab,",
+   "start_s": 47.711,
+   "end_s": 48.161,
+   "line": 17
+  },
+  {
+   "word": "not",
+   "start_s": 48.211,
+   "end_s": 48.361,
+   "line": 17
+  },
+  {
+   "word": "your",
+   "start_s": 48.386,
+   "end_s": 48.461,
+   "line": 17
+  },
+  {
+   "word": "living",
+   "start_s": 48.511,
+   "end_s": 48.711,
+   "line": 17
+  },
+  {
+   "word": "room.",
+   "start_s": 48.761,
+   "end_s": 49.002,
+   "line": 17
+  },
+  {
+   "word": "Models",
+   "start_s": 49.068,
+   "end_s": 49.418,
+   "line": 18
+  },
+  {
+   "word": "need",
+   "start_s": 49.468,
+   "end_s": 49.618,
+   "line": 18
+  },
+  {
+   "word": "training,",
+   "start_s": 49.668,
+   "end_s": 50.243,
+   "line": 18
+  },
+  {
+   "word": "placement,",
+   "start_s": 50.293,
+   "end_s": 50.743,
+   "line": 18
+  },
+  {
+   "word": "and",
+   "start_s": 50.793,
+   "end_s": 50.868,
+   "line": 18
+  },
+  {
+   "word": "radio",
+   "start_s": 50.918,
+   "end_s": 51.193,
+   "line": 18
+  },
+  {
+   "word": "access.",
+   "start_s": 51.243,
+   "end_s": 51.67,
+   "line": 18
+  },
+  {
+   "word": "So",
+   "start_s": 51.756,
+   "end_s": 51.856,
+   "line": 19
+  },
+  {
+   "word": "no,",
+   "start_s": 51.906,
+   "end_s": 52.231,
+   "line": 19
+  },
+  {
+   "word": "your",
+   "start_s": 52.281,
+   "end_s": 52.381,
+   "line": 19
+  },
+  {
+   "word": "router",
+   "start_s": 52.431,
+   "end_s": 52.731,
+   "line": 19
+  },
+  {
+   "word": "is",
+   "start_s": 52.806,
+   "end_s": 52.906,
+   "line": 19
+  },
+  {
+   "word": "not",
+   "start_s": 52.956,
+   "end_s": 53.156,
+   "line": 19
+  },
+  {
+   "word": "secretly",
+   "start_s": 53.206,
+   "end_s": 53.556,
+   "line": 19
+  },
+  {
+   "word": "filming",
+   "start_s": 53.606,
+   "end_s": 53.881,
+   "line": 19
+  },
+  {
+   "word": "you.",
+   "start_s": 53.931,
+   "end_s": 54.101,
+   "line": 19
+  },
+  {
+   "word": "But",
+   "start_s": 54.12,
+   "end_s": 54.22,
+   "line": 20
+  },
+  {
+   "word": "in",
+   "start_s": 54.245,
+   "end_s": 54.345,
+   "line": 20
+  },
+  {
+   "word": "September",
+   "start_s": 54.395,
+   "end_s": 54.795,
+   "line": 20
+  },
+  {
+   "word": "twenty",
+   "start_s": 54.845,
+   "end_s": 55.095,
+   "line": 20
+  },
+  {
+   "word": "twenty-five,",
+   "start_s": 55.145,
+   "end_s": 55.995,
+   "line": 20
+  },
+  {
+   "word": "sensing",
+   "start_s": 56.07,
+   "end_s": 56.395,
+   "line": 20
+  },
+  {
+   "word": "became",
+   "start_s": 56.445,
+   "end_s": 56.77,
+   "line": 20
+  },
+  {
+   "word": "an",
+   "start_s": 56.82,
+   "end_s": 56.845,
+   "line": 20
+  },
+  {
+   "word": "official",
+   "start_s": 56.87,
+   "end_s": 57.195,
+   "line": 20
+  },
+  {
+   "word": "standard.",
+   "start_s": 57.245,
+   "end_s": 57.749,
+   "line": 20
+  },
+  {
+   "word": "IEEE",
+   "start_s": 57.793,
+   "end_s": 58.468,
+   "line": 21
+  },
+  {
+   "word": "published",
+   "start_s": 58.518,
+   "end_s": 58.893,
+   "line": 21
+  },
+  {
+   "word": "the",
+   "start_s": 58.918,
+   "end_s": 58.943,
+   "line": 21
+  },
+  {
+   "word": "802.11bf",
+   "start_s": 59.043,
+   "end_s": 60.768,
+   "line": 21
+  },
+  {
+   "word": "sensing",
+   "start_s": 60.818,
+   "end_s": 61.118,
+   "line": 21
+  },
+  {
+   "word": "amendment.",
+   "start_s": 61.168,
+   "end_s": 61.546,
+   "line": 21
+  },
+  {
+   "word": "Devices",
+   "start_s": 61.587,
+   "end_s": 62.112,
+   "line": 22
+  },
+  {
+   "word": "can",
+   "start_s": 62.162,
+   "end_s": 62.237,
+   "line": 22
+  },
+  {
+   "word": "request",
+   "start_s": 62.262,
+   "end_s": 62.612,
+   "line": 22
+  },
+  {
+   "word": "measurements",
+   "start_s": 62.662,
+   "end_s": 63.287,
+   "line": 22
+  },
+  {
+   "word": "and",
+   "start_s": 63.362,
+   "end_s": 63.437,
+   "line": 22
+  },
+  {
+   "word": "exchange",
+   "start_s": 63.462,
+   "end_s": 63.912,
+   "line": 22
+  },
+  {
+   "word": "feedback",
+   "start_s": 63.962,
+   "end_s": 64.412,
+   "line": 22
+  },
+  {
+   "word": "about",
+   "start_s": 64.487,
+   "end_s": 64.687,
+   "line": 22
+  },
+  {
+   "word": "presence.",
+   "start_s": 64.737,
+   "end_s": 65.216,
+   "line": 22
+  },
+  {
+   "word": "That",
+   "start_s": 65.256,
+   "end_s": 65.381,
+   "line": 23
+  },
+  {
+   "word": "could",
+   "start_s": 65.431,
+   "end_s": 65.506,
+   "line": 23
+  },
+  {
+   "word": "help",
+   "start_s": 65.531,
+   "end_s": 65.706,
+   "line": 23
+  },
+  {
+   "word": "wellness,",
+   "start_s": 65.756,
+   "end_s": 66.306,
+   "line": 23
+  },
+  {
+   "word": "security,",
+   "start_s": 66.356,
+   "end_s": 66.881,
+   "line": 23
+  },
+  {
+   "word": "and",
+   "start_s": 66.931,
+   "end_s": 67.006,
+   "line": 23
+  },
+  {
+   "word": "occupancy-aware",
+   "start_s": 67.056,
+   "end_s": 67.781,
+   "line": 23
+  },
+  {
+   "word": "homes.",
+   "start_s": 67.831,
+   "end_s": 68.224,
+   "line": 23
+  },
+  {
+   "word": "It",
+   "start_s": 68.268,
+   "end_s": 68.318,
+   "line": 24
+  },
+  {
+   "word": "also",
+   "start_s": 68.393,
+   "end_s": 68.643,
+   "line": 24
+  },
+  {
+   "word": "creates",
+   "start_s": 68.693,
+   "end_s": 68.993,
+   "line": 24
+  },
+  {
+   "word": "data",
+   "start_s": 69.043,
+   "end_s": 69.493,
+   "line": 24
+  },
+  {
+   "word": "about",
+   "start_s": 69.568,
+   "end_s": 69.768,
+   "line": 24
+  },
+  {
+   "word": "routines",
+   "start_s": 69.818,
+   "end_s": 70.318,
+   "line": 24
+  },
+  {
+   "word": "inside",
+   "start_s": 70.393,
+   "end_s": 70.718,
+   "line": 24
+  },
+  {
+   "word": "private",
+   "start_s": 70.768,
+   "end_s": 71.068,
+   "line": 24
+  },
+  {
+   "word": "spaces.",
+   "start_s": 71.093,
+   "end_s": 71.595,
+   "line": 24
+  },
+  {
+   "word": "A",
+   "start_s": 71.657,
+   "end_s": 71.757,
+   "line": 25
+  },
+  {
+   "word": "camera",
+   "start_s": 71.757,
+   "end_s": 72.207,
+   "line": 25
+  },
+  {
+   "word": "was",
+   "start_s": 72.257,
+   "end_s": 72.407,
+   "line": 25
+  },
+  {
+   "word": "never",
+   "start_s": 72.482,
+   "end_s": 72.682,
+   "line": 25
+  },
+  {
+   "word": "the",
+   "start_s": 72.707,
+   "end_s": 72.732,
+   "line": 25
+  },
+  {
+   "word": "only",
+   "start_s": 72.832,
+   "end_s": 73.132,
+   "line": 25
+  },
+  {
+   "word": "way",
+   "start_s": 73.182,
+   "end_s": 73.357,
+   "line": 25
+  },
+  {
+   "word": "to",
+   "start_s": 73.407,
+   "end_s": 73.432,
+   "line": 25
+  },
+  {
+   "word": "watch",
+   "start_s": 73.507,
+   "end_s": 73.682,
+   "line": 25
+  },
+  {
+   "word": "a",
+   "start_s": 73.682,
+   "end_s": 73.807,
+   "line": 25
+  },
+  {
+   "word": "room.",
+   "start_s": 73.807,
+   "end_s": 74.091,
+   "line": 25
+  },
+  {
+   "word": "Sometimes,",
+   "start_s": 74.178,
+   "end_s": 74.778,
+   "line": 26
+  },
+  {
+   "word": "the",
+   "start_s": 74.828,
+   "end_s": 74.878,
+   "line": 26
+  },
+  {
+   "word": "room",
+   "start_s": 74.928,
+   "end_s": 75.053,
+   "line": 26
+  },
+  {
+   "word": "itself",
+   "start_s": 75.078,
+   "end_s": 75.403,
+   "line": 26
+  },
+  {
+   "word": "becomes",
+   "start_s": 75.428,
+   "end_s": 75.778,
+   "line": 26
+  },
+  {
+   "word": "the",
+   "start_s": 75.803,
+   "end_s": 75.853,
+   "line": 26
+  },
+  {
+   "word": "sensor.",
+   "start_s": 75.903,
+   "end_s": 76.352,
+   "line": 26
+  },
+  {
+   "word": "So",
+   "start_s": 76.439,
+   "end_s": 76.539,
+   "line": 27
+  },
+  {
+   "word": "who",
+   "start_s": 76.589,
+   "end_s": 76.689,
+   "line": 27
+  },
+  {
+   "word": "reads",
+   "start_s": 76.739,
+   "end_s": 76.989,
+   "line": 27
+  },
+  {
+   "word": "that",
+   "start_s": 77.039,
+   "end_s": 77.164,
+   "line": 27
+  },
+  {
+   "word": "fingerprint,",
+   "start_s": 77.214,
+   "end_s": 77.889,
+   "line": 27
+  },
+  {
+   "word": "and",
+   "start_s": 77.939,
+   "end_s": 78.014,
+   "line": 27
+  },
+  {
+   "word": "who",
+   "start_s": 78.039,
+   "end_s": 78.139,
+   "line": 27
+  },
+  {
+   "word": "controls",
+   "start_s": 78.189,
+   "end_s": 78.614,
+   "line": 27
+  },
+  {
+   "word": "the",
+   "start_s": 78.639,
+   "end_s": 78.689,
+   "line": 27
+  },
+  {
+   "word": "switch?",
+   "start_s": 78.739,
+   "end_s": 79.083,
+   "line": 27
+  }
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Your router has no camera, yet it notices you moving.",
+   "tts": "Your router has no camera, yet it notices you moving.",
+   "start_s": 0.0,
+   "end_s": 2.688,
+   "samples": 64512
+  },
+  {
+   "id": "L02",
+   "text": "So what does it hear back at home?",
+   "tts": "So what does it hear back at home?",
+   "start_s": 2.688,
+   "end_s": 4.181,
+   "samples": 35840
+  },
+  {
+   "id": "L03",
+   "text": "Not your face or name: just your body disturbing radio waves.",
+   "tts": "Not your face or name: just your body disturbing radio waves.",
+   "start_s": 4.181,
+   "end_s": 7.36,
+   "samples": 76288
+  },
+  {
+   "id": "L04",
+   "text": "Every signal bounces off walls, furniture, floors, and people.",
+   "tts": "Every signal bounces off walls, furniture, floors, and people.",
+   "start_s": 7.36,
+   "end_s": 10.645,
+   "samples": 78848
+  },
+  {
+   "id": "L05",
+   "text": "Your receiver measures those reflections to decode data.",
+   "tts": "Your receiver measures those reflections to decode data.",
+   "start_s": 10.645,
+   "end_s": 13.739,
+   "samples": 74240
+  },
+  {
+   "id": "L06",
+   "text": "That measurement is channel state information, or CSI.",
+   "tts": "That measurement is channel state information, or CSI.",
+   "start_s": 13.739,
+   "end_s": 16.661,
+   "samples": 70144
+  },
+  {
+   "id": "L07",
+   "text": "Walk across the room, and the pattern changes instantly.",
+   "tts": "Walk across the room, and the pattern changes instantly.",
+   "start_s": 16.661,
+   "end_s": 19.392,
+   "samples": 65536
+  },
+  {
+   "id": "L08",
+   "text": "Even breathing can bend that pattern in lab systems.",
+   "tts": "Even breathing can bend that pattern in lab systems.",
+   "start_s": 19.392,
+   "end_s": 22.037,
+   "samples": 63488
+  },
+  {
+   "id": "L09",
+   "text": "Some gateways already turn those changes into motion alerts.",
+   "tts": "Some gateways already turn those changes into motion alerts.",
+   "start_s": 22.037,
+   "end_s": 25.152,
+   "samples": 74752
+  },
+  {
+   "id": "L10",
+   "text": "No lens, no microphone, just disrupted signals between devices.",
+   "tts": "No lens, no microphone, just disrupted signals between devices.",
+   "start_s": 25.152,
+   "end_s": 28.907,
+   "samples": 90112
+  },
+  {
+   "id": "L11",
+   "text": "But researchers pushed much further than motion alerts.",
+   "tts": "But researchers pushed much further than motion alerts.",
+   "start_s": 28.907,
+   "end_s": 31.339,
+   "samples": 58368
+  },
+  {
+   "id": "L12",
+   "text": "At MIT, reflections became a walking skeleton.",
+   "tts": "At MIT, reflections became a walking skeleton.",
+   "start_s": 31.339,
+   "end_s": 34.24,
+   "samples": 69632
+  },
+  {
+   "id": "L13",
+   "text": "It worked through a wall, where cameras saw nothing.",
+   "tts": "It worked through a wall, where cameras saw nothing.",
+   "start_s": 34.24,
+   "end_s": 36.395,
+   "samples": 51712
+  },
+  {
+   "id": "L14",
+   "text": "But not with your router: a custom radio, a thousand times weaker.",
+   "tts": "But not with your router: a custom radio, a thousand times weaker.",
+   "start_s": 36.395,
+   "end_s": 39.915,
+   "samples": 84480
+  },
+  {
+   "id": "L15",
+   "text": "At Carnegie Mellon, real Wi-Fi mapped twenty-four body regions.",
+   "tts": "At Carnegie Mellon, real Wi-Fi mapped twenty-four body regions.",
+   "start_s": 39.915,
+   "end_s": 43.435,
+   "samples": 84480
+  },
+  {
+   "id": "L16",
+   "text": "Three transmitters and three receivers replaced the camera input.",
+   "tts": "Three transmitters and three receivers replaced the camera input.",
+   "start_s": 43.435,
+   "end_s": 46.549,
+   "samples": 74752
+  },
+  {
+   "id": "L17",
+   "text": "Same room, controlled lab, not your living room.",
+   "tts": "Same room, controlled lab, not your living room.",
+   "start_s": 46.549,
+   "end_s": 49.003,
+   "samples": 58880
+  },
+  {
+   "id": "L18",
+   "text": "Models need training, placement, and radio access.",
+   "tts": "Models need training, placement, and radio access.",
+   "start_s": 49.003,
+   "end_s": 51.669,
+   "samples": 64000
+  },
+  {
+   "id": "L19",
+   "text": "So no, your router is not secretly filming you.",
+   "tts": "So no, your router is not secretly filming you.",
+   "start_s": 51.669,
+   "end_s": 54.101,
+   "samples": 58368
+  },
+  {
+   "id": "L20",
+   "text": "But in September twenty twenty-five, sensing became an official standard.",
+   "tts": "But in September twenty twenty-five, sensing became an official standard.",
+   "start_s": 54.101,
+   "end_s": 57.749,
+   "samples": 87552
+  },
+  {
+   "id": "L21",
+   "text": "IEEE published the 802.11bf sensing amendment.",
+   "tts": "I triple E published the eight oh two dot eleven B F sensing amendment.",
+   "start_s": 57.749,
+   "end_s": 61.547,
+   "samples": 91136
+  },
+  {
+   "id": "L22",
+   "text": "Devices can request measurements and exchange feedback about presence.",
+   "tts": "Devices can request measurements and exchange feedback about presence.",
+   "start_s": 61.547,
+   "end_s": 65.216,
+   "samples": 88064
+  },
+  {
+   "id": "L23",
+   "text": "That could help wellness, security, and occupancy-aware homes.",
+   "tts": "That could help wellness, security, and occupancy-aware homes.",
+   "start_s": 65.216,
+   "end_s": 68.224,
+   "samples": 72192
+  },
+  {
+   "id": "L24",
+   "text": "It also creates data about routines inside private spaces.",
+   "tts": "It also creates data about routines inside private spaces.",
+   "start_s": 68.224,
+   "end_s": 71.595,
+   "samples": 80896
+  },
+  {
+   "id": "L25",
+   "text": "A camera was never the only way to watch a room.",
+   "tts": "A camera was never the only way to watch a room.",
+   "start_s": 71.595,
+   "end_s": 74.091,
+   "samples": 59904
+  },
+  {
+   "id": "L26",
+   "text": "Sometimes, the room itself becomes the sensor.",
+   "tts": "Sometimes, the room itself becomes the sensor.",
+   "start_s": 74.091,
+   "end_s": 76.352,
+   "samples": 54272
+  },
+  {
+   "id": "L27",
+   "text": "So who reads that fingerprint, and who controls the switch?",
+   "tts": "So who reads that fingerprint, and who controls the switch?",
+   "start_s": 76.352,
+   "end_s": 79.083,
+   "samples": 65536
+  }
+ ]
+}
