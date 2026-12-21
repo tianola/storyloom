@@ -1,0 +1,805 @@
+{
+ "duration_s": 115.2,
+ "script": "Your body is inside this router signal, no camera, moving.\nFollow P1 home: can it read you back?\nNot face or name: just your body disturbing radio waves.\nEvery signal bounces off walls, furniture, floors, and people.\nYour receiver measures those reflections to decode data.\nThat measurement is channel state information, or CSI.\nWalk across the room, and the pattern changes instantly.\nEven breathing can bend that pattern in lab systems.\nSome gateways already turn those changes into motion alerts.\nNo lens, no microphone, just disrupted signals between devices.\nBut researchers pushed much further than motion alerts.\nAt MIT, reflections became a walking skeleton.\nIt worked through a wall, where cameras saw nothing.\nBut not your router: a custom radio, a thousand times weaker.\nAt Carnegie Mellon, real Wi-Fi mapped twenty-four regions, one per rib.\nThree transmitters and three receivers replaced the camera input.\nSame room, controlled lab, not your living room.\nModels need training, placement, and radio access.\nSo no, your router is not secretly filming you.\nBut in September twenty twenty-five, sensing became an official standard.\nDevices request measurements and exchange feedback about presence.\nThat exchange is IEEE 802.11bf sensing.\nThat could help wellness, security, and occupancy-aware homes.\nIt also creates data about routines inside private spaces.\nA camera was never the only way to watch rooms.\nWave P1 returns; room itself becomes the sensor.\nSo who reads that fingerprint, and who controls the switch?\n",
+ "stakes": {
+  "viewer": "you, inside your home",
+  "risk": "private routines become readable data without any camera",
+  "urgency": "sensing was standardised in September 2025",
+  "at_s": 5.241
+ },
+ "big_question": {
+  "text": "Can P1 read you back?",
+  "at_s": 5.241,
+  "predictable": true
+ },
+ "loops": [
+  {
+   "id": "master",
+   "kind": "master",
+   "question": "what does the router hear back, and who gets to read it",
+   "open_s": 5.241,
+   "close_s": 113.862,
+   "payoff_sentence": "who reads that fingerprint, and who controls the switch"
+  },
+  {
+   "id": "mechanism",
+   "kind": "local",
+   "question": "how does it notice movement",
+   "open_s": 5.241,
+   "close_s": 24.063,
+   "payoff_sentence": "channel state information, or CSI"
+  },
+  {
+   "id": "home-proof",
+   "kind": "local",
+   "question": "does movement really change the pattern at home",
+   "open_s": 25.517,
+   "close_s": 41.592,
+   "payoff_sentence": "disrupted signals between devices"
+  },
+  {
+   "id": "mit",
+   "kind": "local",
+   "question": "did a home router see a skeleton through a wall",
+   "open_s": 44.531,
+   "close_s": 57.111,
+   "payoff_sentence": "custom radio, a thousand times weaker"
+  },
+  {
+   "id": "cmu",
+   "kind": "local",
+   "question": "did real Wi-Fi map a body at home",
+   "open_s": 58.652,
+   "close_s": 71.077,
+   "payoff_sentence": "same room, controlled lab, not your living room"
+  },
+  {
+   "id": "privacy",
+   "kind": "local",
+   "question": "what does sensing cost inside private spaces",
+   "open_s": 100.387,
+   "close_s": 110.187,
+   "payoff_sentence": "the room itself becomes the sensor"
+  },
+  {
+   "id": "standard",
+   "kind": "local",
+   "question": "is a skeleton camera now standard in homes",
+   "open_s": 79.833,
+   "close_s": 87.933,
+   "payoff_sentence": "devices request measurements and exchange feedback about presence"
+  }
+ ],
+ "head_fakes": [
+  {
+   "id": "mit-hardware",
+   "kind": "cause",
+   "prediction": "a home Wi-Fi router estimated the skeleton through the wall",
+   "delivered": "MIT used a custom radio, a thousand times weaker than Wi-Fi",
+   "clue": "measurement and pattern language, never a photo or a product",
+   "clue_s": 24.063,
+   "reveal_s": 55.031,
+   "false_statement_setup": false
+  },
+  {
+   "id": "cmu-limit",
+   "kind": "scale",
+   "prediction": "real Wi-Fi means it works through walls at home",
+   "delivered": "Carnegie Mellon mapped 24 regions in the same room, no wall test",
+   "clue": "lab systems qualifier on breathing, trained-model framing",
+   "clue_s": 29.742,
+   "reveal_s": 69.777,
+   "false_statement_setup": false
+  },
+  {
+   "id": "standard-lesson",
+   "kind": "lesson",
+   "prediction": "an official standard means routers now film skeletons",
+   "delivered": "802.11bf standardises sensing measurements and feedback, not a camera",
+   "clue": "router is not secretly filming you, stated before the standard",
+   "clue_s": 72.752,
+   "reveal_s": 85.108,
+   "false_statement_setup": false
+  }
+ ],
+ "rehooks": [
+  {
+   "at_s": 25.517,
+   "question": "does movement change the pattern"
+  },
+  {
+   "at_s": 43.106,
+   "question": "how much further did researchers push"
+  },
+  {
+   "at_s": 58.652,
+   "question": "did real Wi-Fi do the same"
+  },
+  {
+   "at_s": 72.152,
+   "question": "what would a home system need"
+  },
+  {
+   "at_s": 90.108,
+   "question": "what is this exchange called"
+  },
+  {
+   "at_s": 94.662,
+   "question": "what is standardised sensing used for"
+  },
+  {
+   "at_s": 111.312,
+   "question": "who reads that fingerprint and who controls the switch"
+  }
+ ],
+ "hawk": {
+  "broad_context_end_s": 5.241,
+  "first_narrow_proof_s": 24.063
+ },
+ "terms": [
+  {
+   "term": "CSI",
+   "first_mention_s": 22.462999999999997,
+   "defined_s": 24.063
+  },
+  {
+   "term": "802.11bf",
+   "first_mention_s": 90.108,
+   "defined_s": 93.383
+  }
+ ],
+ "beats": [
+  {
+   "id": "hook",
+   "start_s": 0.091,
+   "end_s": 7.316,
+   "new_concepts": [],
+   "closes": "what the router hears is now the question",
+   "opens": "what exactly does it hear back"
+  },
+  {
+   "id": "body",
+   "start_s": 7.391,
+   "end_s": 11.627,
+   "new_concepts": [],
+   "closes": "not face or name, only body disturbance",
+   "opens": "how is disturbance measured"
+  },
+  {
+   "id": "mechanism",
+   "start_s": 12.363,
+   "end_s": 24.905,
+   "new_concepts": [
+    "CSI"
+   ],
+   "closes": "reflections are measured as CSI",
+   "opens": "does movement change the measurement"
+  },
+  {
+   "id": "proof-home",
+   "start_s": 25.517,
+   "end_s": 42.365,
+   "new_concepts": [],
+   "closes": "pattern changes, alerts already exist",
+   "opens": "how much further did researchers push"
+  },
+  {
+   "id": "mit",
+   "start_s": 43.106,
+   "end_s": 57.764,
+   "new_concepts": [],
+   "closes": "through-wall skeleton was a custom radio",
+   "opens": "did real Wi-Fi do the same"
+  },
+  {
+   "id": "cmu",
+   "start_s": 58.502,
+   "end_s": 71.827,
+   "new_concepts": [],
+   "closes": "real Wi-Fi mapped regions, same room only",
+   "opens": "what would a home system need"
+  },
+  {
+   "id": "caveat",
+   "start_s": 71.927,
+   "end_s": 79.483,
+   "new_concepts": [],
+   "closes": "router is not secretly filming you",
+   "opens": "is sensing becoming official anyway"
+  },
+  {
+   "id": "standard",
+   "start_s": 79.533,
+   "end_s": 93.887,
+   "new_concepts": [
+    "802.11bf"
+   ],
+   "closes": "measurements are standardised, not a skeleton camera",
+   "opens": "what is it used for"
+  },
+  {
+   "id": "uses-privacy",
+   "start_s": 94.512,
+   "end_s": 102.962,
+   "new_concepts": [],
+   "closes": "uses help, routines become data",
+   "opens": "who controls this sensing"
+  },
+  {
+   "id": "payoff",
+   "start_s": 102.962,
+   "end_s": 114.35,
+   "new_concepts": [],
+   "closes": "the room itself becomes the sensor",
+   "opens": "who reads the fingerprint and controls the switch"
+  }
+ ],
+ "shots": [
+  {
+   "id": "V7-01",
+   "start_s": 0.0,
+   "end_s": 2.716,
+   "cue_target": "router",
+   "salient": [
+    "router",
+    "signal field"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-02",
+   "start_s": 2.716,
+   "end_s": 8.741,
+   "cue_target": "signal field",
+   "salient": [
+    "signal field",
+    "packets"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-03",
+   "start_s": 8.741,
+   "end_s": 12.663,
+   "cue_target": "body",
+   "salient": [
+    "body",
+    "signal field"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-04",
+   "start_s": 12.663,
+   "end_s": 15.438,
+   "cue_target": "wall then sofa",
+   "salient": [
+    "reflection surface",
+    "packets"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-05",
+   "start_s": 15.438,
+   "end_s": 16.838,
+   "cue_target": "floor then body",
+   "salient": [
+    "floor",
+    "body"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-06",
+   "start_s": 16.838,
+   "end_s": 22.013,
+   "cue_target": "receiver",
+   "salient": [
+    "receiver",
+    "LEDs"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-07",
+   "start_s": 22.013,
+   "end_s": 25.417,
+   "cue_target": "CSI bars",
+   "salient": [
+    "CSI bars",
+    "CSI label"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-08",
+   "start_s": 25.417,
+   "end_s": 29.092,
+   "cue_target": "walking body",
+   "salient": [
+    "body",
+    "CSI bars"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-09",
+   "start_s": 29.092,
+   "end_s": 33.462,
+   "cue_target": "chest",
+   "salient": [
+    "chest",
+    "CSI pulse"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-10",
+   "start_s": 33.462,
+   "end_s": 38.142,
+   "cue_target": "gateway alert UI",
+   "salient": [
+    "gateway",
+    "alert bar"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-11",
+   "start_s": 38.142,
+   "end_s": 43.056,
+   "cue_target": "TX body RX field",
+   "salient": [
+    "router",
+    "body",
+    "receiver"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-12",
+   "start_s": 43.056,
+   "end_s": 48.031,
+   "cue_target": "body entering lab",
+   "salient": [
+    "body",
+    "signal field"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-13",
+   "start_s": 48.031,
+   "end_s": 50.781,
+   "cue_target": "skeleton estimate",
+   "salient": [
+    "skeleton",
+    "body"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-14",
+   "start_s": 50.781,
+   "end_s": 58.502,
+   "cue_target": "skeleton behind wall",
+   "salient": [
+    "wall panel",
+    "skeleton"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-15",
+   "start_s": 58.502,
+   "end_s": 64.122,
+   "cue_target": "24 body regions",
+   "salient": [
+    "body",
+    "region markers"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-16",
+   "start_s": 64.122,
+   "end_s": 68.727,
+   "cue_target": "3 TX then 3 RX",
+   "salient": [
+    "antenna array",
+    "3 TX label"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-17",
+   "start_s": 68.727,
+   "end_s": 79.383,
+   "cue_target": "home router",
+   "salient": [
+    "router",
+    "condition plates"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-18",
+   "start_s": 79.383,
+   "end_s": 84.428,
+   "cue_target": "standard document",
+   "salient": [
+    "document",
+    "stamp"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-19",
+   "start_s": 84.428,
+   "end_s": 94.662,
+   "cue_target": "packet between devices",
+   "salient": [
+    "router",
+    "packet",
+    "receiver"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-20",
+   "start_s": 94.662,
+   "end_s": 98.837,
+   "cue_target": "body then door then room",
+   "salient": [
+    "body",
+    "CSI bars"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-21",
+   "start_s": 98.837,
+   "end_s": 105.837,
+   "cue_target": "routine timeline",
+   "salient": [
+    "timeline ticks"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-22",
+   "start_s": 105.837,
+   "end_s": 111.512,
+   "cue_target": "whole room field",
+   "salient": [
+    "body",
+    "signal field",
+    "CSI bars"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  },
+  {
+   "id": "V7-23",
+   "start_s": 111.512,
+   "end_s": 115.2,
+   "cue_target": "gateway toggle",
+   "salient": [
+    "gateway",
+    "toggle"
+   ],
+   "extraneous_moving": 0,
+   "internal_events": [
+    "word-locked reframing/events"
+   ]
+  }
+ ],
+ "promises": [
+  {
+   "claim": "router notices movement with no camera",
+   "paid_s": 24.063,
+   "source": "https://arxiv.org/abs/2301.00250"
+  },
+  {
+   "claim": "skeleton estimated through a wall",
+   "paid_s": 51.231,
+   "source": "https://www.csail.mit.edu/news/artificial-intelligence-senses-people-through-walls"
+  },
+  {
+   "claim": "custom radio, not a home router",
+   "paid_s": 55.031,
+   "source": "https://www.csail.mit.edu/news/artificial-intelligence-senses-people-through-walls"
+  },
+  {
+   "claim": "real Wi-Fi mapped twenty-four body regions",
+   "paid_s": 61.002,
+   "source": "https://arxiv.org/abs/2301.00250"
+  },
+  {
+   "claim": "same room, controlled lab limits",
+   "paid_s": 69.777,
+   "source": "https://arxiv.org/abs/2301.00250"
+  },
+  {
+   "claim": "sensing became an official standard in September 2025",
+   "paid_s": 83.333,
+   "source": "https://ieeexplore.ieee.org/document/11184214"
+  },
+  {
+   "claim": "802.11bf standardises measurements/feedback",
+   "paid_s": 85.108,
+   "source": "https://ieeexplore.ieee.org/document/11184214"
+  }
+ ],
+ "story_architecture": {
+  "promise_clock": {
+   "label": "P1 JOURNEY",
+   "quantity": "declared journey progress",
+   "unit": "%",
+   "source": "script journey stages router-body-receiver-lab-standard-room; illustrative, not a measurement",
+   "declared_s": 0.0,
+   "start_s": 0.0,
+   "end_s": 110.187,
+   "hud_visible_from_s": 0.0,
+   "freeze_spans": [
+    {
+     "start_s": 0.0,
+     "end_s": 2.716,
+     "explainer_pause": true,
+     "reason": "router explainer: zoom inside the machine"
+    },
+    {
+     "start_s": 16.838,
+     "end_s": 22.013,
+     "explainer_pause": true,
+     "reason": "receiver explainer: zoom inside the machine"
+    }
+   ]
+  },
+  "protagonist": {
+   "id": "P1",
+   "plant_s": 4.641,
+   "payoff_s": 107.137,
+   "appearances_s": [
+    40.042,
+    85.108
+   ],
+   "payoff_consequence": "P1 returns as the room becomes the sensor, proving the pattern was read",
+   "planted": [
+    "P1"
+   ],
+   "paid_off": [
+    "P1"
+   ]
+  },
+  "hook_frame0": {
+   "object": "your body pattern (P1 packet)",
+   "place": "inside this router signal",
+   "contradiction": "your body is inside the router signal, no camera, moving",
+   "truth_basis": "the body disturbance pattern is carried by the signal and measured as CSI; the body itself is not inside the router",
+   "visible_at_s": 0.0,
+   "contradiction_s": 3.266,
+   "partial_answer_s": 9.491,
+   "full_answer_s": 110.187
+  },
+  "terms": [
+   {
+    "term": "CSI",
+    "function_shown_s": 22.013,
+    "name_spoken_s": 24.063
+   },
+   {
+    "term": "802.11bf",
+    "function_shown_s": 87.108,
+    "name_spoken_s": 90.108
+   }
+  ],
+  "numbers": [
+   {
+    "value": 24,
+    "at_s": 61.002,
+    "source": "https://arxiv.org/abs/2301.00250",
+    "anchor": {
+     "object": "ribs (one per rib, spoken)",
+     "value": 24,
+     "ratio_claimed": 1.0
+    }
+   },
+   {
+    "value": 1000,
+    "at_s": 56.381,
+    "source": "https://www.csail.mit.edu/news/artificial-intelligence-senses-people-through-walls",
+    "anchor": {
+     "object": "your router beside it: a custom radio a thousand times weaker (comparison spoken in script)",
+     "value": 1,
+     "ratio_claimed": 1000.0
+    }
+   }
+  ],
+  "midpoint_deficit": {
+   "at_s": 56.381,
+   "type": "limit",
+   "deficit": "not your router: custom radio a thousand times weaker, same room controlled lab",
+   "question": "did real Wi-Fi do the same at home",
+   "evidence": "https://www.csail.mit.edu/news/artificial-intelligence-senses-people-through-walls ; https://arxiv.org/abs/2301.00250",
+   "stakes_before": 1,
+   "stakes_after": 2,
+   "resolution_s": 69.777
+  },
+  "closing_contrast_bookend": {
+   "open_shot_id": "V7-01",
+   "close_shot_id": "V7-22",
+   "open_family": "router_signal_room",
+   "close_family": "router_signal_room",
+   "shot_family": "router_signal_room",
+   "delta": "P1 unknown inside the router signal at frame 0 -> P1 returns, room itself is the sensor, control questioned",
+   "contrast": {
+    "before": {
+     "text": "lab only: custom radio, same room, training and placement needed",
+     "source": "https://www.csail.mit.edu/news/artificial-intelligence-senses-people-through-walls"
+    },
+    "after": {
+     "text": "September 2025: sensing is an official standard, routines become data",
+     "source": "https://ieeexplore.ieee.org/document/11184214"
+    }
+   },
+   "cta": false
+  },
+  "question_ladder": [
+   {
+    "id": "macro",
+    "level": "macro",
+    "open_s": 5.241,
+    "close_s": 113.862,
+    "answer_summary": "who reads the fingerprint and controls the switch"
+   },
+   {
+    "id": "mechanism",
+    "level": "micro",
+    "open_s": 9.491,
+    "close_s": 24.063,
+    "answer_summary": "reflections measured as CSI"
+   },
+   {
+    "id": "home-proof",
+    "level": "micro",
+    "open_s": 25.517,
+    "close_s": 40.042,
+    "answer_summary": "disrupted signals, alerts already exist"
+   },
+   {
+    "id": "mit",
+    "level": "micro",
+    "open_s": 44.531,
+    "close_s": 56.381,
+    "answer_summary": "custom radio, thousand times weaker"
+   },
+   {
+    "id": "cmu",
+    "level": "micro",
+    "open_s": 58.652,
+    "close_s": 69.777,
+    "answer_summary": "real Wi-Fi, same room controlled lab"
+   },
+   {
+    "id": "standard",
+    "level": "micro",
+    "open_s": 79.833,
+    "close_s": 87.933,
+    "answer_summary": "devices request and exchange feedback"
+   },
+   {
+    "id": "uses-privacy",
+    "level": "micro",
+    "open_s": 95.162,
+    "close_s": 100.387,
+    "answer_summary": "helpful uses, routines become data"
+   },
+   {
+    "id": "payoff",
+    "level": "micro",
+    "open_s": 110.187,
+    "close_s": 113.862,
+    "answer_summary": "room itself becomes the sensor"
+   }
+  ],
+  "honesty": {
+   "fake_progress": false,
+   "stranger_promise": "your body pattern rides the router signal and P1 can read it back",
+   "stranger_payoff_s": 110.187,
+   "claims": [
+    {
+     "claim": "P1 is an illustrative label for one wave",
+     "illustrative_example": true
+    },
+    {
+     "claim": "HUD percent is declared journey progress",
+     "illustrative_example": true
+    },
+    {
+     "claim": "24 regions, one per rib",
+     "source": "https://arxiv.org/abs/2301.00250"
+    },
+    {
+     "claim": "custom radio a thousand times weaker",
+     "source": "https://www.csail.mit.edu/news/artificial-intelligence-senses-people-through-walls"
+    },
+    {
+     "claim": "802.11bf standard September 2025",
+     "source": "https://ieeexplore.ieee.org/document/11184214"
+    }
+   ]
+  }
+ },
+ "ending": {
+  "master_answered": true,
+  "outro_s": 0.0,
+  "final_is_thought_question": true
+ }
+}

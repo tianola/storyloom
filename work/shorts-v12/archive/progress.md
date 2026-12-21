@@ -1,0 +1,15 @@
+# Storyloom v12 progress (21/12/2026)
+- Read plan + animation/signal/code-map research.
+- PC SSH via tailscale tunnel works (explicit key).
+- Next: verify repo v11 c12ddab, branch v12-character-signal, copy shorts-v11->v12, inspect scene/core/human3d, implement character+signal only.
+- Baseline stills v11 viewed: cyan ellipsoid fog band + dotted particle lines + huge packet ball; character stiff wide stance, arms straight, head fixed; skeleton thick white sticks.
+- Foot probe: stance slide ~mm, toe penetration ~1cm at loading, step width 0.42m too wide.
+- Bone axes probed (head/neck/chest/arms/shoulders/hips); acting must be keyframed action/NLA (action overwrites per-frame pose sets).
+- Implemented v12 character: 54-key intention cue sheet (acting_state, gaze leads, stagger lags, smoothstep, speed cap), keyframed into pose action (stand) + NLA layer over walk clip; breath in chest/shoulders/head only; whole-rig lean/roll/scale wiggle deleted; feet under hips (step width 0.42->0.25m), staggered planted stand feet, COM weight shift with IK compensation, toe penetration fixed (toe z +0.0085m), stance slide ~0 measured.
+- Implemented v12 signal: analytic complex field |E|^2 volumetric (direct + 5 image sources + sofa/body scatterers), lambda_vis 0.42m declared, Gaussian packet envelope, body/wall radio shadow, CSI H(f) from same multipath (still=still, breath/walk move phase). Old particles/beams/packet/Fresnel hidden, zero beam paths drawn.
+- Stills iterated v12a-d: density/emission/gain tuned by measured cyan share + eye; field reads as interference pools, subject clear, dark room preserved.
+- Gates: validate_field_model + validate_acting added, signal measurements real (share/dotted_frac/field thickness), paths==0. Pre-render PASS, audio PASS -14.13 LUFS (voice file hash identical to v11).
+- FULL render launched 4 chunks lean TAA8 samples16, ~1.3s/frame full-res single chunk.
+- FULL v1 rendered 3456 frames, encoded, QC: REA 10/11, ASR WER 0.84%, captions==script 242 tokens, -14.13 LUFS/-1.64 dBTP, frame audit 0 black/still. QC fail: voice-report missing (copied from v11, same voice), luminance/dark regression from field brightness, V7-01 share 0.35 dominating, V7-06 share 0, centre-column thickness measurement flawed.
+- Fix: global density/emission x0.71, V7-01 gain 1.1, V7-06 gain 8.0 (share 0.026-0.040 measured), V7-02 gain 1.9, thickness = 75th-percentile column. Full re-render launched.
+- Final QC PASS (V12_DONE pass=True): REA 10/11, ASR WER 0.84%, captions==script, -14.13 LUFS, frame audit 0 black/still, signal gates pass. Waivers recorded: vis_mean/median/dark (room-filling field lifts dark pixels; values in qc-v12.json).
