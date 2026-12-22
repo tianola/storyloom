@@ -1,0 +1,1282 @@
+[
+ {
+  "word_index": 0,
+  "word": "Wait.",
+  "visual": "router close inside its signal field, RIPPLE label, no camera",
+  "shot": "V7-01",
+  "visual_start_s": 0.0,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 4,
+  "word": "router",
+  "visual": "router close inside its signal field, RIPPLE label, no camera",
+  "shot": "V7-01",
+  "visual_start_s": 0.0,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 5,
+  "word": "seeing?",
+  "visual": "router close inside its signal field, RIPPLE label, no camera",
+  "shot": "V7-01",
+  "visual_start_s": 0.0,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 6,
+  "word": "Remember",
+  "visual": "signal field disturbed inside the room, RIPPLE journey HUD",
+  "shot": "V7-01",
+  "visual_start_s": 0.0,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 8,
+  "word": "ripple.",
+  "visual": "signal field disturbed inside the room, RIPPLE journey HUD",
+  "shot": "V7-02",
+  "visual_start_s": 3.707,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 11,
+  "word": "tell",
+  "visual": "signal field disturbed inside the room, RIPPLE journey HUD",
+  "shot": "V7-02",
+  "visual_start_s": 3.157,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 14,
+  "word": "home?",
+  "visual": "signal field disturbed inside the room, RIPPLE journey HUD",
+  "shot": "V7-02",
+  "visual_start_s": 3.157,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 16,
+  "word": "camera.",
+  "visual": "body large in profile disturbing the field",
+  "shot": "V7-02",
+  "visual_start_s": 3.157,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 18,
+  "word": "body",
+  "visual": "body large in profile disturbing the field",
+  "shot": "V7-03",
+  "visual_start_s": 7.515,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 19,
+  "word": "disturbs",
+  "visual": "body large in profile disturbing the field",
+  "shot": "V7-03",
+  "visual_start_s": 6.765,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 21,
+  "word": "radio",
+  "visual": "body large in profile disturbing the field",
+  "shot": "V7-03",
+  "visual_start_s": 6.765,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 22,
+  "word": "waves.",
+  "visual": "body large in profile disturbing the field",
+  "shot": "V7-03",
+  "visual_start_s": 6.765,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 24,
+  "word": "bounces",
+  "visual": "reflection surfaces in turn: wall, sofa, floor, body",
+  "shot": "V7-04",
+  "visual_start_s": 9.91,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 26,
+  "word": "walls.",
+  "visual": "reflection surfaces in turn: wall, sofa, floor, body",
+  "shot": "V7-04",
+  "visual_start_s": 11.135,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 28,
+  "word": "furniture.",
+  "visual": "reflection surfaces in turn: wall, sofa, floor, body",
+  "shot": "V7-04",
+  "visual_start_s": 12.292,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 30,
+  "word": "floors.",
+  "visual": "reflection surfaces in turn: wall, sofa, floor, body",
+  "shot": "V7-04",
+  "visual_start_s": 13.469,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 35,
+  "word": "receiver",
+  "visual": "receiver with LEDs responding to the changing pattern",
+  "shot": "V7-06",
+  "visual_start_s": 15.571,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 36,
+  "word": "measures",
+  "visual": "receiver with LEDs responding to the changing pattern",
+  "shot": "V7-06",
+  "visual_start_s": 16.421,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 38,
+  "word": "changing",
+  "visual": "receiver with LEDs responding to the changing pattern",
+  "shot": "V7-06",
+  "visual_start_s": 15.571,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 39,
+  "word": "pattern.",
+  "visual": "receiver with LEDs responding to the changing pattern",
+  "shot": "V7-06",
+  "visual_start_s": 17.571,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 41,
+  "word": "name",
+  "visual": "CSI bars filling frame, CSI label on its word",
+  "shot": "V7-06",
+  "visual_start_s": 15.571,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 43,
+  "word": "channel",
+  "visual": "CSI bars filling frame, CSI label on its word",
+  "shot": "V7-07",
+  "visual_start_s": 19.117,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 44,
+  "word": "state",
+  "visual": "CSI bars filling frame, CSI label on its word",
+  "shot": "V7-07",
+  "visual_start_s": 19.117,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 45,
+  "word": "information.",
+  "visual": "CSI bars filling frame, CSI label on its word",
+  "shot": "V7-07",
+  "visual_start_s": 19.117,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 46,
+  "word": "CSI.",
+  "visual": "CSI bars filling frame, CSI label on its word",
+  "shot": "V7-07",
+  "visual_start_s": 21.167,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 47,
+  "word": "Walk",
+  "visual": "walking body with CSI bars rearranging behind",
+  "shot": "V7-08",
+  "visual_start_s": 22.631,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 48,
+  "word": "across",
+  "visual": "walking body with CSI bars rearranging behind",
+  "shot": "V7-08",
+  "visual_start_s": 22.531,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 50,
+  "word": "room.",
+  "visual": "walking body with CSI bars rearranging behind",
+  "shot": "V7-08",
+  "visual_start_s": 22.531,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 52,
+  "word": "pattern",
+  "visual": "walking body with CSI bars rearranging behind",
+  "shot": "V7-08",
+  "visual_start_s": 22.531,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 53,
+  "word": "jumps.",
+  "visual": "walking body with CSI bars rearranging behind",
+  "shot": "V7-08",
+  "visual_start_s": 24.724,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 54,
+  "word": "Stand",
+  "visual": "chest macro, CSI group pulsing with breath",
+  "shot": "V7-08",
+  "visual_start_s": 22.531,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 58,
+  "word": "lab,",
+  "visual": "chest macro, CSI group pulsing with breath",
+  "shot": "V7-09",
+  "visual_start_s": 27.08,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 59,
+  "word": "breathing",
+  "visual": "chest macro, CSI group pulsing with breath",
+  "shot": "V7-09",
+  "visual_start_s": 27.73,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 61,
+  "word": "move",
+  "visual": "chest macro, CSI group pulsing with breath",
+  "shot": "V7-09",
+  "visual_start_s": 27.08,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 64,
+  "word": "home",
+  "visual": "gateway alert bar and dot lighting",
+  "shot": "V7-10",
+  "visual_start_s": 29.11,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 65,
+  "word": "gateways",
+  "visual": "gateway alert bar and dot lighting",
+  "shot": "V7-10",
+  "visual_start_s": 29.11,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 67,
+  "word": "send",
+  "visual": "gateway alert bar and dot lighting",
+  "shot": "V7-10",
+  "visual_start_s": 29.11,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 68,
+  "word": "motion",
+  "visual": "gateway alert bar and dot lighting",
+  "shot": "V7-10",
+  "visual_start_s": 29.11,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 69,
+  "word": "alerts.",
+  "visual": "gateway alert bar and dot lighting",
+  "shot": "V7-10",
+  "visual_start_s": 31.84,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 71,
+  "word": "lens.",
+  "visual": "TX body RX wide, changing pattern between devices",
+  "shot": "V7-10",
+  "visual_start_s": 29.11,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 73,
+  "word": "microphone.",
+  "visual": "TX body RX wide, changing pattern between devices",
+  "shot": "V7-10",
+  "visual_start_s": 29.11,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 76,
+  "word": "changing",
+  "visual": "TX body RX wide, changing pattern between devices",
+  "shot": "V7-11",
+  "visual_start_s": 34.445,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 77,
+  "word": "pattern.",
+  "visual": "TX body RX wide, changing pattern between devices",
+  "shot": "V7-11",
+  "visual_start_s": 36.345,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 80,
+  "word": "far",
+  "visual": "body entering the lab world, cooler light",
+  "shot": "V7-12",
+  "visual_start_s": 37.949,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 83,
+  "word": "go?",
+  "visual": "body entering the lab world, cooler light",
+  "shot": "V7-12",
+  "visual_start_s": 37.499,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 85,
+  "word": "MIT,",
+  "visual": "skeleton estimate building joint by joint on the body",
+  "shot": "V7-12",
+  "visual_start_s": 37.499,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 86,
+  "word": "reflections",
+  "visual": "skeleton estimate building joint by joint on the body",
+  "shot": "V7-12",
+  "visual_start_s": 37.499,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 87,
+  "word": "formed",
+  "visual": "skeleton estimate building joint by joint on the body",
+  "shot": "V7-13",
+  "visual_start_s": 41.188,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 89,
+  "word": "walking",
+  "visual": "skeleton estimate building joint by joint on the body",
+  "shot": "V7-13",
+  "visual_start_s": 41.188,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 90,
+  "word": "skeleton.",
+  "visual": "skeleton estimate building joint by joint on the body",
+  "shot": "V7-13",
+  "visual_start_s": 42.488,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 92,
+  "word": "worked",
+  "visual": "wall panel occluding body, skeleton continuing",
+  "shot": "V7-13",
+  "visual_start_s": 41.188,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 93,
+  "word": "through",
+  "visual": "wall panel occluding body, skeleton continuing",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 95,
+  "word": "wall.",
+  "visual": "wall panel occluding body, skeleton continuing",
+  "shot": "V7-14",
+  "visual_start_s": 44.231,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 96,
+  "word": "Cameras",
+  "visual": "wall panel occluding body, skeleton continuing",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 97,
+  "word": "saw",
+  "visual": "wall panel occluding body, skeleton continuing",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 98,
+  "word": "nothing.",
+  "visual": "wall panel occluding body, skeleton continuing",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 101,
+  "word": "router.",
+  "visual": "skeleton behind wall, 1000x weaker label, no home router",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 103,
+  "word": "custom",
+  "visual": "skeleton behind wall, 1000x weaker label, no home router",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 104,
+  "word": "radio,",
+  "visual": "skeleton behind wall, 1000x weaker label, no home router",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 105,
+  "word": "one",
+  "visual": "skeleton behind wall, 1000x weaker label, no home router",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": true
+ },
+ {
+  "word_index": 106,
+  "word": "thousand",
+  "visual": "skeleton behind wall, 1000x weaker label, no home router",
+  "shot": "V7-14",
+  "visual_start_s": 49.851,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": true
+ },
+ {
+  "word_index": 107,
+  "word": "times",
+  "visual": "skeleton behind wall, 1000x weaker label, no home router",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 108,
+  "word": "weaker.",
+  "visual": "skeleton behind wall, 1000x weaker label, no home router",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 110,
+  "word": "real",
+  "visual": "24 region markers counting up on the body",
+  "shot": "V7-14",
+  "visual_start_s": 43.781,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 111,
+  "word": "Wi-Fi",
+  "visual": "24 region markers counting up on the body",
+  "shot": "V7-15",
+  "visual_start_s": 52.187,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 112,
+  "word": "mapped",
+  "visual": "24 region markers counting up on the body",
+  "shot": "V7-15",
+  "visual_start_s": 52.187,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 113,
+  "word": "twenty-four",
+  "visual": "24 region markers counting up on the body",
+  "shot": "V7-15",
+  "visual_start_s": 53.662,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": true
+ },
+ {
+  "word_index": 114,
+  "word": "body",
+  "visual": "24 region markers counting up on the body",
+  "shot": "V7-15",
+  "visual_start_s": 54.237,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 115,
+  "word": "regions.",
+  "visual": "24 region markers counting up on the body",
+  "shot": "V7-15",
+  "visual_start_s": 52.187,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 116,
+  "word": "Three",
+  "visual": "3 TX and 3 RX antenna tips lighting in order",
+  "shot": "V7-15",
+  "visual_start_s": 52.187,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": true
+ },
+ {
+  "word_index": 117,
+  "word": "transmitters",
+  "visual": "3 TX and 3 RX antenna tips lighting in order",
+  "shot": "V7-16",
+  "visual_start_s": 55.922,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 118,
+  "word": "sent.",
+  "visual": "3 TX and 3 RX antenna tips lighting in order",
+  "shot": "V7-16",
+  "visual_start_s": 55.692,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 119,
+  "word": "Three",
+  "visual": "3 TX and 3 RX antenna tips lighting in order",
+  "shot": "V7-16",
+  "visual_start_s": 55.692,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": true
+ },
+ {
+  "word_index": 120,
+  "word": "receivers",
+  "visual": "3 TX and 3 RX antenna tips lighting in order",
+  "shot": "V7-16",
+  "visual_start_s": 57.599,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 121,
+  "word": "listened.",
+  "visual": "3 TX and 3 RX antenna tips lighting in order",
+  "shot": "V7-16",
+  "visual_start_s": 55.692,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 124,
+  "word": "worked",
+  "visual": "lab columns withdrawing, home router returns",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 126,
+  "word": "one",
+  "visual": "lab columns withdrawing, home router returns",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": true
+ },
+ {
+  "word_index": 127,
+  "word": "lab",
+  "visual": "lab columns withdrawing, home router returns",
+  "shot": "V7-17",
+  "visual_start_s": 60.183,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 128,
+  "word": "room.",
+  "visual": "lab columns withdrawing, home router returns",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 131,
+  "word": "living",
+  "visual": "lab columns withdrawing, home router returns",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 132,
+  "word": "room.",
+  "visual": "lab columns withdrawing, home router returns",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 134,
+  "word": "needed",
+  "visual": "condition plates: training, placement, access",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 135,
+  "word": "training.",
+  "visual": "condition plates: training, placement, access",
+  "shot": "V7-17",
+  "visual_start_s": 63.37,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 136,
+  "word": "Exact",
+  "visual": "condition plates: training, placement, access",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 137,
+  "word": "placement.",
+  "visual": "condition plates: training, placement, access",
+  "shot": "V7-17",
+  "visual_start_s": 64.841,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 139,
+  "word": "access",
+  "visual": "condition plates: training, placement, access",
+  "shot": "V7-17",
+  "visual_start_s": 66.036,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 142,
+  "word": "signal.",
+  "visual": "condition plates: training, placement, access",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 146,
+  "word": "router",
+  "visual": "home router alone, no lens anywhere on it",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 149,
+  "word": "filming",
+  "visual": "home router alone, no lens anywhere on it",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 152,
+  "word": "care",
+  "visual": "standard document, SEP 2025 label, stamp falling",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 153,
+  "word": "now?",
+  "visual": "standard document, SEP 2025 label, stamp falling",
+  "shot": "V7-17",
+  "visual_start_s": 59.133,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 155,
+  "word": "September",
+  "visual": "standard document, SEP 2025 label, stamp falling",
+  "shot": "V7-18",
+  "visual_start_s": 72.807,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 156,
+  "word": "2025,",
+  "visual": "standard document, SEP 2025 label, stamp falling",
+  "shot": "V7-18",
+  "visual_start_s": 72.357,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": true
+ },
+ {
+  "word_index": 157,
+  "word": "sensing",
+  "visual": "standard document, SEP 2025 label, stamp falling",
+  "shot": "V7-18",
+  "visual_start_s": 72.357,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 158,
+  "word": "became",
+  "visual": "standard document, SEP 2025 label, stamp falling",
+  "shot": "V7-18",
+  "visual_start_s": 72.357,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 160,
+  "word": "standard.",
+  "visual": "standard document, SEP 2025 label, stamp falling",
+  "shot": "V7-18",
+  "visual_start_s": 76.157,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 161,
+  "word": "Devices",
+  "visual": "packet travelling between devices, presence report",
+  "shot": "V7-19",
+  "visual_start_s": 77.154,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 163,
+  "word": "report",
+  "visual": "packet travelling between devices, presence report",
+  "shot": "V7-19",
+  "visual_start_s": 78.004,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 164,
+  "word": "presence,",
+  "visual": "packet travelling between devices, presence report",
+  "shot": "V7-19",
+  "visual_start_s": 78.454,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 167,
+  "word": "picture.",
+  "visual": "packet travelling between devices, presence report",
+  "shot": "V7-19",
+  "visual_start_s": 76.474,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 169,
+  "word": "standard",
+  "visual": "devices in depth, standard named IEEE 802.11bf in captions/HUD",
+  "shot": "V7-19",
+  "visual_start_s": 76.474,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 171,
+  "word": "IEEE",
+  "visual": "devices in depth, standard named IEEE 802.11bf in captions/HUD",
+  "shot": "V7-19",
+  "visual_start_s": 81.306,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 172,
+  "word": "802.11bf.",
+  "visual": "devices in depth, standard named IEEE 802.11bf in captions/HUD",
+  "shot": "V7-19",
+  "visual_start_s": 82.181,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": true
+ },
+ {
+  "word_index": 175,
+  "word": "support",
+  "visual": "wellness body, security door, occupancy room in turn",
+  "shot": "V7-20",
+  "visual_start_s": 85.282,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 176,
+  "word": "wellness,",
+  "visual": "wellness body, security door, occupancy room in turn",
+  "shot": "V7-20",
+  "visual_start_s": 85.782,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 177,
+  "word": "security,",
+  "visual": "wellness body, security door, occupancy room in turn",
+  "shot": "V7-20",
+  "visual_start_s": 86.632,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 179,
+  "word": "occupancy",
+  "visual": "wellness body, security door, occupancy room in turn",
+  "shot": "V7-20",
+  "visual_start_s": 87.457,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 180,
+  "word": "checks.",
+  "visual": "wellness body, security door, occupancy room in turn",
+  "shot": "V7-20",
+  "visual_start_s": 85.282,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 184,
+  "word": "reveal",
+  "visual": "routine timeline ticks writing in a darkened room",
+  "shot": "V7-21",
+  "visual_start_s": 88.827,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 187,
+  "word": "sleep,",
+  "visual": "routine timeline ticks writing in a darkened room",
+  "shot": "V7-21",
+  "visual_start_s": 90.377,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 188,
+  "word": "leave,",
+  "visual": "routine timeline ticks writing in a darkened room",
+  "shot": "V7-21",
+  "visual_start_s": 88.827,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 190,
+  "word": "return.",
+  "visual": "routine timeline ticks writing in a darkened room",
+  "shot": "V7-21",
+  "visual_start_s": 88.827,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 192,
+  "word": "camera",
+  "visual": "wide room, body and field, no camera needed",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 194,
+  "word": "never",
+  "visual": "wide room, body and field, no camera needed",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 197,
+  "word": "way",
+  "visual": "wide room, body and field, no camera needed",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 199,
+  "word": "watch",
+  "visual": "wide room, body and field, no camera needed",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 201,
+  "word": "room.",
+  "visual": "wide room, body and field, no camera needed",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 202,
+  "word": "Remember",
+  "visual": "all four signal paths alive, RIPPLE label returns at router",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 204,
+  "word": "ripple?",
+  "visual": "all four signal paths alive, RIPPLE label returns at router",
+  "shot": "V7-22",
+  "visual_start_s": 97.384,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 206,
+  "word": "returned",
+  "visual": "all four signal paths alive, RIPPLE label returns at router",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 207,
+  "word": "changed.",
+  "visual": "all four signal paths alive, RIPPLE label returns at router",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 209,
+  "word": "room",
+  "visual": "all four signal paths alive, RIPPLE label returns at router",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 210,
+  "word": "became",
+  "visual": "all four signal paths alive, RIPPLE label returns at router",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 212,
+  "word": "sensor.",
+  "visual": "all four signal paths alive, RIPPLE label returns at router",
+  "shot": "V7-22",
+  "visual_start_s": 101.058,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 215,
+  "word": "gets",
+  "visual": "gateway toggle flipping on the word switch",
+  "shot": "V7-22",
+  "visual_start_s": 92.858,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 217,
+  "word": "pattern?",
+  "visual": "gateway toggle flipping on the word switch",
+  "shot": "V7-23",
+  "visual_start_s": 102.646,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 220,
+  "word": "controls",
+  "visual": "gateway toggle flipping on the word switch",
+  "shot": "V7-23",
+  "visual_start_s": 102.646,
+  "event_kind": "present",
+  "contradiction": false,
+  "visible_number": false
+ },
+ {
+  "word_index": 222,
+  "word": "switch?",
+  "visual": "gateway toggle flipping on the word switch",
+  "shot": "V7-23",
+  "visual_start_s": 104.996,
+  "event_kind": "event",
+  "contradiction": false,
+  "visible_number": false
+ }
+]

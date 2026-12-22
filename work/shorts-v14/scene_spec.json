@@ -1,0 +1,738 @@
+{
+ "system_version": "v7.0.0",
+ "duration_s": 106.343,
+ "fps": 30,
+ "taa_samples": 8,
+ "profile": "lean",
+ "colours": [
+  "#0d0d0d",
+  "#f2efe9",
+  "#9a958c",
+  "#d9822b",
+  "#ffb02e",
+  "#ffffff",
+  "#7fd4e8",
+  "#e0a458"
+ ],
+ "font_family": "Inter",
+ "caption_size_px": 80,
+ "moves": [
+  "arrival-dolly",
+  "track-subject",
+  "push-in",
+  "subcam-on-word",
+  "hard-cut",
+  "reveal-on-word",
+  "count-up",
+  "build-joints"
+ ],
+ "lufs": -14.0,
+ "true_peak_dbtp": -1.4,
+ "narration_wpm": 126.9,
+ "hard_cuts": 5,
+ "soft_subtitle_stream": false,
+ "time_stretch": null,
+ "hud": {
+  "position": "top",
+  "size_px": 44
+ },
+ "shots": [
+  {
+   "id": "V7-01",
+   "start_s": 0.0,
+   "end_s": 3.157,
+   "subject": "router",
+   "kind": "object",
+   "word": "router",
+   "transition": "open",
+   "cause": "the router is the named subject, so it fills the frame alone",
+   "cue_target": "router",
+   "salient": [
+    "router",
+    "signal field"
+   ],
+   "camera_pattern": "open",
+   "lighting_pattern": "key-warm",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-02",
+   "start_s": 3.157,
+   "end_s": 6.765,
+   "subject": "signal_field",
+   "kind": "object",
+   "word": "ripple",
+   "transition": "dolly",
+   "cause": "the ripple is planted before any body, so the field disturbance is shown",
+   "cue_target": "signal field",
+   "salient": [
+    "signal field",
+    "packets"
+   ],
+   "camera_pattern": "arrival-dolly",
+   "lighting_pattern": "cue-light",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-03",
+   "start_s": 6.765,
+   "end_s": 9.91,
+   "subject": "body",
+   "kind": "person",
+   "word": "body",
+   "transition": "track",
+   "cause": "the body is named, so the body enters large in profile",
+   "cue_target": "body",
+   "salient": [
+    "body",
+    "signal field"
+   ],
+   "camera_pattern": "track-subject",
+   "lighting_pattern": "key-warm",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-04",
+   "start_s": 9.91,
+   "end_s": 14.464,
+   "subject": "wall_sofa",
+   "kind": "object",
+   "word": "walls",
+   "transition": "dolly",
+   "cause": "walls then furniture are named, so one reflection surface fills frame",
+   "cue_target": "wall then sofa",
+   "salient": [
+    "reflection surface",
+    "packets"
+   ],
+   "camera_pattern": "subcam-on-word",
+   "lighting_pattern": "cue-light",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-05",
+   "start_s": 14.464,
+   "end_s": 15.571,
+   "subject": "floor_body",
+   "kind": "person",
+   "word": "floors",
+   "transition": "dolly",
+   "cause": "floors then you are named, so the path lands on the body",
+   "cue_target": "floor then body",
+   "salient": [
+    "floor",
+    "body"
+   ],
+   "camera_pattern": "subcam-on-word",
+   "lighting_pattern": "cue-light",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-06",
+   "start_s": 15.571,
+   "end_s": 19.117,
+   "subject": "receiver",
+   "kind": "object",
+   "word": "measures",
+   "transition": "track",
+   "cause": "a receiver measures the pattern, so the receiver is the subject",
+   "cue_target": "receiver",
+   "salient": [
+    "receiver",
+    "LEDs"
+   ],
+   "camera_pattern": "arrival-dolly",
+   "lighting_pattern": "cue-light",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-07",
+   "start_s": 19.117,
+   "end_s": 22.531,
+   "subject": "csi",
+   "kind": "macro",
+   "word": "CSI",
+   "transition": "dolly",
+   "cause": "CSI is named after its function, so the bars fill the frame",
+   "cue_target": "CSI bars",
+   "salient": [
+    "CSI bars",
+    "CSI label"
+   ],
+   "camera_pattern": "arrival-dolly",
+   "lighting_pattern": "cue-light",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-08",
+   "start_s": 22.531,
+   "end_s": 27.08,
+   "subject": "body_walk",
+   "kind": "person",
+   "word": "Walk",
+   "transition": "dolly",
+   "cause": "walking makes the pattern jump, so body large with CSI behind it",
+   "cue_target": "walking body",
+   "salient": [
+    "body",
+    "CSI bars"
+   ],
+   "camera_pattern": "track-subject",
+   "lighting_pattern": "key-warm",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-09",
+   "start_s": 27.08,
+   "end_s": 29.11,
+   "subject": "chest",
+   "kind": "macro",
+   "word": "breathing",
+   "transition": "dolly",
+   "cause": "breathing is the event, so the torso fills the frame",
+   "cue_target": "chest",
+   "salient": [
+    "chest",
+    "CSI pulse"
+   ],
+   "camera_pattern": "arrival-dolly",
+   "lighting_pattern": "cue-light",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-10",
+   "start_s": 29.11,
+   "end_s": 34.445,
+   "subject": "gateway_alert",
+   "kind": "object",
+   "word": "alerts",
+   "transition": "dolly",
+   "cause": "home gateways already send motion alerts, so the alert UI is the subject",
+   "cue_target": "gateway alert UI",
+   "salient": [
+    "gateway",
+    "alert bar"
+   ],
+   "camera_pattern": "arrival-dolly",
+   "lighting_pattern": "cue-light",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-11",
+   "start_s": 34.445,
+   "end_s": 37.499,
+   "subject": "tx_body_rx",
+   "kind": "object",
+   "word": "pattern",
+   "transition": "dolly",
+   "cause": "no lens, no microphone, just a changing pattern, so TX body RX in depth",
+   "cue_target": "TX body RX field",
+   "salient": [
+    "router",
+    "body",
+    "receiver"
+   ],
+   "camera_pattern": "arrival-dolly",
+   "lighting_pattern": "key-warm",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-12",
+   "start_s": 37.499,
+   "end_s": 41.188,
+   "subject": "body_lab",
+   "kind": "person",
+   "word": "far",
+   "transition": "cut",
+   "cause": "how far can this go is a change of world, hard cut to lab",
+   "cue_target": "body entering lab",
+   "salient": [
+    "body",
+    "signal field"
+   ],
+   "camera_pattern": "hard-cut",
+   "lighting_pattern": "lab-cool",
+   "world_change": true,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-13",
+   "start_s": 41.188,
+   "end_s": 43.781,
+   "subject": "skeleton",
+   "kind": "person",
+   "word": "skeleton",
+   "transition": "track",
+   "cause": "reflections formed a walking skeleton, built on the body",
+   "cue_target": "skeleton estimate",
+   "salient": [
+    "skeleton",
+    "body"
+   ],
+   "camera_pattern": "track-subject",
+   "lighting_pattern": "lab-cool",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-14",
+   "start_s": 43.781,
+   "end_s": 52.187,
+   "subject": "wall_skeleton",
+   "kind": "person",
+   "word": "wall",
+   "transition": "track",
+   "cause": "it worked through a wall, skeleton behind the partition",
+   "cue_target": "skeleton behind wall",
+   "salient": [
+    "wall panel",
+    "skeleton"
+   ],
+   "camera_pattern": "track-subject",
+   "lighting_pattern": "lab-cool",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-15",
+   "start_s": 52.187,
+   "end_s": 55.692,
+   "subject": "body_regions",
+   "kind": "person",
+   "word": "twenty-four",
+   "transition": "cut",
+   "cause": "real Wi-Fi is a different study, hard cut to the mapped body",
+   "cue_target": "24 body regions",
+   "salient": [
+    "body",
+    "region markers"
+   ],
+   "camera_pattern": "hard-cut",
+   "lighting_pattern": "lab-cool",
+   "world_change": true,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-16",
+   "start_s": 55.692,
+   "end_s": 59.133,
+   "subject": "lab_array",
+   "kind": "person",
+   "word": "transmitters",
+   "transition": "dolly",
+   "cause": "three transmitters sent and three receivers listened, countable",
+   "cue_target": "3 TX then 3 RX",
+   "salient": [
+    "antenna array",
+    "3 TX label"
+   ],
+   "camera_pattern": "subcam-on-word",
+   "lighting_pattern": "lab-cool",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-17",
+   "start_s": 59.133,
+   "end_s": 72.357,
+   "subject": "router_home",
+   "kind": "object",
+   "word": "lab",
+   "transition": "dolly",
+   "cause": "one lab room not your living room, lab withdraws to the home router",
+   "cue_target": "home router",
+   "salient": [
+    "router",
+    "condition plates"
+   ],
+   "camera_pattern": "arrival-dolly",
+   "lighting_pattern": "caveat-dim",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-18",
+   "start_s": 72.357,
+   "end_s": 76.474,
+   "subject": "document",
+   "kind": "macro",
+   "word": "standard",
+   "transition": "cut",
+   "cause": "the official standard is a new act, hard cut to the document",
+   "cue_target": "standard document",
+   "salient": [
+    "document",
+    "stamp"
+   ],
+   "camera_pattern": "hard-cut",
+   "lighting_pattern": "cue-light",
+   "world_change": true,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa"
+   ]
+  },
+  {
+   "id": "V7-19",
+   "start_s": 76.474,
+   "end_s": 85.282,
+   "subject": "devices",
+   "kind": "object",
+   "word": "request",
+   "transition": "dolly",
+   "cause": "devices report presence without a picture, two devices in depth",
+   "cue_target": "presence report between devices",
+   "salient": [
+    "router",
+    "packet",
+    "receiver"
+   ],
+   "camera_pattern": "arrival-dolly",
+   "lighting_pattern": "key-warm",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-20",
+   "start_s": 85.282,
+   "end_s": 88.827,
+   "subject": "uses",
+   "kind": "person",
+   "word": "wellness",
+   "transition": "dolly",
+   "cause": "wellness security occupancy checks are three states, shown in turn",
+   "cue_target": "body then door then room",
+   "salient": [
+    "body",
+    "CSI bars"
+   ],
+   "camera_pattern": "subcam-on-word",
+   "lighting_pattern": "cue-light",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "animation",
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-21",
+   "start_s": 88.827,
+   "end_s": 92.858,
+   "subject": "timeline",
+   "kind": "object",
+   "word": "sleep",
+   "transition": "cut",
+   "cause": "sleep leave and return can be revealed, privacy darken cut",
+   "cue_target": "routine timeline",
+   "salient": [
+    "timeline ticks"
+   ],
+   "camera_pattern": "hard-cut",
+   "lighting_pattern": "privacy-darken",
+   "world_change": true,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa"
+   ]
+  },
+  {
+   "id": "V7-22",
+   "start_s": 92.858,
+   "end_s": 102.646,
+   "subject": "room",
+   "kind": "payoff",
+   "word": "sensor",
+   "transition": "dolly",
+   "cause": "a camera was never the only way and the room became the sensor, the one wide payoff",
+   "cue_target": "whole room field",
+   "salient": [
+    "body",
+    "signal field",
+    "CSI bars"
+   ],
+   "camera_pattern": "push-in",
+   "lighting_pattern": "payoff-restore",
+   "world_change": false,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing",
+    "ik-foot-plant",
+    "breath-coupled"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  },
+  {
+   "id": "V7-23",
+   "start_s": 102.646,
+   "end_s": 106.343,
+   "subject": "gateway_toggle",
+   "kind": "object",
+   "word": "switch",
+   "transition": "cut",
+   "cause": "who controls the switch, locked on the real toggle at the end",
+   "cue_target": "gateway toggle",
+   "salient": [
+    "gateway",
+    "toggle"
+   ],
+   "camera_pattern": "hard-cut",
+   "lighting_pattern": "cue-light",
+   "world_change": true,
+   "animation_patterns": [
+    "staging",
+    "anticipation",
+    "timing"
+   ],
+   "families": [
+    "camera",
+    "lighting",
+    "qa",
+    "signal"
+   ]
+  }
+ ]
+}
