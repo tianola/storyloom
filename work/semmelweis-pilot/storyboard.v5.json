@@ -1,0 +1,371 @@
+{
+ "beats": {
+  "beat-01": {
+   "scene": "vienna",
+   "note": "u002-u003 after the hospital engraving: the explorer at dawn by the hospital tells us what every doctor believes (bad air, a quick cut to the foul court); then the puzzle, which day she walks in, over the two clinic doors",
+   "params": {
+    "time": "dawn",
+    "walkers": 8,
+    "groups": 2
+   },
+   "shots": [
+    {
+     "view": "roofs",
+     "start": 0.0,
+     "move": "drift"
+    },
+    {
+     "view": "court-low",
+     "start": 5.0,
+     "move": "lock"
+    },
+    {
+     "view": "street-low",
+     "start": 6.2,
+     "move": "lock"
+    },
+    {
+     "view": "doors",
+     "start": 8.6,
+     "move": "lock"
+    }
+   ],
+   "cast": [
+    {
+     "who": "explorer",
+     "bust": true,
+     "screen": [
+      0.74,
+      1.0
+     ],
+     "height": 0.62,
+     "speaker": "narrator",
+     "pose": "talk",
+     "acts": [
+      {
+       "at": "word:why",
+       "pose": "point",
+       "face": "worried"
+      }
+     ],
+     "shot": 0
+    }
+   ]
+  },
+  "beat-02": {
+   "scene": "vienna",
+   "note": "u004-u009 one held glide across the clinic court at dawn to the two doors while we hear who works behind each, the odds (two plain labels) and that the women beg to go anywhere else; a mother in the foreground pleads (on screen before her line); then the explorer on the roofs asks the viewer what they would check first",
+   "params": {
+    "time": "dawn",
+    "walkers": 0,
+    "groups": 0
+   },
+   "shots": [
+    {
+     "view": "court-wide",
+     "to": "doors",
+     "start": 0.0
+    },
+    {
+     "view": "doors",
+     "start": 20.5,
+     "move": "push"
+    },
+    {
+     "view": "roofs",
+     "start": 24.0,
+     "move": "drift"
+    }
+   ],
+   "hud": [
+    {
+     "text": "First Clinic: 1 in 9",
+     "screen": [
+      0.4,
+      0.14
+     ],
+     "at": 10.6,
+     "until": 16.4
+    },
+    {
+     "text": "Second Clinic: 1 in 36",
+     "screen": [
+      0.7,
+      0.14
+     ],
+     "at": 11.6,
+     "until": 16.4
+    }
+   ],
+   "cast": [
+    {
+     "who": "mother",
+     "screen": [
+      0.36,
+      0.97
+     ],
+     "height": 0.62,
+     "speaker": "mother",
+     "shot": 1,
+     "pose": "plead",
+     "face": "worried",
+     "acts": [
+      {
+       "at": 22.0,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "who": "explorer",
+     "bust": true,
+     "screen": [
+      0.72,
+      1.0
+     ],
+     "height": 0.62,
+     "speaker": "narrator",
+     "pose": "talk",
+     "acts": [
+      {
+       "at": "word:check",
+       "pose": "point",
+       "face": "worried"
+      }
+     ],
+     "shot": 2
+    }
+   ]
+  },
+  "beat-03": {
+   "scene": "vienna",
+   "note": "u011 after his portrait: night, his lit room, a slow held push on him at the desk for his own words",
+   "params": {
+    "time": "night",
+    "walkers": 4,
+    "groups": 1
+   },
+   "shots": [
+    {
+     "view": "desk",
+     "start": 0.0,
+     "move": "drift"
+    }
+   ]
+  },
+  "beat-04": {
+   "scene": "ward",
+   "note": "u012-u015 the First Clinic ward by day: one slow move from the wide ward to a bed while the guesses are tested (the air, then a mother on her side); a quick cut on 'Nothing changes.'",
+   "params": {
+    "time": "day"
+   },
+   "shots": [
+    {
+     "view": "ward-aisle",
+     "to": "ward-bed",
+     "start": 0.0
+    },
+    {
+     "view": "ward-bed",
+     "start": 12.6,
+     "move": "push"
+    },
+    {
+     "view": "ward-door",
+     "start": 18.2,
+     "move": "lock"
+    }
+   ]
+  },
+  "beat-05": {
+   "scene": "ward",
+   "note": "u016-u019 the priest and the bell down the aisle; Semmelweis at the door hearing it (on screen before his line); the priest goes another way, the mothers still die; the explorer tells the viewer every guess was wrong",
+   "params": {
+    "time": "day"
+   },
+   "shots": [
+    {
+     "view": "ward-wide",
+     "start": 0.0,
+     "move": "drift"
+    },
+    {
+     "view": "ward-bed",
+     "start": 2.0,
+     "move": "lock"
+    },
+    {
+     "view": "ward-wide",
+     "to": "ward-priest",
+     "start": 3.4
+    },
+    {
+     "view": "ward-door",
+     "start": 8.0,
+     "move": "lock"
+    },
+    {
+     "view": "ward-priest",
+     "start": 11.8,
+     "move": "lock"
+    },
+    {
+     "view": "ward-door",
+     "start": 13.0,
+     "move": "lock"
+    },
+    {
+     "view": "ward-bed",
+     "start": 15.7,
+     "move": "lock"
+    },
+    {
+     "view": "ward-aisle",
+     "start": 17.0,
+     "move": "pull"
+    },
+    {
+     "view": "ward-wide",
+     "start": 19.5,
+     "move": "drift"
+    },
+    {
+     "view": "ward-bed",
+     "start": 23.4,
+     "move": "lock"
+    },
+    {
+     "view": "ward-aisle",
+     "start": 24.7,
+     "move": "drift"
+    }
+   ],
+   "actions": [
+    {
+     "name": "bell",
+     "at": 1.0
+    }
+   ],
+   "cast": [
+    {
+     "who": "semmelweis",
+     "screen": [
+      0.48,
+      0.96
+     ],
+     "height": 0.58,
+     "speaker": "semmelweis",
+     "shot": 3,
+     "pose": "stand",
+     "face": "worried",
+     "acts": [
+      {
+       "at": 8.6,
+       "pose": "talk"
+      },
+      {
+       "at": 15.6,
+       "pose": "stand",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "who": "explorer",
+     "bust": true,
+     "screen": [
+      0.74,
+      1.0
+     ],
+     "height": 0.62,
+     "speaker": "narrator",
+     "pose": "talk",
+     "acts": [
+      {
+       "at": "word:wrong",
+       "face": "worried"
+      }
+     ],
+     "shot": 8
+    }
+   ]
+  },
+  "beat-06": {
+   "scene": "vienna",
+   "note": "u021-u022 after Kolletschka's portrait: the dissecting room in quick looks (the room, the table, the jars) while he is haunted by his friend's disease; the covered body",
+   "params": {
+    "time": "dawn",
+    "walkers": 0,
+    "groups": 0,
+    "tint": 0.9
+   },
+   "shots": [
+    {
+     "view": "anatomy",
+     "start": 0.0,
+     "move": "drift"
+    },
+    {
+     "view": "at:table",
+     "start": 3.5,
+     "move": "lock"
+    },
+    {
+     "view": "anatomy-close",
+     "start": 4.9,
+     "move": "push"
+    },
+    {
+     "view": "jars",
+     "start": 7.9,
+     "move": "lock"
+    },
+    {
+     "view": "at:table",
+     "start": 9.4,
+     "move": "push"
+    }
+   ],
+   "hud": [
+    {
+     "text": "March 1847",
+     "screen": [
+      0.5,
+      0.14
+     ],
+     "at": 0.3,
+     "until": 3.5
+    }
+   ]
+  },
+  "beat-07": {
+   "scene": "ward",
+   "note": "u023-u029 back in the ward: from the door, one slow move down the aisle to the doctor and students at a mother's bed (the viewer gets there first); hold on the bed for the question; pull back wide for the closing lines",
+   "params": {
+    "time": "day"
+   },
+   "shots": [
+    {
+     "view": "ward-wide",
+     "start": 0.0,
+     "move": "lock"
+    },
+    {
+     "view": "ward-aisle",
+     "to": "ward-bed",
+     "start": 4.0
+    },
+    {
+     "view": "ward-bed",
+     "start": 17.4,
+     "move": "push"
+    },
+    {
+     "view": "ward-wide",
+     "start": 19.6,
+     "move": "pull"
+    }
+   ]
+  }
+ }
+}
