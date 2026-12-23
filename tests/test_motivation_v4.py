@@ -356,6 +356,9 @@ class FullWifiManifestTest(unittest.TestCase):
     def test_full_manifest_passes_and_counts(self):
         sys.path.insert(0, str(ROOT / "work" / "shorts-v4"))
         import build_manifest
+        transcript = build_manifest.REPO / "work/wifi-sensing-v3/transcript.json"
+        if not transcript.is_file():
+            self.skipTest(f"{transcript} is not committed; it lives on the production PC")
         manifest = build_manifest.build(build_manifest.load_words())
         result = validate_manifest(manifest)
         self.assertTrue(result.passed, result.format_text())

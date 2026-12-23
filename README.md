@@ -44,7 +44,7 @@ python tools/make_episode.py --episode work/canada-ai-cyber-fern --dry-run
 ## Develop
 
 ```
-python -m pytest -q python
+python -m pytest -q python tests
 ruff check python tools workflow storyloom --select F821,F811,E9 --exclude work
 ```
 

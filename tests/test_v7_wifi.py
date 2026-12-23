@@ -5,11 +5,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "work/shorts-v7"))
 
-import gates_v7  # noqa: E402
-import v7_core as core  # noqa: E402
+from episode_modules import load  # noqa: E402
 from storyloom import story_loops, visual_alignment as va  # noqa: E402
+
+gates_v7, core = load("v7", "gates_v7", "v7_core")
 
 HERE = ROOT / "work/shorts-v7"
 

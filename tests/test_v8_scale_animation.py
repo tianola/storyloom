@@ -4,11 +4,9 @@ Only two Thanasis corrections on top of v7-achieved: human animation
 realism and realistic object scale. Explainer magnification is by
 camera zoom on declared shots, never giant objects in wide shots.
 """
-import math, sys
-from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "work/shorts-v7"))
-import v7_core as core
+from episode_modules import load
+
+(core,) = load("v7", "v7_core")
 
 # real-world dimensions (metres) and v8 scene dimensions
 REAL = {

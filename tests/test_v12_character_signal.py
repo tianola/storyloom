@@ -2,13 +2,12 @@
 with the shorts-v12 folder present).  Only character acting and the
 analytic signal field changed vs v11; these tests pin that scope."""
 import pathlib
-import sys
+
+from episode_modules import load
 
 HERE = pathlib.Path(__file__).resolve().parent
 SHORTS = HERE.parent / "work" / "shorts-v12"
-sys.path.insert(0, str(SHORTS))
-import gates_v7  # noqa: E402
-import v7_core as core  # noqa: E402
+gates_v7, core = load("v12", "gates_v7", "v7_core")
 
 
 def test_field_model_gates():
