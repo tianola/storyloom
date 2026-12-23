@@ -7,76 +7,151 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header>
-  <strong>Storyloom</strong>
-  <nav>
-    <button data-tab="production" class="on">Παραγωγή</button>
-    <button data-tab="request">Νέο αίτημα</button>
-    <button data-tab="chat">Συνομιλία</button>
+<header class="top">
+  <div class="brand">Storyloom</div>
+  <nav aria-label="Ενότητες">
+    <button data-tab="production" aria-current="page">Παραγωγή</button>
+    <button data-tab="request">Νέο βίντεο</button>
+    <button data-tab="chat">Βοηθός</button>
   </nav>
-  <span id="ai" title="Ελεύθερα AI backends"></span>
+  <div id="ai" class="ai" role="status"></div>
 </header>
 
 <main>
+<!-- ΠΑΡΑΓΩΓΗ -->
 <section id="production">
-  <div class="cols">
-    <div>
-      <h2>Επεισόδια</h2>
-      <ul id="episodes" class="list"></ul>
-      <h2>Αιτήματα</h2>
-      <ul id="requests" class="list"></ul>
-    </div>
-    <div>
-      <h2 id="epTitle">Διάλεξε επεισόδιο</h2>
-      <ol id="stages" class="stages"></ol>
-      <div id="controls" hidden>
-        <label>Από στάδιο <select id="from"></select></label>
-        <label>Γλώσσα <select id="lang"><option value="el">el</option><option value="en">en</option></select></label>
-        <label id="forceBox"><input type="checkbox" id="force"> force</label>
-        <label id="finalBox" hidden><input type="checkbox" id="final"> τελική ποιότητα (1080x1920)</label>
-        <button id="dry">Τι θα τρέξει (dry run)</button>
-        <button id="run" class="primary">Τρέξε</button>
-        <button id="stop" hidden>Σταμάτα</button>
+  <p id="summary" class="summary"></p>
+
+  <div class="layout">
+    <aside aria-label="Βίντεο">
+      <div class="start">
+        <button class="start-card" data-new="long">
+          <strong>Νέο long-form</strong>
+          <span>Documentary περίπου 8 λεπτών</span>
+        </button>
+        <button class="start-card" data-new="short">
+          <strong>Νέο short-form</strong>
+          <span>Κάθετο βίντεο 30–60 δευτερολέπτων</span>
+        </button>
       </div>
-      <p id="jobLabel" class="muted"></p>
-      <pre id="log"></pre>
-    </div>
+
+      <h2>Βίντεο σε παραγωγή</h2>
+      <ul id="episodes" class="eplist"></ul>
+      <details id="olderBox" class="older">
+        <summary id="olderSummary"></summary>
+        <ul id="older" class="eplist"></ul>
+      </details>
+
+      <h2>Ιδέες που περιμένουν</h2>
+      <ul id="requests" class="reqlist"></ul>
+    </aside>
+
+    <section class="detail" aria-live="polite">
+      <div id="empty" class="muted">Διάλεξε ένα βίντεο από αριστερά.</div>
+      <div id="epBox" hidden>
+        <div class="head">
+          <h1 id="epTitle"></h1>
+          <span id="epKind" class="chip"></span>
+        </div>
+        <p id="epNext" class="next"></p>
+
+        <ol id="stages" class="path"></ol>
+        <p class="foot">Το «έτοιμο» δείχνει το τελευταίο τρέξιμο. Το «Τι θα τρέξει» ελέγχει αν από τότε άλλαξε κάτι, και δεν αλλάζει τίποτα.</p>
+
+        <div id="controls" class="actions">
+          <button id="run" class="primary"></button>
+          <button id="dry">Τι θα τρέξει</button>
+          <button id="stop" hidden>Σταμάτα</button>
+          <details class="adv">
+            <summary>Προχωρημένα</summary>
+            <label>Ξεκίνα από
+              <select id="from"></select>
+            </label>
+            <label>Γλώσσα
+              <select id="lang"><option value="el">Ελληνικά</option><option value="en">English</option></select>
+            </label>
+            <label class="check" id="forceBox"><input type="checkbox" id="force"> Ξανατρέξε και ό,τι είναι έτοιμο</label>
+            <label class="check" id="finalBox" hidden><input type="checkbox" id="final"> Τελική ποιότητα 1080x1920, αφού εγκρίνεις το draft</label>
+          </details>
+        </div>
+        <p id="notRunnable" class="muted" hidden></p>
+
+      </div>
+      <div id="logBox" hidden>
+        <h2 id="jobLabel">Τι γίνεται</h2>
+        <pre id="log" tabindex="0"></pre>
+      </div>
+    </section>
   </div>
 </section>
 
+<!-- ΝΕΟ ΒΙΝΤΕΟ -->
 <section id="request" hidden>
-  <h2>Νέο αίτημα</h2>
-  <form id="reqForm">
-    <div class="kinds">
-      <label><input type="radio" name="kind" value="long" checked> Long-form (documentary)</label>
-      <label><input type="radio" name="kind" value="short"> Short-form (Reels / Shorts)</label>
-    </div>
-    <label>Θέμα <textarea name="topic" rows="3" required></textarea></label>
-    <label>Τίτλος <input name="title"></label>
-    <label>Hook (πρώτη φράση) <input name="hook"></label>
-    <div class="row">
-      <label>Γλώσσα <select name="language"><option value="el">Ελληνικά</option><option value="en">English</option></select></label>
-      <label>Διάρκεια (sec) <input name="length_s" inputmode="numeric" placeholder="45 ή 480"></label>
-    </div>
-    <label>Σημειώσεις <textarea name="notes" rows="3"></textarea></label>
-    <button class="primary">Αποθήκευση αιτήματος</button>
-    <span id="reqMsg" class="muted"></span>
-  </form>
+  <div class="layout">
+    <form id="reqForm" class="form">
+      <h1>Τι θες να φτιάξουμε;</h1>
+      <div class="kinds" role="radiogroup" aria-label="Είδος">
+        <label class="kind"><input type="radio" name="kind" value="long" checked>
+          <span><strong>Long-form</strong>Documentary με αφήγηση, περίπου 8 λεπτά.</span></label>
+        <label class="kind"><input type="radio" name="kind" value="short">
+          <span><strong>Short-form</strong>Κάθετο για Reels, Shorts, TikTok. Hook στα πρώτα 2 δευτερόλεπτα.</span></label>
+      </div>
+      <label>Θέμα
+        <textarea name="topic" rows="3" required placeholder="Τι θα εξηγεί το βίντεο, σε μία-δύο προτάσεις"></textarea>
+      </label>
+      <label><span>Hook <small>η πρώτη φράση που ακούει ο θεατής</small></span>
+        <input name="hook">
+      </label>
+      <div class="two">
+        <label>Γλώσσα
+          <select name="language"><option value="el">Ελληνικά</option><option value="en">English</option></select>
+        </label>
+        <label>Διάρκεια σε δευτερόλεπτα
+          <input name="length_s" inputmode="numeric" id="lengthInput">
+        </label>
+      </div>
+      <label><span>Τίτλος <small>προαιρετικό</small></span>
+        <input name="title">
+      </label>
+      <label><span>Σημειώσεις <small>προαιρετικό</small></span>
+        <textarea name="notes" rows="2"></textarea>
+      </label>
+      <div class="actions">
+        <button class="primary">Αποθήκευση ιδέας</button>
+        <span id="reqMsg" class="muted" role="status"></span>
+      </div>
+      <p class="foot">Η ιδέα σώζεται στο <code>work/requests/</code>. Ένα short ξεκινά με το «Φτιάξε draft» δίπλα στην ιδέα του. Για long-form συνεχίζεις τη ροή παραγωγής του επεισοδίου.</p>
+    </form>
+
+    <aside>
+      <h2>Ιδέες που περιμένουν</h2>
+      <ul id="requests2" class="reqlist"></ul>
+    </aside>
+  </div>
 </section>
 
+<!-- ΒΟΗΘΟΣ -->
 <section id="chat" hidden>
-  <h2>Συνομιλία με το AI</h2>
-  <div id="messages"></div>
-  <div id="briefBox" hidden>
-    <p>Το AI πρότεινε αίτημα:</p>
-    <pre id="briefText"></pre>
-    <button id="briefSave" class="primary">Αποθήκευση ως αίτημα</button>
+  <div class="chatwrap">
+    <h1>Βοηθός</h1>
+    <p class="muted">Πες του τι θες. Βοηθά με θέμα, hook, διάρκεια και με το τι κρατά τον θεατή. Δεν ξεκινά ποτέ μόνος του δουλειά.</p>
+    <div class="chips" id="chips">
+      <button type="button">Δώσε μου 5 ιδέες για short</button>
+      <button type="button">Τι κάνει ένα hook να κρατά τον θεατή;</button>
+      <button type="button">Θέλω ένα long-form για ένα ιστορικό θέμα</button>
+    </div>
+    <div id="messages" aria-live="polite"></div>
+    <div id="briefBox" class="brief" hidden>
+      <h2>Πρόταση για αίτημα</h2>
+      <dl id="briefList"></dl>
+      <button id="briefSave" class="primary">Αποθήκευση ως ιδέα</button>
+    </div>
+    <form id="chatForm">
+      <textarea id="chatInput" rows="2" aria-label="Μήνυμα" placeholder="Γράψε εδώ"></textarea>
+      <button class="primary">Στείλε</button>
+    </form>
+    <p id="chatNote" class="muted" role="status"></p>
   </div>
-  <form id="chatForm">
-    <textarea id="chatInput" rows="2" placeholder="π.χ. θέλω ένα short για το GPS, τι hook να βάλω;"></textarea>
-    <button class="primary">Στείλε</button>
-  </form>
-  <p id="chatNote" class="muted"></p>
 </section>
 </main>
 <script src="/app.js"></script>
