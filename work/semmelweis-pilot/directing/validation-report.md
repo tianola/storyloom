@@ -62,6 +62,6 @@ Projected film: 152.72 s, 51 shots (50 pictures + black tail), 21 3D beats.
 | Script | qc_script: only the pilot's expected errors (length, story payoff) | PASS | errors: ['length', 'story'] |
 | Script | turns >= 1.4 a minute | PASS | 1.96 |
 | Script | (info) qc_script warnings | PASS | none |
-| Planning | storyboard.validate on proposed beats: no errors beyond planned new scenes/views | PASS | 5 findings, all planned builds |
+| Planning | storyboard.validate on proposed beats: no errors beyond planned new scenes/views | PASS | 0 findings, all planned builds |
 
 **59 of 59 checks pass.**

@@ -140,7 +140,10 @@
      "move": "push"
     }
    ],
-   "note": "night, his desk, his face | insert: the death ledger, a column of crosses (tally marks only, no legible text)"
+   "note": "night, his desk, his face | insert: the death ledger, a column of crosses (tally marks only, no legible text)",
+   "params": {
+    "crosses": 8
+   }
   },
   "v6-08-board": {
    "scene": "board",
@@ -177,7 +180,10 @@
      "move": "push"
     }
    ],
-   "note": "the dirtiest air in Vienna: a woman gives birth on the cobbles outside the gate; a midwife kneels by her; carts pass | the ledger: the street-births column stays empty while the First Clinic's fills | Loop A's next question, 'so it's something inside': follow a midwife through the First Clinic door as it shuts; the POSITION card slides in pinned at the corner (the board recurs as an overlay here, not a cutaway)"
+   "note": "the dirtiest air in Vienna: a woman gives birth on the cobbles outside the gate; a midwife kneels by her; carts pass | the ledger: the street-births column stays empty while the First Clinic's fills | Loop A's next question, 'so it's something inside': follow a midwife through the First Clinic door as it shuts; the POSITION card slides in pinned at the corner (the board recurs as an overlay here, not a cutaway)",
+   "params": {
+    "crosses": 10
+   }
   },
   "v6-10-ward": {
    "scene": "ward",
@@ -204,7 +210,17 @@
      "move": "lock"
     }
    ],
-   "note": "'Nothing changes.' a hand adds a cross to the ledger; the bell is HEARD under it (J-cut)"
+   "note": "'Nothing changes.' a hand adds a cross to the ledger; the bell is HEARD under it (J-cut)",
+   "params": {
+    "crosses": 11,
+    "tally": true
+   },
+   "actions": [
+    {
+     "name": "tally",
+     "at": 0.1
+    }
+   ]
   },
   "v6-12-board": {
    "scene": "board",
@@ -263,7 +279,17 @@
      "move": "lock"
     }
    ],
-   "note": "the ledger: another cross"
+   "note": "the ledger: another cross",
+   "params": {
+    "crosses": 12,
+    "tally": true
+   },
+   "actions": [
+    {
+     "name": "tally",
+     "at": 0.05
+    }
+   ]
   },
   "v6-16-board": {
    "scene": "board",
@@ -311,7 +337,16 @@
      "move": "push"
     }
    ],
-   "note": "a student's scalpel over the table, close | the blade slips; a cut on his hand, a red drop | Kolletschka fevered in a sickbed; dip to black on 'he dies'"
+   "note": "a student's scalpel over the table, close | the blade slips; a cut on his hand, a red drop | Kolletschka fevered in a sickbed; dip to black on 'he dies'",
+   "params": {
+    "cut": true
+   },
+   "actions": [
+    {
+     "name": "cut",
+     "at": 1.6
+    }
+   ]
   },
   "v6-19-wing": {
    "scene": "wing",
