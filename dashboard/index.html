@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyloom production dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-main">
+    <h1>Storyloom</h1>
+    <p class="header-sub">Production dashboard. What is done, what is blocked, and what command runs next.</p>
+  </div>
+  <dl class="header-meta" id="header-meta">
+    <div><dt>Current episode</dt><dd id="meta-episode">Loading</dd></div>
+    <div><dt>Branch</dt><dd>main</dd></div>
+    <div><dt>Commit</dt><dd><code>97e750e</code></dd></div>
+    <div><dt>State updated</dt><dd>2026-12-03</dd></div>
+  </dl>
+  <nav aria-label="Dashboard sections">
+    <a href="#episodes">Episodes</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#blockers">Blockers</a>
+    <a href="#production">Production</a>
+    <a href="#run">Run</a>
+  </nav>
+</header>
+
+<main>
+  <p class="loading" id="loading" role="status">Loading episode data from episodes.json.</p>
+  <p class="error" id="load-error" hidden>Could not load episodes.json. Serve the repo over HTTP and reload. From the repo root: <code>python3 -m http.server 8000</code>, then open <code>http://localhost:8000/dashboard/</code>.</p>
+
+  <div id="dashboard" hidden>
+    <section id="episodes" aria-labelledby="episodes-heading">
+      <h2 id="episodes-heading">Episodes</h2>
+      <div class="episode-picker">
+        <label for="episode-select">Episode</label>
+        <select id="episode-select"></select>
+        <p class="picker-note">Switching changes the episode detail, the pipeline statuses, and the run command below. The list is every folder under <code>work/</code>, scanned from disk.</p>
+      </div>
+      <div id="episode-detail" aria-live="polite"></div>
+      <h3>All folders under work/</h3>
+      <p class="section-note">Recorded stages count the entries in each episode <code>qc/make-episode.json</code>. Folders without a script are experiments or notes, not make_episode episodes.</p>
+      <div class="table-wrap">
+        <table id="episode-table">
+          <thead>
+            <tr><th scope="col">Folder</th><th scope="col">Files</th><th scope="col">Script lines</th><th scope="col">Beats</th><th scope="col">Archive records</th><th scope="col">Recorded stages</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pipeline" aria-labelledby="pipeline-heading">
+      <h2 id="pipeline-heading">Pipeline</h2>
+      <p class="section-note">Ten stages, in order, from <code>tools/make_episode.py</code>. Status comes from <code>qc/make-episode.json</code> checked against the stage output files on disk. A stage recorded as finished whose output file is missing is shown as recorded, output missing, not as done.</p>
+      <ol class="pipeline" id="pipeline-list"></ol>
+    </section>
+
+    <section id="blockers" aria-labelledby="blockers-heading">
+      <h2 id="blockers-heading">QC and blockers</h2>
+      <p class="section-note">Snapshot from <code>.memory/STATE.md</code>, <code>docs/RECENT-UPDATES.md</code> and <code>work/canada-ai-cyber/HANDOFF.md</code>, all dated 2026-12-03. This panel is a dated snapshot, not a live check.</p>
+      <ul class="blockers" id="blocker-list"></ul>
+      <h3>Doc mismatch to fix</h3>
+      <p><code>README.md</code> still names Semmelweis (<code>work/semmelweis-10min/</code>) as the current episode. <code>.memory/STATE.md</code> names <code>work/canada-ai-cyber</code>. This dashboard follows <code>STATE.md</code>.</p>
+    </section>
+
+    <section id="production" aria-labelledby="production-heading">
+      <h2 id="production-heading">Production</h2>
+      <div class="production-grid">
+        <div>
+          <h3>Guides and entry points</h3>
+          <ul>
+            <li><a href="../docs/PRODUCTION-GUIDE.md">docs/PRODUCTION-GUIDE.md</a> (longer guide, in Greek)</li>
+            <li><a href="../docs/RECENT-UPDATES.md">docs/RECENT-UPDATES.md</a> (recent work, 2026-12-03)</li>
+            <li><a href="../tools/make_episode.py">tools/make_episode.py</a> (the ten-stage runner)</li>
+            <li><a href="../.memory/STATE.md">.memory/STATE.md</a> (current state and blockers)</li>
+          </ul>
+          <p class="section-note">Doc links resolve when the dashboard is served from the repo root. If you serve only the dashboard folder, open the docs from the repo checkout instead.</p>
+        </div>
+        <div>
+          <h3>Tests</h3>
+          <ul>
+            <li><code>python -m pytest -q python</code> (portable tests)</li>
+            <li><code>ruff check python tools workflow --select F821,F811,E9 --exclude work</code></li>
+          </ul>
+          <h3>Toolchain</h3>
+          <ul>
+            <li>Blender 4.5 LTS and ffmpeg, on the Windows PC (Ryzen 7 5700X, RX 580) for rendering and voices.</li>
+            <li>Planning, edit logic, QC, graphics and tests are portable and run anywhere. CI runs on every push.</li>
+            <li>Older TypeScript server, idle since 2026-11-15: <code>node src/server/api.ts</code>, port 8787. It is not the make_episode pipeline.</li>
+          </ul>
+          <h3>Rules</h3>
+          <ul>
+            <li>Free only: open-source tools, CC0 or CC-BY assets, free tiers. No keys in code.</li>
+            <li>Never run two Blender or make_episode runs at once.</li>
+            <li>Do not loosen QC gates to get a render through.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="run" aria-labelledby="run-heading">
+      <h2 id="run-heading">Run helper</h2>
+      <p class="section-note">This copies a command. It runs nothing. Run it in a terminal in the repo root.</p>
+      <form id="run-form">
+        <div class="run-fields">
+          <div>
+            <label for="run-mode">Mode</label>
+            <select id="run-mode">
+              <option value="dry-run" selected>Dry run (default)</option>
+              <option value="from">Run from a stage</option>
+              <option value="only">Force only one stage</option>
+            </select>
+          </div>
+          <div>
+            <label for="run-stage">Stage</label>
+            <select id="run-stage"></select>
+          </div>
+        </div>
+        <p class="command-line"><code id="command-preview"></code></p>
+        <p class="section-note" id="plan-note" hidden>Planning needs a planner: add <code>--ask-api</code> (needs ANTHROPIC_API_KEY) or <code>--ask-cmd</code>. Without either, plan writes the brief and stops with exit 2.</p>
+        <button type="button" id="copy-button">Copy command</button>
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Storyloom dashboard. Data: <code>dashboard/episodes.json</code>, generated by scanning <code>work/</code> on disk. Design notes: <code>dashboard/README.md</code>.</p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
