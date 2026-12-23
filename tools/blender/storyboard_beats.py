@@ -122,6 +122,34 @@ def held_box(objects):
     return (lo + hi) / 2, (max(hi.x - lo.x, hi.y - lo.y), hi.z - lo.z)
 
 
+VERTICAL_BACK_MAX = 1.45
+
+
+def fit_views_to_canvas(scene):
+    """On a vertical canvas, move each view back until the anchors a horizontal frame would show are in.
+
+    The views were composed for 16:9; a chart or a comparison there puts its point near the side.
+    The limit keeps a very wide set from turning into a strip in the middle of the frame."""
+    if not look.is_vertical():
+        return
+    wide = 18.0 / scene.lens
+    narrow = look.frame_tangents(look.frame_lens(scene.lens))[0] * 0.88
+    bpy.context.view_layer.update()
+    pins = [p.matrix_world.translation.copy() for p in scene.pins.values()]
+    for name, v in scene.views.items():
+        target = Vector(v["target"])
+        eye = Vector(kit._orbit_point(v["target"], v["radius"], v["azimuth"], v["height"]))
+        turn = (target - eye).to_track_quat("-Z", "Y").to_matrix().transposed()
+        back = 1.0
+        for pin in pins:
+            p = turn @ (pin - eye)
+            if p.z < 0 and abs(p.x / p.z) <= wide and abs(p.y / p.z) <= wide * 9 / 16:
+                back = max(back, abs(p.x / p.z) / narrow)
+        back = min(back, VERTICAL_BACK_MAX)
+        scene.views[name] = {**v, "radius": v["radius"] * back,
+                             "height": target.z + (v["height"] - target.z) * back}
+
+
 def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
     """Turn a planned shot into the dict `look.shoot` takes.
 
@@ -151,8 +179,8 @@ def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
             # a close-up on a sentence, a title or a building holds all of it: centred on it, at the
             # distance where it fills about 80% of the frame, from the same angle as before
             centre, (w, h) = held
-            tan_h = 18.0 / scene.lens
-            radius = max(2.0, (w / 2) / (tan_h * 0.8), (h / 2) / (tan_h * 9 / 16 * 0.8))
+            tan_h, tan_v = look.frame_tangents(look.frame_lens(scene.lens))
+            radius = max(2.0, (w / 2) / (tan_h * 0.8), (h / 2) / (tan_v * 0.8))
             target, height = tuple(centre), centre[2] + radius * 2.2 / CLOSE_RADIUS
     else:
         v = scene.views[name]
@@ -174,9 +202,9 @@ def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
             held = held_box(getattr(scene, "holds", {}).get(to[3:], []))
             if held:
                 centre, (hw, hh) = held
-                tan_h = 18.0 / scene.lens
+                tan_h, tan_v = look.frame_tangents(look.frame_lens(scene.lens))
                 w["radius"] = max(2.0, (hw / 2) / (tan_h * 0.8),
-                                  (hh / 2) / (tan_h * 9 / 16 * 0.8))
+                                  (hh / 2) / (tan_v * 0.8))
                 w["target"] = tuple(centre)
                 w["height"] = centre[2] + w["radius"] * 2.2 / CLOSE_RADIUS
         else:
@@ -1178,6 +1206,7 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
         t0 = when(overrides.get(action, {}).get("at"), seconds, words, default=at * seconds)
         t0 = max(0.0, min(t0, seconds - span))
         fn(t0, t0 + span)
+    fit_views_to_canvas(scene)
     plan = plan_shots(scene, eff, seconds, words)
     plan = apply_forced(plan, forced, seconds)
     for i, shot in enumerate(plan):

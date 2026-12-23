@@ -439,6 +439,44 @@ def dress_set(target, reach, azimuth_deg, *, kind="studio", seed=7):
                                   azimuth_deg=azimuth_deg, seed=seed)
 
 
+# A vertical canvas shows 9/16 of the width a horizontal one shows through the same lens. The sets
+# were framed for the horizontal one, so a vertical camera takes a wider lens to keep the outer
+# parts in, and its picture sits higher so the caption band covers floor instead of the subject.
+VERTICAL_WIDEN = 1.35
+VERTICAL_LIFT = 0.08
+CAPTION_BAND = (0.0, 0.16, 1.0, 0.33)      # screen rect, v from the bottom (config.json safe_y)
+
+
+def is_vertical():
+    render = bpy.context.scene.render
+    return render.resolution_y > render.resolution_x
+
+
+def frame_lens(lens):
+    """The lens a set framed for a horizontal canvas gets on this one."""
+    return lens / VERTICAL_WIDEN if is_vertical() else lens
+
+
+def frame_tangents(lens):
+    """Half width and half height of the frame at distance 1 (36 mm on the longer side)."""
+    render = bpy.context.scene.render
+    aspect = render.resolution_x / render.resolution_y
+    full = 18.0 / lens
+    return (full, full / aspect) if aspect >= 1 else (full * aspect, full)
+
+
+def _screen_local(cam, u, v):
+    """Screen point (u, v), v from the bottom, in the camera's space at distance 1."""
+    tx, ty = frame_tangents(cam.data.lens)
+    shift = 2 * cam.data.shift_y * max(tx, ty)
+    return Vector(((2 * u - 1) * tx, (2 * v - 1) * ty + shift, -1.0))
+
+
+def _cap(cam, size):
+    """Text height at distance 1 for a `size` given as a share of the frame's shorter side."""
+    return size * 2 * min(frame_tangents(cam.data.lens))
+
+
 def pill(st, text, anchor, screen, *, start, until=None, size=0.040, follow=None,
          font=None, settle=None):
     """A small rounded tag with a hairline to the part it names, on screen for a window.
@@ -457,10 +495,8 @@ def pill(st, text, anchor, screen, *, start, until=None, size=0.040, follow=None
     else:
         a = Vector(anchor)
     u, v = screen
-    per_depth = Vector(((2 * u - 1) * 18.0 / cam.data.lens, (2 * v - 1) * 18.0 / cam.data.lens * 9 / 16, -1.0))
-    depth = 1.0
-    cap = size * 2 * depth * 18.0 / cam.data.lens * 9 / 16
-    local = per_depth * depth
+    cap = _cap(cam, size)
+    local = _screen_local(cam, u, v)
 
     ink = kit.mat("look-pill-ink", (0.95, 0.95, 0.93), emission=1.3)
     with _font(font):
@@ -535,8 +571,16 @@ def hud_text(st, text, screen, *, size=0.05, start=0.0, until=None, color=(0.95,
     system's face for the HUD (regular); with none it keeps the kit default."""
     cam = st.cam
     u, v = screen
-    cap = size * 2 * 18.0 / cam.data.lens * 9 / 16
-    local = Vector(((2 * u - 1) * 18.0 / cam.data.lens, (2 * v - 1) * 18.0 / cam.data.lens * 9 / 16, -1.0))
+    cap = _cap(cam, size)
+    if is_vertical():
+        # placed and sized for a wide frame: shrink to fit the narrow one, then keep both ends inside
+        tx = frame_tangents(cam.data.lens)[0]
+        cap = min(cap, 0.88 * 2 * tx / (max(1, len(text)) * 0.51))
+        half_u = len(text) * 0.255 * cap / (2 * tx)
+        u = min(max(u, half_u + 0.05), 0.95 - half_u)
+        if CAPTION_BAND[1] < v < CAPTION_BAND[3] + 0.03:
+            v = CAPTION_BAND[3] + 0.05
+    local = _screen_local(cam, u, v)
     material = kit.mat(f"look-hud-{color}", color, emission=strength)
     with _font(font):
         txt = kit.flat_text(f"hud-{text}", text, local, cap, material, extrude=0.0)
@@ -588,7 +632,9 @@ def shoot(shots, *, lens=50.0, fstop=6.3, floor_z=0.0, floor_grid=1.0, gain=1.0,
     first = shots[0]
     aim = kit._link(bpy.data.objects.new("cam-target", None))
     start_pos = kit._orbit_point(first["target"], first["radius"][0], first["azimuth"][0], first["height"][0])
-    cam = kit.common.add_camera("camera", tuple(start_pos), first["target"], lens=lens)
+    cam = kit.common.add_camera("camera", tuple(start_pos), first["target"], lens=frame_lens(lens))
+    if is_vertical():
+        cam.data.shift_y = -VERTICAL_LIFT
     cam.data.clip_start = 0.005
     cam.data.clip_end = 500.0
     track = cam.constraints.new("TRACK_TO")
@@ -672,7 +718,7 @@ def shoot(shots, *, lens=50.0, fstop=6.3, floor_z=0.0, floor_grid=1.0, gain=1.0,
     st.mid_cam = Vector(mid)
     st.floor_z = floor_z
     st.shots = bounds
-    st.taken = []
+    st.taken = [(CAPTION_BAND, 1, frames)] if is_vertical() else []
     kit.LAST = st
     scene.frame_set(1)
     return st
@@ -680,6 +726,10 @@ def shoot(shots, *, lens=50.0, fstop=6.3, floor_z=0.0, floor_grid=1.0, gain=1.0,
 
 _SLOTS = ([(u, v) for v in (0.88, 0.12) for u in (0.18, 0.34, 0.50, 0.66, 0.82)]
           + [(u, v) for u in (0.15, 0.85) for v in (0.70, 0.50, 0.30)])
+
+
+# above and below the subject, clear of the app's header and of the caption band
+_SLOTS_VERTICAL = [(u, v) for v in (0.84, 0.76, 0.46, 0.39) for u in (0.22, 0.50, 0.78)]
 
 
 def reserve(st, rect, f0, f1):
@@ -714,19 +764,21 @@ def auto_tag(st, text, pin, *, start, until=None, size=0.052, font=None, settle=
     if seen.z <= 0 or not (0.03 <= seen.x <= 0.97 and 0.04 <= seen.y <= 0.96):
         st.problems.append(f"tag '{text}' skipped: its anchor is off screen (u={seen.x:.2f} v={seen.y:.2f})")
         return None
-    half_u = (len(text) * 0.255 + 0.75) * size * 9 / 16
-    half_v = size * 1.15
+    tx, ty = frame_tangents(st.cam.data.lens)
+    cap = _cap(st.cam, size)
+    half_u = (len(text) * 0.255 + 0.75) * cap / (2 * tx)
+    half_v = 1.15 * cap / (2 * ty)
     best, best_score = None, 1e9
-    for u, v in _SLOTS:
+    for u, v in (_SLOTS_VERTICAL if is_vertical() else _SLOTS):
         u = min(max(u, half_u + 0.03), 0.97 - half_u)
         rect = (u - half_u, v - half_v, u + half_u, v + half_v)
         if not _free(st, rect, f0, f1):
             continue
-        du, dv = u - seen.x, (v - seen.y) * 9 / 16
+        du, dv = u - seen.x, (v - seen.y) * ty / tx
         dist = math.hypot(du, dv)
         if dist < 0.10:
             continue
-        cu, cv = seen.x - 0.5, (seen.y - 0.5) * 9 / 16
+        cu, cv = seen.x - 0.5, (seen.y - 0.5) * ty / tx
         centre = math.hypot(cu, cv)
         crossing = 0.0
         if centre > 0.03:
