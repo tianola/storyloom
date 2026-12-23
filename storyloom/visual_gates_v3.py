@@ -6,13 +6,17 @@ caption legibility/safe-zone. Hard gates in final profile."""
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
+from storyloom import captions_v3 as cap  # noqa: E402
 from workflow.blender_signal import signal_spec as spec  # noqa: E402
 
 THRESHOLDS = {
@@ -150,21 +154,7 @@ if __name__ == "__main__":
 
 # ---------------- caption gate ----------------
 
-
-import json
-import shutil
-import subprocess
-import sys
-import tempfile
-from dataclasses import dataclass, field
-from pathlib import Path
-
-import numpy as np
-from PIL import Image
-
-from storyloom import captions_v3 as cap  # noqa: E402
-
-THRESHOLDS = {
+CAPTION_THRESHOLDS = {
     "centre_y_min": 0.68, "centre_y_max": 0.82,
     "safe_x0": 0.04, "safe_x1": 0.85, "safe_y1": 0.835,
     "min_font_px_320": 17.0,
@@ -219,7 +209,7 @@ def ocr_readback(img: Image.Image, plate) -> dict:
 
 def evaluate_caption(img: Image.Image, layout: cap.CaptionLayout,
              profile="final", require_ocr=False) -> CaptionGateResult:
-    t = THRESHOLDS
+    t = CAPTION_THRESHOLDS
     W, H = img.size
     x0, y0, x1, y1 = layout.plate
     checks = []
@@ -280,6 +270,3 @@ def evaluate_caption(img: Image.Image, layout: cap.CaptionLayout,
                "accent_frac": round(accent_frac, 4), "ocr": ocr}
     passed = all(c[1] for c in checks) if profile == "final" else True
     return CaptionGateResult(passed=passed, checks=checks, metrics=metrics)
-
-if __name__ == "__main__":
-    print(json.dumps(THRESHOLDS, indent=1))

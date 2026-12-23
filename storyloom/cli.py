@@ -41,6 +41,7 @@ def main(argv=None) -> int:
     p_smoke.add_argument("--label", default="")
     p_smoke.add_argument("--count-target", type=int)
     p_smoke.add_argument("--count-word", help="word the count-up locks to, e.g. thousand")
+    p_smoke.add_argument("--count-noun", default="", help="what is counted, e.g. documents")
     p_smoke.add_argument("--out", required=True)
     p_ng = sub.add_parser("narration-gate")
     p_ng.add_argument("path", help="timing.json / transcript.json / episode dir")
@@ -138,7 +139,8 @@ def main(argv=None) -> int:
                          if args.count_word and w.clean == args.count_word.lower()), None)
         out = render_smoke(args.out, words, plan, mode, duration=args.duration,
                            voice_wav=args.voice_wav, voice_offset=args.voice_offset,
-                           label=args.label, count_target=args.count_target, count_at=count_at)
+                           label=args.label, count_target=args.count_target, count_at=count_at,
+                           count_noun=args.count_noun)
         sheet = contact_sheet(out, str(Path(out).with_suffix(".contact.jpg")))
         result = gate(analyze(out, words=words, sample_fps=mode.qc["sample_fps"]), mode)
         print(json.dumps({"out": str(out), "contact_sheet": sheet, "plan": plan.as_dict(),

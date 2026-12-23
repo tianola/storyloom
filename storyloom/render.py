@@ -3,8 +3,9 @@
 One anchor stays in frame and its hidden layer opens on the word. This is
 the short-form backend and the long-form smoke proof; full long-form beats
 still render in Blender, obeying the same plan/QC core. Visual identity is
-ours: dark base, one accent (#d9822b) meaning the hidden layer, caption
-phrase with the current word underlined in accent (not a selection box).
+ours: dark base, one accent (#d9822b) meaning the hidden layer. Captions
+follow modes.<mode>.caption in config.json: short burns them in at the
+bottom, long carries them as a soft stream only.
 """
 from __future__ import annotations
 
@@ -13,11 +14,15 @@ import subprocess
 import wave
 from pathlib import Path
 
+from . import captions_v3
+from .captions import captions_srt
 from .finish import Finisher, ScaledDraw, dust_motes, gradient_wall, plaster_texture
 from .moves import progress
+from .voice import sentences
 
 ROOT = Path(__file__).resolve().parents[1]
 _FINISHERS = {}
+MAX_PUSH = 0.12
 
 
 def _finisher(mode):
@@ -43,7 +48,18 @@ def _hex(value: str):
     return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
+def _burned_captions(words, mode):
+    """(phrases, layout config) for burned-in captions, or None for a soft-stream mode."""
+    cap = mode.config["modes"][mode.name]["caption"]
+    if cap["position"] == "soft-stream":
+        return None
+    cfg = captions_v3.CaptionConfig(
+        centre_y_frac=cap["centre_share"], safe_x0=cap["safe_x"][0], safe_x1=cap["safe_x"][1],
+        safe_y0=cap["safe_y"][0], safe_y1=cap["safe_y"][1], max_words=cap["max_words_visible"])
+    return captions_v3.chunk_phrases(words, cfg), cfg
+
+
+def _draw_frame(t, plan, mode, canvas, label, count_target, count_at, count_noun="", captions=None):
     from PIL import Image, ImageDraw
 
     w, h = canvas
@@ -68,10 +84,13 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
     # glossy floor reflection streak under the anchor
     draw.polygon([(int(w*.30), horizon), (int(w*.70), horizon),
                   (int(w*.78), h), (int(w*.22), h)], fill=(255, 240, 220, 10))
-    # continuous push-in: the anchor grows ~2%/s, nothing is ever still
-    scale = min(1.12, 1.0 + mode.moves["push_in_per_second"] * t)  # capped: uncapped push-in ate the caption by 20s
+    # push in to 1.12, then back out at the same speed: a push that stops at
+    # the cap leaves the frame still, one without a cap covers the caption
+    travel = 2 * MAX_PUSH
+    pushed = mode.moves["push_in_per_second"] * t % travel
+    scale = 1.0 + min(pushed, travel - pushed)
     aw, ah = int(w * (0.74 if h > w else 0.62) * scale), int(h * (0.40 if h > w else 0.52) * scale)
-    ax, ay = (w - aw) // 2 + int(cam), int(h * (0.26 if h > w else 0.16))
+    ax, ay = (w - aw) // 2 + int(cam), int(h * (0.11 if h > w else 0.16))
     fin.soft_shadow(img, ax + aw // 2, ay + ah + int(h * .02), int(aw * .52),
                     int(h * .018), 130)
     # anchor: document/server cabinet, three depth layers, rim light
@@ -106,7 +125,7 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
             if p > 0.55 and count_target:
                 cp = progress(t, count_at, sum(mode.moves["count_up_seconds"]) / 2)
                 value = int(count_target * cp)
-                text = f"{value:,} documents"
+                text = f"{value:,} {count_noun}".rstrip()
                 size = max(22, int(h * 0.034))
                 font = _font(size, bold=True)
                 while draw.textlength(text, font=font) > pw - int(aw * 0.08) and size > 14:
@@ -124,31 +143,17 @@ def _draw_frame(t, words, plan, mode, canvas, label, count_target, count_at):
                                fill=(20, 19, 18), outline=accent, width=2)
         draw.text((lx + 14, ly + int(h * 0.008)), label, font=font, fill=ink)
         draw.line([(lx + 20, ly + int(h * 0.042)), (ax + int(aw * 0.2), ay)], fill=accent, width=3)
-    # caption: phrase builds word by word, current word accent-underlined
-    current = [wd for wd in words if wd.start <= t]
-    if current:
-        phrase = current[-4:] if mode.name == "short" else current[-7:]
-        size = max(24, int(h * (0.038 if h > w else 0.042)))
-        font = _font(size, bold=True)
-        widths = [draw.textlength(wd.text + " ", font=font) for wd in phrase]
-        while sum(widths) > w * 0.92 and size > 16:
-            size -= 2
-            font = _font(size, bold=True)
-            widths = [draw.textlength(wd.text + " ", font=font) for wd in phrase]
-        x = (w - sum(widths)) / 2
-        y = int(h * (0.10 if h > w else 0.88))
-        for wd, wd_w in zip(phrase, widths):
-            is_now = wd is phrase[-1]
-            draw.text((x, y), wd.text, font=font, fill=ink if is_now else muted)
-            if is_now:
-                draw.line([(x, y + font.size + 8), (x + wd_w - 8, y + font.size + 8)],
-                          fill=accent, width=max(3, h // 240))
-            x += wd_w
     # event pulse: a thin accent tick at the bottom on each declared event
     for e in events:
         if 0 <= t - e.at < 0.25:
             draw.rectangle([0, h - 6, int(w * (1 - (t - e.at) / 0.25)), h], fill=accent)
-    return fin.finish(img, t, fps=mode.fps)
+    img = fin.finish(img, t, fps=mode.fps)
+    if captions:
+        phrases, cfg = captions
+        phrase = captions_v3.active_phrase(phrases, t)
+        if phrase:
+            img, _ = captions_v3.render_caption(img, phrase, t, cfg)
+    return img
 
 
 def _bed_wav(path, duration, sample_rate=48000):
@@ -168,9 +173,11 @@ def _bed_wav(path, duration, sample_rate=48000):
 
 
 def render_smoke(out, words, plan, mode, duration=None, voice_wav=None, voice_offset=0.0,
-                 label="", count_target=None, count_at=None, canvas=None):
+                 label="", count_target=None, count_at=None, count_noun="",
+                 canvas=None, language="eng"):
     """Render one beat. Voice slice (real narration) + synth bed, loudnorm
-    template applied in the encode; measure the result with storyloom.qc."""
+    template applied in the encode, words as a soft caption stream; measure
+    the result with storyloom.qc."""
     from .sound import loudnorm_filter
 
     out = Path(out)
@@ -186,22 +193,36 @@ def render_smoke(out, words, plan, mode, duration=None, voice_wav=None, voice_of
     if voice_wav:
         cmd += ["-ss", str(voice_offset), "-t", str(duration), "-i", str(voice_wav)]
     cmd += ["-i", str(bed)]
+    srt = out.with_suffix(".srt")
+    subtitles = []
+    if words:
+        captions_srt([{"words": s.words} for s in sentences(words)], srt)
+        cmd += ["-i", str(srt)]
+        subtitles = ["-map", f"{3 if voice_wav else 2}:s", "-c:s", "mov_text",
+                     "-metadata:s:s:0", f"language={language}"]
     if voice_wav:
         audio = (f"[1:a]aresample=48000,apad=whole_dur={duration}[voice];"
                  f"[2:a]volume=0.8[bed];[voice][bed]amix=inputs=2:duration=first:normalize=0,"
                  f"{loudnorm_filter(mode)}[aout]")
     else:
         audio = f"[1:a]{loudnorm_filter(mode)}[aout]"
-    cmd += ["-filter_complex", audio, "-map", "0:v", "-map", "[aout]",
+    cmd += ["-filter_complex", audio, "-map", "0:v", "-map", "[aout]", *subtitles,
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "medium",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(duration), str(out)]
+    captions = _burned_captions(words, mode)
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         for i in range(frames):
-            frame = _draw_frame(i / fps, words, plan, mode, canvas, label, count_target, count_at)
+            frame = _draw_frame(i / fps, plan, mode, canvas, label, count_target, count_at,
+                                count_noun, captions)
             proc.stdin.write(frame.tobytes())
+    except BrokenPipeError:
+        pass    # ffmpeg exited early; its own message is raised below
     finally:
-        proc.stdin.close()
+        try:
+            proc.stdin.close()
+        except BrokenPipeError:
+            pass
     stderr = proc.stderr.read().decode("utf-8", "replace")
     proc.wait()
     bed.unlink(missing_ok=True)

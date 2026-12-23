@@ -12,9 +12,22 @@ import json
 import re
 import statistics
 import subprocess
+from fractions import Fraction
 from pathlib import Path
 
 from .sound import check_loudness
+
+
+def _fps(video) -> float:
+    """ffprobe rates are rationals ("30000/1001"); "0/0" means it could not tell."""
+    for key in ("avg_frame_rate", "r_frame_rate"):
+        try:
+            rate = Fraction(video.get(key) or "0")
+        except (ValueError, ZeroDivisionError):
+            continue
+        if rate > 0:
+            return float(rate)
+    return 0.0
 
 
 def probe(path) -> dict:
@@ -25,11 +38,9 @@ def probe(path) -> dict:
     video = next(s for s in data["streams"] if s["codec_type"] == "video")
     audio = next((s for s in data["streams"] if s["codec_type"] == "audio"), {})
     subs = [s for s in data["streams"] if s["codec_type"] == "subtitle"]
-    rate = str(video.get("avg_frame_rate", "30/1"))
-    fps = eval(rate) if "/" in rate else float(rate)  # ffprobe rational, e.g. 30/1
     return {"duration_s": round(float(data["format"]["duration"]), 3),
             "width": video["width"], "height": video["height"],
-            "fps": round(float(fps), 3), "codec": video["codec_name"],
+            "fps": round(_fps(video), 3), "codec": video["codec_name"],
             "audio_codec": audio.get("codec_name"),
             "audio_channels": int(audio.get("channels") or 0),
             "audio_sample_rate": int(audio.get("sample_rate") or 0),
