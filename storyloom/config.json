@@ -110,7 +110,33 @@
         "word_by_word": true,
         "highlight": "accent pill"
       },
-      "cta": "as a scene, never a card"
+      "cta": "as a scene, never a card",
+      "builder": {
+        "script_wpm": 150,
+        "script_words_tolerance": 0.25,
+        "line_words": [
+          3,
+          18
+        ],
+        "hook_words_max": 14,
+        "pause_seconds": 0.2,
+        "tail_seconds": 0.8,
+        "label_chars_max": 18,
+        "same_scene_run_max": 2,
+        "voice": {
+          "en": {
+            "adapter": "kokoro",
+            "voice": "am_michael",
+            "speed": 1.0
+          },
+          "el": {
+            "adapter": "piper",
+            "interpreter": ".venv-greek-tts/Scripts/python.exe",
+            "script": "tools/narrate_piper.py",
+            "voice": "el_GR-rapunzelina-medium"
+          }
+        }
+      }
     },
     "long": {
       "label": "long-form documentary",

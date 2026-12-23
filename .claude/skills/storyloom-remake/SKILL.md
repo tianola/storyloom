@@ -6,6 +6,6 @@ description: Produce a Storyloom video (short 60-90s or long documentary) with t
 Διάβασε `docs/DESIGN-BIBLE.md` ολόκληρο και `storyloom/config.json` για τους
 αριθμούς του mode. Πυρήνας: `storyloom/` (voice, plan, moves, sound,
 packaging, qc, render, cli). Long-form render: Blender μέσω
-`tools/make_episode.py`. Short-form/smoke: `python -m storyloom.cli smoke`.
+`tools/make_episode.py`. Short-form σε οποιοδήποτε θέμα: `tools/make_short.py --topic "..."` (draft), μετά `--episode work/short-<slug> --final`. Smoke: `python -m storyloom.cli smoke`.
 QC πάντα μέτρηση στο master (`storyloom.cli qc`) και contact sheet με μάτια.
 Ένα master ανά run, αγγλικά default, draft-first, χωρίς paid χωρίς έγκριση.

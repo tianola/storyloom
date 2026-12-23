@@ -301,12 +301,14 @@ def spec_check(episode, lang="en"):
              " — regenerate it: python tools/video_system.py --episode <episode> --out"], [])
 
 
-def plan(beats, catalog, ask, repairs=3):
-    """-> (board or None, errors). `ask(prompt) -> text`. Repairs by sending the errors back."""
+def plan(beats, catalog, ask, repairs=3, prompt=None, check=None):
+    """-> (board or None, errors). `ask(prompt) -> text`. Repairs by sending the errors back.
+    `prompt` and `check` replace build_prompt and problems for another format (tools/make_short.py)."""
+    prompt, check = prompt or build_prompt, check or problems
     board, errors = None, ["no answer"]
     best = (None, ["no answer"])
     for attempt in range(repairs + 1):
-        answer = ask(build_prompt(beats, catalog, errors if attempt else None, board if attempt else None))
+        answer = ask(prompt(beats, catalog, errors if attempt else None, board if attempt else None))
         try:
             found = extract_json(answer)
         except ValueError as exc:
@@ -314,7 +316,7 @@ def plan(beats, catalog, ask, repairs=3):
             # "(not JSON)", so one garbled answer does not throw away the work before it
             errors = [f"the answer is not JSON ({exc})"]
             continue
-        board, errors = found, problems(found, beats, catalog)
+        board, errors = found, check(found, beats, catalog)
         if not errors:
             return board, []
         if best[0] is None or len(errors) < len(best[1]):
