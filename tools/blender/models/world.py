@@ -641,9 +641,50 @@ def hospital(s, glass, lit, x0=40.0, half_y=26.0, depth=12.0, length=50.0, store
     return h
 
 
-def room_behind(name, centre, facing, lamp_color=(1.0, 0.6, 0.25), use_assets=False):
+LEDGER_SLOTS = 14                 # crosses a column of the death ledger has room for
+
+
+def death_ledger(name, centre, desk_top, crosses=11):
+    """The clinic's death register open on the desk: a dark cover, two pages with a spine between,
+    ruled rows. The left page (+y, the First Clinic) holds `crosses` crosses, the right page (street
+    births) none; crosses only, nothing legible. Returns the pieces `tally` and the views need:
+    `next` the object of the cross to ink in, `pen`, `surface` (z of the page), `clinic` and `street`
+    (the two pages' centres)."""
+    cx, cy = centre
+    cover = kit.mat(f"{name}-cover", (0.20, 0.07, 0.045), roughness=0.7)
+    page = kit.mat(f"{name}-page", (0.80, 0.74, 0.60), roughness=0.9)
+    ink = kit.mat(f"{name}-ink", (0.06, 0.04, 0.035), roughness=0.5)
+    rule = kit.mat(f"{name}-rule", (0.50, 0.42, 0.31), roughness=0.9)
+    z = desk_top + 0.04
+    kit.boxes(f"{name}-cover", [placed((cx, cy, desk_top + 0.02), (0.52, 0.72, 0.04))], cover)
+    surface = z + 0.026
+    page_y = (cy + 0.17, cy - 0.17)
+    kit.boxes(f"{name}-pages", [placed((cx, py, z + 0.0125), (0.47, 0.32, 0.025)) for py in page_y], page)
+    pitch, top = 0.026, cx + 0.17
+    rules = [placed((cx, cy, surface + 0.0005), (0.47, 0.004, 0.001))]               # the spine
+    rules += [placed((top + 0.02 - pitch * k, py, surface + 0.0005), (0.0015, 0.29, 0.001))
+              for py in page_y for k in range(LEDGER_SLOTS + 2)]                      # one rule per row
+    kit.boxes(f"{name}-rules", rules, rule)
+
+    def cross(label, k, py):
+        x = top - pitch * (k + 0.5)
+        return kit.boxes(label, [placed((x, py, surface + 0.0012), (0.022, 0.003, 0.0012), a) for a in (0.785, -0.785)], ink)
+
+    for k in range(min(crosses, LEDGER_SLOTS - 1)):
+        cross(f"{name}-x{k}", k, page_y[0])
+    nxt = cross(f"{name}-next", min(crosses, LEDGER_SLOTS - 1), page_y[0])
+    rest = Vector((cx + 0.30, cy + 0.34, surface + 0.012))
+    pen = kit.boxes(f"{name}-pen", [placed(rest, (0.17, 0.006, 0.006), 0.5)],
+                    kit.mat(f"{name}-pen", (0.78, 0.74, 0.66), roughness=0.9))
+    slot = Vector((top - pitch * (min(crosses, LEDGER_SLOTS - 1) + 0.5), page_y[0], surface))
+    return {"next": nxt, "pen": pen, "surface": surface, "clinic": Vector((cx, page_y[0], surface)),
+            "street": Vector((cx, page_y[1], surface)), "slot": slot, "pen_rest": rest}
+
+
+def room_behind(name, centre, facing, lamp_color=(1.0, 0.6, 0.25), use_assets=False, ledger=None):
     """A small lit room behind an open window (the camera can look in): back wall, desk, an oil
-    lamp, a ledger. `facing` -1 means the window looks towards -x."""
+    lamp, a ledger. `facing` -1 means the window looks towards -x. `ledger`: a dict that receives
+    the death ledger's pieces (`crosses`: how many it holds at the start)."""
     cx, cy, cz = centre
     back = cx - facing * 3.2
     wall = kit.mat(f"{name}-wall", (0.55, 0.42, 0.28), roughness=0.9)
@@ -657,8 +698,10 @@ def room_behind(name, centre, facing, lamp_color=(1.0, 0.6, 0.25), use_assets=Fa
     desk_x = cx - facing * 1.0
     kit.boxes(f"{name}-desk", [placed((desk_x, cy + 0.3, cz - 1.2), (0.9, 1.8, 0.08)),
                                placed((desk_x, cy + 0.3, cz - 1.55), (0.8, 1.6, 0.7))], wood)
-    kit.boxes(f"{name}-ledger", [placed((desk_x, cy + 0.1, cz - 1.13), (0.45, 0.6, 0.06))], paper)
     desk_top = cz - 1.16
+    book = death_ledger(f"{name}-ledger", (desk_x, cy + 0.1), desk_top, (ledger or {}).get("crosses", 11))
+    if ledger is not None:
+        ledger.update(book)
     oil = use_assets and assets.prop("vintage_oil_lamp", (desk_x + facing * 0.1, cy + 0.9, desk_top), 0.0,
                                      height=0.34, name=f"{name}-oil-lamp")
     lamp = kit.ico(f"{name}-lamp", (desk_x + facing * 0.1, cy + 0.9, cz - 0.95), 0.05 if oil else 0.12,
@@ -1158,6 +1201,34 @@ def sheet_over_body(name, centre, top, material, half_len=1.13, half_w=0.66, tab
     return ob
 
 
+def student_cut(s, x0, scalpel):
+    """A bare student's hand on the scalpel's handle, at the sheet's edge. Action `cut`: the blade
+    slips sideways across the fingers, a red line opens and a drop forms and falls."""
+    skin = kit.mat("cut-skin", (0.55, 0.42, 0.34), roughness=0.55)
+    blood = kit.mat("cut-blood", (0.45, 0.02, 0.02), roughness=0.3)
+    ang = 0.35                                        # the scalpel's own direction (see anatomy)
+    d, nrm = Vector((math.cos(ang), math.sin(ang), 0)), Vector((-math.sin(ang), math.cos(ang), 0))
+    centre = Vector((x0 + 0.42, 0.25, 0.0)) - d * 0.12            # the back of the hand, behind the handle
+    def at(along, across, z):
+        v = centre + d * along + nrm * across
+        return (v.x, v.y, z)
+    kit.boxes("cut-hand", [placed(at(0, 0, 0.94), (0.09, 0.075, 0.03), ang)]
+              + [placed(at(0.075, 0.025 * k, 0.925), (0.075, 0.016, 0.014), ang) for k in (-1, 0, 1)]
+              + [placed(at(0.05, -0.05, 0.925), (0.06, 0.018, 0.016), ang - 0.4)], skin)
+    cutpos = Vector(at(0.09, 0.0, 0.934))                            # the index finger's side
+    line = kit.boxes("cut-line", [placed(tuple(cutpos), (0.004, 0.026, 0.002), ang)], blood)
+    drop = kit.cylinders("cut-drop", [((cutpos.x, cutpos.y, cutpos.z - 0.004), 0.006, 0.008)], blood, segments=12)
+
+    def act_cut(t0, t1):
+        f0, f1 = frames(t0), max(frames(t0) + 4, frames(t0 + 0.25))
+        kit.move(scalpel, f0, f1, tuple(-nrm * 0.03))                # the blade slips across the finger
+        switch(line, f1, None, s.frames)
+        switch(drop, f1 + int(FPS * 0.25), None, s.frames)
+        kit.move(drop, f1 + int(FPS * 0.25), f1 + int(FPS * 0.75), (0.0, 0.0, -0.05))   # and falls
+
+    s.action("cut", act_cut, at=0.4, span=1.0)
+
+
 def anatomy(s, n, seed, x0=200.0, use_assets=False, people=True, west_door=False, roof=False):
     """The dissecting room, apart from the town: a long table with a body under a sheet, a lamp
     over it, a professor (Kolletschka) and students around it (`people`). `west_door` opens the
@@ -1225,6 +1296,8 @@ def anatomy(s, n, seed, x0=200.0, use_assets=False, people=True, west_door=False
     drop = kit.cylinders("anat-drop", [((x0 + 0.62, 0.22, 0.897), 0.03, 0.004)], blood, segments=20)
     drop.scale = (0.001, 0.001, 1.0)
     s.pin("scalpel", (x0 + 0.5, 0.3, 0.91))
+    if getattr(s, "cut", False):            # a student's hand holds it; action `cut` (see student_cut)
+        student_cut(s, x0, scalpel)
 
     def act_slip(t0, t1):
         f0, f1 = frames(t0), max(frames(t0) + 3, frames(t0 + 0.25))
@@ -1271,6 +1344,46 @@ def anatomy(s, n, seed, x0=200.0, use_assets=False, people=True, west_door=False
         characters.blinks(late, n, seed + 90 + k)
     s.pin("table", (x0, 0.6, 1.0), hold=[body])
     s.pin("jars", (x0 - 4.2, 3.6, 1.8))
+
+
+def sickbed(s, n, x0, seed):
+    """Kolletschka ill: a small closed room off the town at x0 (a bed along x against the back wall,
+    head to -x, a nightstand with a candle and a basin, a chair, one cold window). The `kolletschka`
+    sprite lies in the bed in pose `sick`. The camera stays on the -y side."""
+    wall = kit.mat("sick-wall", (0.40, 0.37, 0.31), roughness=0.9)
+    wood = kit.mat("sick-wood", (0.16, 0.09, 0.045), roughness=0.65)
+    iron = kit.mat("sick-iron", (0.05, 0.05, 0.055), roughness=0.5)
+    linen = kit.mat("sick-linen", (0.70, 0.68, 0.62), roughness=0.95)
+    kit.box("sick-floor", (x0, -0.3, -0.02), (6.4, 5.8, 0.04), kit.mat("sick-floor", (0.25, 0.17, 0.10), roughness=0.85),
+            bevel=0)
+    kit.boxes("sick-walls", [placed((x0, 2.5, 1.6), (6.4, 0.2, 3.2)), placed((x0, -3.3, 1.6), (6.4, 0.2, 3.2)),
+                             placed((x0 - 3.2, -0.3, 1.6), (0.2, 5.8, 3.2)), placed((x0 + 3.2, -0.3, 1.6), (0.2, 5.8, 3.2)),
+                             placed((x0, -0.3, 3.25), (6.4, 5.8, 0.1))], wall)
+    yb = 1.2
+    for dx in (-1.05, 1.05):
+        kit.boxes(f"sick-bedpost{dx:+.2f}", [placed((x0 + dx, yb + dy, h / 2), (0.04, 0.04, h))
+                                              for dy, h in ((0.45, 1.1 if dx < 0 else 0.8), (-0.45, 0.8 if dx < 0 else 0.6))], iron)
+    kit.boxes("sick-bedframe", [placed((x0, yb + dy, 0.5), (2.1, 0.03, 0.05)) for dy in (-0.45, 0.45)], iron)
+    kit.boxes("sick-mattress", [placed((x0, yb, 0.52), (2.0, 0.9, 0.12))], kit.mat("sick-straw", (0.42, 0.34, 0.2), roughness=0.95))
+    kit.boxes("sick-pillow", [placed((x0 - 0.8, yb, 0.62), (0.45, 0.35, 0.1))], linen)
+    kit.boxes("sick-night", [placed((x0 - 1.45, yb + 0.15, 0.35), (0.4, 0.4, 0.7))], wood)
+    kit.cylinders("sick-basin", [((x0 - 1.45, yb + 0.15, 0.7), 0.13, 0.05)], kit.mat("sick-basin", (0.5, 0.5, 0.48), roughness=0.4))
+    kit.cylinders("sick-candle", [((x0 - 1.4, yb + 0.3, 0.74), 0.025, 0.14)], linen)
+    kit.ico("sick-flame", (x0 - 1.4, yb + 0.3, 0.86), 0.022, look.neon("sick-flame", (1.0, 0.62, 0.28), 30.0), subdivisions=1)
+    kit.boxes("sick-chair", [placed((x0 + 1.7, 0.2, 0.45), (0.45, 0.45, 0.05)), placed((x0 + 1.7, 0.42, 0.85), (0.45, 0.05, 0.8))], wood)
+    kit.box("sick-window", (x0 + 0.4, 2.38, 1.9), (0.9, 0.03, 1.3), look.neon("sick-window", (0.45, 0.55, 0.75), 1.2), bevel=0)
+    kit.boxes("sick-sash", [placed((x0 + 0.4, 2.35, 1.9), (0.05, 0.03, 1.35)), placed((x0 + 0.4, 2.35, 1.9), (0.95, 0.03, 0.05))], wood)
+    for name, loc, energy, color in (("sick-candle-light", (x0 - 1.2, yb - 0.1, 1.0), 25.0, (1.0, 0.64, 0.32)),
+                                     ("sick-cold-light", (x0 + 0.2, -1.4, 2.6), 120.0, (0.7, 0.78, 1.0))):
+        data = bpy.data.lights.new(name, "POINT")
+        data.energy, data.color, data.shadow_soft_size = energy, color, 0.3
+        lo = bpy.data.objects.new(name, data)
+        kit._link(lo)
+        lo.location = loc
+    man = characters.actor("sickbed-kolletschka", "kolletschka", (x0, yb, 0.36), 1.06, size="bed", pose="sick",
+                           expression="worried", tint=0.95, shadow=False)
+    characters.blinks(man, n, seed + 510)
+    s.pin("sickbed", (x0, yb, 0.8))
 
 
 def vienna(p, seconds):
@@ -1345,7 +1458,8 @@ def vienna(p, seconds):
     # the hospital: some wards lit all evening; the open window of the assistant's room is pinned
     akh_on = [m for (st, yy, fc), m in akh_lit if (st, yy, fc) != (1, room_y, -1) and rnd.random() < 0.45]
     kit.boxes("akh-lit", akh_on, warm)
-    seat = room_behind("room", (40.0, room_y, room_z), -1, use_assets=use_assets)
+    book = {"crosses": int(p.get("crosses", 11))}
+    seat = room_behind("room", (40.0, room_y, room_z), -1, use_assets=use_assets, ledger=book)
     s.pin("window", (39.9, room_y, room_z + 0.2))
     s.pin("hospital", (40.0, 0.0, akh_h * 0.6))
     lamps = street_lamps([x for x in range(-60, 36, 12)], [-4.6, 4.6])
@@ -1399,6 +1513,7 @@ def vienna(p, seconds):
     s.pins["writer"] = writer
     clinic_doors(s, n, seconds, seed, time)
     s.slip = bool(p.get("slip", False))
+    s.cut = bool(p.get("cut", False))
     anatomy(s, n, seed, use_assets=use_assets, people=bool(p.get("anatomy_people", True)))
     # views (azimuth: the camera's side of the target; height is absolute)
     s.view("aerial", (39.4, room_y, room_z - 0.6), 130.0, 180, 62.0)
@@ -1431,12 +1546,34 @@ def vienna(p, seconds):
     s.view("street-birth", (33.4, -2.8, 0.5), 3.4, 205, 0.95)
     s.view("scalpel", (200.5, 0.3, 0.9), 0.9, -105, 1.33)
     s.view("cut-hand", (200.6, 0.24, 0.9), 0.55, -80, 1.18)
+    # v6: the death ledger on the desk (the camera looks in through the window, from -x), the sickbed
+    s.view("ledger", (book["clinic"].x, book["clinic"].y, book["surface"]), 0.25, 180, book["surface"] + 0.45)
+    s.view("ledger-street", (book["clinic"].x, book["clinic"].y - 0.17, book["surface"]), 0.4, 180,
+           book["surface"] + 0.7)
+    s.pin("ledger", tuple(book["clinic"]))
+    sickbed(s, n, 260.0, seed)
+    s.view("sickbed", (260.0, 1.2, 0.8), 2.6, -95, 1.45)
     s.floor_grid = 0
 
     def act_greet(t0, t1):
         pass
 
     s.action("greet", act_greet, at=0.5, span=1.0)
+
+    def act_tally(t0, t1):
+        """A pen inks one more cross on the First Clinic's page, then goes back to rest."""
+        f0, f1 = frames(t0), max(frames(t0) + 9, frames(t1))
+        third = (f1 - f0) // 3
+        pen = book["pen"]
+        reach = book["slot"] + Vector((0.08, 0.0, 0.02)) - book["pen_rest"]
+        kit.move(pen, f0, f0 + third, reach)
+        kit.move(pen, f1 - third, f1, -reach)
+        switch(book["next"], f0 + third, None, n)
+
+    if p.get("tally", False):                # registered only when asked: every action runs once
+        s.action("tally", act_tally, at=0.2, span=0.8)
+    else:
+        book["next"].hide_render = True
     if use_assets:
         assets.scene_hdri("street", time, n)
         assets.upgrade_materials()
