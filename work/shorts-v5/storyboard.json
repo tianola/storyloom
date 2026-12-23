@@ -1,0 +1,68 @@
+{
+ "episode": "wifi-sensing",
+ "version": "v5",
+ "setups": [
+  {
+   "id": "V5-01",
+   "start_s": 0.0,
+   "end_s": 5.843,
+   "cause": "locked hook, body reveal"
+  },
+  {
+   "id": "V5-02",
+   "start_s": 5.843,
+   "end_s": 12.669,
+   "cause": "track along signal path to RX"
+  },
+  {
+   "id": "V5-03",
+   "start_s": 12.669,
+   "end_s": 15.763,
+   "cause": "push-in to CSI naming"
+  },
+  {
+   "id": "V5-04",
+   "start_s": 15.763,
+   "end_s": 27.386,
+   "cause": "locked walk/breath/alert/recap"
+  },
+  {
+   "id": "V5-05",
+   "start_s": 27.386,
+   "end_s": 36.051,
+   "cause": "MIT track, skeleton, wall no-cut"
+  },
+  {
+   "id": "V5-06",
+   "start_s": 36.051,
+   "end_s": 42.173,
+   "cause": "CMU locked 24 regions, pull-back 3+3"
+  },
+  {
+   "id": "V5-07",
+   "start_s": 42.173,
+   "end_s": 49.295,
+   "cause": "caveat locked, lab withdraws"
+  },
+  {
+   "id": "V5-08",
+   "start_s": 49.295,
+   "end_s": 59.048,
+   "cause": "standard document, request/feedback"
+  },
+  {
+   "id": "V5-09",
+   "start_s": 59.048,
+   "end_s": 65.466,
+   "cause": "uses locked, privacy darken + timeline"
+  },
+  {
+   "id": "V5-10",
+   "start_s": 65.466,
+   "end_s": 73.041,
+   "cause": "payoff pull-back, gateway toggle locked"
+  }
+ ],
+ "locked_camera_share": 0.569,
+ "geography": "TX router left, body centre, RX right, gateway foreground right; signal left-to-right; no circles/rings"
+}

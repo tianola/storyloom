@@ -1,0 +1,504 @@
+{
+  "episode": "wifi-sensing-room-sensor",
+  "format": "vertical 1080x1920, 60-90s short-form, voice-first",
+  "anchor": "One home router in a dark room cutaway, center-low, present from frame 0 to final frame; the room/field around it transforms, the anchor never cuts away.",
+  "visual_system": {
+    "base": "near-black #0d0d0d, dark share target ~67%",
+    "accent": "#d9822b only, always meaning the hidden layer: radio field, CSI, skeleton, presence data",
+    "captions": "word-by-word top-center, current word highlighted in accent underline (own system, no selection-box)",
+    "labels": "1-4 words, pinned to anchor with leader line, appear on the naming word"
+  },
+  "moves_presets": {
+    "entry": {
+      "duration_ms": "350-500",
+      "easing": "cubic-bezier(0.16,1,0.3,1)",
+      "overshoot": "3-6% only on stamps/seal, never on skeleton"
+    },
+    "exit": {
+      "rule": "half of entry duration"
+    },
+    "stagger_s": 0.09,
+    "anticipation_ms": "80-120",
+    "pan_zoom_s": "0.1-0.3 instead of a cut",
+    "push_in_hold": "continuous slow push-in on every hold; no still over 2s, micro-animation between events",
+    "count_up_s": "0.5-0.8 ease-out, locked to the number word",
+    "word_lock": "every event declared on a trigger word; target median event-to-word <=100ms, >=90% within 0.3s, measured on master with exact word marks"
+  },
+  "measurements_target": {
+    "total_words": 237,
+    "duration_s": 67.4,
+    "wpm": 211,
+    "words_first_6s": 21.1,
+    "words_first_30s": 105.5,
+    "sentences": 25,
+    "avg_sentence": 9.5,
+    "events": 25,
+    "events_per_min": 22.3,
+    "event_interval_s": 2.7
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "target_start_s": 0.0,
+      "target_end_s": 3.13,
+      "text_en": "Your router has no camera, yet it can notice you moving.",
+      "label": "NO CAMERA",
+      "anchor_transformation": "Frame 0: router anchor center-low in dark room cutaway; orange radio field pulses out and a faceless figure silhouette disturbs it on 'moving'",
+      "move_preset": "wave_pulse_push_in",
+      "word_cue": {
+        "trigger_word": "moving",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "soft_radio_pulse",
+      "claim_ids": [
+        "C1",
+        "C3"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L02",
+      "target_start_s": 3.13,
+      "target_end_s": 6.54,
+      "text_en": "Not your face. Not your name. Just your body disturbing radio waves.",
+      "label": "NOT YOUR FACE",
+      "anchor_transformation": "Face icon and name tag stamp in grey then exit fast; figure silhouette stays, field bends around body",
+      "move_preset": "stamp_exit_half",
+      "word_cue": {
+        "trigger_word": "body",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "two_muted_stamps",
+      "claim_ids": [
+        "C1"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L03",
+      "target_start_s": 6.54,
+      "target_end_s": 9.38,
+      "text_en": "Every Wi-Fi signal bounces off walls, furniture, floors, and people.",
+      "label": "SIGNAL BOUNCES",
+      "anchor_transformation": "Router stays; room layers open, orange paths bounce wall-sofa-floor-figure in stagger",
+      "move_preset": "explode_layers_stagger",
+      "word_cue": {
+        "trigger_word": "bounces",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "path_ticks_stagger",
+      "claim_ids": [
+        "C2"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L04",
+      "target_start_s": 9.38,
+      "target_end_s": 11.94,
+      "text_en": "Your receiver measures those reflections to decode data correctly.",
+      "label": "RECEIVER MEASURES",
+      "anchor_transformation": "Paths converge into router; equalizer bars settle as data packets lock",
+      "move_preset": "converge_ease_out",
+      "word_cue": {
+        "trigger_word": "measures",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "packet_lock_click",
+      "claim_ids": [
+        "C2"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L05",
+      "target_start_s": 11.94,
+      "target_end_s": 14.79,
+      "text_en": "That measurement has a name: channel state information, or CSI.",
+      "label": "CSI",
+      "anchor_transformation": "Reflection paths flatten into an orange CSI grid above router, label pinned to grid",
+      "move_preset": "grid_morph",
+      "word_cue": {
+        "trigger_word": "CSI",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "grid_rise_tone",
+      "claim_ids": [
+        "C2"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L06",
+      "target_start_s": 14.79,
+      "target_end_s": 17.35,
+      "text_en": "Walk through the room, and the pattern changes instantly.",
+      "label": "PATTERN CHANGES",
+      "anchor_transformation": "Figure walks across cutaway; CSI grid cells ripple in its wake",
+      "move_preset": "walk_ripple_push_in",
+      "word_cue": {
+        "trigger_word": "changes",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "footstep_wave_sweep",
+      "claim_ids": [
+        "C2",
+        "C3"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L07",
+      "target_start_s": 17.35,
+      "target_end_s": 19.91,
+      "text_en": "In lab systems, even breathing can alter that pattern.",
+      "label": "EVEN BREATHING",
+      "anchor_transformation": "Figure sits still; tiny chest rise makes one orange grid row oscillate",
+      "move_preset": "micro_oscillation",
+      "word_cue": {
+        "trigger_word": "breathing",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "breath_sine_soft",
+      "claim_ids": [
+        "C4"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L08",
+      "target_start_s": 19.91,
+      "target_end_s": 22.75,
+      "text_en": "Some home gateways already turn those changes into motion alerts.",
+      "label": "MOTION ALERT",
+      "anchor_transformation": "Grid collapses back into router; phone-shaped alert card rises beside anchor, no lens anywhere",
+      "move_preset": "alert_rise",
+      "word_cue": {
+        "trigger_word": "alerts",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "alert_chime_soft",
+      "claim_ids": [
+        "C3"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L09",
+      "target_start_s": 22.75,
+      "target_end_s": 25.31,
+      "text_en": "No lens. No microphone. Just disrupted signals between devices.",
+      "label": "NO LENS",
+      "anchor_transformation": "Lens and mic icons grey out and exit; two device nodes link through disturbed orange field",
+      "move_preset": "icon_exit_link_draw",
+      "word_cue": {
+        "trigger_word": "disrupted",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "icon_off_clicks",
+      "claim_ids": [
+        "C3"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L10",
+      "target_start_s": 25.31,
+      "target_end_s": 27.87,
+      "text_en": "But researchers pushed much further than simple motion detection.",
+      "label": "FURTHER THAN MOTION",
+      "anchor_transformation": "Alert card shrinks to corner scale marker; room cutaway expands, field deepens",
+      "move_preset": "pan_zoom_expand",
+      "word_cue": {
+        "trigger_word": "further",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "riser_low",
+      "claim_ids": [
+        "C5",
+        "C6"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L11",
+      "target_start_s": 27.87,
+      "target_end_s": 31.0,
+      "text_en": "At MIT, a custom radio turned reflections into a walking skeleton.",
+      "label": "MIT SKELETON",
+      "anchor_transformation": "Orange skeleton draws joint by joint inside figure silhouette, router anchor unchanged",
+      "move_preset": "skeleton_draw_stagger",
+      "word_cue": {
+        "trigger_word": "skeleton",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "joint_ticks",
+      "claim_ids": [
+        "C5"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L12",
+      "target_start_s": 31.0,
+      "target_end_s": 33.84,
+      "text_en": "It kept working through a wall, where cameras saw nothing.",
+      "label": "THROUGH WALL",
+      "anchor_transformation": "Wall layer slides between viewer and skeleton; camera cone stops at wall, orange field passes",
+      "move_preset": "wall_slide_field_pass",
+      "word_cue": {
+        "trigger_word": "wall",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "wall_thud_field_hum",
+      "claim_ids": [
+        "C5"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L13",
+      "target_start_s": 33.84,
+      "target_end_s": 36.4,
+      "text_en": "At Carnegie Mellon, Wi-Fi signals mapped twenty-four body regions.",
+      "label": "24 BODY REGIONS",
+      "anchor_transformation": "Skeleton fills into segmented body map; region counter counts up on 'twenty-four'",
+      "move_preset": "segment_fill_count_up",
+      "word_cue": {
+        "trigger_word": "twenty-four",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "count_up_ticks",
+      "claim_ids": [
+        "C6"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L14",
+      "target_start_s": 36.4,
+      "target_end_s": 38.96,
+      "text_en": "Three transmitters and three receivers replaced the camera input.",
+      "label": "3 + 3 ANTENNAS",
+      "anchor_transformation": "Router anchor splits into two router shells, three antenna nodes each, camera icon removed",
+      "move_preset": "anchor_split_nodes",
+      "word_cue": {
+        "trigger_word": "receivers",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "node_pop_stagger",
+      "claim_ids": [
+        "C6"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L15",
+      "target_start_s": 38.96,
+      "target_end_s": 41.52,
+      "text_en": "That was a controlled lab, not your living room.",
+      "label": "CONTROLLED LAB",
+      "anchor_transformation": "Lab grid frame and markers appear around room, then living-room sofa dims outside the frame",
+      "move_preset": "frame_draw_dim",
+      "word_cue": {
+        "trigger_word": "lab",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "marker_snap",
+      "claim_ids": [
+        "C6"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L16",
+      "target_start_s": 41.52,
+      "target_end_s": 44.08,
+      "text_en": "Models need training, placement, and the right radio access.",
+      "label": "NEEDS TRAINING",
+      "anchor_transformation": "Three constraint locks stamp onto field: training data, placement, radio access",
+      "move_preset": "stamp_stagger",
+      "word_cue": {
+        "trigger_word": "training",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "lock_clicks",
+      "claim_ids": [
+        "C5",
+        "C6"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L17",
+      "target_start_s": 44.08,
+      "target_end_s": 46.64,
+      "text_en": "So no, your router is not secretly filming you.",
+      "label": "NOT FILMING",
+      "anchor_transformation": "Skeleton and body map dissolve back to plain router; field returns to faint pulse",
+      "move_preset": "dissolve_to_anchor",
+      "word_cue": {
+        "trigger_word": "not",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "field_settle",
+      "claim_ids": [
+        "C1"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L18",
+      "target_start_s": 46.64,
+      "target_end_s": 49.48,
+      "text_en": "But in September twenty twenty-five, sensing became an official standard.",
+      "label": "OFFICIAL STANDARD",
+      "anchor_transformation": "Document layer rises behind router; orange seal stamps on 'standard'",
+      "move_preset": "document_rise_seal",
+      "word_cue": {
+        "trigger_word": "standard",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "paper_rise_seal_stamp",
+      "claim_ids": [
+        "C7"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L19",
+      "target_start_s": 49.48,
+      "target_end_s": 51.75,
+      "text_en": "IEEE published a sensing amendment for wireless LANs.",
+      "label": "IEEE 802.11bf",
+      "anchor_transformation": "Document title plate resolves beside router, label pinned to plate",
+      "move_preset": "plate_resolve_push_in",
+      "word_cue": {
+        "trigger_word": "amendment",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "plate_click",
+      "claim_ids": [
+        "C7"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L20",
+      "target_start_s": 51.75,
+      "target_end_s": 54.6,
+      "text_en": "Devices can request sensing measurements and exchange feedback about presence.",
+      "label": "PRESENCE FEEDBACK",
+      "anchor_transformation": "Router and device nodes exchange orange measurement packets; presence dot lights in next room",
+      "move_preset": "packet_exchange",
+      "word_cue": {
+        "trigger_word": "presence",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "packet_pings",
+      "claim_ids": [
+        "C7",
+        "C8"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L21",
+      "target_start_s": 54.6,
+      "target_end_s": 57.16,
+      "text_en": "That could help wellness monitoring, security, and occupancy-aware homes.",
+      "label": "WELLNESS + SECURITY",
+      "anchor_transformation": "Room transforms three beats in one: bed, door, lights respond to presence dot",
+      "move_preset": "room_state_cycle",
+      "word_cue": {
+        "trigger_word": "wellness",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "room_state_soft_hits",
+      "claim_ids": [
+        "C8"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L22",
+      "target_start_s": 57.16,
+      "target_end_s": 59.72,
+      "text_en": "It also creates data about routines inside private spaces.",
+      "label": "ROUTINE DATA",
+      "anchor_transformation": "Presence dots accumulate into a day timeline behind router, private rooms outlined",
+      "move_preset": "timeline_accumulate",
+      "word_cue": {
+        "trigger_word": "routines",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "timeline_ticks",
+      "claim_ids": [
+        "C9"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L23",
+      "target_start_s": 59.72,
+      "target_end_s": 62.84,
+      "text_en": "The camera was never the only way to watch a room.",
+      "label": "NOT ONLY CAMERA",
+      "anchor_transformation": "Camera icon exits frame; router field remains covering whole cutaway",
+      "move_preset": "icon_exit_field_hold",
+      "word_cue": {
+        "trigger_word": "never",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "icon_exit_whoosh",
+      "claim_ids": [
+        "C1"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L24",
+      "target_start_s": 62.84,
+      "target_end_s": 64.83,
+      "text_en": "Sometimes, the room itself becomes the sensor.",
+      "label": "ROOM = SENSOR",
+      "anchor_transformation": "Whole room outline glows orange once, router small at center, continuous push-in",
+      "move_preset": "room_glow_push_in",
+      "word_cue": {
+        "trigger_word": "sensor",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "low_warm_hit",
+      "claim_ids": [
+        "C1"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    },
+    {
+      "id": "L25",
+      "target_start_s": 64.83,
+      "target_end_s": 67.39,
+      "text_en": "Check whether motion sensing is enabled on your gateway.",
+      "label": "CHECK YOUR GATEWAY",
+      "anchor_transformation": "CTA as scene: gateway settings toggle appears beside router, finger-free cursor checks its state",
+      "move_preset": "toggle_check",
+      "word_cue": {
+        "trigger_word": "Check",
+        "rule": "event starts on exact word mark of trigger word"
+      },
+      "sound_cue": "toggle_click_end",
+      "claim_ids": [
+        "C3"
+      ],
+      "still_rule": "micro-animation continuous; no still >2s"
+    }
+  ],
+  "qc_gates": [
+    "word-sync >=90% within 0.3s, median <=100ms (storyloom-rea on draft)",
+    "events >=15/min",
+    "max still <2s",
+    "LUFS -14 +/-0.5, true peak <=-1 dBTP",
+    "hook >=2 events in first 6s",
+    "one sentence = one visual event, every line declared"
+  ]
+}

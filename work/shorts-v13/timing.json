@@ -1,0 +1,389 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_s": 106.343,
+ "voice_duration_s": 105.493,
+ "voice_speed": 1.0,
+ "wpm": 126.9,
+ "anchors": {
+  "router": 1.535,
+  "camera": 1.96,
+  "moving": 3.707,
+  "home": 5.306,
+  "ripple_plant": 3.707,
+  "ripple_payoff": 97.384,
+  "body": 7.515,
+  "bounces": 10.36,
+  "walls": 11.135,
+  "furniture": 12.292,
+  "floors": 13.469,
+  "people": 14.914,
+  "measures": 16.421,
+  "csi": 21.167,
+  "walk": 22.631,
+  "changes": 24.724,
+  "breathing": 27.73,
+  "alerts": 31.84,
+  "disrupted": 36.345,
+  "devices": 36.345,
+  "further": 37.949,
+  "but_researchers": 37.549,
+  "mit": 39.788,
+  "skeleton": 42.488,
+  "wall": 44.231,
+  "custom": 48.226,
+  "thousand": 49.851,
+  "cmu": 52.337,
+  "twentyfour": 53.662,
+  "transmitters": 55.922,
+  "receivers": 57.599,
+  "lab": 60.183,
+  "training": 63.37,
+  "placement": 64.841,
+  "access": 66.036,
+  "september": 72.807,
+  "standard": 76.157,
+  "ieee": 81.306,
+  "amendment": 82.181,
+  "request": 77.154,
+  "feedback": 78.004,
+  "presence": 78.454,
+  "wellness": 85.782,
+  "security": 86.632,
+  "occupancy": 87.457,
+  "routines": 90.377,
+  "sensor": 101.058,
+  "fingerprint": 102.937,
+  "controls": 104.221,
+  "enabled": 104.996,
+  "check": 102.262
+ },
+ "shots": [
+  [
+   "V7-01",
+   0.0,
+   3.157,
+   "router",
+   "object",
+   "router",
+   "open",
+   "the router is the named subject, so it fills the frame alone"
+  ],
+  [
+   "V7-02",
+   3.157,
+   6.765,
+   "signal_field",
+   "object",
+   "ripple",
+   "dolly",
+   "the ripple is planted before any body, so the field disturbance is shown"
+  ],
+  [
+   "V7-03",
+   6.765,
+   9.91,
+   "body",
+   "person",
+   "body",
+   "track",
+   "the body is named, so the body enters large in profile"
+  ],
+  [
+   "V7-04",
+   9.91,
+   14.464,
+   "wall_sofa",
+   "object",
+   "walls",
+   "dolly",
+   "walls then furniture are named, so one reflection surface fills frame"
+  ],
+  [
+   "V7-05",
+   14.464,
+   15.571,
+   "floor_body",
+   "person",
+   "floors",
+   "dolly",
+   "floors then you are named, so the path lands on the body"
+  ],
+  [
+   "V7-06",
+   15.571,
+   19.117,
+   "receiver",
+   "object",
+   "measures",
+   "track",
+   "a receiver measures the pattern, so the receiver is the subject"
+  ],
+  [
+   "V7-07",
+   19.117,
+   22.531,
+   "csi",
+   "macro",
+   "CSI",
+   "dolly",
+   "CSI is named after its function, so the bars fill the frame"
+  ],
+  [
+   "V7-08",
+   22.531,
+   27.08,
+   "body_walk",
+   "person",
+   "Walk",
+   "dolly",
+   "walking makes the pattern jump, so body large with CSI behind it"
+  ],
+  [
+   "V7-09",
+   27.08,
+   29.11,
+   "chest",
+   "macro",
+   "breathing",
+   "dolly",
+   "breathing is the event, so the torso fills the frame"
+  ],
+  [
+   "V7-10",
+   29.11,
+   34.445,
+   "gateway_alert",
+   "object",
+   "alerts",
+   "dolly",
+   "home gateways already send motion alerts, so the alert UI is the subject"
+  ],
+  [
+   "V7-11",
+   34.445,
+   37.499,
+   "tx_body_rx",
+   "object",
+   "pattern",
+   "dolly",
+   "no lens, no microphone, just a changing pattern, so TX body RX in depth"
+  ],
+  [
+   "V7-12",
+   37.499,
+   41.188,
+   "body_lab",
+   "person",
+   "far",
+   "cut",
+   "how far can this go is a change of world, hard cut to lab"
+  ],
+  [
+   "V7-13",
+   41.188,
+   43.781,
+   "skeleton",
+   "person",
+   "skeleton",
+   "track",
+   "reflections formed a walking skeleton, built on the body"
+  ],
+  [
+   "V7-14",
+   43.781,
+   52.187,
+   "wall_skeleton",
+   "person",
+   "wall",
+   "track",
+   "it worked through a wall, skeleton behind the partition"
+  ],
+  [
+   "V7-15",
+   52.187,
+   55.692,
+   "body_regions",
+   "person",
+   "twenty-four",
+   "cut",
+   "real Wi-Fi is a different study, hard cut to the mapped body"
+  ],
+  [
+   "V7-16",
+   55.692,
+   59.133,
+   "lab_array",
+   "person",
+   "transmitters",
+   "dolly",
+   "three transmitters sent and three receivers listened, countable"
+  ],
+  [
+   "V7-17",
+   59.133,
+   72.357,
+   "router_home",
+   "object",
+   "lab",
+   "dolly",
+   "one lab room not your living room, lab withdraws to the home router"
+  ],
+  [
+   "V7-18",
+   72.357,
+   76.474,
+   "document",
+   "macro",
+   "standard",
+   "cut",
+   "the official standard is a new act, hard cut to the document"
+  ],
+  [
+   "V7-19",
+   76.474,
+   85.282,
+   "devices",
+   "object",
+   "request",
+   "dolly",
+   "devices report presence without a picture, two devices in depth"
+  ],
+  [
+   "V7-20",
+   85.282,
+   88.827,
+   "uses",
+   "person",
+   "wellness",
+   "dolly",
+   "wellness security occupancy checks are three states, shown in turn"
+  ],
+  [
+   "V7-21",
+   88.827,
+   92.858,
+   "timeline",
+   "object",
+   "sleep",
+   "cut",
+   "sleep leave and return can be revealed, privacy darken cut"
+  ],
+  [
+   "V7-22",
+   92.858,
+   102.646,
+   "room",
+   "payoff",
+   "sensor",
+   "dolly",
+   "a camera was never the only way and the room became the sensor, the one wide payoff"
+  ],
+  [
+   "V7-23",
+   102.646,
+   106.343,
+   "gateway_toggle",
+   "object",
+   "switch",
+   "cut",
+   "who controls the switch, locked on the real toggle at the end"
+  ]
+ ],
+ "walk_segments": [
+  [
+   "walk_hook",
+   3.707,
+   4.467,
+   2.11,
+   -1
+  ],
+  [
+   "walk_body",
+   7.515,
+   8.808,
+   1.2,
+   -1
+  ],
+  [
+   "walk_room",
+   22.631,
+   24.468,
+   -0.35,
+   1
+  ],
+  [
+   "walk_mit",
+   37.549,
+   39.163,
+   -1.55,
+   1
+  ],
+  [
+   "walk_wall",
+   42.138,
+   43.838,
+   0.38,
+   1
+  ]
+ ],
+ "stand_spans": [
+  [
+   0.0,
+   3.707,
+   2.11,
+   -68,
+   "edge of field, router shot"
+  ],
+  [
+   4.467,
+   7.515,
+   1.2,
+   -68,
+   "after the step on ripple"
+  ],
+  [
+   8.808,
+   22.631,
+   -0.35,
+   0,
+   "centre of TX-RX path"
+  ],
+  [
+   24.468,
+   37.549,
+   1.85,
+   0,
+   "walk stop, breathing, alert"
+  ],
+  [
+   39.163,
+   42.138,
+   0.38,
+   90,
+   "MIT stand, skeleton builds"
+  ],
+  [
+   43.838,
+   52.187,
+   2.42,
+   90,
+   "behind the wall"
+  ],
+  [
+   52.187,
+   72.357,
+   0.15,
+   0,
+   "real Wi-Fi cut: regions, array, caveat"
+  ],
+  [
+   72.357,
+   106.343,
+   0.45,
+   0,
+   "standard cut: devices, uses, payoff"
+  ]
+ ]
+}

@@ -1,0 +1,139 @@
+1
+00:00:00,040 --> 00:00:02,859
+This little restaurant square first began
+tracking car factory parts.
+
+2
+00:00:02,921 --> 00:00:05,952
+It was never ever originally designed for
+menus, payments, or tickets.
+
+3
+00:00:05,992 --> 00:00:08,917
+In nineteen ninety-four, DENSO WAVE
+announced the QR Code.
+
+4
+00:00:08,957 --> 00:00:11,989
+Engineer Masahiro Hara wanted barcodes to
+carry more information.
+
+5
+00:00:12,051 --> 00:00:15,146
+Factory barcodes held only about twenty
+alphanumeric characters then.
+
+6
+00:00:15,209 --> 00:00:17,366
+Dirt and stains also made them difficult
+to read.
+
+7
+00:00:17,405 --> 00:00:20,309
+Automotive parts needed faster scanning in
+much smaller spaces.
+
+8
+00:00:20,346 --> 00:00:22,997
+They also needed codes readable despite
+oil contamination.
+
+9
+00:00:23,037 --> 00:00:26,197
+It also supported Japanese characters
+factories actually needed.
+
+10
+00:00:26,259 --> 00:00:29,205
+His code stored information vertically and
+horizontally at once.
+
+11
+00:00:29,242 --> 00:00:31,381
+That code could hold about seven thousand
+characters total.
+
+12
+00:00:31,439 --> 00:00:34,069
+Quick Response named its main trick:
+high-speed scanning itself.
+
+13
+00:00:34,131 --> 00:00:37,034
+DENSO says it handled two hundred times
+barcode information.
+
+14
+00:00:37,072 --> 00:00:39,766
+Its first mission was managing automotive
+parts production lines.
+
+15
+00:00:39,805 --> 00:00:43,072
+Then contact-lens packages carried it onto
+general commercial products.
+
+16
+00:00:43,134 --> 00:00:46,613
+DENSO WAVE made specifications and patents
+openly available worldwide.
+
+17
+00:00:46,675 --> 00:00:48,746
+Standardization let others use it free of
+charge.
+
+18
+00:00:48,787 --> 00:00:51,904
+Global standardization followed, reaching
+ISO in two thousand finally.
+
+19
+00:00:51,944 --> 00:00:53,888
+In two thousand two, phones learned to
+scan them.
+
+20
+00:00:53,971 --> 00:00:56,427
+Suddenly a factory label could open
+websites and coupons.
+
+21
+00:00:56,510 --> 00:00:59,563
+Smartphones later turned scanning into an
+everyday reflex everywhere.
+
+22
+00:00:59,621 --> 00:01:02,166
+Payments, tickets, and car papers moved
+inside the square.
+
+23
+00:01:02,202 --> 00:01:04,256
+The code did not change; its surrounding
+world did.
+
+24
+00:01:04,318 --> 00:01:06,987
+Phones became scanners, and every surface
+became an interface.
+
+25
+00:01:07,024 --> 00:01:09,099
+But every scan still trusts the person who
+printed it.
+
+26
+00:01:09,139 --> 00:01:11,275
+A menu, payment, or login can hide behind
+it.
+
+27
+00:01:11,333 --> 00:01:13,984
+Check the destination before tapping
+through any unfamiliar code.
+
+28
+00:01:14,021 --> 00:01:16,651
+The factory shortcut became the internet's
+smallest entrance today.

@@ -19,7 +19,7 @@ from workflow.capabilities import capabilities, resolve_interpreter, resolve_pat
 
 
 def healthy_host(root: Path, *, missing_modules=(), missing_paths=(), short_paths=None,
-                 missing_executables=(), blender=True) -> FakeHost:
+                 missing_executables=(), broken_executables=(), blender=True) -> FakeHost:
     """A machine where everything the registry declares is installed and whole."""
     registry = capabilities(root)
     host = FakeHost()
@@ -47,6 +47,9 @@ def healthy_host(root: Path, *, missing_modules=(), missing_paths=(), short_path
                     if _basename(candidate) in missing_executables:
                         continue
                     (host.present if _is_path_like(candidate) else host.on_path).add(_key(candidate))
+                    if _basename(candidate) in broken_executables:
+                        host.broken.add(_key(candidate))
+                        host.broken.add(_basename(candidate))
     return host
 
 
@@ -58,6 +61,7 @@ class FakeHost:
         self.on_path = {_key(name) for name in on_path}
         self.present = {_key(path) for path in present}
         self.modules = set(modules)
+        self.broken = set()
         self.blender = blender
         self.asked = []
 
@@ -71,6 +75,10 @@ class FakeHost:
     def which(self, name):
         self.asked.append(("executable", _key(name)))
         return f"C:/fake/{name}" if _key(name) in self.on_path else None
+
+    def runnable(self, executable, probe_args):
+        self.asked.append(("runnable", _key(executable), tuple(probe_args)))
+        return _key(executable) not in self.broken and _basename(executable) not in self.broken
 
     def module(self, python, name):
         self.asked.append(("module", _key(python), name))

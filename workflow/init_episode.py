@@ -10,7 +10,7 @@ from workflow.capabilities import (
 from workflow.config import (
     EPISODE_PHASES, pattern_library, style_contract,
 )
-from workflow.episode import rollout_seed
+from workflow.episode import lang_suffix, rollout_seed
 from workflow.skills import skills_home, skills_map
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -18,7 +18,12 @@ PHASES = EPISODE_PHASES
 TEMPLATES = {"sources.md": "research", "beat-sheet.md": "story", "narration.md": "script"}
 
 
-def init_episode(root: Path, slug: str, title: str, *, host=None) -> Path:
+def init_episode(root: Path, slug: str, title: str, *, host=None, lang="en") -> Path:
+    """Scaffold an episode in one language only: English by default
+    (script/narration-en.md), Greek with lang="el" (script/narration.md).
+    No run scaffolds both — the other language is authored by translating,
+    not by duplicating the seed."""
+    suffix = lang_suffix(lang)  # ValueError for anything but el/en
     if not SLUG.fullmatch(slug):
         raise ValueError("slug must be lowercase kebab-case")
     if not title.strip():
@@ -58,7 +63,7 @@ def init_episode(root: Path, slug: str, title: str, *, host=None) -> Path:
     # validator reading a name nobody wrote. workflow/ is the single source; the episode
     # carries only its own authoring.
     (episode / "episode.json").write_text(json.dumps({
-        "slug": slug, "title": title.strip(), "language": "English",
+        "slug": slug, "title": title.strip(), "language": "English" if lang == "en" else "Greek",
         "workflow_version": 3, "duration_target_seconds": [600, 900],
         "archive": {"enabled": True},
         # Declared empty rather than guessed: the three values name the script that draws this film's
@@ -77,7 +82,11 @@ def init_episode(root: Path, slug: str, title: str, *, host=None) -> Path:
     ledger_path.write_text("[]\n", encoding="utf-8")
     template_root = Path(__file__).with_name("templates")
     for filename, phase in TEMPLATES.items():
-        shutil.copyfile(template_root / filename, episode / phase / filename)
+        # The narration template is the only per-language seed: it lands as
+        # narration-en.md for an English episode, narration.md for a Greek one.
+        # sources.md and beat-sheet.md are language-independent and are not suffixed.
+        target = f"narration{suffix}.md" if filename == "narration.md" else filename
+        shutil.copyfile(template_root / filename, episode / phase / target)
     return episode
 
 
@@ -88,5 +97,8 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--slug", required=True)
     parser.add_argument("--title", required=True)
+    parser.add_argument("--lang", choices=["el", "en"], default="en",
+                        help="language to scaffold: English is the default "
+                             "(script/narration-en.md); el scaffolds the Greek script/narration.md")
     args = parser.parse_args()
-    init_episode(args.root, args.slug, args.title)
+    init_episode(args.root, args.slug, args.title, lang=args.lang)

@@ -1,0 +1,773 @@
+{
+  "episode": "radar-candy",
+  "title": "Radar Melted Candy, Invented Microwave Cooking",
+  "version": "v3",
+  "format": "vertical 1080x1920 master / 720x1280 preview, voice-first, v3 shot grammar + 3D signal scenes, captions bottom",
+  "hook_question": "CANDY DID THIS?",
+  "anchor3d": "radar",
+  "topic": "radar",
+  "duration_s": 78.545,
+  "lines": [
+    {
+      "id": "L01",
+      "text_en": "A wartime radar tube melted candy inside an engineer's pocket.",
+      "trigger_word": "melted",
+      "label": "WARTIME RADAR",
+      "hero": null,
+      "sound_cue": "sizzle",
+      "start_s": 0.04,
+      "end_s": 3.243,
+      "trigger_at_s": 1.265,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L02",
+      "text_en": "That strange accident suddenly helped turn military radar into microwave cooking.",
+      "trigger_word": "accident",
+      "label": "RADAR TO KITCHEN",
+      "hero": null,
+      "sound_cue": "hum",
+      "start_s": 3.28,
+      "end_s": 7.083,
+      "trigger_at_s": 3.855,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L03",
+      "text_en": "Percy Spencer worked on magnetrons for Raytheon during wartime.",
+      "trigger_word": "Spencer",
+      "label": "PERCY SPENCER",
+      "hero": null,
+      "sound_cue": "roomtone",
+      "start_s": 7.12,
+      "end_s": 10.134,
+      "trigger_at_s": 7.445,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L04",
+      "text_en": "Magnetrons generated the high-frequency waves powering vital Allied radar equipment.",
+      "trigger_word": "waves",
+      "label": "MAGNETRON WAVES",
+      "hero": null,
+      "sound_cue": "ping",
+      "start_s": 10.173,
+      "end_s": 14.634,
+      "trigger_at_s": 12.223,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L05",
+      "text_en": "Spencer redesigned a British magnetron for faster mass manufacture.",
+      "trigger_word": "mass",
+      "label": "MASS MANUFACTURE",
+      "hero": null,
+      "sound_cue": "assembly",
+      "start_s": 14.697,
+      "end_s": 18.091,
+      "trigger_at_s": 17.247,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L06",
+      "text_en": "In nineteen forty-five, Spencer noticed his pocket candy melting.",
+      "trigger_word": "melting",
+      "label": "1945",
+      "hero": "1945",
+      "sound_cue": "sticky",
+      "start_s": 18.131,
+      "end_s": 21.184,
+      "trigger_at_s": 20.781,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L07",
+      "text_en": "He next tested popcorn kernels beside the operating magnetron tube.",
+      "trigger_word": "popcorn",
+      "label": "THE POPCORN TEST",
+      "hero": null,
+      "sound_cue": "rattle",
+      "start_s": 21.221,
+      "end_s": 24.576,
+      "trigger_at_s": 21.971,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L08",
+      "text_en": "It popped, proving invisible energy could cook food.",
+      "trigger_word": "popped",
+      "label": "IT COOKS",
+      "hero": null,
+      "sound_cue": "pops",
+      "start_s": 24.613,
+      "end_s": 26.859,
+      "trigger_at_s": 24.738,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L09",
+      "text_en": "An egg test splashed a colleague, confirming the effect.",
+      "trigger_word": "splashed",
+      "label": "THE EGG TEST",
+      "hero": null,
+      "sound_cue": "splat",
+      "start_s": 26.921,
+      "end_s": 29.184,
+      "trigger_at_s": 27.371,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L10",
+      "text_en": "Spencer filed his first microwave cooking patent that same year.",
+      "trigger_word": "patent",
+      "label": "PATENT FILED",
+      "hero": "1945",
+      "sound_cue": "stamp",
+      "start_s": 29.267,
+      "end_s": 32.213,
+      "trigger_at_s": 31.092,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L11",
+      "text_en": "Its title sounded simple: Method of Treating Foodstuffs.",
+      "trigger_word": "Method",
+      "label": "METHOD OF TREATING FOODSTUFFS",
+      "hero": null,
+      "sound_cue": "typewriter",
+      "start_s": 32.25,
+      "end_s": 34.794,
+      "trigger_at_s": 33.6,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L12",
+      "text_en": "But the first commercial oven was really no kitchen machine.",
+      "trigger_word": "first",
+      "label": "NO KITCHEN APPLIANCE",
+      "hero": null,
+      "sound_cue": "boom",
+      "start_s": 34.832,
+      "end_s": 37.526,
+      "trigger_at_s": 35.082,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L13",
+      "text_en": "Those ovens sold from nineteen forty-seven stood almost six feet.",
+      "trigger_word": "six",
+      "label": "FROM 1947",
+      "hero": "≈6 ft",
+      "sound_cue": "ruler",
+      "start_s": 37.565,
+      "end_s": 40.533,
+      "trigger_at_s": 40.04,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L14",
+      "text_en": "They came close to seven hundred fifty pounds each.",
+      "trigger_word": "fifty",
+      "label": "THE RADARANGE",
+      "hero": "750 lb",
+      "sound_cue": "creak",
+      "start_s": 40.57,
+      "end_s": 42.538,
+      "trigger_at_s": 41.67,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L15",
+      "text_en": "Diners, not homes, bought them first back then.",
+      "trigger_word": "Diners",
+      "label": "RESTAURANTS FIRST",
+      "hero": null,
+      "sound_cue": "door",
+      "start_s": 42.601,
+      "end_s": 44.63,
+      "trigger_at_s": 42.601,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L16",
+      "text_en": "His patent compared egg cooking against conventional electric heating.",
+      "trigger_word": "compared",
+      "label": "EGG VS ELECTRIC",
+      "hero": null,
+      "sound_cue": "timerticks",
+      "start_s": 44.666,
+      "end_s": 47.829,
+      "trigger_at_s": 45.316,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L17",
+      "text_en": "It also described a conveyor moving food through microwaves.",
+      "trigger_word": "conveyor",
+      "label": "CONVEYOR DESIGN",
+      "hero": null,
+      "sound_cue": "conveyor",
+      "start_s": 47.869,
+      "end_s": 50.645,
+      "trigger_at_s": 48.994,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L18",
+      "text_en": "A home model arrived in nineteen fifty-five, still bulky.",
+      "trigger_word": "fifty-five",
+      "label": "HOME MODEL",
+      "hero": "1955",
+      "sound_cue": "roomtone",
+      "start_s": 50.685,
+      "end_s": 53.546,
+      "trigger_at_s": 51.935,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L19",
+      "text_en": "It cost one thousand two hundred ninety-five dollars then.",
+      "trigger_word": "ninety-five",
+      "label": "THE PRICE THEN",
+      "hero": "$1,295",
+      "sound_cue": "tag",
+      "start_s": 53.584,
+      "end_s": 55.744,
+      "trigger_at_s": 54.834,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L20",
+      "text_en": "Smaller Japanese magnetrons later made compact ovens practical finally.",
+      "trigger_word": "Smaller",
+      "label": "SMALLER MAGNETRONS",
+      "hero": null,
+      "sound_cue": "shrink",
+      "start_s": 55.827,
+      "end_s": 59.584,
+      "trigger_at_s": 55.827,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L21",
+      "text_en": "Amana introduced a compact countertop model in nineteen sixty-seven.",
+      "trigger_word": "sixty-seven",
+      "label": "COUNTERTOP MODEL",
+      "hero": "1967",
+      "sound_cue": "thud",
+      "start_s": 59.624,
+      "end_s": 62.997,
+      "trigger_at_s": 62.424,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L22",
+      "text_en": "It sold for four hundred ninety-five dollars at its debut.",
+      "trigger_word": "ninety-five",
+      "label": "LAUNCH PRICE",
+      "hero": "$495",
+      "sound_cue": "register",
+      "start_s": 63.034,
+      "end_s": 65.6,
+      "trigger_at_s": 64.034,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L23",
+      "text_en": "Even then, household adoption took another couple of decades.",
+      "trigger_word": "decades",
+      "label": "SLOW ADOPTION",
+      "hero": null,
+      "sound_cue": "timelapse",
+      "start_s": 65.64,
+      "end_s": 68.267,
+      "trigger_at_s": 67.815,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L24",
+      "text_en": "The candy story sounds too neat for real invention.",
+      "trigger_word": "neat",
+      "label": "TOO NEAT?",
+      "hero": null,
+      "sound_cue": "drop",
+      "start_s": 68.304,
+      "end_s": 70.528,
+      "trigger_at_s": 69.354,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L25",
+      "text_en": "The Library of Congress notes no source named it.",
+      "trigger_word": "named",
+      "label": "NO SOURCE NAMED IT",
+      "hero": null,
+      "sound_cue": "underline",
+      "start_s": 70.565,
+      "end_s": 72.789,
+      "trigger_at_s": 72.465,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L26",
+      "text_en": "But the patent, popcorn, and giant oven are documented.",
+      "trigger_word": "documented",
+      "label": "DOCUMENTED",
+      "hero": null,
+      "sound_cue": "confirm",
+      "start_s": 72.826,
+      "end_s": 75.541,
+      "trigger_at_s": 74.976,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L27",
+      "text_en": "Radar scanned skies; its tube came to heat dinner.",
+      "trigger_word": "dinner",
+      "label": "RADAR TO DINNER",
+      "hero": null,
+      "sound_cue": "ding",
+      "start_s": 75.581,
+      "end_s": 77.845,
+      "trigger_at_s": 77.556,
+      "trigger_occurrences": 1
+    }
+  ],
+  "shots": [
+    {
+      "index": 0,
+      "line_id": "L01",
+      "start_s": 0.04,
+      "end_s": 1.265,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 1,
+      "line_id": "L01",
+      "start_s": 1.265,
+      "end_s": 3.28,
+      "source": "wifi_field_anatomy",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 2,
+      "line_id": "L02",
+      "start_s": 3.28,
+      "end_s": 7.12,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 3,
+      "line_id": "L03",
+      "start_s": 7.12,
+      "end_s": 10.173,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 4,
+      "line_id": "L04",
+      "start_s": 10.173,
+      "end_s": 12.223,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 5,
+      "line_id": "L04",
+      "start_s": 12.223,
+      "end_s": 14.697,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 6,
+      "line_id": "L05",
+      "start_s": 14.697,
+      "end_s": 18.131,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 7,
+      "line_id": "L06",
+      "start_s": 18.131,
+      "end_s": 21.221,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 8,
+      "line_id": "L07",
+      "start_s": 21.221,
+      "end_s": 24.613,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 9,
+      "line_id": "L08",
+      "start_s": 24.613,
+      "end_s": 26.921,
+      "source": "wifi_field_anatomy",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 10,
+      "line_id": "L09",
+      "start_s": 26.921,
+      "end_s": 29.267,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 11,
+      "line_id": "L10",
+      "start_s": 29.267,
+      "end_s": 32.25,
+      "source": "wifi_field_anatomy",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 12,
+      "line_id": "L11",
+      "start_s": 32.25,
+      "end_s": 34.832,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 13,
+      "line_id": "L12",
+      "start_s": 34.832,
+      "end_s": 37.565,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 14,
+      "line_id": "L13",
+      "start_s": 37.565,
+      "end_s": 40.57,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 15,
+      "line_id": "L14",
+      "start_s": 40.57,
+      "end_s": 42.601,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 16,
+      "line_id": "L15",
+      "start_s": 42.601,
+      "end_s": 44.666,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 17,
+      "line_id": "L16",
+      "start_s": 44.666,
+      "end_s": 47.869,
+      "source": "wifi_field_anatomy",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 18,
+      "line_id": "L17",
+      "start_s": 47.869,
+      "end_s": 50.685,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 19,
+      "line_id": "L18",
+      "start_s": 50.685,
+      "end_s": 53.584,
+      "source": "wifi_body",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 20,
+      "line_id": "L19",
+      "start_s": 53.584,
+      "end_s": 55.827,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 21,
+      "line_id": "L20",
+      "start_s": 55.827,
+      "end_s": 59.624,
+      "source": "wifi_wavefront",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 22,
+      "line_id": "L21",
+      "start_s": 59.624,
+      "end_s": 63.034,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 23,
+      "line_id": "L22",
+      "start_s": 63.034,
+      "end_s": 65.64,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 24,
+      "line_id": "L23",
+      "start_s": 65.64,
+      "end_s": 68.304,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 25,
+      "line_id": "L24",
+      "start_s": 68.304,
+      "end_s": 70.565,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 26,
+      "line_id": "L25",
+      "start_s": 70.565,
+      "end_s": 72.826,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 27,
+      "line_id": "L26",
+      "start_s": 72.826,
+      "end_s": 75.581,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 28,
+      "line_id": "L27",
+      "start_s": 75.581,
+      "end_s": 78.545,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "zoom_through"
+    }
+  ]
+}

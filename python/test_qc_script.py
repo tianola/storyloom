@@ -189,7 +189,7 @@ class ScriptGate(unittest.TestCase):
             tmp, ep = episode(["Short."], claims={"u001": "framing"})
             with tmp:
                 self.assertEqual(Q.main(["--episode", str(ep)]), 1)
-                self.assertTrue((ep / "qc" / "script-qc.json").exists())
+                self.assertTrue((ep / "qc" / "script-qc-en.json").exists())
 
 
 class NoveltyAndStakesWarnings(unittest.TestCase):

@@ -1,0 +1,288 @@
+{
+  "sampleRate": 24000,
+  "voice": "af_heart",
+  "speed": 1.415,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "This little restaurant square first began tracking car factory parts.",
+      "spoken": "This little restaurant square first began tracking car factory parts.",
+      "speed": 1.46,
+      "samples": 61952,
+      "startSample": 0,
+      "endSample": 61952
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "It was never ever originally designed for menus, payments, or tickets.",
+      "spoken": "It, was never ever originally designed for menus, payments, or tickets.",
+      "speed": 1.4,
+      "samples": 68608,
+      "startSample": 61952,
+      "endSample": 130560
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "In nineteen ninety-four, DENSO WAVE announced the QR Code.",
+      "spoken": "In nineteen ninety-four, Dennso, Wave, announced the QR Code.",
+      "speed": 1.345,
+      "samples": 68608,
+      "startSample": 130560,
+      "endSample": 199168
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "Engineer Masahiro Hara wanted barcodes to carry more information.",
+      "spoken": "Engineer Masahiro, Hara, wanted barcodes to carry more information.",
+      "speed": 1.345,
+      "samples": 68608,
+      "startSample": 199168,
+      "endSample": 267776
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "Factory barcodes held only about twenty alphanumeric characters then.",
+      "spoken": "Factory barcodes held only about twenty, alphanumeric, characters then.",
+      "speed": 1.38,
+      "samples": 70656,
+      "startSample": 267776,
+      "endSample": 338432
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "Dirt and stains also made them difficult to read.",
+      "spoken": "Dirt, and stains, also made them difficult to read.",
+      "speed": 1.38,
+      "samples": 51712,
+      "startSample": 338432,
+      "endSample": 390144
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "Automotive parts needed faster scanning in much smaller spaces.",
+      "spoken": "Automotive parts needed faster, scanning, in much smaller spaces.",
+      "speed": 1.32,
+      "samples": 76288,
+      "startSample": 390144,
+      "endSample": 466432
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "They also needed codes readable despite oil contamination.",
+      "spoken": "They also needed codes readable despite oil contamination.",
+      "speed": 1.345,
+      "samples": 61952,
+      "startSample": 466432,
+      "endSample": 528384
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "It also supported Japanese characters factories actually needed.",
+      "spoken": "It also supported Japanese, characters, factories actually needed.",
+      "speed": 1.38,
+      "samples": 70144,
+      "startSample": 528384,
+      "endSample": 598528
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "His code stored information vertically and horizontally at once.",
+      "spoken": "His, code stored information vertically and horizontally at once.",
+      "speed": 1.345,
+      "samples": 68096,
+      "startSample": 598528,
+      "endSample": 666624
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "That code could hold about seven thousand characters total.",
+      "spoken": "That code could hold about seven thousand characters total.",
+      "speed": 1.345,
+      "samples": 48640,
+      "startSample": 666624,
+      "endSample": 715264
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "Quick Response named its main trick: high-speed scanning itself.",
+      "spoken": "Quick Response named its main trick: high-speed scanning itself.",
+      "speed": 1.38,
+      "samples": 59904,
+      "startSample": 715264,
+      "endSample": 775168
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "DENSO says it handled two hundred times barcode information.",
+      "spoken": "Dennso, says, it handled two hundred times barcode information.",
+      "speed": 1.345,
+      "samples": 67584,
+      "startSample": 775168,
+      "endSample": 842752
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "Its first mission was managing automotive parts production lines.",
+      "spoken": "Its first mission was managing automotive parts production lines.",
+      "speed": 1.46,
+      "samples": 57856,
+      "startSample": 842752,
+      "endSample": 900608
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "Then contact-lens packages carried it onto general commercial products.",
+      "spoken": "Then, contact-lens packages carried it onto, general commercial products.",
+      "speed": 1.4,
+      "samples": 71680,
+      "startSample": 900608,
+      "endSample": 972288
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "DENSO WAVE made specifications and patents openly available worldwide.",
+      "spoken": "Dennso, Wave, made specifications, and patents, openly available worldwide.",
+      "speed": 1.345,
+      "samples": 83456,
+      "startSample": 972288,
+      "endSample": 1055744
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "Standardization let others use it free of charge.",
+      "spoken": "Standardization let others use it free of charge.",
+      "speed": 1.46,
+      "samples": 46080,
+      "startSample": 1055744,
+      "endSample": 1101824
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "Global standardization followed, reaching ISO in two thousand finally.",
+      "spoken": "Global standardization followed, reaching ISO in two thousand finally.",
+      "speed": 1.45,
+      "samples": 67584,
+      "startSample": 1101824,
+      "endSample": 1169408
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "In two thousand two, phones learned to scan them.",
+      "spoken": "In two thousand two, phones learned to scan them.",
+      "speed": 1.4,
+      "samples": 43008,
+      "startSample": 1169408,
+      "endSample": 1212416
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "Suddenly a factory label could open websites and coupons.",
+      "spoken": "Suddenly a factory label could open websites and coupons.",
+      "speed": 1.4,
+      "samples": 53760,
+      "startSample": 1212416,
+      "endSample": 1266176
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "Smartphones later turned scanning into an everyday reflex everywhere.",
+      "spoken": "Smartphones, later, turned, scanning into an everyday reflex everywhere.",
+      "speed": 1.345,
+      "samples": 74240,
+      "startSample": 1266176,
+      "endSample": 1340416
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "Payments, tickets, and car papers moved inside the square.",
+      "spoken": "Payments, tickets, and car papers, moved inside, the square.",
+      "speed": 1.345,
+      "samples": 59392,
+      "startSample": 1340416,
+      "endSample": 1399808
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "The code did not change; its surrounding world did.",
+      "spoken": "The code did not change; its surrounding world did.",
+      "speed": 1.46,
+      "samples": 43008,
+      "startSample": 1399808,
+      "endSample": 1442816
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "Phones became scanners, and every surface became an interface.",
+      "spoken": "Phones became scanners, and every surface became an interface.",
+      "speed": 1.45,
+      "samples": 57856,
+      "startSample": 1442816,
+      "endSample": 1500672
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "But every scan still trusts the person who printed it.",
+      "spoken": "But every scan still trusts the person who printed it.",
+      "speed": 1.38,
+      "samples": 46592,
+      "startSample": 1500672,
+      "endSample": 1547264
+    },
+    {
+      "id": "L26",
+      "file": "L26-en.wav",
+      "text": "A menu, payment, or login can hide behind it.",
+      "spoken": "A, menu, payment, or login can hide behind it.",
+      "speed": 1.4,
+      "samples": 47104,
+      "startSample": 1547264,
+      "endSample": 1594368
+    },
+    {
+      "id": "L27",
+      "file": "L27-en.wav",
+      "text": "Check the destination before tapping through any unfamiliar code.",
+      "spoken": "Check the destination before tapping through any unfamiliar code.",
+      "speed": 1.46,
+      "samples": 57344,
+      "startSample": 1594368,
+      "endSample": 1651712
+    },
+    {
+      "id": "L28",
+      "file": "L28-en.wav",
+      "text": "The factory shortcut became the internet's smallest entrance today.",
+      "spoken": "The factory shortcut became the internet's smallest entrance today.",
+      "speed": 1.5,
+      "samples": 56320,
+      "startSample": 1651712,
+      "endSample": 1708032
+    }
+  ],
+  "totalSamples": 1708032
+}

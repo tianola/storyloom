@@ -1,0 +1,247 @@
+{
+ "episode": "wifi-sensing",
+ "version": "v12",
+ "system": "storyloom-look v7.0.0",
+ "shots": [
+  {
+   "id": "V7-01",
+   "start_s": 0.0,
+   "end_s": 2.716,
+   "subject": "router",
+   "kind": "object",
+   "word": "router",
+   "transition": "open",
+   "cause": "the router is the named subject, so it fills the frame alone"
+  },
+  {
+   "id": "V7-02",
+   "start_s": 2.716,
+   "end_s": 8.741,
+   "subject": "signal_field",
+   "kind": "object",
+   "word": "moving",
+   "transition": "dolly",
+   "cause": "moving is named before any body, so the field disturbance is shown"
+  },
+  {
+   "id": "V7-03",
+   "start_s": 8.741,
+   "end_s": 12.663,
+   "subject": "body",
+   "kind": "person",
+   "word": "body",
+   "transition": "track",
+   "cause": "the body is named, so the body enters large in profile"
+  },
+  {
+   "id": "V7-04",
+   "start_s": 12.663,
+   "end_s": 15.438,
+   "subject": "wall_sofa",
+   "kind": "object",
+   "word": "walls",
+   "transition": "dolly",
+   "cause": "walls and furniture are named, so one reflection surface fills frame"
+  },
+  {
+   "id": "V7-05",
+   "start_s": 15.438,
+   "end_s": 16.838,
+   "subject": "floor_body",
+   "kind": "person",
+   "word": "floors",
+   "transition": "dolly",
+   "cause": "floors then people are named, so the path lands on the body"
+  },
+  {
+   "id": "V7-06",
+   "start_s": 16.838,
+   "end_s": 22.013,
+   "subject": "receiver",
+   "kind": "object",
+   "word": "measures",
+   "transition": "track",
+   "cause": "the receiver measures, so the receiver is the subject"
+  },
+  {
+   "id": "V7-07",
+   "start_s": 22.013,
+   "end_s": 25.417,
+   "subject": "csi",
+   "kind": "macro",
+   "word": "CSI",
+   "transition": "dolly",
+   "cause": "channel state information is named, so the bars fill the frame"
+  },
+  {
+   "id": "V7-08",
+   "start_s": 25.417,
+   "end_s": 29.092,
+   "subject": "body_walk",
+   "kind": "person",
+   "word": "Walk",
+   "transition": "dolly",
+   "cause": "walking changes the pattern, so body large with CSI behind it"
+  },
+  {
+   "id": "V7-09",
+   "start_s": 29.092,
+   "end_s": 33.462,
+   "subject": "chest",
+   "kind": "macro",
+   "word": "breathing",
+   "transition": "dolly",
+   "cause": "breathing is the event, so the torso fills the frame"
+  },
+  {
+   "id": "V7-10",
+   "start_s": 33.462,
+   "end_s": 38.142,
+   "subject": "gateway_alert",
+   "kind": "object",
+   "word": "alerts",
+   "transition": "dolly",
+   "cause": "gateways turn changes into alerts, so the alert UI is the subject"
+  },
+  {
+   "id": "V7-11",
+   "start_s": 38.142,
+   "end_s": 43.056,
+   "subject": "tx_body_rx",
+   "kind": "object",
+   "word": "disrupted",
+   "transition": "dolly",
+   "cause": "disrupted signals between devices, so TX body RX in depth"
+  },
+  {
+   "id": "V7-12",
+   "start_s": 43.056,
+   "end_s": 48.031,
+   "subject": "body_lab",
+   "kind": "person",
+   "word": "further",
+   "transition": "cut",
+   "cause": "researchers pushed further is a change of world, hard cut to lab"
+  },
+  {
+   "id": "V7-13",
+   "start_s": 48.031,
+   "end_s": 50.781,
+   "subject": "skeleton",
+   "kind": "person",
+   "word": "skeleton",
+   "transition": "track",
+   "cause": "reflections became a walking skeleton, built on the body"
+  },
+  {
+   "id": "V7-14",
+   "start_s": 50.781,
+   "end_s": 58.502,
+   "subject": "wall_skeleton",
+   "kind": "person",
+   "word": "wall",
+   "transition": "track",
+   "cause": "it worked through a wall, skeleton behind the partition"
+  },
+  {
+   "id": "V7-15",
+   "start_s": 58.502,
+   "end_s": 64.122,
+   "subject": "body_regions",
+   "kind": "person",
+   "word": "twenty-four",
+   "transition": "cut",
+   "cause": "Carnegie Mellon is a different study, hard cut to the mapped body"
+  },
+  {
+   "id": "V7-16",
+   "start_s": 64.122,
+   "end_s": 68.727,
+   "subject": "lab_array",
+   "kind": "person",
+   "word": "transmitters",
+   "transition": "dolly",
+   "cause": "three transmitters and three receivers must be countable"
+  },
+  {
+   "id": "V7-17",
+   "start_s": 68.727,
+   "end_s": 79.383,
+   "subject": "router_home",
+   "kind": "object",
+   "word": "lab",
+   "transition": "dolly",
+   "cause": "same room controlled lab, lab withdraws to the home router"
+  },
+  {
+   "id": "V7-18",
+   "start_s": 79.383,
+   "end_s": 84.428,
+   "subject": "document",
+   "kind": "macro",
+   "word": "standard",
+   "transition": "cut",
+   "cause": "the official standard is a new act, hard cut to the document"
+  },
+  {
+   "id": "V7-19",
+   "start_s": 84.428,
+   "end_s": 94.662,
+   "subject": "devices",
+   "kind": "object",
+   "word": "request",
+   "transition": "dolly",
+   "cause": "devices request and exchange feedback, two devices in depth"
+  },
+  {
+   "id": "V7-20",
+   "start_s": 94.662,
+   "end_s": 98.837,
+   "subject": "uses",
+   "kind": "person",
+   "word": "wellness",
+   "transition": "dolly",
+   "cause": "wellness security occupancy are three states, shown in turn"
+  },
+  {
+   "id": "V7-21",
+   "start_s": 98.837,
+   "end_s": 105.837,
+   "subject": "timeline",
+   "kind": "object",
+   "word": "routines",
+   "transition": "cut",
+   "cause": "routines become data in private spaces, privacy darken cut"
+  },
+  {
+   "id": "V7-22",
+   "start_s": 105.837,
+   "end_s": 111.512,
+   "subject": "room",
+   "kind": "payoff",
+   "word": "sensor",
+   "transition": "dolly",
+   "cause": "the room itself becomes the sensor, the one wide payoff"
+  },
+  {
+   "id": "V7-23",
+   "start_s": 111.512,
+   "end_s": 115.2,
+   "subject": "gateway_toggle",
+   "kind": "object",
+   "word": "switch",
+   "transition": "cut",
+   "cause": "who controls the switch, locked on the real toggle at the end"
+  }
+ ],
+ "geography": "TX router left, body centre, RX right, gateway foreground right; no circles/rings",
+ "signal_exaggerations": {
+  "lambda_vis_m": 0.42,
+  "lambda_real_m": 0.125,
+  "phase_speed_m_s": 0.38,
+  "envelope_speed_m_s": 1.35,
+  "envelope_sigma_m": 0.34,
+  "body_shadow_db": 6.0,
+  "wall_shadow_db": 9.0
+ }
+}

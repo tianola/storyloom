@@ -39,15 +39,15 @@ class Events(unittest.TestCase):
         for path in (ROOT / "tools" / "blender" / "storyboard_beats.py", ROOT / "tools" / "sound_design.py"):
             src = path.read_text(encoding="utf-8")
             self.assertIn("timing.default_shots", src, path.name)
-            self.assertNotRegex(src, r"(?m)^def default_shots|^TRAVEL_SECONDS|^MONTAGE_LENGTHS", path.name)
+            self.assertNotRegex(src, r"(?m)^def default_shots|^TRAVEL_SECONDS|^TRANSFORM_LENGTHS", path.name)
 
     def test_shots_cuts_moves_actions_rooms_and_the_reversal(self):
         board = {"a": {"scene": "server-racks", "shots": [{"view": "at:x", "start": 0.0}, {"view": "at:y", "start": 1.2},
                                                            {"view": "wide", "to": "drawer", "start": 3.1}],
                        "actions": [{"name": "open", "at": 0.5}]},
-                 "b": {"scene": "heat-loop", "cut": "montage"}}
+                 "b": {"scene": "heat-loop", "cut": "transform"}}
         with tempfile.TemporaryDirectory() as tmp:
-            ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u004"}))
+            ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u004"}), lang="el")
         kinds = dict((round(t, 2), k) for t, k in ev["cuts"])
         self.assertEqual(kinds[1.2], "hit")
         self.assertEqual(kinds[3.1], "hit")
@@ -57,12 +57,12 @@ class Events(unittest.TestCase):
         self.assertEqual(ev["actions"], [10.0])               # 0.5 of the 20 s render
         self.assertEqual([r for _, _, r in ev["rooms"]], ["hum", "room", "flow"])
         self.assertEqual(ev["reversal"], 25.0)
-        self.assertGreaterEqual(sum(k == "hit" and t > 25 for t, k in ev["cuts"]), 6)   # montage cuts in b
+        self.assertGreaterEqual(sum(k == "hit" and t > 25 for t, k in ev["cuts"]), 6)   # transform cuts in b
 
     def test_the_track_is_reproducible_and_bounded(self):
         board = {"a": {"scene": "fiber-trip"}, "b": {"scene": "document"}}
         with tempfile.TemporaryDirectory() as tmp:
-            ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u002"}))
+            ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u002"}), lang="el")
         one = S.design_track(8000, 40 * 8000, ev, 0.08)
         two = S.design_track(8000, 40 * 8000, ev, 0.08)
         self.assertTrue(np.array_equal(one, two))

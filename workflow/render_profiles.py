@@ -7,7 +7,7 @@ Measured on the PC (Ryzen 7 5700X, RX 580, Blender 4.5.15, beat-01,
 shows the scene render is the biggest stamped cost; the grade's cost does
 not show up in the compositor stamp but in the ~1 s/frame after it (GPU
 compositor drain, video encode, per-frame overhead), and it is real — the
-60-frame probes (docs/fast-render-profile.md) put grade off at 1.24x faster
+60-frame probes (docs/DESIGN-BIBLE.md) put grade off at 1.24x faster
 than full and lite at 1.62x. The 2x slowdown against the 797.2 s
 episode-techniques render, which ran no grade at all (its film_finish only
 ran for beats with people, and canada-ai-cyber has none), is the grade plus
@@ -22,7 +22,7 @@ render-spec gate: a draft sidecar is flagged `draft_render` by the gate,
 because a draft is a preview, not the contract look.
 
 Nothing here is a guess: the levers were each measured on the PC before they
-were kept (see docs/fast-render-profile.md for the numbers).
+were kept (see docs/DESIGN-BIBLE.md for the numbers).
 """
 
 GRADES = ("full", "lite", "off")

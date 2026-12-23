@@ -1,0 +1,297 @@
+{
+  "summary": {
+    "slug": "qr-car-factories",
+    "title": "QR Codes Began In Car Factories",
+    "file": "F:\\AI-PROJECTS\\longform-explainer\\work\\qr-car-factories\\qr-car-factories-en.mp4",
+    "duration_s": 77.8,
+    "words": 253,
+    "wpm": 195.1,
+    "words_first_6s": 23,
+    "words_first_30s": 98,
+    "events": 36,
+    "events_per_min": 27.76,
+    "word_sync": {
+      "median_dist_s": 0.037,
+      "within_0_3_pct": 100.0,
+      "words": 253
+    },
+    "max_still_s": 0.6,
+    "dark_median_pct": 49.3,
+    "loudness": {
+      "lufs_i": -14.07,
+      "true_peak_dbtp": -1.4,
+      "lra": 1.2
+    },
+    "hook": {
+      "events_first_6s": 2,
+      "events_first_12s": 5,
+      "first_event_t": 2.1
+    },
+    "qc_verdict": "PASS",
+    "qc_findings": [],
+    "density_verdict": "PASS",
+    "density_failed_gaps": [],
+    "density_gaps": {
+      "materials": {
+        "pass": true,
+        "detail": "13 anchor kinds with material textures (min 5)"
+      },
+      "depth_light_shadow_reflection": {
+        "pass": true,
+        "detail": "theme=factory 3-layer parallax set, practicals, contact shadows, floor reflection"
+      },
+      "set_dressing": {
+        "pass": true,
+        "detail": "30 distinct overlay/dressing elements (min 10)"
+      },
+      "anchor_anatomy": {
+        "pass": true,
+        "detail": "8/28 lines open/explode anchor anatomy (29%, min 20%)"
+      },
+      "micro_animation": {
+        "pass": true,
+        "detail": "max still 0.6s (max 2.0s); continuous micro-motion declared every line"
+      },
+      "typography": {
+        "pass": true,
+        "detail": "labels 28/28 lines, 6 hero numbers, word-by-word captions"
+      },
+      "sound_hits": {
+        "pass": true,
+        "detail": "28/28 events carry a declared sound hit on the trigger word"
+      },
+      "human_scale": {
+        "pass": true,
+        "detail": "9/28 lines carry hand/figure/scale (32%, min 15%)"
+      },
+      "grade_grain_vignette": {
+        "pass": true,
+        "detail": "one shared finish pass: grade LUT + vignette + cycling grain (engine.Scene.frame)"
+      },
+      "event_density": {
+        "pass": true,
+        "detail": "27.76 motion events/min (min 15.0 for short)"
+      },
+      "word_lock": {
+        "pass": true,
+        "detail": "median 0.037s, 100.0% within 0.3s"
+      },
+      "loudness": {
+        "pass": true,
+        "detail": "-14.07 LUFS, TP -1.4 dBTP"
+      },
+      "dark_base": {
+        "pass": true,
+        "detail": "dark median 49.3% (min 40.0%)"
+      },
+      "packaging": {
+        "pass": true,
+        "detail": "title 6 words, thumbnail 2 words, 3 sources"
+      }
+    }
+  },
+  "measured": {
+    "file": "qr-car-factories-en.mp4",
+    "duration_s": 77.8,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_bit_rate": 253884,
+    "subtitle_streams": 1,
+    "subtitle_languages": [
+      "eng"
+    ],
+    "motion_events": [
+      {
+        "t": 2.1,
+        "strength": 5.03
+      },
+      {
+        "t": 3.2,
+        "strength": 20.59
+      },
+      {
+        "t": 6.3,
+        "strength": 9.04
+      },
+      {
+        "t": 8.5,
+        "strength": 7.41
+      },
+      {
+        "t": 10.9,
+        "strength": 10.71
+      },
+      {
+        "t": 13.2,
+        "strength": 6.51
+      },
+      {
+        "t": 16.8,
+        "strength": 6.28
+      },
+      {
+        "t": 17.9,
+        "strength": 12.52
+      },
+      {
+        "t": 19.7,
+        "strength": 6.15
+      },
+      {
+        "t": 21.6,
+        "strength": 11.06
+      },
+      {
+        "t": 23.2,
+        "strength": 9.73
+      },
+      {
+        "t": 25.7,
+        "strength": 7.67
+      },
+      {
+        "t": 28.9,
+        "strength": 5.12
+      },
+      {
+        "t": 31.2,
+        "strength": 5.02
+      },
+      {
+        "t": 34.1,
+        "strength": 5.67
+      },
+      {
+        "t": 36.7,
+        "strength": 7.99
+      },
+      {
+        "t": 38.2,
+        "strength": 13.35
+      },
+      {
+        "t": 39.6,
+        "strength": 6.32
+      },
+      {
+        "t": 42.8,
+        "strength": 5.4
+      },
+      {
+        "t": 45.2,
+        "strength": 13.75
+      },
+      {
+        "t": 46.4,
+        "strength": 5.86
+      },
+      {
+        "t": 47.9,
+        "strength": 17.03
+      },
+      {
+        "t": 50.8,
+        "strength": 10.48
+      },
+      {
+        "t": 52.1,
+        "strength": 8.05
+      },
+      {
+        "t": 53.7,
+        "strength": 18.84
+      },
+      {
+        "t": 55.7,
+        "strength": 12.7
+      },
+      {
+        "t": 56.8,
+        "strength": 7.38
+      },
+      {
+        "t": 58.8,
+        "strength": 12.77
+      },
+      {
+        "t": 62.4,
+        "strength": 12.22
+      },
+      {
+        "t": 64.6,
+        "strength": 7.65
+      },
+      {
+        "t": 66.8,
+        "strength": 9.68
+      },
+      {
+        "t": 68.2,
+        "strength": 10.87
+      },
+      {
+        "t": 69.5,
+        "strength": 5.38
+      },
+      {
+        "t": 71.1,
+        "strength": 8.41
+      },
+      {
+        "t": 74.4,
+        "strength": 6.11
+      },
+      {
+        "t": 76.5,
+        "strength": 12.65
+      }
+    ],
+    "events_per_min": 27.76,
+    "still_share_pct": 16.86,
+    "max_still_s": 0.6,
+    "still_runs": [
+      [
+        12.0,
+        12.5
+      ],
+      [
+        36.3,
+        36.6
+      ],
+      [
+        40.5,
+        41.0
+      ],
+      [
+        46.6,
+        47.2
+      ]
+    ],
+    "dark_median_pct": 49.3,
+    "loudness": {
+      "lufs_i": -14.07,
+      "true_peak_dbtp": -1.4,
+      "lra": 1.2
+    },
+    "color": {
+      "saturation_mean": 0.199,
+      "black_clip_pct": 0.04,
+      "white_clip_pct": 0.01
+    },
+    "word_sync": {
+      "median_dist_s": 0.037,
+      "within_0_3_pct": 100.0,
+      "words": 253
+    },
+    "hook": {
+      "events_first_6s": 2,
+      "events_first_12s": 5,
+      "first_event_t": 2.1
+    }
+  }
+}

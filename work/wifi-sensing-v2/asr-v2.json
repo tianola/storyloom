@@ -1,0 +1,108 @@
+{
+  "media": "F:\\AI-PROJECTS\\longform-explainer\\work\\wifi-sensing-v2\\wifi-sensing-v2-en.mp4",
+  "model": "base.en",
+  "method": "per-utterance",
+  "hypothesis": "Your router has no camera, yet it can nose you moving. Not your face, not your name, just your body disturbing radio waves. Every Wi-Fi signal bounces off walls, furniture, floors, and people. Your receiver measures those reflections to decode data correctly. that measurement has a name, Channel State Information, or CSI. walk through the room and the pattern changes instantly. and lab systems, even breathing can alter that pattern. some home gateways already turn those changes into motion alerts. No lens, no microphone, just disrupt its signals between devices. but researchers pushed much further than simple motion detection. At MIT, a custom radio-turned-reflections into a walk-in-celliton. kept working through a wall, where cameras saw nothing. at Carnegie Mellon, Wi-Fi signals map 24-body regions. Three transmitters and three receivers replace the camera input. That was a control lab, not your living room. models need training, placement, and the right radio access. So no, your router is not secretly filming you. but in September 2025, sensing became an official standard. I triple E published a sensing amendment for wireless LANs. Devices can request sensing measurements and exchange feedback about presence. that could help wellness monitoring, security, and occupancy aware homes. It also creates data about routines inside private spaces. The camera was never the only way to watch a room. Sometimes, the room itself becomes the sensor. Check weather motion sensing is enabled on your gateway.",
+  "per_utterance_hypothesis": [
+    "Your router has no camera, yet it can nose you moving.",
+    "Not your face, not your name, just your body disturbing radio waves.",
+    "Every Wi-Fi signal bounces off walls, furniture, floors, and people.",
+    "Your receiver measures those reflections to decode data correctly.",
+    "that measurement has a name, Channel State Information, or CSI.",
+    "walk through the room and the pattern changes instantly.",
+    "and lab systems, even breathing can alter that pattern.",
+    "some home gateways already turn those changes into motion alerts.",
+    "No lens, no microphone, just disrupt its signals between devices.",
+    "but researchers pushed much further than simple motion detection.",
+    "At MIT, a custom radio-turned-reflections into a walk-in-celliton.",
+    "kept working through a wall, where cameras saw nothing.",
+    "at Carnegie Mellon, Wi-Fi signals map 24-body regions.",
+    "Three transmitters and three receivers replace the camera input.",
+    "That was a control lab, not your living room.",
+    "models need training, placement, and the right radio access.",
+    "So no, your router is not secretly filming you.",
+    "but in September 2025, sensing became an official standard.",
+    "I triple E published a sensing amendment for wireless LANs.",
+    "Devices can request sensing measurements and exchange feedback about presence.",
+    "that could help wellness monitoring, security, and occupancy aware homes.",
+    "It also creates data about routines inside private spaces.",
+    "The camera was never the only way to watch a room.",
+    "Sometimes, the room itself becomes the sensor.",
+    "Check weather motion sensing is enabled on your gateway."
+  ],
+  "wer": 0.0464,
+  "wer_pct": 4.64,
+  "verdict": "PASS",
+  "substitutions": 10,
+  "deletions": 0,
+  "insertions": 1,
+  "ref_tokens": 237,
+  "errors": [
+    {
+      "type": "sub",
+      "ref": "notice",
+      "hyp": "nose",
+      "at": 8
+    },
+    {
+      "type": "sub",
+      "ref": "in",
+      "hyp": "and",
+      "at": 61
+    },
+    {
+      "type": "ins",
+      "ref": "",
+      "hyp": "disrupt",
+      "at": 85
+    },
+    {
+      "type": "sub",
+      "ref": "disrupted",
+      "hyp": "its",
+      "at": 85
+    },
+    {
+      "type": "sub",
+      "ref": "walking",
+      "hyp": "walk",
+      "at": 107
+    },
+    {
+      "type": "sub",
+      "ref": "skeleton",
+      "hyp": "in",
+      "at": 108
+    },
+    {
+      "type": "sub",
+      "ref": "it",
+      "hyp": "celliton",
+      "at": 109
+    },
+    {
+      "type": "sub",
+      "ref": "mapped",
+      "hyp": "map",
+      "at": 124
+    },
+    {
+      "type": "sub",
+      "ref": "replaced",
+      "hyp": "replace",
+      "at": 133
+    },
+    {
+      "type": "sub",
+      "ref": "controlled",
+      "hyp": "control",
+      "at": 140
+    },
+    {
+      "type": "sub",
+      "ref": "whether",
+      "hyp": "weather",
+      "at": 229
+    }
+  ]
+}

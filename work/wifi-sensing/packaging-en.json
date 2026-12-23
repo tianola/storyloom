@@ -1,0 +1,16 @@
+{
+  "episode": "wifi-sensing-room-sensor",
+  "language": "en",
+  "title": "Your Router Can Sense You",
+  "title_candidates": ["Your Router Can Sense You", "The Room Became a Sensor", "No Camera. Still Watching."],
+  "thumbnail_words": "NO CAMERA",
+  "thumbnail_sub": "IT STILL SENSES MOVEMENT",
+  "thumbnail_variants": 3,
+  "thumbnail_variant_texts": ["NO CAMERA", "THROUGH WALL", "ROOM = SENSOR"],
+  "focal": "skeleton figure through wall beside router anchor, accent field",
+  "promise_line": "A router with no camera can notice you moving",
+  "promise_fulfilled_by_s": 2.5,
+  "stakes_by_s": 20,
+  "channel_destination": null,
+  "channel_blocker": "No documented Storyloom original channel in repo/config/docs; decision needed, nothing published"
+}

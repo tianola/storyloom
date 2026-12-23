@@ -14,7 +14,7 @@ SYSTEM = V.load_system()
 
 def board():
     return {"beats": {
-        "beat-01": {"scene": "document", "cut": "montage"},
+        "beat-01": {"scene": "document", "cut": "transform"},
         "beat-02": {"scene": "flow-diagram"},
         "beat-03": {"scene": "layer-stack", "cut": "steady"},
     }}
@@ -46,7 +46,7 @@ class Generate(unittest.TestCase):
         spec = V.generate_spec(board(), SYSTEM, {"beat-01": 12.0, "beat-02": 9.0, "beat-03": 15.0})
         self.assertEqual(V.lint_spec(spec), [])
         first = spec["beats"]["beat-01"]
-        self.assertEqual(first["cut"], "montage")
+        self.assertEqual(first["cut"], "transform")
         self.assertEqual(first["moves"]["camera"], "quick-cuts")
         self.assertEqual(first["seconds"], 12.0)
 
@@ -58,7 +58,7 @@ class Generate(unittest.TestCase):
     def test_a_per_beat_override_wins_over_the_cut(self):
         canada = V.load_system(ROOT / "workflow" / "video_system_canada_ai_cyber.json")
         spec = V.generate_spec(board(), canada)
-        self.assertEqual(spec["beats"]["beat-01"]["cut"], "montage")
+        self.assertEqual(spec["beats"]["beat-01"]["cut"], "transform")
         self.assertIn("hook", spec["beats"]["beat-01"]["note"])
 
     def test_the_palette_carries_oklch_beside_hex(self):
@@ -85,7 +85,7 @@ class Lint(unittest.TestCase):
 
     def test_the_prompt_text_names_the_system_look_fonts_and_moves(self):
         text = V.system_prompt_text(SYSTEM)
-        for needle in ("VIDEO SYSTEM", "Inter", "#d9822b", "montage", "slow-linear-drift"):
+        for needle in ("VIDEO SYSTEM", "Inter", "#d9822b", "transform", "slow-linear-drift"):
             self.assertIn(needle, text)
 
     def test_check_and_generate_on_a_synthetic_episode(self):
@@ -95,10 +95,25 @@ class Lint(unittest.TestCase):
             (ep / "storyboard.json").write_text(json.dumps(board()), encoding="utf-8")
             (ep / "shot_lengths.json").write_text(
                 json.dumps({"beat-01": 12.0, "beat-02": 9.0, "beat-03": 15.0}), encoding="utf-8")
-            self.assertEqual(V.main(["--episode", str(ep), "--check"]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--lang", "el", "--check"]), 0)
             out = ep / "spec.json"
-            self.assertEqual(V.main(["--episode", str(ep), "--out", str(out)]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--lang", "el", "--out", str(out)]), 0)
             self.assertEqual(len(json.loads(out.read_text(encoding="utf-8"))["beats"]), 3)
+
+    def test_check_validates_the_english_board_by_default(self):
+        """The storyboard-en.json checker gap: a default run validates storyboard-en.json,
+        not storyboard.json — a broken Greek board must not fail the English check."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp) / "ep"
+            ep.mkdir()
+            (ep / "storyboard-en.json").write_text(json.dumps(board()), encoding="utf-8")
+            (ep / "shot_lengths-en.json").write_text(
+                json.dumps({"beat-01": 12.0, "beat-02": 9.0, "beat-03": 15.0}), encoding="utf-8")
+            (ep / "storyboard.json").write_text('{"beats": {"beat-01": {"scene": "nope"}}}',
+                                                encoding="utf-8")
+            self.assertEqual(V.main(["--episode", str(ep), "--check"]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--out"]), 0)
+            self.assertTrue((ep / "video-system-spec-en.json").is_file())
 
 
 class ResolveSystem(unittest.TestCase):
@@ -121,7 +136,7 @@ class ResolveSystem(unittest.TestCase):
 class EffectiveCut(unittest.TestCase):
     def test_a_per_beat_override_wins_over_the_storyboard(self):
         canada = V.load_system(ROOT / "workflow" / "video_system_canada_ai_cyber.json")
-        self.assertEqual(V.effective_cut("beat-01", {"scene": "document"}, canada), "montage")
+        self.assertEqual(V.effective_cut("beat-01", {"scene": "document"}, canada), "transform")
         # beat-04 was "steady" in the pre-replan system file; the replan changed it to a
         # single slow push-in, and the storyboard now says "travel" with one shot to match.
         self.assertEqual(V.effective_cut("beat-04", {"scene": "document"}, canada), "travel")
@@ -156,6 +171,17 @@ class SpecProvenance(unittest.TestCase):
         spec = V.generate_spec(board(), SYSTEM)
         self.assertEqual(V.spec_freshness(spec, board(), SYSTEM), [])
 
+    def test_freshness_treats_windows_and_posix_system_paths_as_the_same_file(self):
+        spec = V.generate_spec(board(), SYSTEM)
+        spec["system_file"] = "workflow/video_system.json"
+        self.assertEqual(
+            V.spec_freshness(spec, board(), SYSTEM,
+                             system_file=r"workflow\video_system.json"), [])
+        spec["system_file"] = r"workflow\video_system.json"
+        self.assertEqual(
+            V.spec_freshness(spec, board(), SYSTEM,
+                             system_file="workflow/video_system.json"), [])
+
     def test_a_bare_out_writes_the_episode_default_path(self):
         with tempfile.TemporaryDirectory() as tmp:
             ep = Path(tmp) / "ep"
@@ -163,7 +189,7 @@ class SpecProvenance(unittest.TestCase):
             (ep / "storyboard.json").write_text(json.dumps(board()), encoding="utf-8")
             (ep / "shot_lengths.json").write_text(
                 json.dumps({"beat-01": 12.0, "beat-02": 9.0, "beat-03": 15.0}), encoding="utf-8")
-            self.assertEqual(V.main(["--episode", str(ep), "--out"]), 0)
+            self.assertEqual(V.main(["--episode", str(ep), "--lang", "el", "--out"]), 0)
             self.assertTrue((ep / "video-system-spec.json").is_file())
 
 
@@ -205,15 +231,21 @@ class StrictValidation(unittest.TestCase):
                                        "shots": [{"view": "wide", "to": "close"}]}}}
         lengths = {"beat-01": 29}
         findings = V.lint_storyboard(board, canada, lengths)
-        self.assertTrue(any("montage" in f["message"] and "explicit shots" in f["message"]
+        self.assertTrue(any("transform" in f["message"] and "explicit shots" in f["message"]
                             for f in findings), findings)
 
-    def test_palette_drift_against_the_style_contract_warns_but_does_not_fail(self):
-        findings = V.lint_storyboard(board(), SYSTEM)
+    def test_palette_drift_against_the_style_contract_is_an_error(self):
+        # round 2: canonical accent is #d9822b everywhere; the shipped system
+        # agrees, and a second gold (the old #ecbf59 spelling) refuses the spec
+        self.assertEqual([f for f in V.lint_storyboard(board(), SYSTEM)
+                          if f["field"].startswith("palette.")], [])
+        drifted = json.loads(json.dumps(SYSTEM))
+        drifted["palette"]["accent"]["hex"] = "#ecbf59"
+        findings = V.lint_storyboard(board(), drifted)
         drift = [f for f in findings if f["field"] == "palette.accent"]
         self.assertEqual(len(drift), 1)
-        self.assertEqual(drift[0]["severity"], "warn")
-        self.assertIn("#ecbf59", drift[0]["message"])
+        self.assertEqual(drift[0]["severity"], "error")
+        self.assertIn("#d9822b", drift[0]["message"])
 
 
 if __name__ == "__main__":

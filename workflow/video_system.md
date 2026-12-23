@@ -15,7 +15,7 @@ lint), and the techniques file.
 - `workflow/video_system.json`: the reusable default system. Look and grade (fern-minimal),
   fonts (Inter, shipped in `tools/fonts/`), palette in hex and OKLCH, timing and easing,
   motion per element (titles, cards, lower-thirds, labels, transitions, camera moves) and a
-  move per cut (travel, montage, steady).
+  move per cut (travel, transform, steady).
 - `workflow/video_system_canada_ai_cyber.json`: a complete example system for the active
   episode, `work/canada-ai-cyber` (Greek, about eight minutes). It reuses the default and
   only overrides the move per beat, for all 19 beats.
@@ -43,9 +43,9 @@ A test beat can be rendered and assembled with the generated spec on the owner's
 The spec is now wired into the render path — `tools/blender/video_system_apply.py` reads the
 per-beat spec and applies look, palette, fonts, timing and camera moves to the Blender scene
 (`tools/blender/storyboard_beats.py --video-system <spec>`, strict by default; see
-`docs/qc-gates-replan.md` for the gates that verify the render actually applied it). The
+`docs/DESIGN-BIBLE.md` for the gates that verify the render actually applied it). The
 OKLCH palette values were computed from the hex values in `workflow/style.json`; the gradient
-syntax is documented in `docs/graphics-oklch-svg.md`.
+syntax is documented in `docs/DESIGN-BIBLE.md`.
 
 ## What it cannot reproduce
 

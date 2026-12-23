@@ -1,0 +1,13 @@
+{
+  "engine": "kokoro-onnx duration tensor (tools/word_marks.py)",
+  "voice": "af_heart",
+  "speed": 1.338,
+  "line_speed_overrides": {},
+  "respellings": true,
+  "lang": "en",
+  "lines": 27,
+  "words": 246,
+  "interpolated_words": 0,
+  "duration_s": 67.883,
+  "wpm_video_incl_0.7s_tail": 215.2
+}

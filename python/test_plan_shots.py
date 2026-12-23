@@ -66,6 +66,43 @@ class PlanShots(unittest.TestCase):
         self.assertTrue(P.names_it("the GB200 NVL72 rack", {"depicts": ["gb200 nvl72"]}, rule))
         self.assertFalse(P.names_it("Kaolin clay", {"depicts": ["Kao"]}, rule))
 
+    PLACE = {"depicts": ["Parliament Hill, Ottawa"], "role": "place-establishing",
+             "date_label": "Ottawa, 2014",
+             "establishes": "Establishes Ottawa as the seat of government."}
+
+    def test_a_place_establishing_hint_need_not_name_the_place(self):
+        shots, _, unused = P.plan(
+            lines(u004="the Canadian government announced the intrusion"),
+            {"ottawa": dict(self.PLACE)}, {"u004": "ottawa"}, 14.0)
+        self.assertEqual(shots["u004"], {"kind": "archive", "name": "ottawa",
+                                         "title": "", "subtitle": ""})
+        self.assertEqual(unused, [])
+
+    def test_a_place_establishing_record_needs_date_label_and_note(self):
+        for missing in ("date_label", "establishes"):
+            record = {k: v for k, v in self.PLACE.items() if k != missing}
+            with self.assertRaisesRegex(ValueError, missing):
+                P.plan(LINES, {"ottawa": record}, {"u004": "ottawa"}, 14.0)
+
+    def test_a_place_establishing_record_is_never_auto_placed(self):
+        shots, share, unused = P.plan(
+            lines(u004="Parliament Hill, Ottawa in the snow"),
+            {"ottawa": dict(self.PLACE)}, {}, 14.0)
+        self.assertEqual(unused, ["ottawa"])
+        self.assertEqual(share, 0.0)
+        self.assertTrue(all(s["kind"] == "3d" for s in shots.values()))
+
+    def test_an_unknown_role_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "unknown role"):
+            P.plan(LINES, {"a": {"depicts": ["Charles Kao"], "role": "texture"}},
+                   {"u005": "a"}, 14.0)
+
+    def test_greek_names_match_with_inflection(self):
+        rule = P.load_evidence_rule()
+        self.assertTrue(P.names_it("στην Οττάβα ανακοινώθηκε", {"depicts": ["Οττάβα"]}, rule))
+        self.assertTrue(P.names_it("το κτίριο της Οττάβας", {"depicts": ["Οττάβα"]}, rule))
+        self.assertFalse(P.names_it("στην Αθήνα ανακοινώθηκε", {"depicts": ["Οττάβα"]}, rule))
+
     def test_unknown_hints_are_errors(self):
         with self.assertRaises(ValueError):
             P.plan(LINES, {"a": KAO}, {"u999": "a"}, 14.0)
@@ -76,7 +113,7 @@ class PlanShots(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ep = Path(tmp)
             (ep / "shots.json").write_text("{}", encoding="utf-8")
-            self.assertEqual(P.main(["--episode", str(ep)]), 0)
+            self.assertEqual(P.main(["--episode", str(ep), "--lang", "el"]), 0)
             self.assertEqual((ep / "shots.json").read_text(encoding="utf-8"), "{}")
 
     def test_generated_file_for_a_manifest(self):
@@ -85,9 +122,43 @@ class PlanShots(unittest.TestCase):
             (ep / "vo").mkdir()
             (ep / "vo" / "manifest.json").write_text(json.dumps({"sampleRate": 100, "utterances": [
                 {"id": f"u{i:03d}", "samples": 800, "text": "x"} for i in range(1, 7)]}), encoding="utf-8")
-            self.assertEqual(P.main(["--episode", str(ep)]), 0)
+            self.assertEqual(P.main(["--episode", str(ep), "--lang", "el"]), 0)
             shots = json.loads((ep / "shots.json").read_text(encoding="utf-8"))
             self.assertEqual(len(shots), 6)
+
+    def test_the_english_run_writes_shots_en_from_narration_en(self):
+        """--lang en (the default) reads narration-en.md and manifest-en.json and
+        writes shots-en.json, leaving the Greek files alone."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp)
+            (ep / "vo").mkdir()
+            (ep / "script").mkdir()
+            (ep / "script" / "narration-en.md").write_text(
+                "\n".join(f"line {i} about nothing" for i in range(1, 4)), encoding="utf-8")
+            (ep / "vo" / "manifest-en.json").write_text(json.dumps({"sampleRate": 100, "utterances": [
+                {"id": f"u{i:03d}", "samples": 800, "text": "x"} for i in range(1, 4)]}), encoding="utf-8")
+            self.assertEqual(P.main(["--episode", str(ep)]), 0)
+            shots = json.loads((ep / "shots-en.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(shots), 3)
+            self.assertFalse((ep / "shots.json").exists())
+
+    def test_the_script_text_is_what_archive_matching_reads(self):
+        """The narration file, not the manifest's tagged text, decides whether a line
+        names what an archive record shows."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = Path(tmp)
+            (ep / "vo").mkdir()
+            (ep / "script").mkdir()
+            (ep / "script" / "narration.md").write_text(
+                "[narrator] Charles Kao measured the loss\nsecond line\n", encoding="utf-8")
+            (ep / "vo" / "manifest.json").write_text(json.dumps({"sampleRate": 100, "utterances": [
+                {"id": "u001", "samples": 800, "text": "[narrator] Charles Kao measured the loss"},
+                {"id": "u002", "samples": 800, "text": "second line"}]}), encoding="utf-8")
+            (ep / "archive.json").write_text(json.dumps({"a": {"depicts": ["Charles Kao"]}}),
+                                             encoding="utf-8")
+            self.assertEqual(P.main(["--episode", str(ep), "--lang", "el"]), 0)
+            shots = json.loads((ep / "shots.json").read_text(encoding="utf-8"))
+            self.assertEqual(shots["u001"]["kind"], "archive")
 
 
 if __name__ == "__main__":

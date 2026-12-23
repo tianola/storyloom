@@ -1,0 +1,156 @@
+{
+ "cues": [
+  {
+   "id": "C1",
+   "kind": "field_disturb",
+   "word": "moving",
+   "t": 2.569,
+   "target_st_lufs": -12.0,
+   "pan": 0.15,
+   "peak": false
+  },
+  {
+   "id": "C2",
+   "kind": "body_thump",
+   "word": "body",
+   "t": 6.646,
+   "target_st_lufs": -6.0,
+   "pan": 0.0,
+   "peak": true
+  },
+  {
+   "id": "C3",
+   "kind": "reflection_ticks4",
+   "word": "bounces",
+   "t": 8.697,
+   "target_st_lufs": -16.0,
+   "pan": 0.0,
+   "peak": false
+  },
+  {
+   "id": "C4",
+   "kind": "csi_rows",
+   "word": "csi",
+   "t": 16.644,
+   "target_st_lufs": -14.0,
+   "pan": 0.35,
+   "peak": false
+  },
+  {
+   "id": "C5",
+   "kind": "footsteps4",
+   "word": "walk",
+   "t": 17.239,
+   "target_st_lufs": -14.0,
+   "pan": 0.1,
+   "peak": false
+  },
+  {
+   "id": "C6",
+   "kind": "breath_noise",
+   "word": "breathing",
+   "t": 20.18,
+   "target_st_lufs": -16.5,
+   "pan": 0.0,
+   "peak": false
+  },
+  {
+   "id": "C7",
+   "kind": "alert_chime",
+   "word": "alerts",
+   "t": 25.151,
+   "target_st_lufs": -13.0,
+   "pan": 0.55,
+   "peak": false
+  },
+  {
+   "id": "C8",
+   "kind": "joint_blips",
+   "word": "skeleton",
+   "t": 33.953,
+   "target_st_lufs": -9.0,
+   "pan": 0.0,
+   "peak": true
+  },
+  {
+   "id": "C9",
+   "kind": "wall_ab",
+   "word": "wall",
+   "t": 35.133,
+   "target_st_lufs": -12.0,
+   "pan": 0.2,
+   "peak": false
+  },
+  {
+   "id": "C10",
+   "kind": "region_count24",
+   "word": "twentyfour",
+   "t": 41.958,
+   "target_st_lufs": -14.0,
+   "pan": 0.0,
+   "peak": false
+  },
+  {
+   "id": "C11",
+   "kind": "array_nodes",
+   "word": "receivers",
+   "t": 45.112,
+   "target_st_lufs": -15.0,
+   "pan": 0.0,
+   "peak": false
+  },
+  {
+   "id": "C12",
+   "kind": "paper_stamp",
+   "word": "standard",
+   "t": 57.469,
+   "target_st_lufs": -12.0,
+   "pan": -0.2,
+   "peak": false
+  },
+  {
+   "id": "C13",
+   "kind": "room_resonance",
+   "word": "sensor",
+   "t": 76.229,
+   "target_st_lufs": -6.0,
+   "pan": 0.0,
+   "peak": true
+  },
+  {
+   "id": "C14",
+   "kind": "toggle_click",
+   "word": "enabled",
+   "t": 79.038,
+   "target_st_lufs": -11.0,
+   "pan": 0.5,
+   "peak": false
+  }
+ ],
+ "bed_schedule": [
+  [
+   0.0,
+   "intro"
+  ],
+  [
+   8.697,
+   "calm"
+  ],
+  [
+   29.256,
+   "tension"
+  ],
+  [
+   46.977,
+   "outro"
+  ],
+  [
+   54.219,
+   "theme"
+  ],
+  [
+   71.879,
+   "outro"
+  ]
+ ]
+}

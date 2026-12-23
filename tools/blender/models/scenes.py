@@ -52,14 +52,10 @@ class Set:
 
     def pin(self, name, xyz, follow=None, hold=None):
         """An anchor labels and close-ups aim at. `hold` lists what a close-up on it must keep
-        whole (a sentence, a title, a building); without it the close-up keeps its fixed distance."""
-        e = kit._link(bpy.data.objects.new(f"pin-{name}", None))
-        if follow is not None:
-            bpy.context.view_layer.update()
-            e.parent = follow
-            e.location = Vector(xyz) - follow.matrix_world.translation
-        else:
-            e.location = xyz
+        whole (a sentence, a title, a building); without it the close-up keeps its fixed distance.
+        With `follow`, the pin rides that object's full transform (look.anchor_pin):
+        a tilted sheet, a sliding drawer and a moved plinth all carry their pins."""
+        e = look.anchor_pin(f"pin-{name}", follow, xyz)
         self.pins[name] = e
         if hold:
             self.holds[name] = list(hold)
@@ -267,7 +263,7 @@ def layer_stack(p, sec):
         slab = kit.box(f"layer{k}", (0, 0, z), (4.6, 4.6, 0.46), kit.accent() if hot else kit.slate(), bevel=0.05)
         word = kit.flat_text(f"text{k}", text, (0, -2.305, z), 0.34, ink if hot else lit, rot=(math.radians(90), 0, 0))
         g = kit.group(f"g{k}", (slab, word))
-        s.pin(f"layer{k + 1}", (2.3, -2.3, z), g)
+        s.pin(f"layer{k + 1}", (0, -2.3, z), g)
         g.location = (0, 0, 5.0)
         groups.append(g)
 
@@ -351,7 +347,10 @@ def timeline(p, sec):
     s = Set(sec)
     events = [str(e) for e in p.get("events", ["1993", "1999", "2006", "2012", "2024"])][:8]
     n = len(events)
-    gap = 3.0
+    # Long event names need a wider rail: at the fixed 0.52 text size a
+    # 12-character label is about 2.7 units wide, so a 3-unit gap leaves the
+    # neighbouring label half in frame during the start/end travels.
+    gap = max(3.0, max((len(e) for e in events), default=0) * 0.52 * 0.43 + 2.2)
     x0 = -(n - 1) * gap / 2
     kit.box("rail", (0, 0, 0.12), ((n - 1) * gap + 2.4, 0.16, 0.08), kit.mid(), bevel=0.02)
     lit = kit.mat("timeline-ink", (0.95, 0.95, 0.93), emission=1.3)
@@ -371,9 +370,9 @@ def timeline(p, sec):
             a = f(t0 + k * each)
             kit.pulse(m, [(1, 0.08), (max(2, a - 4), 0.08), (a + 6, 6.0)])
     s.action("run", run, at=0.08, span=sec * 0.7)
-    s.view("wide", (0, 0, 1.4), 7.5 + n * 2.3, -92, 3.2)
-    s.view("start", (x0 + 1.2, 0, 1.5), 8.0, -114, 2.8)
-    s.view("end", (-x0 - 1.2, 0, 1.5), 8.0, -68, 2.8)
+    s.view("wide", (0, 0, 1.4), max(7.5 + n * 2.3, (n - 1) * gap + 8.4), -92, 3.2)
+    s.view("start", (x0 + 1.2, 0, 1.5), max(8.0, gap * 2.2), -114, 2.8)
+    s.view("end", (-x0 - 1.2, 0, 1.5), max(8.0, gap * 2.2), -68, 2.8)
     s.lens = 45.0
     return s
 
@@ -384,15 +383,25 @@ def scale_compare(p, sec):
     many = max(2, min(1024, int(p.get("many", 100))))
     side = math.ceil(math.sqrt(many))
     cell = 5.0 / side
-    kit.box("one", (-4.2, 0, 0.25 + cell * 0.4), (cell * 0.8, cell * 0.8, cell * 0.8), kit.accent(), bevel=0.01)
+    one_plinth = kit.box("one-plinth", (-4.2, 0, 0.12), (2.2, 2.2, 0.24), kit.slate(), bevel=0.03)
+    many_plinth = kit.box("many-plinth", (3.5, 0, 0.12), (5.6, 5.6, 0.24), kit.slate(), bevel=0.03)
+    # cell grid printed on the plinth from frame one: the empty board still reads as
+    # a counting grid waiting to fill, not a blank slab (empty-shot gate, round 2)
+    grid = []
+    for i in range(side + 1):
+        grid.append(placed((1.0 + i * cell, 0, 0.255), (0.025, 5.0, 0.012)))
+        grid.append(placed((3.5, -2.5 + i * cell, 0.255), (5.0, 0.025, 0.012)))
+    kit.boxes("many-grid", grid, look.neon("many-grid", look.COOL, 0.55))
+    kit.box("one", (-4.2, 0, 0.24 + cell * 0.8), (cell * 1.6, cell * 1.6, cell * 1.6), kit.accent(), bevel=0.02)
     rows = []
     for r in range(side):
         cells = [placed((1.0 + (c + 0.5) * cell, -2.5 + (r + 0.5) * cell, 0.25 + cell * 0.4), (cell * 0.8,) * 3)
                  for c in range(side) if r * side + c < many]
         if cells:
-            rows.append(kit.boxes(f"many-row{r}", cells, look.neon("many-cubes", look.WARM, 1.2)))
-    s.pin("one", (-4.2, 0, 0.3 + cell * 0.8))
-    s.pin("many", (3.5, -2.5, 0.3 + cell * 0.8))
+            # scale fill is the hidden/critical layer: canonical accent #d9822b, not warm
+            rows.append(kit.boxes(f"many-row{r}", cells, look.neon("many-cubes", look.ACCENT, 1.2)))
+    s.pin("one", (-4.2, 0, 0.3 + cell * 0.8), one_plinth)
+    s.pin("many", (3.5, -2.5, 0.3 + cell * 0.8), many_plinth)
 
     def fill(t0, t1):
         each = (t1 - t0) / len(rows)
@@ -400,6 +409,7 @@ def scale_compare(p, sec):
             kit.appear(ob, f(t0 + r * each), f(t0 + r * each + 0.25))
     s.action("fill", fill, at=0.2, span=sec * 0.45)
     s.view("wide", (0, 0, 0.6), 15.5, -96, 8.6)
+    s.view("one", (-3.2, 0, 0.6), 8.0, -82, 4.2)
     s.view("many", (3.5, 0, 0.5), 9.0, -74, 6.0)
     return s
 
@@ -514,8 +524,28 @@ def presenter_screen(p, sec):
 # ---------------------------------------------------------------------------
 
 def people_row(p, sec):
-    """One to six figures standing on a plinth: founders, a team, rivals."""
+    """One to six figures standing on a plinth: founders, a team, rivals.
+
+    Round 2: `roles` declares who they are (characters.CAST) and the row is
+    built by sets.people_row — staggered depth, one accent lead, role props —
+    instead of identical figures. Without roles the old count/lead row stands,
+    so an undeclared beat renders as before.
+    """
     s = Set(sec)
+    roles = [str(r) for r in (p.get("roles") or [])][:6]
+    if roles:
+        import characters
+        characters.declare_cast([{"role": r} for r in roles])  # typo fails here, not on screen
+        lead = int(p.get("lead", (len(roles) + 1) // 2))
+        lead = max(1, min(len(roles), lead))  # cast_plan lead is 1-based
+        row = sets.people_row(roles, lead=lead)
+        for name, xyz in row["pins"].items():
+            s.pin(name, xyz)
+        lead_x = row["plan"][lead - 1]["loc"][0]
+        s.view("wide", (0, 0, 1.55), 8.0 + len(roles) * 0.9, -96, 2.7)
+        s.view("lead", (lead_x, 0, 2.1), 5.6, -74, 2.6)
+        s.lens, s.floor_grid, s.gain = 45.0, 0.9, 2.6
+        return s
     count = max(1, min(6, int(p.get("count", 3))))
     lead = int(p.get("lead", (count + 1) // 2))
     width = max(3.3, count * 1.0 + 0.6)
@@ -592,12 +622,24 @@ def org_radial(p, sec):
 
 
 def campus(p, sec):
-    """A low headquarters building among trees, seen from the air."""
+    """A low headquarters building among trees, seen from the air.
+
+    Round 2 dressing (sets.campus_building) gives it an entrance and a plaza
+    with people; both are pins and views here, so a beat can cut from the
+    aerial establishing shot to the door where the decision lands instead of
+    holding one roof for the whole beat.
+    """
     s = Set(sec)
     b = sets.campus_building()
     s.pin("building", (0, 0, b["roof_z"]))
+    s.pin("entrance", b["entrance"])
+    s.pin("plaza", b["plaza"])
     s.view("wide", (0, 0, 1.4), 24.5, -101, 11.5)
     s.view("low", (0, 0, 1.6), 19.0, -72, 4.6)
+    ex, ey, _ez = b["entrance"]
+    px, py, _pz = b["plaza"]
+    s.view("entrance", (ex, ey, 0.9), 9.5, -82, 2.2)
+    s.view("plaza", (px, py, 0.7), 12.5, -108, 3.4)
     s.lens, s.floor_grid, s.gain = 40.0, 2.0, 3.0
     return s
 
@@ -663,7 +705,7 @@ def document(p, sec):
         if r == mark - 1:
             mark_z, mark_w = z, w
     parts.append(kit.boxes("lines", rows, ink_mat))
-    marker = kit.box("marker", (-1.8, -0.035, mark_z), (mark_w + 0.2, 0.012, 0.26), look.neon("marker", look.WARM, 1.4),
+    marker = kit.box("marker", (-1.8, -0.035, mark_z), (mark_w + 0.2, 0.012, 0.26), look.neon("marker", look.ACCENT, 1.4),
                      bevel=0)
     marker.scale[0] = 0.001
     parts.append(marker)
@@ -748,3 +790,9 @@ SCENES.update(world.SCENES)
 # the v6 Semmelweis sets: the evidence board, the death ledger, the wing (morgue -> corridor -> ward)
 import clinic  # noqa: E402
 SCENES.update(clinic.SCENES)
+# geographic map (Natural Earth public-domain geometry) and document viewer
+# (synthetic reconstruction sheet with highlight sweep, redactions, source card)
+import document_viewer  # noqa: E402
+import geo_map  # noqa: E402
+SCENES["geo-map"] = geo_map.scene(Set, f)
+SCENES["document-viewer"] = document_viewer.scene(Set, f)

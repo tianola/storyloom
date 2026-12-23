@@ -1,0 +1,248 @@
+{
+  "summary": {
+    "slug": "gps-blue-dot",
+    "title": "Einstein Keeps Your Blue Dot Honest",
+    "file": "F:\\AI-PROJECTS\\longform-explainer\\work\\gps-blue-dot\\gps-blue-dot-en.mp4",
+    "duration_s": 71.9,
+    "words": 246,
+    "wpm": 205.3,
+    "words_first_6s": 22,
+    "words_first_30s": 105,
+    "events": 28,
+    "events_per_min": 23.37,
+    "word_sync": {
+      "median_dist_s": 0.043,
+      "within_0_3_pct": 100.0,
+      "words": 246
+    },
+    "max_still_s": 0.0,
+    "dark_median_pct": 67.0,
+    "loudness": {
+      "lufs_i": -14.09,
+      "true_peak_dbtp": -1.45,
+      "lra": 1.4
+    },
+    "hook": {
+      "events_first_6s": 3,
+      "events_first_12s": 8,
+      "first_event_t": 0.2
+    },
+    "qc_verdict": "PASS",
+    "qc_findings": [],
+    "density_verdict": "PASS",
+    "density_failed_gaps": [],
+    "density_gaps": {
+      "materials": {
+        "pass": true,
+        "detail": "7 anchor kinds with material textures (min 5)"
+      },
+      "depth_light_shadow_reflection": {
+        "pass": true,
+        "detail": "theme=night_city 3-layer parallax set, practicals, contact shadows, floor reflection"
+      },
+      "set_dressing": {
+        "pass": true,
+        "detail": "30 distinct overlay/dressing elements (min 10)"
+      },
+      "anchor_anatomy": {
+        "pass": true,
+        "detail": "18/27 lines open/explode anchor anatomy (67%, min 20%)"
+      },
+      "micro_animation": {
+        "pass": true,
+        "detail": "max still 0.0s (max 2.0s); continuous micro-motion declared every line"
+      },
+      "typography": {
+        "pass": true,
+        "detail": "labels 27/27 lines, 8 hero numbers, word-by-word captions"
+      },
+      "sound_hits": {
+        "pass": true,
+        "detail": "27/27 events carry a declared sound hit on the trigger word"
+      },
+      "human_scale": {
+        "pass": true,
+        "detail": "6/27 lines carry hand/figure/scale (22%, min 15%)"
+      },
+      "grade_grain_vignette": {
+        "pass": true,
+        "detail": "one shared finish pass: grade LUT + vignette + cycling grain (engine.Scene.frame)"
+      },
+      "event_density": {
+        "pass": true,
+        "detail": "23.37 motion events/min (min 15.0 for short)"
+      },
+      "word_lock": {
+        "pass": true,
+        "detail": "median 0.043s, 100.0% within 0.3s"
+      },
+      "loudness": {
+        "pass": true,
+        "detail": "-14.09 LUFS, TP -1.45 dBTP"
+      },
+      "dark_base": {
+        "pass": true,
+        "detail": "dark median 67.0% (min 40.0%)"
+      },
+      "packaging": {
+        "pass": true,
+        "detail": "title 6 words, thumbnail 2 words, 2 sources"
+      }
+    }
+  },
+  "measured": {
+    "file": "gps-blue-dot-en.mp4",
+    "duration_s": 71.9,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_bit_rate": 253520,
+    "subtitle_streams": 1,
+    "subtitle_languages": [
+      "eng"
+    ],
+    "motion_events": [
+      {
+        "t": 0.2,
+        "strength": 6.47
+      },
+      {
+        "t": 2.8,
+        "strength": 5.86
+      },
+      {
+        "t": 4.1,
+        "strength": 9.61
+      },
+      {
+        "t": 6.0,
+        "strength": 6.25
+      },
+      {
+        "t": 7.0,
+        "strength": 5.08
+      },
+      {
+        "t": 8.2,
+        "strength": 5.73
+      },
+      {
+        "t": 10.8,
+        "strength": 5.65
+      },
+      {
+        "t": 11.8,
+        "strength": 5.43
+      },
+      {
+        "t": 15.0,
+        "strength": 7.64
+      },
+      {
+        "t": 16.7,
+        "strength": 5.24
+      },
+      {
+        "t": 18.7,
+        "strength": 7.34
+      },
+      {
+        "t": 20.5,
+        "strength": 8.95
+      },
+      {
+        "t": 22.1,
+        "strength": 5.42
+      },
+      {
+        "t": 25.0,
+        "strength": 6.55
+      },
+      {
+        "t": 27.0,
+        "strength": 5.0
+      },
+      {
+        "t": 29.1,
+        "strength": 9.93
+      },
+      {
+        "t": 40.8,
+        "strength": 4.95
+      },
+      {
+        "t": 43.7,
+        "strength": 5.91
+      },
+      {
+        "t": 45.7,
+        "strength": 12.44
+      },
+      {
+        "t": 51.5,
+        "strength": 8.5
+      },
+      {
+        "t": 52.8,
+        "strength": 8.89
+      },
+      {
+        "t": 55.8,
+        "strength": 13.72
+      },
+      {
+        "t": 57.4,
+        "strength": 8.86
+      },
+      {
+        "t": 60.1,
+        "strength": 8.01
+      },
+      {
+        "t": 62.3,
+        "strength": 12.25
+      },
+      {
+        "t": 64.6,
+        "strength": 4.77
+      },
+      {
+        "t": 66.5,
+        "strength": 6.12
+      },
+      {
+        "t": 68.5,
+        "strength": 6.8
+      }
+    ],
+    "events_per_min": 23.37,
+    "still_share_pct": 5.71,
+    "max_still_s": 0.0,
+    "still_runs": [],
+    "dark_median_pct": 67.0,
+    "loudness": {
+      "lufs_i": -14.09,
+      "true_peak_dbtp": -1.45,
+      "lra": 1.4
+    },
+    "color": {
+      "saturation_mean": 0.322,
+      "black_clip_pct": 0.01,
+      "white_clip_pct": 0.0
+    },
+    "word_sync": {
+      "median_dist_s": 0.043,
+      "within_0_3_pct": 100.0,
+      "words": 246
+    },
+    "hook": {
+      "events_first_6s": 3,
+      "events_first_12s": 8,
+      "first_event_t": 0.2
+    }
+  }
+}

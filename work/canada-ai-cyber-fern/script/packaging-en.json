@@ -1,0 +1,43 @@
+{
+  "titles": [
+    "The Breach Canada Cannot Explain",
+    "How AI Sped Up a Breach",
+    "125,000 Documents, One Question"
+  ],
+  "thumbnails": [
+    {
+      "words": [
+        "NEXCOL"
+      ],
+      "focal": "marked document",
+      "hero_beat": "beat-01"
+    },
+    {
+      "words": [
+        "TOO FAST"
+      ],
+      "focal": "server racks",
+      "hero_beat": "beat-09"
+    },
+    {
+      "words": [
+        "WHAT STEP?"
+      ],
+      "focal": "timeline",
+      "hero_beat": "beat-03"
+    }
+  ],
+  "promise_line": "u003",
+  "promise_met_by_seconds": 45,
+  "palette": {
+    "danger": {
+      "hex": "#b3261e"
+    },
+    "ink": {
+      "hex": "#14181f"
+    },
+    "paper": {
+      "hex": "#f4efe6"
+    }
+  }
+}

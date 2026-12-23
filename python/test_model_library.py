@@ -34,7 +34,8 @@ class ModelLibraryBuilds(unittest.TestCase):
         cls.proc = subprocess.run(
             [str(blender_executable(ROOT)), "--background", "--factory-startup",
              "--python-exit-code", "1", "--python", str(BUILDER), "--",
-             "--episode", str(EPISODE), "--still", "0.85", "--out", str(cls.out)],
+             "--episode", str(EPISODE), "--lang", "el", "--still", "0.85",
+              "--out", str(cls.out)],
             cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
             encoding="utf-8", errors="replace", timeout=900)
 

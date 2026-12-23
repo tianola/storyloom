@@ -1,0 +1,785 @@
+{
+  "episode": "qr-car-factories",
+  "title": "QR Codes Began In Car Factories",
+  "version": "v3",
+  "format": "vertical 1080x1920 master / 720x1280 preview, voice-first, v3 shot grammar + 3D signal scenes, captions bottom",
+  "hook_question": "NOT FOR MENUS?",
+  "anchor3d": "qr",
+  "topic": "qr",
+  "duration_s": 77.351,
+  "lines": [
+    {
+      "id": "L01",
+      "text_en": "This little restaurant square first began tracking car factory parts.",
+      "trigger_word": "car",
+      "label": "NOT A MENU CODE",
+      "hero": null,
+      "sound_cue": "scanclank",
+      "start_s": 0.04,
+      "end_s": 2.859,
+      "trigger_at_s": 2.015,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L02",
+      "text_en": "It was never ever originally designed for menus, payments, or tickets.",
+      "trigger_word": "never",
+      "label": "NOT FOR MENUS",
+      "hero": null,
+      "sound_cue": "whooshes",
+      "start_s": 2.921,
+      "end_s": 5.952,
+      "trigger_at_s": 3.321,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L03",
+      "text_en": "In nineteen ninety-four, DENSO WAVE announced the QR Code.",
+      "trigger_word": "ninety-four",
+      "label": "DENSO WAVE",
+      "hero": "1994",
+      "sound_cue": "moduleclicks",
+      "start_s": 5.992,
+      "end_s": 8.917,
+      "trigger_at_s": 6.367,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L04",
+      "text_en": "Engineer Masahiro Hara wanted barcodes to carry more information.",
+      "trigger_word": "more",
+      "label": "MASAHIRO HARA",
+      "hero": null,
+      "sound_cue": "stretch",
+      "start_s": 8.957,
+      "end_s": 11.989,
+      "trigger_at_s": 11.307,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L05",
+      "text_en": "Factory barcodes held only about twenty alphanumeric characters then.",
+      "trigger_word": "twenty",
+      "label": "BARCODE LIMIT",
+      "hero": "~20 chars",
+      "sound_cue": "ticks",
+      "start_s": 12.051,
+      "end_s": 15.146,
+      "trigger_at_s": 13.251,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L06",
+      "text_en": "Dirt and stains also made them difficult to read.",
+      "trigger_word": "difficult",
+      "label": "DIRT AND STAINS",
+      "hero": null,
+      "sound_cue": "buzz",
+      "start_s": 15.209,
+      "end_s": 17.366,
+      "trigger_at_s": 16.759,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L07",
+      "text_en": "Automotive parts needed faster scanning in much smaller spaces.",
+      "trigger_word": "faster",
+      "label": "FASTER, SMALLER",
+      "hero": null,
+      "sound_cue": "conveyor",
+      "start_s": 17.405,
+      "end_s": 20.309,
+      "trigger_at_s": 18.205,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L08",
+      "text_en": "They also needed codes readable despite oil contamination.",
+      "trigger_word": "oil",
+      "label": "READABLE THROUGH OIL",
+      "hero": null,
+      "sound_cue": "chime",
+      "start_s": 20.346,
+      "end_s": 22.997,
+      "trigger_at_s": 22.196,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L09",
+      "text_en": "It also supported Japanese characters factories actually needed.",
+      "trigger_word": "Japanese",
+      "label": "KANJI SUPPORT",
+      "hero": null,
+      "sound_cue": "tiles",
+      "start_s": 23.037,
+      "end_s": 26.197,
+      "trigger_at_s": 23.687,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L10",
+      "text_en": "His code stored information vertically and horizontally at once.",
+      "trigger_word": "vertically",
+      "label": "TWO DIRECTIONS",
+      "hero": null,
+      "sound_cue": "servo",
+      "start_s": 26.259,
+      "end_s": 29.205,
+      "trigger_at_s": 27.559,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L11",
+      "text_en": "That code could hold about seven thousand characters total.",
+      "trigger_word": "seven",
+      "label": "CAPACITY",
+      "hero": "about 7,000",
+      "sound_cue": "cascade",
+      "start_s": 29.242,
+      "end_s": 31.381,
+      "trigger_at_s": 30.167,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L12",
+      "text_en": "Quick Response named its main trick: high-speed scanning itself.",
+      "trigger_word": "Quick",
+      "label": "QUICK RESPONSE",
+      "hero": null,
+      "sound_cue": "sweep",
+      "start_s": 31.439,
+      "end_s": 34.069,
+      "trigger_at_s": 31.439,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L13",
+      "text_en": "DENSO says it handled two hundred times barcode information.",
+      "trigger_word": "hundred",
+      "label": "VS BARCODE",
+      "hero": "200x",
+      "sound_cue": "swell",
+      "start_s": 34.131,
+      "end_s": 37.034,
+      "trigger_at_s": 35.606,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L14",
+      "text_en": "Its first mission was managing automotive parts production lines.",
+      "trigger_word": "automotive",
+      "label": "FIRST MISSION: PARTS",
+      "hero": null,
+      "sound_cue": "factory",
+      "start_s": 37.072,
+      "end_s": 39.766,
+      "trigger_at_s": 38.447,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L15",
+      "text_en": "Then contact-lens packages carried it onto general commercial products.",
+      "trigger_word": "contact-lens",
+      "label": "CONTACT-LENS PACKS",
+      "hero": null,
+      "sound_cue": "slide",
+      "start_s": 39.805,
+      "end_s": 43.072,
+      "trigger_at_s": 40.18,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L16",
+      "text_en": "DENSO WAVE made specifications and patents openly available worldwide.",
+      "trigger_word": "openly",
+      "label": "OPEN SPECIFICATIONS",
+      "hero": null,
+      "sound_cue": "unlock",
+      "start_s": 43.134,
+      "end_s": 46.613,
+      "trigger_at_s": 45.584,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L17",
+      "text_en": "Standardization let others use it free of charge.",
+      "trigger_word": "free",
+      "label": "FREE TO USE",
+      "hero": null,
+      "sound_cue": "pops",
+      "start_s": 46.675,
+      "end_s": 48.746,
+      "trigger_at_s": 48.1,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L18",
+      "text_en": "Global standardization followed, reaching ISO in two thousand finally.",
+      "trigger_word": "ISO",
+      "label": "ISO/IEC 18004",
+      "hero": "2000",
+      "sound_cue": "stamp",
+      "start_s": 48.787,
+      "end_s": 51.904,
+      "trigger_at_s": 50.537,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L19",
+      "text_en": "In two thousand two, phones learned to scan them.",
+      "trigger_word": "scan",
+      "label": "PHONES LEARN TO SCAN",
+      "hero": "2002",
+      "sound_cue": "shutter",
+      "start_s": 51.944,
+      "end_s": 53.888,
+      "trigger_at_s": 53.419,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L20",
+      "text_en": "Suddenly a factory label could open websites and coupons.",
+      "trigger_word": "websites",
+      "label": "WEBSITES AND COUPONS",
+      "hero": null,
+      "sound_cue": "popups",
+      "start_s": 53.971,
+      "end_s": 56.427,
+      "trigger_at_s": 55.371,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L21",
+      "text_en": "Smartphones later turned scanning into an everyday reflex everywhere.",
+      "trigger_word": "reflex",
+      "label": "EVERYDAY REFLEX",
+      "hero": null,
+      "sound_cue": "beeps",
+      "start_s": 56.51,
+      "end_s": 59.563,
+      "trigger_at_s": 58.86,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L22",
+      "text_en": "Payments, tickets, and car papers moved inside the square.",
+      "trigger_word": "Payments",
+      "label": "INSIDE THE SQUARE",
+      "hero": null,
+      "sound_cue": "folds",
+      "start_s": 59.621,
+      "end_s": 62.166,
+      "trigger_at_s": 59.621,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L23",
+      "text_en": "The code did not change; its surrounding world did.",
+      "trigger_word": "world",
+      "label": "THE WORLD CHANGED",
+      "hero": null,
+      "sound_cue": "crossfade",
+      "start_s": 62.202,
+      "end_s": 64.256,
+      "trigger_at_s": 63.777,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L24",
+      "text_en": "Phones became scanners, and every surface became an interface.",
+      "trigger_word": "interface",
+      "label": "EVERY SURFACE",
+      "hero": null,
+      "sound_cue": "hum",
+      "start_s": 64.318,
+      "end_s": 66.987,
+      "trigger_at_s": 66.493,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L25",
+      "text_en": "But every scan still trusts the person who printed it.",
+      "trigger_word": "trusts",
+      "label": "WHO PRINTED IT?",
+      "hero": null,
+      "sound_cue": "peel",
+      "start_s": 67.024,
+      "end_s": 69.099,
+      "trigger_at_s": 67.899,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L26",
+      "text_en": "A menu, payment, or login can hide behind it.",
+      "trigger_word": "hide",
+      "label": "HIDDEN BEHIND IT",
+      "hero": null,
+      "sound_cue": "warning",
+      "start_s": 69.139,
+      "end_s": 71.275,
+      "trigger_at_s": 70.689,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L27",
+      "text_en": "Check the destination before tapping through any unfamiliar code.",
+      "trigger_word": "destination",
+      "label": "CHECK THE DESTINATION",
+      "hero": null,
+      "sound_cue": "alert",
+      "start_s": 71.333,
+      "end_s": 73.984,
+      "trigger_at_s": 71.583,
+      "trigger_occurrences": 1
+    },
+    {
+      "id": "L28",
+      "text_en": "The factory shortcut became the internet's smallest entrance today.",
+      "trigger_word": "entrance",
+      "label": "THE SMALLEST DOORWAY",
+      "hero": null,
+      "sound_cue": "doorchime",
+      "start_s": 74.021,
+      "end_s": 76.651,
+      "trigger_at_s": 76.021,
+      "trigger_occurrences": 1
+    }
+  ],
+  "shots": [
+    {
+      "index": 0,
+      "line_id": "L01",
+      "start_s": 0.04,
+      "end_s": 2.921,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 1,
+      "line_id": "L02",
+      "start_s": 2.921,
+      "end_s": 5.992,
+      "source": "wifi_wavefront",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 2,
+      "line_id": "L03",
+      "start_s": 5.992,
+      "end_s": 8.957,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 3,
+      "line_id": "L04",
+      "start_s": 8.957,
+      "end_s": 12.051,
+      "source": "wifi_csi",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 4,
+      "line_id": "L05",
+      "start_s": 12.051,
+      "end_s": 15.209,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 5,
+      "line_id": "L06",
+      "start_s": 15.209,
+      "end_s": 17.405,
+      "source": "wifi_multipath",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 6,
+      "line_id": "L07",
+      "start_s": 17.405,
+      "end_s": 20.346,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 7,
+      "line_id": "L08",
+      "start_s": 20.346,
+      "end_s": 23.037,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 8,
+      "line_id": "L09",
+      "start_s": 23.037,
+      "end_s": 26.259,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 9,
+      "line_id": "L10",
+      "start_s": 26.259,
+      "end_s": 29.242,
+      "source": "wifi_csi",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 10,
+      "line_id": "L11",
+      "start_s": 29.242,
+      "end_s": 31.439,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 11,
+      "line_id": "L12",
+      "start_s": 31.439,
+      "end_s": 34.131,
+      "source": "wifi_wavefront",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 12,
+      "line_id": "L13",
+      "start_s": 34.131,
+      "end_s": 37.072,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 13,
+      "line_id": "L14",
+      "start_s": 37.072,
+      "end_s": 39.805,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 14,
+      "line_id": "L15",
+      "start_s": 39.805,
+      "end_s": 43.134,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 15,
+      "line_id": "L16",
+      "start_s": 43.134,
+      "end_s": 45.584,
+      "source": "wifi_field_anatomy",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 16,
+      "line_id": "L16",
+      "start_s": 45.584,
+      "end_s": 46.675,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 17,
+      "line_id": "L17",
+      "start_s": 46.675,
+      "end_s": 48.787,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 18,
+      "line_id": "L18",
+      "start_s": 48.787,
+      "end_s": 51.944,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 19,
+      "line_id": "L19",
+      "start_s": 51.944,
+      "end_s": 53.971,
+      "source": "wifi_body",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.65,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 20,
+      "line_id": "L20",
+      "start_s": 53.971,
+      "end_s": 56.51,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "push_in",
+      "zoom": 1.18,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 21,
+      "line_id": "L21",
+      "start_s": 56.51,
+      "end_s": 59.621,
+      "source": "wifi_wavefront",
+      "scale": "CU",
+      "camera": "pan_right",
+      "zoom": 1.85,
+      "focal": [
+        0.66,
+        0.5
+      ],
+      "transition_in": "zoom_through"
+    },
+    {
+      "index": 22,
+      "line_id": "L22",
+      "start_s": 59.621,
+      "end_s": 62.202,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "pull_back",
+      "zoom": 1.42,
+      "focal": [
+        0.5,
+        0.46
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 23,
+      "line_id": "L23",
+      "start_s": 62.202,
+      "end_s": 64.318,
+      "source": "wifi_csi",
+      "scale": "MACRO",
+      "camera": "macro_track",
+      "zoom": 2.35,
+      "focal": [
+        0.42,
+        0.62
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 24,
+      "line_id": "L24",
+      "start_s": 64.318,
+      "end_s": 67.024,
+      "source": "anchor",
+      "scale": "WS",
+      "camera": "pan_left",
+      "zoom": 1.3,
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 25,
+      "line_id": "L25",
+      "start_s": 67.024,
+      "end_s": 69.139,
+      "source": "wifi_body",
+      "scale": "MACRO",
+      "camera": "push_in",
+      "zoom": 2.0,
+      "focal": [
+        0.38,
+        0.48
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 26,
+      "line_id": "L26",
+      "start_s": 69.139,
+      "end_s": 71.333,
+      "source": "anchor",
+      "scale": "MS",
+      "camera": "tilt_down",
+      "zoom": 1.55,
+      "focal": [
+        0.62,
+        0.58
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 27,
+      "line_id": "L27",
+      "start_s": 71.333,
+      "end_s": 74.021,
+      "source": "wifi_csi",
+      "scale": "WS",
+      "camera": "orbit",
+      "zoom": 1.22,
+      "focal": [
+        0.5,
+        0.64
+      ],
+      "transition_in": "cut"
+    },
+    {
+      "index": 28,
+      "line_id": "L28",
+      "start_s": 74.021,
+      "end_s": 77.351,
+      "source": "anchor",
+      "scale": "MACRO",
+      "camera": "pull_back",
+      "zoom": 2.2,
+      "focal": [
+        0.34,
+        0.56
+      ],
+      "transition_in": "zoom_through"
+    }
+  ]
+}

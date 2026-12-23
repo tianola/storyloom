@@ -1,0 +1,467 @@
+{
+  "summary": {
+    "slug": "first-webcam-coffee",
+    "version": "v2",
+    "title": "First Webcam Watched Only Coffee",
+    "file": "F:\\AI-PROJECTS\\longform-explainer\\work\\first-webcam-coffee-v2\\first-webcam-coffee-v2-en.mp4",
+    "duration_s": 69.823,
+    "words": 253,
+    "wpm": 217.4,
+    "words_first_6s": 24,
+    "words_first_30s": 107,
+    "events": 39,
+    "events_per_min": 33.51,
+    "word_sync": {
+      "median_dist_s": 0.025,
+      "within_0_3_pct": 100.0,
+      "words": 253
+    },
+    "max_still_s": 0.4,
+    "dark_median_pct": 70.4,
+    "loudness": {
+      "lufs_i": -14.08,
+      "true_peak_dbtp": -1.47,
+      "lra": 1.0
+    },
+    "hook": {
+      "events_first_6s": 3,
+      "events_first_12s": 6,
+      "first_event_t": 1.3
+    },
+    "gates": {
+      "qc": "PASS",
+      "density": "PASS",
+      "narration": "PASS",
+      "three_d": "PASS",
+      "captions_tokens_equal_script": true,
+      "asr": "PASS"
+    },
+    "final_ok": true,
+    "qc_findings": [],
+    "density_failed_gaps": [],
+    "narration_findings": [],
+    "three_d_metrics": {
+      "width": 1080,
+      "height": 1920,
+      "detail_pct": 4.502,
+      "dark_pct": 51.95,
+      "median_luma": 0.1785,
+      "tonal_spread": 0.5601,
+      "colour_bins": 483,
+      "sparse_pct": 58.3,
+      "accent_pct": 6.146
+    },
+    "asr_wer_pct": 5.62
+  },
+  "measured": {
+    "file": "first-webcam-coffee-v2-en.mp4",
+    "duration_s": 69.823,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "codec": "h264",
+    "audio_codec": "aac",
+    "audio_channels": 2,
+    "audio_sample_rate": 48000,
+    "audio_bit_rate": 253899,
+    "subtitle_streams": 1,
+    "subtitle_languages": [
+      "eng"
+    ],
+    "motion_events": [
+      {
+        "t": 1.3,
+        "strength": 1.84
+      },
+      {
+        "t": 2.9,
+        "strength": 2.16
+      },
+      {
+        "t": 5.2,
+        "strength": 1.64
+      },
+      {
+        "t": 6.7,
+        "strength": 3.62
+      },
+      {
+        "t": 8.5,
+        "strength": 3.81
+      },
+      {
+        "t": 10.9,
+        "strength": 2.59
+      },
+      {
+        "t": 12.0,
+        "strength": 1.94
+      },
+      {
+        "t": 13.2,
+        "strength": 2.4
+      },
+      {
+        "t": 16.0,
+        "strength": 1.97
+      },
+      {
+        "t": 17.6,
+        "strength": 1.88
+      },
+      {
+        "t": 19.7,
+        "strength": 2.45
+      },
+      {
+        "t": 20.9,
+        "strength": 2.65
+      },
+      {
+        "t": 23.6,
+        "strength": 1.86
+      },
+      {
+        "t": 25.0,
+        "strength": 1.99
+      },
+      {
+        "t": 27.7,
+        "strength": 2.22
+      },
+      {
+        "t": 29.0,
+        "strength": 1.79
+      },
+      {
+        "t": 30.2,
+        "strength": 2.55
+      },
+      {
+        "t": 32.7,
+        "strength": 2.72
+      },
+      {
+        "t": 33.7,
+        "strength": 2.69
+      },
+      {
+        "t": 35.6,
+        "strength": 3.02
+      },
+      {
+        "t": 37.5,
+        "strength": 2.0
+      },
+      {
+        "t": 39.7,
+        "strength": 2.11
+      },
+      {
+        "t": 40.9,
+        "strength": 1.71
+      },
+      {
+        "t": 42.3,
+        "strength": 1.96
+      },
+      {
+        "t": 44.7,
+        "strength": 2.1
+      },
+      {
+        "t": 46.3,
+        "strength": 3.16
+      },
+      {
+        "t": 48.3,
+        "strength": 1.97
+      },
+      {
+        "t": 50.5,
+        "strength": 2.33
+      },
+      {
+        "t": 51.7,
+        "strength": 2.44
+      },
+      {
+        "t": 53.8,
+        "strength": 1.89
+      },
+      {
+        "t": 55.0,
+        "strength": 2.1
+      },
+      {
+        "t": 56.4,
+        "strength": 2.58
+      },
+      {
+        "t": 57.4,
+        "strength": 3.18
+      },
+      {
+        "t": 58.5,
+        "strength": 2.75
+      },
+      {
+        "t": 59.6,
+        "strength": 1.57
+      },
+      {
+        "t": 61.7,
+        "strength": 3.29
+      },
+      {
+        "t": 63.8,
+        "strength": 1.64
+      },
+      {
+        "t": 65.9,
+        "strength": 1.7
+      },
+      {
+        "t": 67.1,
+        "strength": 2.37
+      }
+    ],
+    "events_per_min": 33.51,
+    "still_share_pct": 38.31,
+    "max_still_s": 0.4,
+    "still_runs": [
+      [
+        6.1,
+        6.5
+      ],
+      [
+        32.3,
+        32.6
+      ]
+    ],
+    "dark_median_pct": 70.4,
+    "loudness": {
+      "lufs_i": -14.08,
+      "true_peak_dbtp": -1.47,
+      "lra": 1.0
+    },
+    "color": {
+      "saturation_mean": 0.329,
+      "black_clip_pct": 6.93,
+      "white_clip_pct": 0.0
+    },
+    "word_sync": {
+      "median_dist_s": 0.025,
+      "within_0_3_pct": 100.0,
+      "words": 253
+    },
+    "hook": {
+      "events_first_6s": 3,
+      "events_first_12s": 6,
+      "first_event_t": 1.3
+    }
+  },
+  "density": {
+    "verdict": "PASS",
+    "failed_gaps": [],
+    "gaps": {
+      "materials": {
+        "pass": true,
+        "detail": "10 anchor kinds / 48 procedural PBR materials in 3D manifest (min 5 kinds or 18 materials)"
+      },
+      "depth_light_shadow_reflection": {
+        "pass": true,
+        "detail": "theme=corridor 3-layer parallax set, practicals, contact shadows, floor reflection; 3D layers ['foreground', 'midground', 'background']"
+      },
+      "set_dressing": {
+        "pass": true,
+        "detail": "31 distinct overlay/dressing elements / 226 3D set objects (min 10 overlays or 90 objects)"
+      },
+      "anchor_anatomy": {
+        "pass": true,
+        "detail": "10/27 lines open/explode anchor anatomy (37%, min 20%); 3D internal parts 68 (min 8)"
+      },
+      "micro_animation": {
+        "pass": true,
+        "detail": "max still 0.4s (max 2.0s); continuous micro-motion declared every line"
+      },
+      "typography": {
+        "pass": true,
+        "detail": "labels 27/27 lines, 6 hero numbers, word-by-word captions"
+      },
+      "sound_hits": {
+        "pass": true,
+        "detail": "27/27 events carry a declared sound hit on the trigger word"
+      },
+      "human_scale": {
+        "pass": true,
+        "detail": "10/27 lines carry hand/figure/scale (37%, min 15%); 3D human-scale set/dressing objects 123 (sofa/mug/car/cup scale cues, min 10)"
+      },
+      "grade_grain_vignette": {
+        "pass": true,
+        "detail": "one shared finish pass: grade + vignette + cycling grain (storyloom.finish, engine/hybrid)"
+      },
+      "event_density": {
+        "pass": true,
+        "detail": "33.51 motion events/min (min 15.0 for short)"
+      },
+      "word_lock": {
+        "pass": true,
+        "detail": "median 0.025s, 100.0% within 0.3s"
+      },
+      "loudness": {
+        "pass": true,
+        "detail": "-14.08 LUFS, TP -1.47 dBTP"
+      },
+      "dark_base": {
+        "pass": true,
+        "detail": "dark median 70.4% (min 40.0%)"
+      },
+      "packaging": {
+        "pass": true,
+        "detail": "title 5 words, thumbnail 2 words, 1 sources"
+      }
+    },
+    "mode": "short",
+    "lines": 27,
+    "anchor_kinds": [
+      "auction",
+      "boxes",
+      "browser",
+      "corridor",
+      "crt",
+      "phonecall",
+      "pot",
+      "rig",
+      "tv",
+      "world"
+    ],
+    "overlay_kinds": 31
+  },
+  "narration": {
+    "verdict": "PASS",
+    "findings": [],
+    "measured": {
+      "words": 253,
+      "duration_s": 69.823,
+      "wpm": 217.4,
+      "words_first_6s": 24,
+      "words_first_30s": 107,
+      "first_word_s": 0.037,
+      "last_word_end_s": 69.077,
+      "max_word_gap_s": 0.125
+    },
+    "thresholds": {
+      "min_wpm": 205.0,
+      "target_wpm": 211.0,
+      "min_words_30s": 100,
+      "min_words_6s": 21,
+      "max_first_word_s": 0.2
+    }
+  },
+  "three_d": {
+    "verdict": "PASS",
+    "profile": "final",
+    "checks": [
+      {
+        "name": "objects>=min",
+        "ok": true,
+        "value": 226,
+        "threshold": 90
+      },
+      {
+        "name": "materials>=min",
+        "ok": true,
+        "value": 48,
+        "threshold": 18
+      },
+      {
+        "name": "depth_layers>=3",
+        "ok": true,
+        "value": [
+          "foreground",
+          "midground",
+          "background"
+        ],
+        "threshold": 3
+      },
+      {
+        "name": "internal_parts>=min",
+        "ok": true,
+        "value": 68,
+        "threshold": 8
+      },
+      {
+        "name": "hidden_parts>=min",
+        "ok": true,
+        "value": 5,
+        "threshold": 3
+      },
+      {
+        "name": "animated>=min",
+        "ok": true,
+        "value": 12,
+        "threshold": 4
+      },
+      {
+        "name": "engine_is_eevee",
+        "ok": true,
+        "value": "BLENDER_EEVEE_NEXT",
+        "threshold": "BLENDER_EEVEE_NEXT"
+      },
+      {
+        "name": "resolution_final",
+        "ok": true,
+        "value": "1080x1920",
+        "threshold": "1080x1920"
+      },
+      {
+        "name": "detail_pct>=min",
+        "ok": true,
+        "value": 4.502,
+        "threshold": 2.2
+      },
+      {
+        "name": "tonal_spread>=min",
+        "ok": true,
+        "value": 0.5601,
+        "threshold": 0.28
+      },
+      {
+        "name": "colour_bins>=min",
+        "ok": true,
+        "value": 483,
+        "threshold": 140
+      },
+      {
+        "name": "dark_pct<=max",
+        "ok": true,
+        "value": 51.95,
+        "threshold": 88.0
+      },
+      {
+        "name": "sparse_pct<=max",
+        "ok": true,
+        "value": 58.3,
+        "threshold": 62.0
+      },
+      {
+        "name": "accent_in_band",
+        "ok": true,
+        "value": 6.146,
+        "threshold": "0.05-18.0"
+      }
+    ],
+    "metrics": {
+      "width": 1080,
+      "height": 1920,
+      "detail_pct": 4.502,
+      "dark_pct": 51.95,
+      "median_luma": 0.1785,
+      "tonal_spread": 0.5601,
+      "colour_bins": 483,
+      "sparse_pct": 58.3,
+      "accent_pct": 6.146
+    }
+  }
+}

@@ -33,6 +33,8 @@ sys.path.insert(0, str(ROOT))
 
 from workflow import storyboard as timing  # noqa: E402  (the builder's own shot timing)
 from workflow.config import style_contract  # noqa: E402
+from workflow.episode import (manifest_path, resolved_cut, shot_lengths_path,  # noqa: E402
+                              shots_path, storyboard_path, word_timing_path)
 
 
 def rules():
@@ -67,8 +69,8 @@ def beat_shots(spec, seconds, words=(), catalog=None):
     return sorted((s["start"], "to" in s) for s in planned)
 
 
-def plan_events_from_cut(episode, cut):
-    """The same events, read off a resolved cut list instead of shots.json and the beat clock.
+def plan_events_from_cut(episode, cut, lang="en"):
+    """The same events, read off a resolved cut list instead of shots[-en].json and the beat clock.
 
     Every shot change is a cut: a change of source is a whoosh (or a thud across the archive edge),
     a change of view inside one beat a hit. A shot that travels to another view (`source.to`) for
@@ -79,9 +81,10 @@ def plan_events_from_cut(episode, cut):
     """
     from edit import cutlist
     episode = Path(episode)
-    read = lambda name: json.loads((episode / name).read_text(encoding="utf-8"))
-    manifest = read("vo/manifest.json")
-    board = read("storyboard.json")["beats"] if (episode / "storyboard.json").exists() else {}
+    read = lambda path: json.loads(path.read_text(encoding="utf-8"))
+    manifest = read(manifest_path(episode, lang))
+    board_path = storyboard_path(episode, lang)
+    board = read(board_path)["beats"] if board_path.exists() else {}
     rooms_by_scene = rules()["rooms"]
     ev = {"cuts": [], "travels": [], "actions": [], "rooms": [], "reversal": None, "sfx": []}
     shots = cut["shots"]
@@ -124,19 +127,21 @@ def plan_events_from_cut(episode, cut):
     return ev
 
 
-def plan_events(episode):
+def plan_events(episode, lang="en"):
     """-> {"cuts": [(t, kind)], "travels": [(t0, t1)], "actions": [t], "rooms": [(t0, t1, room)],
            "reversal": t | None} in film seconds."""
     episode = Path(episode)
-    from workflow.episode import resolved_cut
-    cut = resolved_cut(episode)
+    cut = resolved_cut(episode, lang)
     if cut is not None:
-        return plan_events_from_cut(episode, cut)
-    read = lambda name: json.loads((episode / name).read_text(encoding="utf-8"))
-    manifest, shots = read("vo/manifest.json"), read("shots.json")
-    board = read("storyboard.json")["beats"] if (episode / "storyboard.json").exists() else {}
-    lengths = read("shot_lengths.json") if (episode / "shot_lengths.json").exists() else {}
-    words = read("word_timing.json") if (episode / "word_timing.json").exists() else {}
+        return plan_events_from_cut(episode, cut, lang)
+    read = lambda path: json.loads(path.read_text(encoding="utf-8"))
+    manifest, shots = read(manifest_path(episode, lang)), read(shots_path(episode, lang))
+    board_path = storyboard_path(episode, lang)
+    board = read(board_path)["beats"] if board_path.exists() else {}
+    lengths_path = shot_lengths_path(episode, lang)
+    lengths = read(lengths_path) if lengths_path.exists() else {}
+    words_path = word_timing_path(episode, lang)
+    words = read(words_path) if words_path.exists() else {}
     rooms_by_scene = rules()["rooms"]
     catalog = timing.load_catalog()
     ev = {"cuts": [], "travels": [], "actions": [], "rooms": [], "reversal": None}
@@ -537,8 +542,11 @@ def music_drops(ev):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=Path, required=True)
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to design for (default en: manifest-en.json, "
+                         "shots-en.json, storyboard-en.json)")
     args = ap.parse_args(argv)
-    ev = plan_events(args.episode)
+    ev = plan_events(args.episode, args.lang)
     print(f"{len(ev['cuts'])} cuts ({sum(k == 'hit' for _, k in ev['cuts'])} inside beats), "
           f"{len(ev['travels'])} travelling moves, {len(ev['actions'])} actions, {len(ev['rooms'])} rooms, "
           f"reversal at {ev['reversal']}")

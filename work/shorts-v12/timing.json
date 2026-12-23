@@ -1,0 +1,389 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "duration_s": 115.2,
+ "voice_duration_s": 114.35,
+ "voice_speed": 1.0,
+ "wpm": 124.45,
+ "anchors": {
+  "router": 1.741,
+  "camera": 2.766,
+  "moving": 3.266,
+  "home": 5.241,
+  "p1_plant": 4.641,
+  "p1_payoff": 107.137,
+  "body": 9.491,
+  "bounces": 13.113,
+  "walls": 13.913,
+  "furniture": 14.513,
+  "floors": 15.213,
+  "people": 15.888,
+  "measures": 17.688,
+  "csi": 24.063,
+  "walk": 25.517,
+  "changes": 27.592,
+  "breathing": 29.742,
+  "alerts": 36.192,
+  "disrupted": 40.042,
+  "devices": 41.592,
+  "further": 44.531,
+  "but_researchers": 43.106,
+  "mit": 46.756,
+  "skeleton": 49.331,
+  "wall": 51.231,
+  "custom": 55.031,
+  "thousand": 56.381,
+  "cmu": 58.652,
+  "twentyfour": 61.002,
+  "transmitters": 64.352,
+  "receivers": 65.552,
+  "lab": 69.777,
+  "training": 72.752,
+  "placement": 73.402,
+  "access": 74.627,
+  "september": 79.833,
+  "standard": 83.333,
+  "ieee": 90.108,
+  "amendment": 93.383,
+  "request": 85.108,
+  "feedback": 87.108,
+  "presence": 87.933,
+  "wellness": 95.162,
+  "security": 95.862,
+  "occupancy": 96.737,
+  "routines": 100.387,
+  "sensor": 110.187,
+  "fingerprint": 112.187,
+  "controls": 113.112,
+  "enabled": 113.862,
+  "check": 111.312
+ },
+ "shots": [
+  [
+   "V7-01",
+   0.0,
+   2.716,
+   "router",
+   "object",
+   "router",
+   "open",
+   "the router is the named subject, so it fills the frame alone"
+  ],
+  [
+   "V7-02",
+   2.716,
+   8.741,
+   "signal_field",
+   "object",
+   "moving",
+   "dolly",
+   "moving is named before any body, so the field disturbance is shown"
+  ],
+  [
+   "V7-03",
+   8.741,
+   12.663,
+   "body",
+   "person",
+   "body",
+   "track",
+   "the body is named, so the body enters large in profile"
+  ],
+  [
+   "V7-04",
+   12.663,
+   15.438,
+   "wall_sofa",
+   "object",
+   "walls",
+   "dolly",
+   "walls and furniture are named, so one reflection surface fills frame"
+  ],
+  [
+   "V7-05",
+   15.438,
+   16.838,
+   "floor_body",
+   "person",
+   "floors",
+   "dolly",
+   "floors then people are named, so the path lands on the body"
+  ],
+  [
+   "V7-06",
+   16.838,
+   22.013,
+   "receiver",
+   "object",
+   "measures",
+   "track",
+   "the receiver measures, so the receiver is the subject"
+  ],
+  [
+   "V7-07",
+   22.013,
+   25.417,
+   "csi",
+   "macro",
+   "CSI",
+   "dolly",
+   "channel state information is named, so the bars fill the frame"
+  ],
+  [
+   "V7-08",
+   25.417,
+   29.092,
+   "body_walk",
+   "person",
+   "Walk",
+   "dolly",
+   "walking changes the pattern, so body large with CSI behind it"
+  ],
+  [
+   "V7-09",
+   29.092,
+   33.462,
+   "chest",
+   "macro",
+   "breathing",
+   "dolly",
+   "breathing is the event, so the torso fills the frame"
+  ],
+  [
+   "V7-10",
+   33.462,
+   38.142,
+   "gateway_alert",
+   "object",
+   "alerts",
+   "dolly",
+   "gateways turn changes into alerts, so the alert UI is the subject"
+  ],
+  [
+   "V7-11",
+   38.142,
+   43.056,
+   "tx_body_rx",
+   "object",
+   "disrupted",
+   "dolly",
+   "disrupted signals between devices, so TX body RX in depth"
+  ],
+  [
+   "V7-12",
+   43.056,
+   48.031,
+   "body_lab",
+   "person",
+   "further",
+   "cut",
+   "researchers pushed further is a change of world, hard cut to lab"
+  ],
+  [
+   "V7-13",
+   48.031,
+   50.781,
+   "skeleton",
+   "person",
+   "skeleton",
+   "track",
+   "reflections became a walking skeleton, built on the body"
+  ],
+  [
+   "V7-14",
+   50.781,
+   58.502,
+   "wall_skeleton",
+   "person",
+   "wall",
+   "track",
+   "it worked through a wall, skeleton behind the partition"
+  ],
+  [
+   "V7-15",
+   58.502,
+   64.122,
+   "body_regions",
+   "person",
+   "twenty-four",
+   "cut",
+   "Carnegie Mellon is a different study, hard cut to the mapped body"
+  ],
+  [
+   "V7-16",
+   64.122,
+   68.727,
+   "lab_array",
+   "person",
+   "transmitters",
+   "dolly",
+   "three transmitters and three receivers must be countable"
+  ],
+  [
+   "V7-17",
+   68.727,
+   79.383,
+   "router_home",
+   "object",
+   "lab",
+   "dolly",
+   "same room controlled lab, lab withdraws to the home router"
+  ],
+  [
+   "V7-18",
+   79.383,
+   84.428,
+   "document",
+   "macro",
+   "standard",
+   "cut",
+   "the official standard is a new act, hard cut to the document"
+  ],
+  [
+   "V7-19",
+   84.428,
+   94.662,
+   "devices",
+   "object",
+   "request",
+   "dolly",
+   "devices request and exchange feedback, two devices in depth"
+  ],
+  [
+   "V7-20",
+   94.662,
+   98.837,
+   "uses",
+   "person",
+   "wellness",
+   "dolly",
+   "wellness security occupancy are three states, shown in turn"
+  ],
+  [
+   "V7-21",
+   98.837,
+   105.837,
+   "timeline",
+   "object",
+   "routines",
+   "cut",
+   "routines become data in private spaces, privacy darken cut"
+  ],
+  [
+   "V7-22",
+   105.837,
+   111.512,
+   "room",
+   "payoff",
+   "sensor",
+   "dolly",
+   "the room itself becomes the sensor, the one wide payoff"
+  ],
+  [
+   "V7-23",
+   111.512,
+   115.2,
+   "gateway_toggle",
+   "object",
+   "switch",
+   "cut",
+   "who controls the switch, locked on the real toggle at the end"
+  ]
+ ],
+ "walk_segments": [
+  [
+   "walk_hook",
+   3.266,
+   4.026,
+   2.11,
+   -1
+  ],
+  [
+   "walk_body",
+   9.491,
+   10.784,
+   1.2,
+   -1
+  ],
+  [
+   "walk_room",
+   25.517,
+   27.354,
+   -0.35,
+   1
+  ],
+  [
+   "walk_mit",
+   43.106,
+   44.72,
+   -1.55,
+   1
+  ],
+  [
+   "walk_wall",
+   48.981,
+   50.681,
+   0.38,
+   1
+  ]
+ ],
+ "stand_spans": [
+  [
+   0.0,
+   3.266,
+   2.11,
+   -68,
+   "edge of field, router shot"
+  ],
+  [
+   4.026,
+   9.491,
+   1.2,
+   -68,
+   "after the step on moving"
+  ],
+  [
+   10.784,
+   25.517,
+   -0.35,
+   0,
+   "centre of TX-RX path"
+  ],
+  [
+   27.354,
+   43.106,
+   1.85,
+   0,
+   "walk stop, breathing, alert"
+  ],
+  [
+   44.72,
+   48.981,
+   0.38,
+   90,
+   "MIT stand, skeleton builds"
+  ],
+  [
+   50.681,
+   58.502,
+   2.42,
+   90,
+   "behind the wall"
+  ],
+  [
+   58.502,
+   79.383,
+   0.15,
+   0,
+   "CMU cut: regions, array, caveat"
+  ],
+  [
+   79.383,
+   115.2,
+   0.45,
+   0,
+   "standard cut: devices, uses, payoff"
+  ]
+ ]
+}

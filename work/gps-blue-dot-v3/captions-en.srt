@@ -1,0 +1,142 @@
+1
+00:00:00,040 --> 00:00:02,923
+This blue dot only works because Einstein
+was right about time.
+
+2
+00:00:02,960 --> 00:00:05,985
+Above it, satellite clocks gain
+thirty-eight microseconds every single
+
+3
+00:00:06,010 --> 00:00:06,251
+day.
+
+4
+00:00:06,291 --> 00:00:08,576
+Your phone is not really asking satellites
+where you are.
+
+5
+00:00:08,638 --> 00:00:11,307
+It listens to precise times broadcast from
+orbit overhead.
+
+6
+00:00:11,347 --> 00:00:14,166
+Each signal travels at light speed toward
+your receiver below.
+
+7
+00:00:14,202 --> 00:00:17,685
+Tiny arrival differences become distances
+from several satellites above.
+
+8
+00:00:17,725 --> 00:00:20,650
+Geometry turns those distances into one
+position on Earth.
+
+9
+00:00:20,734 --> 00:00:23,488
+Satellites orbit about twenty thousand
+kilometres above the Earth.
+
+10
+00:00:23,525 --> 00:00:25,920
+They circle the planet roughly twice every
+single day.
+
+11
+00:00:25,960 --> 00:00:28,587
+Each carries an atomic clock built for
+nanosecond timing.
+
+12
+00:00:28,652 --> 00:00:31,659
+Useful fixes need timing accurate within
+thirty nanoseconds.
+
+13
+00:00:31,696 --> 00:00:34,262
+But motion makes satellite clocks tick
+slightly slower daily.
+
+14
+00:00:34,301 --> 00:00:36,885
+Weaker gravity makes those same clocks
+tick faster instead.
+
+15
+00:00:36,922 --> 00:00:39,850
+The second effect wins by thirty-eight
+microseconds every day.
+
+16
+00:00:39,913 --> 00:00:43,038
+Thirty-eight microseconds equals
+thirty-eight thousand nanoseconds of
+
+17
+00:00:43,088 --> 00:00:43,371
+error.
+
+18
+00:00:43,411 --> 00:00:46,358
+That is enormous beside the precision
+navigation actually needs.
+
+19
+00:00:46,394 --> 00:00:48,938
+That sounds tiny until light turns time
+into distance.
+
+20
+00:00:48,979 --> 00:00:51,712
+Ignore relativity, and position errors
+pile up fast daily.
+
+21
+00:00:51,752 --> 00:00:54,656
+One classic estimate reaches roughly ten
+kilometres each day.
+
+22
+00:00:54,718 --> 00:00:57,088
+So engineers set satellite clocks slow
+before launch day.
+
+23
+00:00:57,128 --> 00:00:59,776
+In orbit, relativity pushes them back
+toward correct time.
+
+24
+00:00:59,816 --> 00:01:03,019
+Receivers also apply corrections using
+orbital data they receive.
+
+25
+00:01:03,059 --> 00:01:05,856
+Ground stations monitor satellites and
+adjust their clocks too.
+
+26
+00:01:05,893 --> 00:01:08,587
+That hidden maintenance keeps the whole
+timing system honest.
+
+27
+00:01:08,624 --> 00:01:10,784
+Timing would rot, and every distance would
+rot too.
+
+28
+00:01:10,821 --> 00:01:12,747
+The blue dot would wander away from your
+street.
+
+29
+00:01:12,809 --> 00:01:15,691
+So navigation is relativity, hidden inside
+an everyday map.

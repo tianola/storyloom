@@ -83,7 +83,7 @@ def place_words(text, start, end):
     return out
 
 
-def exact_marks(episode, u, lang="el"):
+def exact_marks(episode, u, lang="en"):
     """[(word, start, end)] from vo/word_marks[-en].json (tools/word_marks.py) when they were read from
     exactly this wav and this text; None otherwise, and the estimate is used."""
     suffix = "-en" if lang == "en" else ""
@@ -99,7 +99,7 @@ def exact_marks(episode, u, lang="el"):
     return [tuple(w) for w in entry["words"]]
 
 
-def word_timings(episode, manifest=None, lang="el"):
+def word_timings(episode, manifest=None, lang="en"):
     """Every word in film seconds: exact marks from the voice model where they match the audio,
     else spread by length across the voiced span."""
     episode = Path(episode)
@@ -122,26 +122,50 @@ def word_timings(episode, manifest=None, lang="el"):
     return words
 
 
-def beat_word_timing(episode, words):
-    """{beat: [{"word", "start"}]} with starts relative to the first word of the beat's utterances.
+def beat_word_timing(episode, words, lang="en"):
+    """{beat: [{"word", "start", "end", "uid"}]} with starts relative to the first word of the beat's utterances.
 
     For a cut-list episode a beat's clock starts at its frame 0 (`cutlist.beat_spans` origin), and
     its words are those spoken while it is on screen — a line can now span several beats.
+    The shot table is keyed by utterance ids shared across languages, so when the requested
+    language has no table yet the Greek one stands in, exactly as `qc_script.beat_texts` does.
     """
     from edit import cutlist
-    cut = cutlist.episode_cut(episode)
+    from workflow.episode import shots_path
+    cut = cutlist.episode_cut(episode, lang)
     if cut is not None:
         out = {}
         for name, span in cutlist.beat_spans(cut).items():
-            out[name] = [{"word": w["word"], "start": round(w["start"] - span["origin"], 3)}
+            out[name] = [{"word": w["word"], "start": round(w["start"] - span["origin"], 3),
+                          "end": round(w.get("end", w["start"]) - span["origin"], 3), "uid": w["uid"]}
                          for w in words if span["start"] - 0.05 <= w["start"] < span["end"]]
         return out
-    shots = json.loads((Path(episode) / "shots.json").read_text(encoding="utf-8"))
+    table = shots_path(episode, lang)
+    if not table.exists() and lang != "el":
+        table = shots_path(episode, "el")
+    shots = json.loads(table.read_text(encoding="utf-8"))
     out, origin = {}, {}
+    # a split line plays over two visuals: words before the split second
+    # belong to the first part, the rest to the second, each on its own clock
+    line_start = {}
     for w in words:
-        name = shots[w["uid"]]["name"]
-        origin.setdefault(name, w["start"])
-        out.setdefault(name, []).append({"word": w["word"], "start": round(w["start"] - origin[name], 3)})
+        line_start.setdefault(w["uid"], w["start"])
+    for w in words:
+        record = shots[w["uid"]]
+        name, offset = record["name"], 0.0
+        split = record.get("split") or []
+        if len(split) > 1:
+            rel = w["start"] - line_start[w["uid"]]
+            edge = float(split[0].get("seconds") or 0.0)
+            if rel >= edge:
+                name, offset = split[1]["name"], edge
+        origin.setdefault(name, line_start[w["uid"]] + offset)
+        # uid/end ride along so word-lock anchors (word:x@uNNN, word:x:end,
+        # workflow/word_lock.py) resolve inside a beat, not just word:x
+        out.setdefault(name, []).append({"word": w["word"],
+                                         "start": round(w["start"] - origin[name], 3),
+                                         "end": round(w.get("end", w["start"]) - origin[name], 3),
+                                         "uid": w["uid"]})
     return out
 
 
@@ -183,8 +207,10 @@ def cues(words):
             flush()
     flush()
     for i, cue in enumerate(out):
+        # exact word marks can end a cue after the next cue starts; the next
+        # start is a hard limit, MIN_CUE_S only extends into free space
         limit = out[i + 1][0] - 0.04 if i + 1 < len(out) else cue[1] + MIN_CUE_S
-        cue[1] = max(cue[1], min(cue[0] + MIN_CUE_S, limit))
+        cue[1] = min(max(cue[1], cue[0] + MIN_CUE_S), max(limit, cue[0] + 0.04))
     return [tuple(c) for c in out]
 
 
@@ -208,15 +234,19 @@ def write_vtt(cue_list, path):
     Path(path).write_text(body, encoding="utf-8")
 
 
-def write_all(episode, manifest=None, lang="el"):
+def write_all(episode, manifest=None, lang="en"):
     """Write every caption artefact for an episode; returns the .srt path."""
     episode = Path(episode)
     suffix = "-en" if lang == "en" else ""
     words = word_timings(episode, manifest, lang)
     vo = episode / "vo"
     (vo / f"words{suffix}.json").write_text(json.dumps(words, indent=1), encoding="utf-8")
-    if (episode / "shots.json").exists() or (episode / "cut.json").exists():
-        (episode / f"word_timing{suffix}.json").write_text(json.dumps(beat_word_timing(episode, words), indent=1), encoding="utf-8")
+    from workflow.episode import cut_path, shots_path
+    has_table = (shots_path(episode, lang).exists() or cut_path(episode, lang).exists()
+                 or shots_path(episode, "el").exists() or cut_path(episode, "el").exists())
+    if has_table:
+        (episode / f"word_timing{suffix}.json").write_text(
+            json.dumps(beat_word_timing(episode, words, lang), indent=1), encoding="utf-8")
     cue_list = cues(words)
     write_srt(cue_list, vo / f"captions{suffix}.srt")
     write_vtt(cue_list, vo / f"captions{suffix}.vtt")
@@ -233,7 +263,7 @@ def caption_language_tag(lang):
     return {"el": "ell", "en": "eng"}.get(lang, "eng")
 
 
-def attach(master, srt, output, burn=False, lang="el"):
+def attach(master, srt, output, burn=False, lang="en"):
     """Copy `master` to `output` with the captions as a soft stream, or burned into the picture."""
     master, srt, output = Path(master), Path(srt), Path(output)
     if burn:
@@ -255,8 +285,8 @@ def attach(master, srt, output, burn=False, lang="el"):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=Path, required=True)
-    ap.add_argument("--lang", choices=["el", "en"], default="el",
-                    help="language variant to caption (default el)")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to caption (default en)")
     ap.add_argument("--attach", type=Path, help="a master to copy with captions added")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--burn", action="store_true")

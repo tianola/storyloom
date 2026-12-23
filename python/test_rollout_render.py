@@ -519,7 +519,7 @@ class TestEpisodeSelection(unittest.TestCase):
         R.subprocess = self._orig_subprocess
 
     def test_every_path_is_read_off_the_episode_named_on_the_command_line(self):
-        ep = R.select_episode("episode-vostok", root=self.tmp)
+        ep = R.select_episode("episode-vostok", root=self.tmp, lang="el")
         expected = {
             "EPISODE": ep,
             "BEATS": ep / "renders" / "3d",
@@ -552,11 +552,11 @@ class TestEpisodeSelection(unittest.TestCase):
         original = R.CONTRACT
         try:
             R.CONTRACT = renamed
-            R.select_episode("episode-vostok", root=self.tmp)
+            R.select_episode("episode-vostok", root=self.tmp, lang="el")
             self.assertEqual(R.ARCHIVE, self.episode / "renders" / "archive-footage")
         finally:
             R.CONTRACT = original
-        R.select_episode("episode-vostok", root=self.tmp)
+        R.select_episode("episode-vostok", root=self.tmp, lang="el")
         self.assertEqual(R.ARCHIVE, self.episode / declared)
 
     def test_an_episode_that_declares_no_builder_is_refused_naming_file_and_key(self):
@@ -564,7 +564,7 @@ class TestEpisodeSelection(unittest.TestCase):
         queue renders a film that is not the one its shot table describes."""
         self.document(rollout=None)
         with self.assertRaises(ValueError) as caught:
-            R.select_episode("episode-vostok", root=self.tmp)
+            R.select_episode("episode-vostok", root=self.tmp, lang="el")
         message = str(caught.exception)
         self.assertIn("episode.json", message)
         self.assertIn("rollout", message)
@@ -573,7 +573,7 @@ class TestEpisodeSelection(unittest.TestCase):
     def test_a_partial_rollout_block_names_the_keys_that_are_missing(self):
         self.document(rollout={"builder": self.ROLLOUT["builder"]})
         with self.assertRaises(ValueError) as caught:
-            R.select_episode("episode-vostok", root=self.tmp)
+            R.select_episode("episode-vostok", root=self.tmp, lang="el")
         message = str(caught.exception)
         self.assertIn("baseline", message)
         self.assertIn("finish_beats", message)
@@ -583,7 +583,7 @@ class TestEpisodeSelection(unittest.TestCase):
         otherwise exit non-zero per beat against a file that was never there."""
         (self.tmp / self.ROLLOUT["builder"]).unlink()
         with self.assertRaises(ValueError) as caught:
-            R.select_episode("episode-vostok", root=self.tmp)
+            R.select_episode("episode-vostok", root=self.tmp, lang="el")
         self.assertIn("vostok_beats.py", str(caught.exception))
 
     def test_the_ingest_stage_delegates_to_the_assembler(self):
@@ -593,7 +593,7 @@ class TestEpisodeSelection(unittest.TestCase):
             def __init__(self):
                 self.calls = []
 
-            def load_manifest(self, episode):
+            def load_manifest(self, episode, lang="en"):
                 return {"sampleRate": 24000, "totalSamples": 48000,
                         "utterances": [{"id": "u001", "file": "u001.wav", "samples": 48000}]}
 
@@ -606,7 +606,7 @@ class TestEpisodeSelection(unittest.TestCase):
         original = (R.assemble_episode, R.preflight_host)
         R.assemble_episode, R.preflight_host = fake, lambda: healthy_host(ROOT)
         try:
-            R.select_episode("episode-vostok", root=self.tmp)
+            R.select_episode("episode-vostok", root=self.tmp, lang="el")
             self.assertEqual(R.ingest(), 0)
         finally:
             R.assemble_episode, R.preflight_host = original
@@ -622,7 +622,7 @@ class TestEpisodeSelection(unittest.TestCase):
         class RefusingAssembler:
             called = False
 
-            def load_manifest(self, episode):
+            def load_manifest(self, episode, lang="en"):
                 RefusingAssembler.called = True
                 return {}
 
@@ -634,7 +634,7 @@ class TestEpisodeSelection(unittest.TestCase):
         R.assemble_episode, R.preflight_host = RefusingAssembler(), \
             lambda: healthy_host(ROOT, missing_executables=("ffmpeg",))
         try:
-            R.select_episode("episode-vostok", root=self.tmp)
+            R.select_episode("episode-vostok", root=self.tmp, lang="el")
             self.assertEqual(REFUSED, R.ingest())
             self.assertFalse(RefusingAssembler.called,
                              "the ingest ran on a machine the preflight had already refused")
@@ -646,13 +646,14 @@ class TestEpisodeSelection(unittest.TestCase):
 
     def test_the_assemble_step_hands_the_assembler_the_same_episode(self):
         """The renderer and the assembler must mean the same film or the master is a hybrid."""
-        R.select_episode("episode-vostok", root=self.tmp)
+        R.select_episode("episode-vostok", root=self.tmp, lang="el")
         R.QC.mkdir(parents=True, exist_ok=True)
         fake = TestGateStep.FakeSubprocess(0)
         R.subprocess = fake
         self.assertEqual(R.assemble(), 0)
         self.assertEqual(Path(fake.cmd[1]).name, "assemble_episode.py")
         self.assertEqual(fake.cmd[fake.cmd.index("--episode") + 1], str(self.episode))
+        self.assertEqual(fake.cmd[fake.cmd.index("--lang") + 1], "el")
 
     def test_an_invocation_without_an_episode_is_refused_before_any_stage_runs(self):
         """`--episode` is required, so a bare `render` cannot quietly pick last week's film."""
@@ -756,7 +757,7 @@ class TestMotionPreflight(unittest.TestCase):
 
     #140 put the machine's capabilities in a registry the workflow reads on every run — the
     user's «να τα διαβάζει κάθε φορά που τρέχει το workflow ώστε να είμαστε σίγουροι ότι θα
-    λειτουργούν». The motion phase needs Blender *and* manim, and both have been absent on this
+    λειτουργούν». The motion phase needs Blender (manim was removed in the 2026-12-18 remake), absent on this
     box before (#138 audited it, #139 installed it). The failure mode is not an error line: it is
     a driver spawning a Blender that cannot find its executable, or 19 3D beats rendered and only
     then discovered unmakeable diagram beats.
@@ -772,17 +773,15 @@ class TestMotionPreflight(unittest.TestCase):
             self.assertEqual(REFUSED, R.render())
             self.assertEqual(h.spawned, 0, "spawned a Blender the registry says is absent")
 
-    def test_a_machine_without_manim_never_starts_a_render(self):
-        """The diagram beats are part of what this stage owes, so its interpreter is checked too."""
+    def test_a_machine_without_manim_still_starts_a_render(self):
+        """Manim was removed in the remake; its absence must not block a rollout."""
         host = healthy_host(ROOT, missing_modules=["manim"])
         with Harness(self.tmp, alive=[False], beats=["a"], host=host) as h:
-            self.assertEqual(REFUSED, R.render())
-            self.assertEqual(h.spawned, 0, "started a rollout that cannot make half the shots")
+            self.assertEqual(0, R.render())
+            self.assertEqual(h.spawned, 1)
 
     def test_an_absent_optional_capability_does_not_stop_the_render(self):
-        """Only required capabilities refuse. `latex-for-mathtext` is optional, and no beat in
-        this episode uses MathTex — a gate that blocks on optional work is a gate people route
-        around."""
+        """Only required capabilities refuse; absent optional tools must not block a rollout."""
         host = healthy_host(ROOT, missing_executables=["xelatex", "pdflatex", "latex", "tectonic"])
         with Harness(self.tmp, alive=[False], beats=["a", "b"], host=host) as h:
             self.assertEqual(0, R.render())
@@ -820,9 +819,9 @@ class TestMotionPreflight(unittest.TestCase):
 
     def test_the_finish_queue_refuses_before_it_re_renders(self):
         with FinishHarness(self.tmp, alive=[False], beats=["a", "b"],
-                           host=healthy_host(ROOT, missing_modules=["manim"])) as h:
+                           host=healthy_host(ROOT, blender=False)) as h:
             self.assertEqual(REFUSED, R.finish(beats=("a",)))
-            self.assertEqual(h.rendered, [], "re-rendered beats without the diagram toolchain")
+            self.assertEqual(h.rendered, [], "re-rendered beats without Blender")
             self.assertEqual(h.counts["qc"], 0, "judged frames the queue never made")
 
 

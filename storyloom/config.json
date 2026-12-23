@@ -1,0 +1,322 @@
+{
+  "name": "storyloom-remake",
+  "version": "3.0.0",
+  "basis": "v3 feedback Thanasis 19/12/2026: narration 190-200wpm, no flat 2D hero, captions bottom, shot grammar/cuts/camera, redesigned sound, REA hard gates. See docs/V3-GATES.md.",
+  "palette": {
+    "base_dark": "#0d0d0d",
+    "base_dark_share_target": 0.62,
+    "ink": "#f2efe9",
+    "muted": "#9a958c",
+    "accent_hidden_layer": "#d9822b",
+    "accent_rule": "the one accent always means the hidden/critical layer; never decoration, never the largest area",
+    "practical_light_only": "#e0a458"
+  },
+  "moves": {
+    "enter_seconds": [
+      0.35,
+      0.5
+    ],
+    "enter_easing_bezier": [
+      0.16,
+      1.0,
+      0.3,
+      1.0
+    ],
+    "exit_ratio_of_enter": 0.5,
+    "stagger_seconds": 0.09,
+    "anticipation_seconds": [
+      0.08,
+      0.12
+    ],
+    "overshoot_share": [
+      0.03,
+      0.06
+    ],
+    "push_in_per_second": 0.02,
+    "anchor_pan_seconds": [
+      0.1,
+      0.3
+    ],
+    "count_up_seconds": [
+      0.5,
+      0.8
+    ]
+  },
+  "sound": {
+    "lufs_integrated": -14.0,
+    "lufs_tolerance": 0.5,
+    "true_peak_max_dbtp": -1.0,
+    "lra_target": [
+      2.0,
+      4.0
+    ],
+    "music_below_voice_db": 9.0,
+    "silence_max_seconds": 0.7,
+    "cue_on_event_frame": true
+  },
+  "modes": {
+    "short": {
+      "label": "short-form 60-90s vertical",
+      "duration_seconds": [
+        60,
+        90
+      ],
+      "canvas": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "wpm": [
+        190,
+        200
+      ],
+      "hook": {
+        "first_word_max_s": 0.2,
+        "words_first_6s_min": 18,
+        "words_first_30s_min": 90,
+        "contradiction_by_s": 6,
+        "question_by_s": 6,
+        "answer_key_by_s": 6,
+        "events_first_6s_min": 3,
+        "events_first_12s_min": 5,
+        "anchor_in_frame_zero": true
+      },
+      "rhythm": {
+        "event_every_seconds": 3.0,
+        "event_gap_max_seconds": 4.5,
+        "events_per_min_min": 18,
+        "still_max_undeclared_seconds": 2.0,
+        "still_median_max_seconds": 1.0,
+        "hard_cuts_per_min": [
+          6,
+          20
+        ],
+        "scenes_per_min_min": 20,
+        "camera_move_share_pct_min": 70,
+        "still_share_pct_max": 15
+      },
+      "caption": {
+        "position": "bottom-center",
+        "centre_share": 0.755,
+        "safe_x": [
+          0.045,
+          0.845
+        ],
+        "safe_y": [
+          0.685,
+          0.83
+        ],
+        "max_words_visible": 4,
+        "word_by_word": true,
+        "highlight": "accent pill"
+      },
+      "cta": "as a scene, never a card"
+    },
+    "long": {
+      "label": "long-form documentary",
+      "duration_seconds": [
+        360,
+        1800
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "wpm": [
+        155,
+        175
+      ],
+      "hook": {
+        "first_word_max_s": 4.0,
+        "words_first_30s": [
+          50,
+          86
+        ],
+        "words_first_30s_target": 68,
+        "stakes_by_s": 20,
+        "promise_by_s": 30,
+        "events_first_60s_min": 18,
+        "anchor_in_frame_zero": true
+      },
+      "rhythm": {
+        "event_every_seconds": 4.0,
+        "event_gap_max_seconds": 8.0,
+        "events_per_min_min": 10,
+        "hard_cuts_per_min": [
+          8,
+          20
+        ],
+        "median_shot_seconds": [
+          2.0,
+          4.0
+        ],
+        "held_shot_min_seconds": 20,
+        "still_max_undeclared_seconds": 2.0,
+        "still_median_max_seconds": 1.0
+      },
+      "caption": {
+        "position": "soft-stream",
+        "max_lines": 2,
+        "max_chars_per_line": 42,
+        "word_by_word": false
+      },
+      "cta": "payoff scene; sponsor only after value, never before the promise"
+    }
+  },
+  "qc": {
+    "word_lock_median_ms_target": 100,
+    "word_lock_median_ms_warn": 160,
+    "word_lock_within_seconds": 0.3,
+    "word_lock_within_share_target": 0.9,
+    "word_lock_within_share_warn": 0.8,
+    "sentence_image_coverage_min": 1.0,
+    "dark_share_median_min": 0.4,
+    "sample_fps": 10
+  },
+  "packaging": {
+    "title_words_target": 6,
+    "title_chars_target": 33,
+    "thumbnail_words_max": 3,
+    "thumbnail_one_subject": true,
+    "promise_fulfilled_by_s": 30
+  },
+  "quality": {
+    "basis": "Keyframes gap closure 2026-12-19: photographic density is core, not per-episode. Every short and long render uses storyloom.finish; QC cuts masters below this bar.",
+    "finish": {
+      "grain_divisor": 24,
+      "vignette_strength": 0.42,
+      "grade_saturation": 1.0,
+      "grade_contrast": 1.03,
+      "single_shared_pass": true
+    },
+    "depth": {
+      "parallax_planes_min": 3,
+      "foreground_plane": true,
+      "contact_shadows": true,
+      "reflections": true,
+      "practical_light": true,
+      "rim_light": true
+    },
+    "set_dressing": {
+      "rich_set": true,
+      "materials_texture": true,
+      "micro_animation_continuous": true,
+      "max_undeclared_still_seconds": 2.0
+    },
+    "anchor": {
+      "internal_anatomy_reveal": true,
+      "transform_not_cut_short": false
+    },
+    "typography": {
+      "label_hierarchy": [
+        "index",
+        "label",
+        "leader-tick"
+      ],
+      "caption_current_word_accent": true,
+      "thumbnail_readable_px": 320
+    },
+    "sound": {
+      "hit_per_event": true,
+      "whoosh_into_event": true,
+      "act_music_states_min": 3,
+      "room_tone": true
+    },
+    "human": {
+      "scale_figure": true,
+      "hands_shoes_rim": true,
+      "breathing_idle": true
+    },
+    "gates": {
+      "final_canvas_exact": true,
+      "subtitle_stream_required": true,
+      "audio_channels_min": 2,
+      "audio_sample_rate_min": 48000,
+      "hook_events_first_6s_min": 3,
+      "hook_events_first_12s_min": 5,
+      "dark_median_pct_range": [
+        40,
+        85
+      ],
+      "black_clip_pct_max": 2,
+      "white_clip_pct_max": 8,
+      "saturation_mean_max": 0.28
+    },
+    "grain_divisor": 24,
+    "vignette_strength": 0.42,
+    "grade_saturation": 1.0,
+    "grade_contrast": 1.03,
+    "single_shared_pass": true
+  },
+  "gates": {
+    "basis": "v3 19/12/2026: 56 hard gates storyloom/qc_v3 + REA extra (strength/changed/scene/camera/LRA/low200/saturation/still). No warnings in final.",
+    "narration_speed": {
+      "min_wpm": 190,
+      "target_wpm": 195,
+      "max_wpm": 200,
+      "min_words_30s": 90,
+      "min_words_6s": 18,
+      "max_first_word_s": 0.2
+    },
+    "asr": {
+      "model": "base.en",
+      "pass_max_wer": 0.08,
+      "warn_max_wer": 0.12,
+      "final_warn_blocks": true
+    },
+    "three_d": {
+      "min_objects": 90,
+      "min_materials": 18,
+      "min_layers": 3,
+      "min_internal_parts": 8,
+      "min_hidden_parts": 3,
+      "min_animated": 4,
+      "min_detail_pct": 2.2,
+      "min_tonal_spread": 0.28,
+      "min_colour_bins": 140,
+      "max_dark_pct": 88.0,
+      "max_sparse_pct": 62.0,
+      "accent_min_pct": 0.05,
+      "accent_max_pct": 18.0
+    },
+    "captions": {
+      "max_chars": 42,
+      "max_lines": 2,
+      "tokens_must_equal_script": true
+    },
+    "blender_anchor": {
+      "builder": "workflow/blender_anchors.py",
+      "anchors": [
+        "router",
+        "gps",
+        "radar",
+        "webcam",
+        "qr"
+      ],
+      "samples_final": 32,
+      "raytracing": true,
+      "frames": [
+        1,
+        90
+      ],
+      "hybrid": "anchor sequence per beat-state + captions/labels/hero/finish per frame"
+    },
+    "v3": {
+      "qc_module": "storyloom.qc_v3",
+      "templates": "storyloom/qc_v3/templates/{short,long}.json",
+      "rea_gates": {
+        "event_strength_median_min": 12,
+        "changed_area_p90_pct_min": 12,
+        "scene_proxy_025_per_min_min": 10,
+        "camera_shift_gt1px_pct_min": 5,
+        "lra_min": 2.0,
+        "low200_share_min": 0.35,
+        "saturation_max": 0.28,
+        "still_share_pct_max": 15
+      },
+      "flat_2d_hero_max": 0,
+      "captions": "bottom"
+    }
+  }
+}

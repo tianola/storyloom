@@ -1,0 +1,224 @@
+{
+  "sampleRate": 24000,
+  "voice": "af_heart",
+  "speed": 1.335,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "The first webcam watched shared coffee, not people or streets.",
+      "samples": 61440,
+      "startSample": 0,
+      "endSample": 61440
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "Researchers just wanted to know if the shared pot was empty.",
+      "samples": 62976,
+      "startSample": 61440,
+      "endSample": 124416
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "In nineteen ninety-one, fifteen Cambridge researchers shared one machine.",
+      "samples": 73728,
+      "startSample": 124416,
+      "endSample": 198144
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "It sat in the Trojan Room, away from their scattered offices.",
+      "samples": 63488,
+      "startSample": 198144,
+      "endSample": 261632
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "Fresh coffee mattered, but wasted trips mattered even more.",
+      "samples": 58368,
+      "startSample": 261632,
+      "endSample": 320000
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "Quentin Stafford-Fraser and Paul Jardetzky rigged a spare camera.",
+      "samples": 67072,
+      "startSample": 320000,
+      "endSample": 387072
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "A frame grabber sent small grainy images across internal desktops.",
+      "samples": 74752,
+      "startSample": 387072,
+      "endSample": 461824
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "The picture refreshed only about three times each minute.",
+      "samples": 51200,
+      "startSample": 461824,
+      "endSample": 513024
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "Stafford-Fraser called his client program XCoffee for desktops.",
+      "samples": 70656,
+      "startSample": 513024,
+      "endSample": 583680
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "That tiny window answered one question before anyone walked.",
+      "samples": 66048,
+      "startSample": 583680,
+      "endSample": 649728
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "Is there coffee left, or is the pot empty?",
+      "samples": 42496,
+      "startSample": 649728,
+      "endSample": 692224
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "Two years later, browsers finally learned to display images online.",
+      "samples": 71680,
+      "startSample": 692224,
+      "endSample": 763904
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "On twenty-two November nineteen ninety-three, the pot reached wider web.",
+      "samples": 75776,
+      "startSample": 763904,
+      "endSample": 839680
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "Anyone connected could watch coffee from across the planet.",
+      "samples": 59392,
+      "startSample": 839680,
+      "endSample": 899072
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "An Australian viewer complained the image looked dark overnight.",
+      "samples": 63488,
+      "startSample": 899072,
+      "endSample": 962560
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "The team added a lamp for Southern Hemisphere daytime.",
+      "samples": 49664,
+      "startSample": 962560,
+      "endSample": 1012224
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "Visitors arrived, newspapers noticed, and the pot became famous.",
+      "samples": 67584,
+      "startSample": 1012224,
+      "endSample": 1079808
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "After three years, it reached its millionth view online.",
+      "samples": 54272,
+      "startSample": 1079808,
+      "endSample": 1134080
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "Yet the feed still showed almost nothing happening daily.",
+      "samples": 50176,
+      "startSample": 1134080,
+      "endSample": 1184256
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "That mundanity was exactly the breakthrough hiding in plain sight.",
+      "samples": 64000,
+      "startSample": 1184256,
+      "endSample": 1248256
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "Live pictures no longer belonged only to television broadcasters.",
+      "samples": 69120,
+      "startSample": 1248256,
+      "endSample": 1317376
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "In two thousand one, the laboratory moved buildings finally.",
+      "samples": 62464,
+      "startSample": 1317376,
+      "endSample": 1379840
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "The camera switched off during that clear-out that August.",
+      "samples": 51200,
+      "startSample": 1379840,
+      "endSample": 1431040
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "That longest-serving pot sold for three thousand three hundred fifty pounds.",
+      "samples": 74240,
+      "startSample": 1431040,
+      "endSample": 1505280
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "Der Spiegel bought it and put it back online.",
+      "samples": 45568,
+      "startSample": 1505280,
+      "endSample": 1550848
+    },
+    {
+      "id": "L26",
+      "file": "L26-en.wav",
+      "text": "This time, however, the famous pot contained no coffee.",
+      "samples": 56320,
+      "startSample": 1550848,
+      "endSample": 1607168
+    },
+    {
+      "id": "L27",
+      "file": "L27-en.wav",
+      "text": "Video calls inherited a machine built to avoid walking.",
+      "samples": 56832,
+      "startSample": 1607168,
+      "endSample": 1664000
+    }
+  ],
+  "totalSamples": 1664000
+}

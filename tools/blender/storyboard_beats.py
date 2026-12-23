@@ -15,10 +15,12 @@
     spec it was never told about — the rollout queue always passes --video-system.
 
 Inputs, both under the episode folder:
-  storyboard.json    {"beats": {name: {scene, params, shots, labels, actions, hud, counter}}}
-  shot_lengths.json  {name: seconds}
-  video-system-spec.json  the generated spec (tools/video_system.py --out), when --video-system is used
-Optional: word_timing.json {name: [{"word": "...", "start": seconds}]} resolves `word:<text>` times.
+  storyboard[-en].json    {"beats": {name: {scene, params, shots, labels, actions, hud, counter,
+                             environment, cast}}}  (environment: layered set kind or null for a
+                             declared void; cast role entries: characters.CAST, see workflow/storyboard.py)
+  shot_lengths[-en].json  {name: seconds}
+  video-system-spec[-en].json  the generated spec (tools/video_system.py --out), when --video-system is used
+Optional: word_timing[-en].json {name: [{"word": "...", "start": seconds}]} resolves `word:<text>` times.
 
 Times (`at`, `start`, `until`) are a fraction of the beat when <= 1.0 (and a float), seconds when
 larger, or the string `word:<text>`. Validation lives in workflow/storyboard.py; this file trusts it
@@ -57,8 +59,11 @@ import scenes  # noqa: E402
 import video_system_apply as vsa  # noqa: E402
 from kit import FPS  # noqa: E402
 
+from workflow import moves as move_presets  # noqa: E402
 from workflow import storyboard as timing  # noqa: E402  (kit put the project root on sys.path)
 from workflow import render_profiles  # noqa: E402
+from workflow.episode import (mouth_timing_path, render_dir, shot_lengths_path,  # noqa: E402
+                              storyboard_path, word_timing_path)
 
 MOUTHS = {}          # mouth_timing.json of the episode: {beat: [{"uid", "speaker", "mode", "visemes"}]}
 BEAT = {"name": None}
@@ -153,9 +158,29 @@ def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
         v = scene.views[name]
         target, radius, azimuth, height = v["target"], v["radius"], v["azimuth"], v["height"]
     to = shot.get("to")
-    if to and to in scene.views:
-        # travel: one continuous move from this view to the next; the next shot starts where this lands
-        w = scene.views[to]
+    if to and (to in scene.views or to.startswith("at:")):
+        # travel: one continuous move from this view to the next; the next shot starts where this lands.
+        # The destination may be an anchor close-up (at:<pin>): the anchor stays
+        # in frame and the camera transforms onto it instead of cutting to it
+        # (Keyframes anchor-and-transform, phase B).
+        if to.startswith("at:"):
+            pin = scene.pins[to[3:]]
+            bpy.context.scene.frame_set(max(1, round((shot["start"] + duration) * FPS)))
+            bpy.context.view_layer.update()
+            dest_target = tuple(pin.matrix_world.translation)
+            w = {"target": dest_target, "radius": CLOSE_RADIUS,
+                 "azimuth": azimuth + camera_plan.CLOSE_AZIMUTH_OFFSET * sign,
+                 "height": dest_target[2] + 2.2}
+            held = held_box(getattr(scene, "holds", {}).get(to[3:], []))
+            if held:
+                centre, (hw, hh) = held
+                tan_h = 18.0 / scene.lens
+                w["radius"] = max(2.0, (hw / 2) / (tan_h * 0.8),
+                                  (hh / 2) / (tan_h * 9 / 16 * 0.8))
+                w["target"] = tuple(centre)
+                w["height"] = centre[2] + w["radius"] * 2.2 / CLOSE_RADIUS
+        else:
+            w = scene.views[to]
         az1 = w["azimuth"]
         while az1 - azimuth > 180.0:
             az1 -= 360.0
@@ -163,7 +188,8 @@ def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
             az1 += 360.0
         entry = {"start": shot["start"], "target": tuple(target), "target_to": tuple(w["target"]),
                  "radius": (radius, w["radius"]), "azimuth": (azimuth, az1),
-                 "height": (height, w["height"]), "glide": shot.get("glide")}
+                 "height": (height, w["height"]), "glide": shot.get("glide"),
+                 "preset": shot.get("preset")}
         # never faster than one frame width per 7 s: a move too long for its time lands short
         entry, f = camera_plan.govern_travel(
             entry, duration, scene.lens,
@@ -176,12 +202,15 @@ def view_to_shot(scene, shot, index, previous, plan_beat=None, applied=None):
                                                                    "fraction": round(f, 3)})
         return entry, {"target": entry["target_to"], "radius": entry["radius"][1],
                        "azimuth": entry["azimuth"][1], "height": entry["height"][1]}
+    preset = move_presets.preset(shot["preset"]) if shot.get("preset") else None
     d_az, factor = camera_plan.drift_amount(duration, move,
-                                            max_deg_per_second=(plan_beat or {}).get("camera_max_deg_per_second"))
+                                            max_deg_per_second=(plan_beat or {}).get("camera_max_deg_per_second"),
+                                            preset=preset)
     return {"start": shot["start"], "target": tuple(target),
             "radius": (radius, radius * factor),
             "azimuth": (azimuth, azimuth + d_az * sign),
-            "height": (height, height)}, {"target": target, "radius": radius, "azimuth": azimuth, "height": height}
+            "height": (height, height),
+            "preset": shot.get("preset")}, {"target": target, "radius": radius, "azimuth": azimuth, "height": height}
 
 
 def speed_report(entries, bounds, lens):
@@ -200,6 +229,9 @@ def speed_report(entries, bounds, lens):
 
 def ink(h):
     """Colour options of a HUD entry: {"color": "warm"|"cool"} makes it glow."""
+    if h.get("color") == "accent":
+        # canonical hidden-layer accent #d9822b (style.json keyframes rule)
+        return {"color": look.ACCENT, "strength": 2.2}
     if h.get("color") == "warm":
         return {"color": look.WARM, "strength": 2.2}
     if h.get("color") == "cool":
@@ -285,6 +317,63 @@ def _floor_at(origin, direction, z0):
     return origin + direction * ((z0 - origin.z) / direction.z)
 
 
+
+def place_role_cast(st, scene_set, plan, spec, seconds, words, n, c, bounds):
+    """A round-2 declared role (characters.CAST) standing in the set.
+
+    `screen` is the feet point; the figure is `height` of the frame tall,
+    facing the camera, shown for its shot/span (the whole beat by default).
+    A role without `screen` is already in the scene set (a people-row row,
+    the campus plaza) and is not placed a second time.
+    """
+    import characters
+    if not c.get("screen"):
+        return
+    cam = bpy.context.scene.camera
+    if c.get("span"):
+        t0 = when(c["span"][0], seconds, words, default=0.0)
+        t1 = when(c["span"][1], seconds, words, default=seconds)
+    elif "shot" in c:
+        t0, t1 = bounds[min(int(c["shot"]), len(bounds) - 1)]
+    else:
+        t0, t1 = 0.0, seconds
+    f0, f1 = max(1, round(t0 * FPS) + 1), max(2, round(t1 * FPS))
+    bpy.context.scene.frame_set(min(f0 + 1, max(1, f1 - 1)))
+    bpy.context.view_layer.update()
+    u, v = c["screen"]
+    origin, ray = _screen_ray(cam, u, v)
+    k = next((i for i, (a, b) in enumerate(bounds) if a <= t0 < b), 0)
+    target = Vector(scene_set.views[plan[k]["view"]]["target"]) if plan[k].get("view") in scene_set.views else origin + ray * 8
+    reach = (target - origin).length
+    foot = _ground(origin, ray, reach * 0.8) - ray * (0.03 * reach)
+    foot.z = getattr(scene_set, "floor_z", 0.0)
+    depth = (foot - origin).dot(cam.matrix_world.to_quaternion() @ Vector((0, 0, -1)))
+    frame_h = 2 * depth * math.tan(cam.data.angle_y / 2)
+    scale = c.get("height", 0.34) * frame_h / 2.08  # sets.figure is ~2.08 units at scale 1
+    to_cam = origin - foot
+    yaw = math.atan2(to_cam.x, -to_cam.y)
+    ob = characters.cast_member(f"cast-{n}-{c['role']}", c["role"], tuple(foot),
+                                facing=yaw, scale=scale, tone_index=n,
+                                accent_trim=bool(c.get("lead")))
+    # hide_render on an empty does not hide its children: key every descendant
+    stack, seen = [ob], []
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            continue
+        seen.append(cur)
+        stack.extend(cur.children)
+    for part in seen:
+        part.hide_render = True
+        part.keyframe_insert("hide_render", frame=1)
+        part.hide_render = False
+        part.keyframe_insert("hide_render", frame=f0)
+        if f1 < round(seconds * FPS):
+            part.hide_render = True
+            part.keyframe_insert("hide_render", frame=f1 + 1)
+        part.hide_render = False
+
+
 def place_cast(st, scene_set, plan, spec, seconds, words):
     """Sprites from the storyboard's `cast`: each stands where its screen point meets the set, as
     tall as `height` of the frame, facing the camera, shown only during its shot."""
@@ -294,6 +383,9 @@ def place_cast(st, scene_set, plan, spec, seconds, words):
     import people as _people
     PLACED.clear()
     for n, c in enumerate(spec.get("cast", [])):
+        if c.get("role"):
+            place_role_cast(st, scene_set, plan, spec, seconds, words, n, c, bounds)
+            continue
         if c.get("render") == "3d":
             place_human3d(st, scene_set, plan, spec, seconds, words, n, c, bounds)
             continue
@@ -477,7 +569,7 @@ def film_finish(view_transform="AgX", look="AgX - Medium High Contrast", people=
     PC, 60-frame probes: grade off 1.24x faster than full, lite 1.62x), though the
     cost does not show up in Blender's compositor stamp (~0.05 s/frame); it sits in
     the per-frame overhead after the stamp (GPU compositor drain, video encode).
-    See docs/fast-render-profile.md; "off" sets the view transform and look only
+    See docs/DESIGN-BIBLE.md; "off" sets the view transform and look only
     and builds no compositor at all."""
     scene = bpy.context.scene
     scene.view_settings.view_transform = view_transform
@@ -1063,7 +1155,7 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
     applied = {"mode": mode, "governed_travels": []}
     eff = dict(spec)
     if plan_beat is not None and not spec.get("shots"):
-        # the system's per-beat cut drives the shot plan: beat-01 is a montage in the
+        # the system's per-beat cut drives the shot plan: beat-01 is a transform beat in the
         # system and names no cut in its storyboard entry, so the storyboard alone would
         # have rendered it as one long travel
         eff["cut"] = plan_beat["cut"]
@@ -1078,6 +1170,14 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
                            fast_gi=(profile or {}).get("fast_gi", True),
                            **(vsa.open_set_kwargs(plan_beat) if plan_beat is not None else {}))
     scene = scenes.SCENES[spec["scene"]](spec.get("params") or {}, seconds)
+    # Actions first: a close-up on a moving anchor (the server drawer) must
+    # aim where the anchor is when the shot runs, not where it rested before
+    # the action was keyframed.
+    overrides = {a["name"]: a for a in spec.get("actions", [])}
+    for action, (fn, at, span) in scene.actions.items():
+        t0 = when(overrides.get(action, {}).get("at"), seconds, words, default=at * seconds)
+        t0 = max(0.0, min(t0, seconds - span))
+        fn(t0, t0 + span)
     plan = plan_shots(scene, eff, seconds, words)
     plan = apply_forced(plan, forced, seconds)
     for i, shot in enumerate(plan):
@@ -1086,15 +1186,15 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
     for i, shot in enumerate(plan):
         entry, previous = view_to_shot(scene, shot, i, previous, plan_beat, applied)
         shots.append(entry)
+    # Round 2: the storyboard declares the layered environment per beat;
+    # absent means the studio default, null a deliberate void (look.shoot).
+    environment = spec["environment"] if "environment" in spec else "studio"
     st = look.shoot(shots, lens=scene.lens, floor_z=scene.floor_z, floor_grid=scene.floor_grid, gain=scene.gain,
-                    lighting=getattr(scene, "lighting", "studio"))
+                    lighting=getattr(scene, "lighting", "studio"), environment=environment)
+    applied["environment"] = environment
+    applied["cast_roles"] = [c["role"] for c in spec.get("cast") or [] if c.get("role")]
     st.offscreen = []
 
-    overrides = {a["name"]: a for a in spec.get("actions", [])}
-    for action, (fn, at, span) in scene.actions.items():
-        t0 = when(overrides.get(action, {}).get("at"), seconds, words, default=at * seconds)
-        t0 = max(0.0, min(t0, seconds - span))
-        fn(t0, t0 + span)
     if spec.get("extras", "pixel") == "none":
         drop_set_extras(st)
     place_cast(st, scene, plan, spec, seconds, words)
@@ -1135,13 +1235,23 @@ def build_beat(name, spec, seconds, words, forced=(), plan_beat=None, mode="rend
                      1, frames)
     c = spec.get("counter")
     if c:
+        # count-up tied to the number's word (Keyframes): start is a word:
+        # anchor, the count runs 0.5-0.8s ease-out and the final value holds
+        # until `until`; the old exp/smoothstep counters keep their span.
         t0 = when(c.get("start"), seconds, words, default=0.0)
-        t1 = when(c.get("end"), seconds, words, default=seconds)
+        if c.get("curve") == "count_up":
+            t1 = t0 + float(c.get("duration") or move_presets.preset("count_up")["enter_s"])
+        else:
+            t1 = when(c.get("end"), seconds, words, default=seconds)
         text = look.hud_text(st, c["template"].format(int(c["from"])), tuple(c["screen"]),
                              size=c.get("size", 0.07), start=t0,
+                             until=when(c.get("until"), seconds, words, default=None),
                              font=(plan_beat or {}).get("element_fonts", {}).get("title"), **ink(c))
         if c.get("curve") == "exp":
             value = lambda t: c["from"] * (c["to"] / c["from"]) ** t
+        elif c.get("curve") == "count_up":
+            value = lambda t: move_presets.count_up_value(t * (t1 - t0), t1 - t0,
+                                                          c["from"], c["to"])
         else:
             value = lambda t: c["from"] + (c["to"] - c["from"]) * t * t * (3 - 2 * t)
         look.counter(text, t0, t1, value, c["template"])
@@ -1282,6 +1392,9 @@ def main():
     ap.add_argument("--frames", type=int, default=None,
                     help="render only the first N frames (a probe knob: measure the "
                          "per-frame cost without paying for the whole beat)")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to render (default en: storyboard-en.json, "
+                         "shot_lengths-en.json, word_timing-en.json, renders/3d-en/)")
     args = ap.parse_args(argv)
 
     # The effective profile: the named profile, with the probe knobs applied.
@@ -1306,11 +1419,11 @@ def main():
         return
     episode = args.episode if args.episode.is_absolute() else PROJECT_ROOT / args.episode
     HUMAN3D["dir"] = episode / "human3d"
-    board = json.loads((episode / "storyboard.json").read_text(encoding="utf-8"))["beats"]
-    lengths = json.loads((episode / "shot_lengths.json").read_text(encoding="utf-8"))
-    timing_path = episode / "word_timing.json"
+    board = json.loads(storyboard_path(episode, args.lang).read_text(encoding="utf-8"))["beats"]
+    lengths = json.loads(shot_lengths_path(episode, args.lang).read_text(encoding="utf-8"))
+    timing_path = word_timing_path(episode, args.lang)
     timing = json.loads(timing_path.read_text(encoding="utf-8")) if timing_path.exists() else {}
-    mouth_path = episode / "mouth_timing.json"
+    mouth_path = mouth_timing_path(episode, args.lang)
     MOUTHS.update(json.loads(mouth_path.read_text(encoding="utf-8")) if mouth_path.exists() else {})
     cast_path = episode / "script" / "cast.json"
     cast = json.loads(cast_path.read_text(encoding="utf-8")) if cast_path.exists() else None
@@ -1336,9 +1449,9 @@ def main():
     else:
         try:
             render_plan = vsa.check_spec(episode, contract_canvas=kit.STYLE["canvas"],
-                                         spec_path=args.video_system)
+                                         spec_path=args.video_system, lang=args.lang)
         except vsa.SpecError as exc:
-            if args.video_system is None and not vsa.spec_path_for(episode).is_file():
+            if args.video_system is None and not vsa.spec_path_for(episode, args.lang).is_file():
                 print(f"VIDEO SYSTEM: no spec for this episode; rendering the old look.\n"
                       f"  Generate one: python tools/video_system.py --episode {episode} --out\n"
                       f"  or pass --no-video-system to silence this.")
@@ -1346,7 +1459,8 @@ def main():
                 print(f"VIDEO SYSTEM WARNING: rendering from a stale spec "
                       f"(--allow-stale-spec):\n  {exc}", file=sys.stderr)
                 render_plan = vsa.check_spec(episode, contract_canvas=kit.STYLE["canvas"],
-                                             spec_path=args.video_system, strict=False)
+                                             spec_path=args.video_system, strict=False,
+                                             lang=args.lang)
             else:
                 raise SystemExit(f"video-system refused: {exc}")
 
@@ -1359,7 +1473,7 @@ def main():
         contract canvas — the gate reads the profile to tell a preview from a
         master, instead of failing it on a dozen mismatched fields."""
         if render_plan is None:
-            record = vsa.legacy_record()
+            record = vsa.legacy_record(lang=args.lang)
         else:
             plan_beat = render_plan["beats"].get(name) if render_plan else None
             if plan_beat is None:
@@ -1380,7 +1494,7 @@ def main():
     unknown = [n for n in names if n not in board]
     if unknown:
         raise SystemExit(f"not in storyboard: {', '.join(unknown)}")
-    out_dir = args.out or (episode / "renders" / "3d")
+    out_dir = args.out or render_dir(episode, "3d", kit.STYLE, args.lang)
     if not out_dir.is_absolute():
         out_dir = PROJECT_ROOT / out_dir
     out_dir.mkdir(parents=True, exist_ok=True)

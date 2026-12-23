@@ -1,0 +1,1978 @@
+{
+ "anchor": "gps",
+ "engine": "BLENDER_EEVEE_NEXT",
+ "blender_version": "4.5.15 LTS",
+ "resolution": [
+  1080,
+  1920
+ ],
+ "samples": 32,
+ "raytracing": true,
+ "fps": 30,
+ "frame_range": [
+  1,
+  90
+ ],
+ "build_seconds": 3.643,
+ "renders": [
+  {
+   "frame": 1,
+   "file": "gps_f001.png",
+   "render_seconds": 13.349,
+   "bytes": 2541801
+  },
+  {
+   "frame": 2,
+   "file": "gps_f002.png",
+   "render_seconds": 2.892,
+   "bytes": 2542789
+  },
+  {
+   "frame": 3,
+   "file": "gps_f003.png",
+   "render_seconds": 2.887,
+   "bytes": 2542659
+  },
+  {
+   "frame": 4,
+   "file": "gps_f004.png",
+   "render_seconds": 2.911,
+   "bytes": 2541355
+  },
+  {
+   "frame": 5,
+   "file": "gps_f005.png",
+   "render_seconds": 2.904,
+   "bytes": 2541970
+  },
+  {
+   "frame": 6,
+   "file": "gps_f006.png",
+   "render_seconds": 2.897,
+   "bytes": 2542494
+  },
+  {
+   "frame": 7,
+   "file": "gps_f007.png",
+   "render_seconds": 2.927,
+   "bytes": 2542196
+  },
+  {
+   "frame": 8,
+   "file": "gps_f008.png",
+   "render_seconds": 3.098,
+   "bytes": 2541866
+  },
+  {
+   "frame": 9,
+   "file": "gps_f009.png",
+   "render_seconds": 3.085,
+   "bytes": 2541995
+  },
+  {
+   "frame": 10,
+   "file": "gps_f010.png",
+   "render_seconds": 3.151,
+   "bytes": 2540520
+  },
+  {
+   "frame": 11,
+   "file": "gps_f011.png",
+   "render_seconds": 3.068,
+   "bytes": 2526073
+  },
+  {
+   "frame": 12,
+   "file": "gps_f012.png",
+   "render_seconds": 3.085,
+   "bytes": 2518950
+  },
+  {
+   "frame": 13,
+   "file": "gps_f013.png",
+   "render_seconds": 3.087,
+   "bytes": 2515810
+  },
+  {
+   "frame": 14,
+   "file": "gps_f014.png",
+   "render_seconds": 3.104,
+   "bytes": 2514099
+  },
+  {
+   "frame": 15,
+   "file": "gps_f015.png",
+   "render_seconds": 2.93,
+   "bytes": 2516961
+  },
+  {
+   "frame": 16,
+   "file": "gps_f016.png",
+   "render_seconds": 3.039,
+   "bytes": 2523677
+  },
+  {
+   "frame": 17,
+   "file": "gps_f017.png",
+   "render_seconds": 3.107,
+   "bytes": 2536046
+  },
+  {
+   "frame": 18,
+   "file": "gps_f018.png",
+   "render_seconds": 3.137,
+   "bytes": 2587453
+  },
+  {
+   "frame": 19,
+   "file": "gps_f019.png",
+   "render_seconds": 3.163,
+   "bytes": 2644082
+  },
+  {
+   "frame": 20,
+   "file": "gps_f020.png",
+   "render_seconds": 3.156,
+   "bytes": 2648011
+  },
+  {
+   "frame": 21,
+   "file": "gps_f021.png",
+   "render_seconds": 3.05,
+   "bytes": 2648189
+  },
+  {
+   "frame": 22,
+   "file": "gps_f022.png",
+   "render_seconds": 2.996,
+   "bytes": 2648609
+  },
+  {
+   "frame": 23,
+   "file": "gps_f023.png",
+   "render_seconds": 3.095,
+   "bytes": 2650799
+  },
+  {
+   "frame": 24,
+   "file": "gps_f024.png",
+   "render_seconds": 3.099,
+   "bytes": 2651381
+  },
+  {
+   "frame": 25,
+   "file": "gps_f025.png",
+   "render_seconds": 3.121,
+   "bytes": 2654344
+  },
+  {
+   "frame": 26,
+   "file": "gps_f026.png",
+   "render_seconds": 3.133,
+   "bytes": 2654587
+  },
+  {
+   "frame": 27,
+   "file": "gps_f027.png",
+   "render_seconds": 3.169,
+   "bytes": 2657588
+  },
+  {
+   "frame": 28,
+   "file": "gps_f028.png",
+   "render_seconds": 3.105,
+   "bytes": 2658776
+  },
+  {
+   "frame": 29,
+   "file": "gps_f029.png",
+   "render_seconds": 3.109,
+   "bytes": 2661096
+  },
+  {
+   "frame": 30,
+   "file": "gps_f030.png",
+   "render_seconds": 3.017,
+   "bytes": 2661168
+  },
+  {
+   "frame": 31,
+   "file": "gps_f031.png",
+   "render_seconds": 3.056,
+   "bytes": 2663846
+  },
+  {
+   "frame": 32,
+   "file": "gps_f032.png",
+   "render_seconds": 3.277,
+   "bytes": 2667643
+  },
+  {
+   "frame": 33,
+   "file": "gps_f033.png",
+   "render_seconds": 3.201,
+   "bytes": 2670672
+  },
+  {
+   "frame": 34,
+   "file": "gps_f034.png",
+   "render_seconds": 3.217,
+   "bytes": 2669858
+  },
+  {
+   "frame": 35,
+   "file": "gps_f035.png",
+   "render_seconds": 3.207,
+   "bytes": 2674783
+  },
+  {
+   "frame": 36,
+   "file": "gps_f036.png",
+   "render_seconds": 3.246,
+   "bytes": 2677839
+  },
+  {
+   "frame": 37,
+   "file": "gps_f037.png",
+   "render_seconds": 3.242,
+   "bytes": 2678805
+  },
+  {
+   "frame": 38,
+   "file": "gps_f038.png",
+   "render_seconds": 3.059,
+   "bytes": 2683976
+  },
+  {
+   "frame": 39,
+   "file": "gps_f039.png",
+   "render_seconds": 3.156,
+   "bytes": 2686661
+  },
+  {
+   "frame": 40,
+   "file": "gps_f040.png",
+   "render_seconds": 3.154,
+   "bytes": 2686333
+  },
+  {
+   "frame": 41,
+   "file": "gps_f041.png",
+   "render_seconds": 3.184,
+   "bytes": 2687586
+  },
+  {
+   "frame": 42,
+   "file": "gps_f042.png",
+   "render_seconds": 3.174,
+   "bytes": 2685820
+  },
+  {
+   "frame": 43,
+   "file": "gps_f043.png",
+   "render_seconds": 3.126,
+   "bytes": 2687205
+  },
+  {
+   "frame": 44,
+   "file": "gps_f044.png",
+   "render_seconds": 3.107,
+   "bytes": 2684122
+  },
+  {
+   "frame": 45,
+   "file": "gps_f045.png",
+   "render_seconds": 3.238,
+   "bytes": 2683978
+  },
+  {
+   "frame": 46,
+   "file": "gps_f046.png",
+   "render_seconds": 3.09,
+   "bytes": 2682219
+  },
+  {
+   "frame": 47,
+   "file": "gps_f047.png",
+   "render_seconds": 2.958,
+   "bytes": 2683587
+  },
+  {
+   "frame": 48,
+   "file": "gps_f048.png",
+   "render_seconds": 2.966,
+   "bytes": 2684498
+  },
+  {
+   "frame": 49,
+   "file": "gps_f049.png",
+   "render_seconds": 3.014,
+   "bytes": 2687734
+  },
+  {
+   "frame": 50,
+   "file": "gps_f050.png",
+   "render_seconds": 3.006,
+   "bytes": 2689196
+  },
+  {
+   "frame": 51,
+   "file": "gps_f051.png",
+   "render_seconds": 2.992,
+   "bytes": 2690634
+  },
+  {
+   "frame": 52,
+   "file": "gps_f052.png",
+   "render_seconds": 2.992,
+   "bytes": 2686797
+  },
+  {
+   "frame": 53,
+   "file": "gps_f053.png",
+   "render_seconds": 3.008,
+   "bytes": 2686264
+  },
+  {
+   "frame": 54,
+   "file": "gps_f054.png",
+   "render_seconds": 2.996,
+   "bytes": 2685470
+  },
+  {
+   "frame": 55,
+   "file": "gps_f055.png",
+   "render_seconds": 2.988,
+   "bytes": 2684458
+  },
+  {
+   "frame": 56,
+   "file": "gps_f056.png",
+   "render_seconds": 3.022,
+   "bytes": 2680589
+  },
+  {
+   "frame": 57,
+   "file": "gps_f057.png",
+   "render_seconds": 2.992,
+   "bytes": 2680556
+  },
+  {
+   "frame": 58,
+   "file": "gps_f058.png",
+   "render_seconds": 2.991,
+   "bytes": 2676712
+  },
+  {
+   "frame": 59,
+   "file": "gps_f059.png",
+   "render_seconds": 2.951,
+   "bytes": 2675868
+  },
+  {
+   "frame": 60,
+   "file": "gps_f060.png",
+   "render_seconds": 2.945,
+   "bytes": 2675301
+  },
+  {
+   "frame": 61,
+   "file": "gps_f061.png",
+   "render_seconds": 2.975,
+   "bytes": 2671317
+  },
+  {
+   "frame": 62,
+   "file": "gps_f062.png",
+   "render_seconds": 2.961,
+   "bytes": 2668888
+  },
+  {
+   "frame": 63,
+   "file": "gps_f063.png",
+   "render_seconds": 2.965,
+   "bytes": 2668014
+  },
+  {
+   "frame": 64,
+   "file": "gps_f064.png",
+   "render_seconds": 2.975,
+   "bytes": 2664401
+  },
+  {
+   "frame": 65,
+   "file": "gps_f065.png",
+   "render_seconds": 2.951,
+   "bytes": 2665115
+  },
+  {
+   "frame": 66,
+   "file": "gps_f066.png",
+   "render_seconds": 2.967,
+   "bytes": 2662906
+  },
+  {
+   "frame": 67,
+   "file": "gps_f067.png",
+   "render_seconds": 2.964,
+   "bytes": 2660585
+  },
+  {
+   "frame": 68,
+   "file": "gps_f068.png",
+   "render_seconds": 2.959,
+   "bytes": 2658803
+  },
+  {
+   "frame": 69,
+   "file": "gps_f069.png",
+   "render_seconds": 2.982,
+   "bytes": 2659301
+  },
+  {
+   "frame": 70,
+   "file": "gps_f070.png",
+   "render_seconds": 2.957,
+   "bytes": 2657742
+  },
+  {
+   "frame": 71,
+   "file": "gps_f071.png",
+   "render_seconds": 2.942,
+   "bytes": 2658138
+  },
+  {
+   "frame": 72,
+   "file": "gps_f072.png",
+   "render_seconds": 2.961,
+   "bytes": 2656151
+  },
+  {
+   "frame": 73,
+   "file": "gps_f073.png",
+   "render_seconds": 2.939,
+   "bytes": 2654311
+  },
+  {
+   "frame": 74,
+   "file": "gps_f074.png",
+   "render_seconds": 2.949,
+   "bytes": 2654379
+  },
+  {
+   "frame": 75,
+   "file": "gps_f075.png",
+   "render_seconds": 2.933,
+   "bytes": 2653360
+  },
+  {
+   "frame": 76,
+   "file": "gps_f076.png",
+   "render_seconds": 2.928,
+   "bytes": 2652785
+  },
+  {
+   "frame": 77,
+   "file": "gps_f077.png",
+   "render_seconds": 2.935,
+   "bytes": 2650567
+  },
+  {
+   "frame": 78,
+   "file": "gps_f078.png",
+   "render_seconds": 2.93,
+   "bytes": 2650190
+  },
+  {
+   "frame": 79,
+   "file": "gps_f079.png",
+   "render_seconds": 2.942,
+   "bytes": 2651005
+  },
+  {
+   "frame": 80,
+   "file": "gps_f080.png",
+   "render_seconds": 2.927,
+   "bytes": 2648150
+  },
+  {
+   "frame": 81,
+   "file": "gps_f081.png",
+   "render_seconds": 2.926,
+   "bytes": 2649176
+  },
+  {
+   "frame": 82,
+   "file": "gps_f082.png",
+   "render_seconds": 2.919,
+   "bytes": 2649443
+  },
+  {
+   "frame": 83,
+   "file": "gps_f083.png",
+   "render_seconds": 2.927,
+   "bytes": 2647787
+  },
+  {
+   "frame": 84,
+   "file": "gps_f084.png",
+   "render_seconds": 2.939,
+   "bytes": 2646154
+  },
+  {
+   "frame": 85,
+   "file": "gps_f085.png",
+   "render_seconds": 2.928,
+   "bytes": 2647741
+  },
+  {
+   "frame": 86,
+   "file": "gps_f086.png",
+   "render_seconds": 2.931,
+   "bytes": 2647045
+  },
+  {
+   "frame": 87,
+   "file": "gps_f087.png",
+   "render_seconds": 2.937,
+   "bytes": 2647134
+  },
+  {
+   "frame": 88,
+   "file": "gps_f088.png",
+   "render_seconds": 2.92,
+   "bytes": 2648215
+  },
+  {
+   "frame": 89,
+   "file": "gps_f089.png",
+   "render_seconds": 2.928,
+   "bytes": 2646662
+  },
+  {
+   "frame": 90,
+   "file": "gps_f090.png",
+   "render_seconds": 2.942,
+   "bytes": 2646095
+  }
+ ],
+ "object_count": 233,
+ "material_count": 47,
+ "layers": {
+  "background": 110,
+  "midground": 38,
+  "foreground": 85
+ },
+ "roles": {
+  "set": 175,
+  "hidden": 15,
+  "shell": 13,
+  "internal": 30
+ },
+ "animated_count": 14,
+ "internal_parts": 30,
+ "hidden_parts": 15,
+ "accent": "#d9822b",
+ "grade": "AgX Medium High Contrast exposure +0.15; vignette/grain/final grade left to finish.py",
+ "assets": "100% procedural (node materials + primitive geometry), no external files",
+ "parts": [
+  {
+   "name": "earth",
+   "role": "set",
+   "layer": "background",
+   "animated": true
+  },
+  {
+   "name": "continent",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.003",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.004",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.005",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.006",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.007",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.008",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.009",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.010",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.011",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.012",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.013",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.014",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "continent.015",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "atmosphere_rim",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.001",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.002",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.003",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.004",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.005",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.006",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.007",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.008",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.009",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.010",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.011",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.012",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.013",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.014",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.015",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.016",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.017",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.018",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.019",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.020",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.021",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.022",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.023",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.024",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.025",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.026",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.027",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.028",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.029",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.030",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.031",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.032",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.033",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.034",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.035",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.036",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.037",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.038",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.039",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.040",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.041",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.042",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.043",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.044",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.045",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.046",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.047",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.048",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.049",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.050",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.051",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.052",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.053",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.054",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.055",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.056",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.057",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.058",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.059",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.060",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.061",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.062",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.063",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.064",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.065",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.066",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.067",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.068",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.069",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.070",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.071",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.072",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.073",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.074",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.075",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.076",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.077",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.078",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.079",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.080",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.081",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.082",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.083",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.084",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.085",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.086",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.087",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.088",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "star.089",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "moon",
+   "role": "set",
+   "layer": "background",
+   "animated": false
+  },
+  {
+   "name": "orbit_ring",
+   "role": "hidden",
+   "layer": "background",
+   "animated": true
+  },
+  {
+   "name": "sat_bus",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "solar_panel_l",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "solar_panel_r",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "panel_boom",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "panel_boom.001",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "panel_frame",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "panel_frame.001",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "panel_frame.002",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "panel_frame.003",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "sat_dish",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "dish_mast",
+   "role": "shell",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "dish_feed",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "sat_front_panel",
+   "role": "shell",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "atomic_clock",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_face",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.005",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.006",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.007",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.008",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.009",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.010",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_tick.011",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "clock_hand_h",
+   "role": "internal",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "clock_hand_m",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "clock_module",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "sat_tank",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "sat_tank.001",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "sat_tank.002",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "sat_tank.003",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "sat_tank.004",
+   "role": "internal",
+   "layer": "midground",
+   "animated": false
+  },
+  {
+   "name": "signal_beam_0",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "signal_beam_1",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "signal_beam_2",
+   "role": "hidden",
+   "layer": "midground",
+   "animated": true
+  },
+  {
+   "name": "phone_body",
+   "role": "shell",
+   "layer": "foreground",
+   "animated": true
+  },
+  {
+   "name": "phone_screen",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_h",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_h.001",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_h.002",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_h.003",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_h.004",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_v",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_v.001",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_v.002",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_street_v.003",
+   "role": "internal",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_route",
+   "role": "hidden",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_route.001",
+   "role": "hidden",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_route.002",
+   "role": "hidden",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_route.003",
+   "role": "hidden",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_route.004",
+   "role": "hidden",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "map_route.005",
+   "role": "hidden",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "blue_dot",
+   "role": "hidden",
+   "layer": "foreground",
+   "animated": true
+  },
+  {
+   "name": "blue_dot_ring",
+   "role": "hidden",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.001",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.002",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.003",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.004",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.005",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block.001",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.006",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.007",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.008",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.009",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.010",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.011",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.012",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.013",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.014",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block.002",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.015",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.016",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.017",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.018",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.019",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.020",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.021",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block.003",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.022",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.023",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.024",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.025",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.026",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.027",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.028",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block.004",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.029",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.030",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.031",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.032",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.033",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.034",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block.005",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.035",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.036",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.037",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.038",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.039",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block.006",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.040",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.041",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.042",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.043",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.044",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.045",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block.007",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.046",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.047",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.048",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.049",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.050",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.051",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.052",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_block.008",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.053",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.054",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.055",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  },
+  {
+   "name": "city_window.056",
+   "role": "set",
+   "layer": "foreground",
+   "animated": false
+  }
+ ]
+}

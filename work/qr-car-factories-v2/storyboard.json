@@ -1,0 +1,603 @@
+{
+  "episode": "qr-car-factories",
+  "title": "QR Codes Began In Car Factories",
+  "theme": "factory",
+  "format": "vertical 1080x1920 master / 720x1280 preview, 60-90s short, voice-first, v2 hybrid Blender 3D",
+  "anchor": "one Blender 3D anchor (qr) transforms, 0 hard cuts, accent #d9822b = hidden layer",
+  "anchor3d": "qr",
+  "lines": [
+    {
+      "id": "L01",
+      "text_en": "This little restaurant square first began tracking car factory parts.",
+      "trigger_word": "car",
+      "label": "NOT A MENU CODE",
+      "hero": null,
+      "anchor": "menu_qr",
+      "overlays": [
+        "morph_part"
+      ],
+      "sound_cue": "scanclank",
+      "anchor3d": "qr",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "car",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 0.037,
+      "end_s": 2.581,
+      "trigger_at_s": 1.837
+    },
+    {
+      "id": "L02",
+      "text_en": "It was never ever originally designed for menus, payments, or tickets.",
+      "trigger_word": "never",
+      "label": "NOT FOR MENUS",
+      "hero": null,
+      "anchor": "carpart",
+      "overlays": [
+        "away_items"
+      ],
+      "sound_cue": "whooshes",
+      "anchor3d": "qr",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "never",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 2.643,
+      "end_s": 5.44,
+      "trigger_at_s": 2.993
+    },
+    {
+      "id": "L03",
+      "text_en": "In nineteen ninety-four, DENSO WAVE announced the QR Code.",
+      "trigger_word": "ninety-four",
+      "label": "DENSO WAVE",
+      "hero": "1994",
+      "anchor": "qr",
+      "overlays": [
+        "assemble"
+      ],
+      "sound_cue": "moduleclicks",
+      "anchor3d": "qr",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "ninety-four",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 5.48,
+      "end_s": 8.299,
+      "trigger_at_s": 5.83
+    },
+    {
+      "id": "L04",
+      "text_en": "Engineer Masahiro Hara wanted barcodes to carry more information.",
+      "trigger_word": "more",
+      "label": "MASAHIRO HARA",
+      "hero": null,
+      "anchor": "barcode",
+      "overlays": [
+        "stretch",
+        "hand"
+      ],
+      "sound_cue": "stretch",
+      "anchor3d": "qr",
+      "anchor_state": "closed",
+      "word_cue": {
+        "trigger_word": "more",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 8.339,
+      "end_s": 11.158,
+      "trigger_at_s": 10.489
+    },
+    {
+      "id": "L05",
+      "text_en": "Factory barcodes held only about twenty alphanumeric characters then.",
+      "trigger_word": "twenty",
+      "label": "BARCODE LIMIT",
+      "hero": "~20 chars",
+      "anchor": "barcode",
+      "overlays": [
+        "fill20"
+      ],
+      "sound_cue": "ticks",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "twenty",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 11.215,
+      "end_s": 14.101,
+      "trigger_at_s": 12.365
+    },
+    {
+      "id": "L06",
+      "text_en": "Dirt and stains also made them difficult to read.",
+      "trigger_word": "difficult",
+      "label": "DIRT AND STAINS",
+      "hero": null,
+      "anchor": "barcode",
+      "overlays": [
+        "oil",
+        "scan_fail"
+      ],
+      "sound_cue": "buzz",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "difficult",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 14.163,
+      "end_s": 16.256,
+      "trigger_at_s": 15.638
+    },
+    {
+      "id": "L07",
+      "text_en": "Automotive parts needed faster scanning in much smaller spaces.",
+      "trigger_word": "faster",
+      "label": "FASTER, SMALLER",
+      "hero": null,
+      "anchor": "conveyor",
+      "overlays": [
+        "parts"
+      ],
+      "sound_cue": "conveyor",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "faster",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 16.275,
+      "end_s": 19.435,
+      "trigger_at_s": 17.225
+    },
+    {
+      "id": "L08",
+      "text_en": "They also needed codes readable despite oil contamination.",
+      "trigger_word": "oil",
+      "label": "READABLE THROUGH OIL",
+      "hero": null,
+      "anchor": "carpart",
+      "overlays": [
+        "oil",
+        "scan_ok"
+      ],
+      "sound_cue": "chime",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "oil",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 19.472,
+      "end_s": 22.016,
+      "trigger_at_s": 21.247
+    },
+    {
+      "id": "L09",
+      "text_en": "It also supported Japanese characters factories actually needed.",
+      "trigger_word": "Japanese",
+      "label": "KANJI SUPPORT",
+      "hero": null,
+      "anchor": "qr",
+      "overlays": [
+        "kanji"
+      ],
+      "sound_cue": "tiles",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "Japanese",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 22.053,
+      "end_s": 24.939,
+      "trigger_at_s": 22.653
+    },
+    {
+      "id": "L10",
+      "text_en": "His code stored information vertically and horizontally at once.",
+      "trigger_word": "vertically",
+      "label": "TWO DIRECTIONS",
+      "hero": null,
+      "anchor": "qr",
+      "overlays": [
+        "explode_axes"
+      ],
+      "sound_cue": "servo",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "vertically",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 25.001,
+      "end_s": 27.776,
+      "trigger_at_s": 26.251
+    },
+    {
+      "id": "L11",
+      "text_en": "That code could hold about seven thousand characters total.",
+      "trigger_word": "seven",
+      "label": "CAPACITY",
+      "hero": "about 7,000",
+      "anchor": "qr",
+      "overlays": [
+        "count_chars"
+      ],
+      "sound_cue": "cascade",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "seven",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 27.813,
+      "end_s": 29.803,
+      "trigger_at_s": 28.713
+    },
+    {
+      "id": "L12",
+      "text_en": "Quick Response named its main trick: high-speed scanning itself.",
+      "trigger_word": "Quick",
+      "label": "QUICK RESPONSE",
+      "hero": null,
+      "anchor": "qr",
+      "overlays": [
+        "scanline"
+      ],
+      "sound_cue": "sweep",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "Quick",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 29.861,
+      "end_s": 32.299,
+      "trigger_at_s": 29.861
+    },
+    {
+      "id": "L13",
+      "text_en": "DENSO says it handled two hundred times barcode information.",
+      "trigger_word": "hundred",
+      "label": "VS BARCODE",
+      "hero": "200x",
+      "anchor": "qr",
+      "overlays": [
+        "vs_barcode"
+      ],
+      "sound_cue": "swell",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "hundred",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 32.361,
+      "end_s": 35.115,
+      "trigger_at_s": 33.811
+    },
+    {
+      "id": "L14",
+      "text_en": "Its first mission was managing automotive parts production lines.",
+      "trigger_word": "automotive",
+      "label": "FIRST MISSION: PARTS",
+      "hero": null,
+      "anchor": "conveyor",
+      "overlays": [
+        "parts",
+        "qr_labels"
+      ],
+      "sound_cue": "factory",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "automotive",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 35.148,
+      "end_s": 37.526,
+      "trigger_at_s": 36.298
+    },
+    {
+      "id": "L15",
+      "text_en": "Then contact-lens packages carried it onto general commercial products.",
+      "trigger_word": "contact-lens",
+      "label": "CONTACT-LENS PACKS",
+      "hero": null,
+      "anchor": "lenspack",
+      "overlays": [
+        "shelf"
+      ],
+      "sound_cue": "slide",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "contact-lens",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 37.565,
+      "end_s": 40.512,
+      "trigger_at_s": 37.89
+    },
+    {
+      "id": "L16",
+      "text_en": "DENSO WAVE made specifications and patents openly available worldwide.",
+      "trigger_word": "openly",
+      "label": "OPEN SPECIFICATIONS",
+      "hero": null,
+      "anchor": "document",
+      "overlays": [
+        "unlock",
+        "map"
+      ],
+      "sound_cue": "unlock",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "openly",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 40.574,
+      "end_s": 43.989,
+      "trigger_at_s": 42.999
+    },
+    {
+      "id": "L17",
+      "text_en": "Standardization let others use it free of charge.",
+      "trigger_word": "free",
+      "label": "FREE TO USE",
+      "hero": null,
+      "anchor": "labels",
+      "overlays": [
+        "many_labels"
+      ],
+      "sound_cue": "pops",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "free",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 44.026,
+      "end_s": 45.909,
+      "trigger_at_s": 45.301
+    },
+    {
+      "id": "L18",
+      "text_en": "Global standardization followed, reaching ISO in two thousand finally.",
+      "trigger_word": "ISO",
+      "label": "ISO/IEC 18004",
+      "hero": "2000",
+      "anchor": "document",
+      "overlays": [
+        "iso_stamp"
+      ],
+      "sound_cue": "stamp",
+      "anchor3d": "qr",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "ISO",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 45.946,
+      "end_s": 48.725,
+      "trigger_at_s": 47.571
+    },
+    {
+      "id": "L19",
+      "text_en": "In two thousand two, phones learned to scan them.",
+      "trigger_word": "scan",
+      "label": "PHONES LEARN TO SCAN",
+      "hero": "2002",
+      "anchor": "oldphone",
+      "overlays": [
+        "scanline"
+      ],
+      "sound_cue": "shutter",
+      "anchor3d": "qr",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "scan",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 48.762,
+      "end_s": 50.517,
+      "trigger_at_s": 50.112
+    },
+    {
+      "id": "L20",
+      "text_en": "Suddenly a factory label could open websites and coupons.",
+      "trigger_word": "websites",
+      "label": "WEBSITES AND COUPONS",
+      "hero": null,
+      "anchor": "carpart",
+      "overlays": [
+        "browser_layers"
+      ],
+      "sound_cue": "popups",
+      "anchor3d": "qr",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "websites",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 50.6,
+      "end_s": 52.757,
+      "trigger_at_s": 51.825
+    },
+    {
+      "id": "L21",
+      "text_en": "Smartphones later turned scanning into an everyday reflex everywhere.",
+      "trigger_word": "reflex",
+      "label": "EVERYDAY REFLEX",
+      "hero": null,
+      "anchor": "surfaces",
+      "overlays": [
+        "hands_scan"
+      ],
+      "sound_cue": "beeps",
+      "anchor3d": "qr",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "reflex",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 52.84,
+      "end_s": 55.85,
+      "trigger_at_s": 55.14
+    },
+    {
+      "id": "L22",
+      "text_en": "Payments, tickets, and car papers moved inside the square.",
+      "trigger_word": "Payments",
+      "label": "INSIDE THE SQUARE",
+      "hero": null,
+      "anchor": "qr",
+      "overlays": [
+        "fold_items"
+      ],
+      "sound_cue": "folds",
+      "anchor3d": "qr",
+      "anchor_state": "hidden",
+      "word_cue": {
+        "trigger_word": "Payments",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 55.909,
+      "end_s": 58.326,
+      "trigger_at_s": 55.909
+    },
+    {
+      "id": "L23",
+      "text_en": "The code did not change; its surrounding world did.",
+      "trigger_word": "world",
+      "label": "THE WORLD CHANGED",
+      "hero": null,
+      "anchor": "qr",
+      "overlays": [
+        "world_morph"
+      ],
+      "sound_cue": "crossfade",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "world",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 58.358,
+      "end_s": 60.117,
+      "trigger_at_s": 59.683
+    },
+    {
+      "id": "L24",
+      "text_en": "Phones became scanners, and every surface became an interface.",
+      "trigger_word": "interface",
+      "label": "EVERY SURFACE",
+      "hero": null,
+      "anchor": "surfaces",
+      "overlays": [
+        "interfaces"
+      ],
+      "sound_cue": "hum",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "interface",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 60.175,
+      "end_s": 62.528,
+      "trigger_at_s": 62.1
+    },
+    {
+      "id": "L25",
+      "text_en": "But every scan still trusts the person who printed it.",
+      "trigger_word": "trusts",
+      "label": "WHO PRINTED IT?",
+      "hero": null,
+      "anchor": "sticker",
+      "overlays": [
+        "peel"
+      ],
+      "sound_cue": "peel",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "trusts",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 62.561,
+      "end_s": 64.469,
+      "trigger_at_s": 63.361
+    },
+    {
+      "id": "L26",
+      "text_en": "A menu, payment, or login can hide behind it.",
+      "trigger_word": "hide",
+      "label": "HIDDEN BEHIND IT",
+      "hero": null,
+      "anchor": "qr",
+      "overlays": [
+        "hidden_layers"
+      ],
+      "sound_cue": "warning",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "hide",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 64.506,
+      "end_s": 66.432,
+      "trigger_at_s": 65.881
+    },
+    {
+      "id": "L27",
+      "text_en": "Check the destination before tapping through any unfamiliar code.",
+      "trigger_word": "destination",
+      "label": "CHECK THE DESTINATION",
+      "hero": null,
+      "anchor": "destination",
+      "overlays": [
+        "finger_stop"
+      ],
+      "sound_cue": "alert",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "destination",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 66.465,
+      "end_s": 68.821,
+      "trigger_at_s": 66.715
+    },
+    {
+      "id": "L28",
+      "text_en": "The factory shortcut became the internet's smallest entrance today.",
+      "trigger_word": "entrance",
+      "label": "THE SMALLEST DOORWAY",
+      "hero": null,
+      "anchor": "qrdoor",
+      "overlays": [
+        "factory_inside"
+      ],
+      "sound_cue": "doorchime",
+      "anchor3d": "qr",
+      "anchor_state": "exploded",
+      "word_cue": {
+        "trigger_word": "entrance",
+        "rule": "event starts on exact Kokoro duration-tensor mark"
+      },
+      "start_s": 68.854,
+      "end_s": 71.168,
+      "trigger_at_s": 70.654
+    }
+  ]
+}

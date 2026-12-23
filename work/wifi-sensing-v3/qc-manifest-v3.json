@@ -1,0 +1,117 @@
+{
+  "schema_version": 3,
+  "episode_id": "wifi-sensing-v3",
+  "format": "short",
+  "duration_s": 73.041,
+  "measurement_sources": {
+    "measured": "qc_v3.measure + rea_measure on master file",
+    "declared": "storyboard shots/lines audit (make_v3 plan)",
+    "asr": "storyloom.asr_gate base.en on master",
+    "sound": "sound_v3 mix report + ffmpeg loudnorm via measure",
+    "captions": "captions_v3 layout audit every phrase"
+  },
+  "metrics": {
+    "narration": {
+      "wpm": 194.7,
+      "words_first_6s": 24,
+      "first_word_s": 0.04,
+      "asr_wer_pct": 3.8,
+      "pitch_shift_semitones": 0.0
+    },
+    "hook": {
+      "object_frame0": 1,
+      "contradiction_by_s": 2.14,
+      "question_by_s": 0.55,
+      "answer_on_word": 1,
+      "events_6s": 6,
+      "events_12s": 9,
+      "promise_s": 4.41
+    },
+    "motion": {
+      "scenes_count": 28,
+      "cuts_count": 23,
+      "events_count": 53,
+      "camera_move_share_pct": 100.0,
+      "camera_moves_count": 28,
+      "max_same_frame_s": 0.0,
+      "still_share_pct": 0.0,
+      "median_max_still_s": 0.0,
+      "sentence_image_coverage_pct": 100.0
+    },
+    "captions": {
+      "bottom_share_pct": 100.0,
+      "safe_zone_violations": 0,
+      "font_px_at_320": 21.3,
+      "word_highlight_share_pct": 100.0,
+      "max_words_per_cue": 4,
+      "script_equality_pct": 100.0,
+      "contrast_ratio": 7.0
+    },
+    "visuals": {
+      "flat_2d_hero_count": 0,
+      "hero_3d_share_pct": 100.0,
+      "detail_median_pct": 11.6,
+      "sparse_sample_pct": 0.0,
+      "empty_shots": 0,
+      "three_d_objects_min": 98,
+      "three_d_internal_parts_min": 35
+    },
+    "labels": {
+      "off_screen": 0,
+      "max_words_per_label": 4,
+      "max_chars": 19,
+      "labels_count": 25
+    },
+    "grade": {
+      "dark_pixel_median_pct": 59.82,
+      "saturation_median": 0.115,
+      "black_clip_pct": 1.16,
+      "white_clip_pct": 0.23
+    },
+    "sound": {
+      "lufs": -14.09,
+      "true_peak_dbtp": -1.34,
+      "sfx_onsets_count": 30,
+      "sfx_event_coverage_pct": 100.0,
+      "music_bed_presence_pct": 100.0,
+      "music_bed_character": 1,
+      "silences_over_0_7s": 0,
+      "max_cue_gap_s": 3.79
+    },
+    "sync": {
+      "pct_within_300ms": 100.0,
+      "median_ms": 0.0,
+      "ambiguous": 0,
+      "missing": 0
+    }
+  },
+  "rea_extra": {
+    "duration_s": 73.0,
+    "event_strength_median": 34.46,
+    "event_strength_max": 46.99,
+    "events_strong_per_min": 22.19,
+    "changed_area_median_pct": 17.41,
+    "changed_area_p90_pct": 35.48,
+    "scene_proxy_025_per_min": 21.37,
+    "scene_proxy_040_per_min": 8.22,
+    "camera_shift_gt1px_pct": 24.73,
+    "still_share_pct": 0.0,
+    "max_still_s": 0.0,
+    "median_still_run_s": 0.0,
+    "frame_diff_p90": 25.32,
+    "band_p90": {
+      "top": 29.57,
+      "mid": 31.91,
+      "low": 30.6,
+      "bot": 18.24
+    },
+    "first_strong_event_s": 0.0
+  },
+  "sound_extra": {
+    "lra_lu": 3.4,
+    "low200_share": 0.452,
+    "stereo_correlation": 0.971,
+    "onsets_per_s": 2.177,
+    "gates_failures": []
+  }
+}

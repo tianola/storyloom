@@ -1,0 +1,1594 @@
+{
+ "beats": {
+  "beat-01": {
+   "scene": "pages",
+   "environment": "document",
+   "params": {
+    "count": 12
+   },
+   "cast": [
+    {
+     "role": "official",
+     "lead": true,
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      0,
+      7.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push",
+     "to": "close",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "at:front",
+     "start": 3.6,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "close",
+     "start": 7.4,
+     "move": "push",
+     "to": "at:front",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 10.9,
+     "move": "push",
+     "to": "close",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "at:front",
+     "start": 15.2,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "close",
+     "start": 19.4,
+     "move": "push",
+     "to": "at:front",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 23.0,
+     "move": "push",
+     "to": "close",
+     "preset": "anchor_pan"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Ottawa · Dec 2",
+     "anchor": "front",
+     "at": 0.05
+    },
+    {
+     "text": "What did it do?",
+     "anchor": "front",
+     "at": "word:exactly"
+    }
+   ],
+   "cut": "montage",
+   "counter": {
+    "template": "{:,} documents",
+    "from": 0,
+    "to": 125000,
+    "screen": [
+     0.5,
+     0.14
+    ],
+    "size": 0.06,
+    "color": "accent",
+    "curve": "count_up",
+    "start": "word:thousand@u001",
+    "duration": 0.7,
+    "until": "word:exactly@u002"
+   }
+  },
+  "beat-02": {
+   "scene": "flow-diagram",
+   "environment": "office",
+   "params": {
+    "nodes": [
+     "Confirmed",
+     "Capability",
+     "Unknown"
+    ]
+   },
+   "cast": [
+    {
+     "role": "guide",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "at:node1",
+     "start": 4.0,
+     "move": "push"
+    },
+    {
+     "view": "at:node2",
+     "start": 5.6,
+     "move": "push"
+    },
+    {
+     "view": "at:node3",
+     "start": 7.4,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 9.4,
+     "move": "drift"
+    }
+   ],
+   "labels": []
+  },
+  "beat-02b": {
+   "scene": "geo-map",
+   "environment": "map",
+   "params": {
+    "route": "none",
+    "highlight": "canada",
+    "labels": true
+   },
+   "cast": [
+    {
+     "role": "official",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      4.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "country",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "region",
+     "start": 4.0,
+     "move": "push"
+    },
+    {
+     "view": "region",
+     "start": 6.0,
+     "move": "drift"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Ottawa",
+     "anchor": "ottawa",
+     "at": "word:government"
+    }
+   ],
+   "actions": [
+    {
+     "name": "highlight",
+     "at": "word:government"
+    },
+    {
+     "name": "pulse",
+     "at": "word:warning"
+    }
+   ]
+  },
+  "beat-03": {
+   "scene": "timeline",
+   "environment": "studio",
+   "params": {
+    "events": [
+     "Late November",
+     "NEXCOL",
+     "December 2"
+    ]
+   },
+   "cast": [
+    {
+     "role": "researcher",
+     "lead": true,
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      0,
+      6.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "at:event1",
+     "start": 4.2,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 5.5,
+     "move": "drift"
+    },
+    {
+     "view": "at:event2",
+     "start": 8.4,
+     "move": "push"
+    },
+    {
+     "view": "start",
+     "start": 9.8,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 13.0,
+     "move": "drift"
+    },
+    {
+     "view": "at:event3",
+     "start": 14.8,
+     "move": "push"
+    },
+    {
+     "view": "end",
+     "start": 17.4,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 18.7,
+     "move": "drift"
+    },
+    {
+     "view": "at:event1",
+     "start": 21.7,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 23.9,
+     "move": "drift"
+    },
+    {
+     "view": "at:event1",
+     "start": 25.3,
+     "move": "push"
+    }
+   ],
+   "labels": [],
+   "actions": [
+    {
+     "name": "run",
+     "at": "word:NEXCOL"
+    }
+   ]
+  },
+  "beat-04": {
+   "scene": "document-viewer",
+   "environment": "document",
+   "params": {
+    "title": "Government networks: update",
+    "body": [
+     "125,000 documents were affected.",
+     "Which documents were exposed",
+     "has not been explained publicly.",
+     "Impact and exposure are not",
+     "the same thing."
+    ],
+    "highlight": "125,000 documents were affected",
+    "source": "Government of Canada public statement",
+    "date": "2 December",
+    "stamp": "RECONSTRUCTION",
+    "redactions": 0
+   },
+   "cast": [
+    {
+     "role": "official",
+     "lead": true,
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      0,
+      4.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "page",
+     "start": 0,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 7.1,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Affected",
+     "anchor": "phrase",
+     "at": "word:affected"
+    }
+   ],
+   "actions": [
+    {
+     "name": "highlight",
+     "at": "word:affected"
+    }
+   ]
+  },
+  "beat-05": {
+   "scene": "campus",
+   "environment": "campus",
+   "cast": [
+    {
+     "role": "official",
+     "lead": true
+    },
+    {
+     "role": "engineer"
+    },
+    {
+     "role": "citizen"
+    },
+    {
+     "role": "student"
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "entrance",
+     "start": 4.2,
+     "move": "push"
+    },
+    {
+     "view": "plaza",
+     "start": 5.6,
+     "move": "push"
+    },
+    {
+     "view": "at:building",
+     "start": 8.8,
+     "move": "push"
+    },
+    {
+     "view": "low",
+     "start": 10.6,
+     "move": "drift"
+    },
+    {
+     "view": "wide",
+     "start": 13.2,
+     "move": "push"
+    },
+    {
+     "view": "entrance",
+     "start": 14.5,
+     "move": "push"
+    },
+    {
+     "view": "plaza",
+     "start": 17.5,
+     "move": "push"
+    },
+    {
+     "view": "at:building",
+     "start": 19.7,
+     "move": "push"
+    },
+    {
+     "view": "low",
+     "start": 21.1,
+     "move": "drift"
+    },
+    {
+     "view": "wide",
+     "start": 23.9,
+     "move": "push"
+    }
+   ],
+   "labels": []
+  },
+  "beat-06": {
+   "scene": "flow-diagram",
+   "environment": "office",
+   "params": {
+    "nodes": [
+     "Actors",
+     "Tools",
+     "AI",
+     "Appeared",
+     "Proof"
+    ]
+   },
+   "cast": [
+    {
+     "role": "researcher",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "drift"
+    },
+    {
+     "view": "at:node4",
+     "start": 4.2,
+     "move": "push"
+    },
+    {
+     "view": "at:node3",
+     "start": 7.4,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 9.2,
+     "move": "drift"
+    },
+    {
+     "view": "at:node4",
+     "start": 11.8,
+     "move": "push",
+     "preset": "push_in_hold"
+    },
+    {
+     "view": "at:node5",
+     "start": 13.1,
+     "move": "push",
+     "preset": "push_in_hold"
+    },
+    {
+     "view": "wide",
+     "start": 16.1,
+     "move": "drift"
+    },
+    {
+     "view": "at:node3",
+     "start": 18.3,
+     "move": "push"
+    },
+    {
+     "view": "at:node4",
+     "start": 19.7,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 22.5,
+     "move": "drift"
+    },
+    {
+     "view": "at:node4",
+     "start": 24.4,
+     "move": "drift"
+    }
+   ],
+   "labels": []
+  },
+  "beat-07": {
+   "scene": "layer-stack",
+   "environment": "server",
+   "params": {
+    "layers": [
+     "Target",
+     "Map",
+     "Access",
+     "Control"
+    ],
+    "highlight": "Access",
+    "base": "none"
+   },
+   "cast": [
+    {
+     "role": "engineer",
+     "lead": true,
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      0,
+      4.0
+     ]
+    },
+    {
+     "role": "security",
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      10.5,
+      14.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "top",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 4.2,
+     "move": "drift"
+    },
+    {
+     "view": "top",
+     "start": 6.0,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 8.6,
+     "move": "drift"
+    },
+    {
+     "view": "top",
+     "start": 9.9,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 12.9,
+     "move": "push"
+    }
+   ],
+   "labels": [],
+   "actions": [
+    {
+     "name": "stack",
+     "at": "word:chain"
+    }
+   ]
+  },
+  "beat-08": {
+   "scene": "scale-compare",
+   "environment": "office",
+   "params": {
+    "many": 100
+   },
+   "cast": [
+    {
+     "role": "citizen",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      5.0
+     ]
+    },
+    {
+     "role": "researcher",
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      15.0,
+      20.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "many",
+     "start": 0,
+     "move": "push",
+     "to": "one",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 6.8,
+     "move": "push",
+     "to": "many",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "one",
+     "start": 11.1,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "many",
+     "start": 14.7,
+     "move": "push",
+     "to": "one",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 19.4,
+     "move": "push",
+     "to": "many",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "one",
+     "start": 24.0,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "many",
+     "start": 28.2,
+     "move": "push",
+     "preset": "push_in_hold"
+    }
+   ],
+   "labels": [],
+   "actions": [
+    {
+     "name": "fill",
+     "at": "word:repeats"
+    }
+   ]
+  },
+  "beat-09": {
+   "scene": "server-racks",
+   "environment": "server",
+   "params": {
+    "count": 3,
+    "pull": 1
+   },
+   "cast": [
+    {
+     "role": "engineer",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      5.0
+     ]
+    },
+    {
+     "role": "security",
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      13.0,
+      18.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push",
+     "to": "at:drawer",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "drawer",
+     "start": 6.4,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "at:racks",
+     "start": 11.0,
+     "move": "push",
+     "to": "at:drawer",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 15.6,
+     "move": "push",
+     "to": "at:racks",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 20.5,
+     "move": "push",
+     "to": "at:racks",
+     "preset": "anchor_pan"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Pace and scale",
+     "anchor": "racks",
+     "at": "word:pace"
+    }
+   ],
+   "actions": [
+    {
+     "name": "open",
+     "at": "word:access"
+    }
+   ],
+   "cut": "montage"
+  },
+  "beat-10": {
+   "scene": "document-viewer",
+   "environment": "document",
+   "params": {
+    "title": "Canadian Centre warning",
+    "body": [
+     "Tools can link and repeat attack stages.",
+     "That accelerates exploitation",
+     "of already known weaknesses.",
+     "Known gaps need no new technique.",
+     "An unpatched system is enough."
+    ],
+    "highlight": "already known weaknesses",
+    "source": "Canadian Centre for Cyber Security warning",
+    "date": "Public warning",
+    "stamp": "RECONSTRUCTION",
+    "redactions": 0
+   },
+   "cast": [
+    {
+     "role": "security",
+     "lead": true,
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "page",
+     "start": 0,
+     "move": "push",
+     "preset": "held_payoff"
+    },
+    {
+     "view": "punch",
+     "start": 4.2,
+     "move": "push",
+     "preset": "push_in_hold"
+    },
+    {
+     "view": "page",
+     "start": 5.5,
+     "move": "push",
+     "preset": "push_in_hold"
+    },
+    {
+     "view": "punch",
+     "start": 8.5,
+     "move": "push",
+     "preset": "push_in_hold"
+    },
+    {
+     "view": "page",
+     "start": 10.7,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "page",
+     "start": 14.9,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "page",
+     "start": 19.9,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "page",
+     "start": 22.7,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "page",
+     "start": 27.0,
+     "move": "push",
+     "preset": "push_in_hold"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Known gaps",
+     "anchor": "phrase",
+     "at": "word:Known@u018"
+    }
+   ],
+   "actions": [
+    {
+     "name": "highlight",
+     "at": "word:weaknesses@u017"
+    }
+   ]
+  },
+  "beat-11": {
+   "scene": "scale-compare",
+   "environment": "street",
+   "params": {
+    "many": 60
+   },
+   "cast": [
+    {
+     "role": "citizen",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push",
+     "to": "many",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "one",
+     "start": 7.2,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "many",
+     "start": 10.8,
+     "move": "push",
+     "to": "one",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 15.5,
+     "move": "push",
+     "to": "many",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "one",
+     "start": 20.1,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "many",
+     "start": 24.3,
+     "move": "push",
+     "preset": "push_in_hold"
+    }
+   ],
+   "labels": [],
+   "actions": [
+    {
+     "name": "fill",
+     "at": "word:doors"
+    }
+   ]
+  },
+  "beat-12": {
+   "scene": "neural-network",
+   "environment": "server",
+   "params": {
+    "layers": [
+     4,
+     6,
+     6,
+     6,
+     3
+    ]
+   },
+   "cast": [
+    {
+     "role": "researcher",
+     "lead": true,
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "input",
+     "start": 4.2,
+     "move": "drift"
+    },
+    {
+     "view": "at:hidden",
+     "start": 6.4,
+     "move": "push"
+    },
+    {
+     "view": "output",
+     "start": 7.8,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 10.6,
+     "move": "drift"
+    },
+    {
+     "view": "input",
+     "start": 12.5,
+     "move": "push"
+    },
+    {
+     "view": "at:hidden",
+     "start": 15.6,
+     "move": "push"
+    },
+    {
+     "view": "output",
+     "start": 17.1,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 18.4,
+     "move": "drift"
+    },
+    {
+     "view": "input",
+     "start": 21.3,
+     "move": "push"
+    },
+    {
+     "view": "output",
+     "start": 22.7,
+     "move": "push"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Unusual traffic",
+     "anchor": "output",
+     "at": "word:unusual"
+    }
+   ]
+  },
+  "beat-13": {
+   "scene": "pages",
+   "environment": "document",
+   "params": {
+    "count": 7
+   },
+   "cast": [
+    {
+     "role": "official",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "drift",
+     "preset": "held_payoff",
+     "hold": true,
+     "hold_reason": "held pages payoff while the missing technical report is named; drift + label event inside"
+    },
+    {
+     "view": "close",
+     "start": 21.0,
+     "move": "push"
+    },
+    {
+     "view": "at:front",
+     "start": 23.6,
+     "move": "push"
+    }
+   ],
+   "labels": [
+    {
+     "text": "No technical report",
+     "anchor": "front",
+     "at": "word:report"
+    }
+   ]
+  },
+  "beat-14": {
+   "scene": "server-racks",
+   "environment": "server",
+   "params": {
+    "count": 3,
+    "pull": 1
+   },
+   "cast": [
+    {
+     "role": "engineer",
+     "lead": true,
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push",
+     "to": "at:drawer",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "drawer",
+     "start": 5.6,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "at:racks",
+     "start": 10.3,
+     "move": "push",
+     "to": "at:drawer",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "wide",
+     "start": 14.9,
+     "move": "push",
+     "to": "drawer",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "at:racks",
+     "start": 19.1,
+     "move": "push",
+     "to": "wide",
+     "preset": "anchor_pan"
+    }
+   ],
+   "labels": [],
+   "actions": [
+    {
+     "name": "open",
+     "at": "word:fixes"
+    }
+   ]
+  },
+  "beat-15": {
+   "scene": "flow-diagram",
+   "environment": "server",
+   "params": {
+    "nodes": [
+     "Isolate",
+     "Logs",
+     "Fix",
+     "Restore"
+    ]
+   },
+   "cast": [
+    {
+     "role": "engineer",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      4.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "at:node2",
+     "start": 4.2,
+     "move": "push"
+    },
+    {
+     "view": "at:node3",
+     "start": 7.0,
+     "move": "push"
+    },
+    {
+     "view": "at:node4",
+     "start": 8.9,
+     "move": "push",
+     "preset": "push_in_hold"
+    }
+   ],
+   "labels": []
+  },
+  "beat-16": {
+   "scene": "people-row",
+   "environment": "stage",
+   "params": {
+    "roles": [
+     "citizen",
+     "researcher",
+     "official",
+     "engineer",
+     "security"
+    ],
+    "lead": 3
+   },
+   "cast": [
+    {
+     "role": "citizen"
+    },
+    {
+     "role": "researcher"
+    },
+    {
+     "role": "official",
+     "lead": true
+    },
+    {
+     "role": "engineer"
+    },
+    {
+     "role": "security"
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "at:person1",
+     "start": 4.2,
+     "move": "push"
+    },
+    {
+     "view": "at:person2",
+     "start": 6.1,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 9.2,
+     "move": "drift"
+    },
+    {
+     "view": "lead",
+     "start": 10.7,
+     "move": "push"
+    },
+    {
+     "view": "at:person4",
+     "start": 12.0,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 14.9,
+     "move": "drift"
+    },
+    {
+     "view": "at:person5",
+     "start": 16.3,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 19.5,
+     "move": "drift"
+    },
+    {
+     "view": "lead",
+     "start": 21.3,
+     "move": "push"
+    },
+    {
+     "view": "at:person3",
+     "start": 23.9,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 25.2,
+     "move": "push"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Know your systems",
+     "anchor": "person3",
+     "at": "word:know"
+    }
+   ]
+  },
+  "beat-17": {
+   "scene": "org-radial",
+   "environment": "office",
+   "params": {
+    "rings": [
+     8,
+     14,
+     10
+    ]
+   },
+   "cast": [
+    {
+     "role": "official",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "centre",
+     "start": 4.2,
+     "move": "push"
+    },
+    {
+     "view": "at:ring",
+     "start": 7.3,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 8.8,
+     "move": "drift"
+    },
+    {
+     "view": "centre",
+     "start": 10.1,
+     "move": "push"
+    },
+    {
+     "view": "at:ring",
+     "start": 13.0,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 14.4,
+     "move": "drift"
+    },
+    {
+     "view": "centre",
+     "start": 17.6,
+     "move": "push"
+    },
+    {
+     "view": "at:ring",
+     "start": 19.4,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 22.0,
+     "move": "drift"
+    },
+    {
+     "view": "centre",
+     "start": 23.3,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 26.3,
+     "move": "push"
+    }
+   ],
+   "labels": [
+    {
+     "text": "Segmentation",
+     "anchor": "ring",
+     "at": "word:Segmentation"
+    },
+    {
+     "text": "Own the decision",
+     "anchor": "centre",
+     "at": "word:owns"
+    }
+   ],
+   "actions": [
+    {
+     "name": "spread",
+     "at": "word:segments"
+    }
+   ]
+  },
+  "beat-18": {
+   "scene": "document-viewer",
+   "environment": "document",
+   "params": {
+    "title": "Government networks: update",
+    "body": [
+     "125,000 documents were affected.",
+     "AI-enabled tools appeared",
+     "to be involved.",
+     "The statement did not say",
+     "a model acted alone."
+    ],
+    "highlight": "125,000 documents were affected",
+    "source": "Government of Canada public statement",
+    "date": "2 December",
+    "stamp": "RECONSTRUCTION",
+    "redactions": 0
+   },
+   "cast": [
+    {
+     "role": "official",
+     "lead": true,
+     "screen": [
+      0.86,
+      0.9
+     ],
+     "height": 0.32,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "page",
+     "start": 0,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "page",
+     "start": 5.7,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "page",
+     "start": 9.9,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "page",
+     "start": 14.5,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "page",
+     "start": 18.9,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    },
+    {
+     "view": "punch",
+     "start": 23.2,
+     "move": "push",
+     "to": "punch",
+     "preset": "anchor_pan"
+    }
+   ],
+   "labels": [
+    {
+     "text": "125,000 documents",
+     "anchor": "phrase",
+     "at": "word:documents"
+    },
+    {
+     "text": "Still unproved",
+     "anchor": "stamp",
+     "at": "word:autonomy"
+    }
+   ],
+   "actions": [
+    {
+     "name": "highlight",
+     "at": "word:documents"
+    }
+   ]
+  },
+  "beat-19": {
+   "scene": "statement",
+   "environment": "stage",
+   "params": {
+    "mood": "warm"
+   },
+   "cast": [
+    {
+     "role": "guide",
+     "lead": true,
+     "screen": [
+      0.14,
+      0.9
+     ],
+     "height": 0.34,
+     "span": [
+      0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0,
+     "move": "push"
+    },
+    {
+     "view": "low",
+     "start": 4.2,
+     "move": "push"
+    },
+    {
+     "view": "at:centre",
+     "start": 5.5,
+     "move": "push"
+    },
+    {
+     "view": "wide",
+     "start": 8.4,
+     "move": "drift"
+    },
+    {
+     "view": "low",
+     "start": 9.8,
+     "move": "push"
+    }
+   ],
+   "labels": [
+    {
+     "text": "More doors, faster",
+     "anchor": "centre",
+     "at": "word:faster"
+    }
+   ]
+  }
+ }
+}

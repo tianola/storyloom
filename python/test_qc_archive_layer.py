@@ -96,7 +96,7 @@ def published_shots(directory):
     episode directory does not contain; `load_timeline` is the gate's own reader, so the shots the
     check sees and the shots the check was built with cannot drift apart.
     """
-    return qc_episode.load_timeline(Path(directory))
+    return qc_episode.load_timeline(Path(directory), lang="el")
 
 
 def archival_findings(findings):
@@ -615,7 +615,7 @@ class GateWiring(unittest.TestCase):
     def test_a_3d_only_episode_is_told_its_archival_layer_is_missing(self):
         findings = qc_episode.run(contract=FLOORED, episode=self.episode(archival=False, shots=[
             ("u001", "3d", "sls-launch", 25.0), ("u002", "3d", "earth", 25.0)]),
-            master=self.master)
+            master=self.master, lang="el")
         self.assertEqual(codes(archival_findings(findings)), ["archive_layer_missing"])
         self.assertEqual(archival_findings(findings)[0].severity, "warn",
                          "the default rung reports the missing layer; it does not block on it")
@@ -623,7 +623,8 @@ class GateWiring(unittest.TestCase):
     def test_a_broken_rights_row_blocks_the_build(self):
         broken = without(GOOD_RECORD, licence="arch-999")
         findings = archival_findings(qc_episode.run(
-            episode=self.episode({RECORDS_NAME: {"apollo-boot": broken}}), master=self.master))
+            episode=self.episode({RECORDS_NAME: {"apollo-boot": broken}}), master=self.master,
+            lang="el"))
         self.assertEqual([(f.severity, f.code) for f in findings if f.severity == "error"],
                          [("error", "archive_records_invalid")])
 
@@ -631,14 +632,15 @@ class GateWiring(unittest.TestCase):
         """The unit-level rule is worth nothing if `run()` does not hand it the timeline, so this
         goes through the whole gate: `shots` is the argument the check was widened to take, and
         this fixture is the stale-clip case — an archival shot on the timeline, no records file."""
-        findings = qc_episode.run(episode=self.episode(archival=False), master=self.master)
+        findings = qc_episode.run(episode=self.episode(archival=False), master=self.master,
+                                  lang="el")
         self.assertEqual([(f.code, f.subject) for f in archival_findings(findings)
                           if f.severity == "error"],
                          [("archive_shot_without_record", "apollo-boot")])
 
     def test_the_rendered_report_names_the_layer(self):
         findings = qc_episode.run(contract=FLOORED, episode=self.episode(archival=False, shots=[
-            ("u001", "3d", "sls-launch", 25.0)]), master=self.master)
+            ("u001", "3d", "sls-launch", 25.0)]), master=self.master, lang="el")
         self.assertIn("archive_layer_missing", qc_episode.render(findings))
 
 

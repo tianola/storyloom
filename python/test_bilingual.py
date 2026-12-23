@@ -71,7 +71,7 @@ def tone(path, seconds=1.0, rate=22050):
 class LanguageConfig(unittest.TestCase):
     def test_voices_are_piper_and_the_english_one_is_free(self):
         cfg = Q.load_language()
-        self.assertEqual(cfg["default"], "el")
+        self.assertEqual(cfg["default"], "en")
         self.assertEqual(cfg["voices"]["el"]["name"], "el_GR-rapunzelina-medium")
         self.assertEqual(cfg["voices"]["en"]["name"], "en_US-lessac-medium")
         self.assertEqual(cfg["voices"]["en"]["engine"], "piper")
@@ -227,20 +227,32 @@ class NarratePiper(unittest.TestCase):
     def test_voice_paths_come_from_the_config(self):
         name, model, config = NP.model_paths("el")
         self.assertEqual(name, "el_GR-rapunzelina-medium")
-        self.assertTrue(str(model).endswith("models/piper/el_GR-rapunzelina-medium/el_GR-rapunzelina-medium.onnx"))
+        self.assertTrue(str(model).replace("\\", "/").endswith("models/piper/el_GR-rapunzelina-medium/el_GR-rapunzelina-medium.onnx"))
         self.assertTrue(str(config).endswith(".onnx.json"))
         name, model, _ = NP.model_paths("en")
         self.assertEqual(name, "en_US-lessac-medium")
-        self.assertTrue(str(model).endswith("models/piper/en_US-lessac-medium/en_US-lessac-medium.onnx"))
+        self.assertTrue(str(model).replace("\\", "/").endswith("models/piper/en_US-lessac-medium/en_US-lessac-medium.onnx"))
         with self.assertRaises(SystemExit):
             NP.model_paths("fr")
 
     def test_a_missing_model_fails_with_the_install_command(self):
+        # Isolated fake repo root: on the production PC the model exists, so pointing
+        # at the real ROOT would test the machine, not the missing-model message.
         with tempfile.TemporaryDirectory() as t:
-            ep = Path(t)
-            (ep / "script").mkdir()
-            with self.assertRaises(SystemExit) as cm:
-                NP.main(["--episode", str(ep), "--lang", "en"])
+            root = Path(t)
+            (root / "workflow").mkdir()
+            (root / "workflow" / "language.json").write_text(
+                (NP.ROOT / "workflow" / "language.json").read_text(encoding="utf-8"),
+                encoding="utf-8")
+            ep = root / "ep"
+            (ep / "script").mkdir(parents=True)
+            real_root = NP.ROOT
+            NP.ROOT = root
+            try:
+                with self.assertRaises(SystemExit) as cm:
+                    NP.main(["--episode", str(ep), "--lang", "en"])
+            finally:
+                NP.ROOT = real_root
         self.assertIn("en_US-lessac-medium", str(cm.exception))
         self.assertIn("huggingface.co", str(cm.exception))
 
@@ -386,6 +398,41 @@ class MakeEpisodeLang(unittest.TestCase):
     def test_inputs_differ_by_language(self):
         self.assertNotEqual(M.inputs_of("script", EPISODE, "el"), M.inputs_of("script", EPISODE, "en"))
         self.assertNotEqual(M.inputs_of("narration", EPISODE, "el"), M.inputs_of("narration", EPISODE, "en"))
+
+
+class EnglishDefault(unittest.TestCase):
+    """The flipped default, pinned: a bare check gates English, and the report
+    filename follows the language actually gated, not the flag."""
+
+    def test_default_is_english(self):
+        self.assertEqual(Q.load_language()["default"], "en")
+
+    def test_a_bare_check_on_an_episode_with_narration_en_gates_english(self):
+        tmp, ep = episode(["First line here.", "Second line here."], lang="en",
+                          claims={"u001": "framing", "u002": "framing"})
+        with tmp:
+            report = Q.check(ep)
+        self.assertEqual(report["stats"]["language"], "en")
+
+    def test_the_report_filename_follows_the_resolved_language(self):
+        tmp, ep = episode(["First line here.", "Second line here."], lang="en",
+                          claims={"u001": "framing", "u002": "framing"})
+        with tmp:
+            Q.main(["--episode", str(ep)])
+            self.assertTrue((ep / "qc" / "script-qc-en.json").is_file())
+            self.assertFalse((ep / "qc" / "script-qc.json").exists())
+            self.assertEqual(
+                json.loads((ep / "qc" / "script-qc-en.json").read_text(encoding="utf-8"))
+                ["stats"]["language"], "en")
+        tmp, ep = episode(["Μια γραμμή εδώ.", "Δεύτερη γραμμή εδώ."],
+                          claims={"u001": "framing", "u002": "framing"})
+        with tmp:
+            Q.main(["--episode", str(ep)])
+            self.assertTrue((ep / "qc" / "script-qc.json").is_file())
+            self.assertFalse((ep / "qc" / "script-qc-en.json").exists())
+            self.assertEqual(
+                json.loads((ep / "qc" / "script-qc.json").read_text(encoding="utf-8"))
+                ["stats"]["language"], "el")
 
 
 if __name__ == "__main__":

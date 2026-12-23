@@ -34,7 +34,7 @@ def stable_sign(key):
     return 1.0 if hashlib.md5(str(key).encode("utf-8")).digest()[0] % 2 == 0 else -1.0
 
 
-def drift_amount(duration, move=None, max_deg_per_second=None):
+def drift_amount(duration, move=None, max_deg_per_second=None, preset=None):
     """(azimuth degrees, radius factor) the camera moves over a held shot of `duration` seconds.
 
     Positive azimuth is to be multiplied by the beat's sign by the caller. A shot under LOCK_UNDER
@@ -44,7 +44,11 @@ def drift_amount(duration, move=None, max_deg_per_second=None):
     on the drift rate: a system that allows less than the house 0.6 deg/s gets less, never more —
     the house rate is a ceiling the system tightens, not a floor it loosens."""
     move = check_move(move) or "drift"
-    if move == "lock" or duration < LOCK_UNDER:
+    # A declared moves preset (workflow/moves.py) carries its own lock_under:
+    # a short shot that declares push_in_hold moves on purpose, where an
+    # undeclared short shot stays locked. The preset also carries its rate.
+    lock_under = float((preset or {}).get("lock_under_s", LOCK_UNDER))
+    if move == "lock" or duration < lock_under:
         return 0.0, 1.0
     if move == "drift":
         rate = DRIFT_AZIMUTH_RATE
@@ -52,11 +56,13 @@ def drift_amount(duration, move=None, max_deg_per_second=None):
             rate = min(rate, max(0.0, float(max_deg_per_second)))
         return (min(rate * duration, DRIFT_AZIMUTH_CAP),
                 1.0 - min(DRIFT_PUSH_RATE * duration, DRIFT_PUSH_CAP))
-    share = min(PUSH_RATE * duration, PUSH_CAP)
+    rate = float((preset or {}).get("push_rate") or PUSH_RATE)
+    cap = float((preset or {}).get("push_cap") or PUSH_CAP)
+    share = min(rate * duration, cap)
     return 0.0, (1.0 - share) if move == "push" else (1.0 + share)
 
 
-def travel_keys(duration, moving_keys=9):
+def travel_keys(duration, moving_keys=9, easing=None):
     """[(time fraction, progress)] for a travel shot: still for the first min(0.6 s, 10%) and the
     last min(1.2 s, 15%), eased (smoothstep) in between. The first two and the last two keys have
     equal progress, so the camera holds there; with linear keys between them that is a true hold."""
@@ -65,7 +71,8 @@ def travel_keys(duration, moving_keys=9):
     keys = [(0.0, 0.0)]
     for k in range(moving_keys):
         x = k / (moving_keys - 1)
-        keys.append((a + (1.0 - a - b) * x, x * x * (3 - 2 * x)))
+        keys.append((a + (1.0 - a - b) * x,
+                     easing(x) if easing else x * x * (3 - 2 * x)))
     keys.append((1.0, 1.0))
     return keys
 

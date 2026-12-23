@@ -24,6 +24,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
+
+from workflow.episode import (lang_suffix, manifest_path, mouth_timing_path,  # noqa: E402
+                              shots_path)
 
 FPS = 30
 MIN_FRAMES = 2
@@ -104,14 +108,14 @@ def line_visemes(frames, offset, fps=FPS):
     return [[s, round(offset + a / fps, 3), round(offset + b / fps, 3)] for s, a, b in runs(frames)]
 
 
-def build(episode, log=print):
+def build(episode, log=print, lang="en"):
     episode = Path(episode)
     import captions
-    manifest = json.loads((episode / "vo" / "manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
     from edit import cutlist
-    cut = cutlist.episode_cut(episode)
-    shots = None if cut else json.loads((episode / "shots.json").read_text(encoding="utf-8"))
-    marks_path = episode / "vo" / "word_marks.json"
+    cut = cutlist.episode_cut(episode, lang)
+    shots = None if cut else json.loads(shots_path(episode, lang).read_text(encoding="utf-8"))
+    marks_path = episode / "vo" / f"word_marks{lang_suffix(lang)}.json"
     marks = json.loads(marks_path.read_text(encoding="utf-8")) if marks_path.exists() else {}
     rate = manifest["sampleRate"]
     out, origin, estimated = {}, {}, []
@@ -134,7 +138,7 @@ def build(episode, log=print):
         entry = {"uid": u["id"], "speaker": u.get("speaker", "narrator"), "mode": u.get("mode", "say"),
                  "start": round(offset, 3), "end": round(offset + u["samples"] / rate, 3), "visemes": []}
         if entry["mode"] == "say":
-            exact = captions.exact_marks(episode, u)
+            exact = captions.exact_marks(episode, u, lang)
             phones = (marks.get(u["id"]) or {}).get("phones") if exact is not None else None
             if phones:
                 frames = frames_from_phones(phones)
@@ -148,7 +152,7 @@ def build(episode, log=print):
                 frames = frames_from_words(placed)
             entry["visemes"] = line_visemes(frames, offset)
         out.setdefault(beat, []).append(entry)
-    path = episode / "mouth_timing.json"
+    path = mouth_timing_path(episode, lang)
     path.write_text(json.dumps(out, indent=1), encoding="utf-8")
     spoken = sum(len(v) for v in out.values())
     log(f"mouth timing for {spoken} character lines -> {path}"
@@ -159,8 +163,11 @@ def build(episode, log=print):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=Path, required=True)
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to time (default en: manifest-en.json, "
+                         "word_marks-en.json, mouth_timing-en.json)")
     args = ap.parse_args(argv)
-    build(args.episode)
+    build(args.episode, lang=args.lang)
     return 0
 
 

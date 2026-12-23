@@ -1,0 +1,122 @@
+{
+  "media": "F:\\AI-PROJECTS\\longform-explainer\\work\\first-webcam-coffee-v3\\first-webcam-coffee-v3-en.mp4",
+  "model": "base.en",
+  "method": "per-utterance",
+  "hypothesis": "The first webcam watch shared coffee, not people or streets. Researchers just wanted to know if the shared pot was empty. 1991, 15 Cambridge researchers shared one machine. It sat in the Trojan Room, away from their scattered offices. Fresh coffee mattered, but wasted trips mattered even more. Wynton Stafford-Fraser and Paul Jardetsky, Rig-Despair camera. Frame grabber sent small grainy images across internal desktops. The picture refreshed only about three times each minute. Stafford Fraser called his client program ex-coffee for desktops. A tiny window answered one question before anyone walked. Is there coffee left or is the pot empty? Two years later, browsers finally learned to display images online. On 22 November 1993, the pot reached wider web. Anyone connected could watch coffee from across the planet. Australian viewer complained the image looked dark overnight. The team added a lamp for Southern Hemisphere daytime. Visitors arrived, newspapers noticed, and the pot became famous. After three years, it reached its millionth view online. if the feed still showed almost nothing happening daily. that ordinariness was exactly the breakthrough hiding in plain sight. I've pictures no longer belonged only to television broadcasters. In 2001, the laboratory moved buildings finally. The camera switched off during that clear out that August. that longest-serving pot sold for £3,350. Darespeed you'll bought it and put it back online. This time, however, the famous pot contained no coffee. Video calls inherited a machine, built to avoid walking.",
+  "per_utterance_hypothesis": [
+    "The first webcam watch shared coffee, not people or streets.",
+    "Researchers just wanted to know if the shared pot was empty.",
+    "1991, 15 Cambridge researchers shared one machine.",
+    "It sat in the Trojan Room, away from their scattered offices.",
+    "Fresh coffee mattered, but wasted trips mattered even more.",
+    "Wynton Stafford-Fraser and Paul Jardetsky, Rig-Despair camera.",
+    "Frame grabber sent small grainy images across internal desktops.",
+    "The picture refreshed only about three times each minute.",
+    "Stafford Fraser called his client program ex-coffee for desktops.",
+    "A tiny window answered one question before anyone walked.",
+    "Is there coffee left or is the pot empty?",
+    "Two years later, browsers finally learned to display images online.",
+    "On 22 November 1993, the pot reached wider web.",
+    "Anyone connected could watch coffee from across the planet.",
+    "Australian viewer complained the image looked dark overnight.",
+    "The team added a lamp for Southern Hemisphere daytime.",
+    "Visitors arrived, newspapers noticed, and the pot became famous.",
+    "After three years, it reached its millionth view online.",
+    "if the feed still showed almost nothing happening daily.",
+    "that ordinariness was exactly the breakthrough hiding in plain sight.",
+    "I've pictures no longer belonged only to television broadcasters.",
+    "In 2001, the laboratory moved buildings finally.",
+    "The camera switched off during that clear out that August.",
+    "that longest-serving pot sold for £3,350.",
+    "Darespeed you'll bought it and put it back online.",
+    "This time, however, the famous pot contained no coffee.",
+    "Video calls inherited a machine, built to avoid walking."
+  ],
+  "wer": 0.0522,
+  "wer_pct": 5.22,
+  "verdict": "PASS",
+  "substitutions": 9,
+  "deletions": 4,
+  "insertions": 0,
+  "ref_tokens": 249,
+  "errors": [
+    {
+      "type": "sub",
+      "ref": "watched",
+      "hyp": "watch",
+      "at": 3
+    },
+    {
+      "type": "del",
+      "ref": "in",
+      "hyp": "",
+      "at": 21
+    },
+    {
+      "type": "sub",
+      "ref": "quentin",
+      "hyp": "wynton",
+      "at": 49
+    },
+    {
+      "type": "del",
+      "ref": "rigged",
+      "hyp": "",
+      "at": 55
+    },
+    {
+      "type": "sub",
+      "ref": "a",
+      "hyp": "rig",
+      "at": 56
+    },
+    {
+      "type": "sub",
+      "ref": "spare",
+      "hyp": "despair",
+      "at": 57
+    },
+    {
+      "type": "del",
+      "ref": "a",
+      "hyp": "",
+      "at": 59
+    },
+    {
+      "type": "sub",
+      "ref": "that",
+      "hyp": "a",
+      "at": 87
+    },
+    {
+      "type": "del",
+      "ref": "an",
+      "hyp": "",
+      "at": 133
+    },
+    {
+      "type": "sub",
+      "ref": "yet",
+      "hyp": "if",
+      "at": 169
+    },
+    {
+      "type": "sub",
+      "ref": "live",
+      "hyp": "ive",
+      "at": 188
+    },
+    {
+      "type": "sub",
+      "ref": "der",
+      "hyp": "darespeed",
+      "at": 222
+    },
+    {
+      "type": "sub",
+      "ref": "spiegel",
+      "hyp": "youll",
+      "at": 223
+    }
+  ]
+}

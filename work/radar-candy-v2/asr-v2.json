@@ -1,0 +1,146 @@
+{
+  "media": "F:\\AI-PROJECTS\\longform-explainer\\work\\radar-candy-v2\\radar-candy-v2-en.mp4",
+  "model": "base.en",
+  "method": "per-utterance",
+  "hypothesis": "A wartime radar tube, melted candy inside an engineer's pocket. that strange accident suddenly helped turn military radar into microwave cooking. Percy Spencer worked on Megatron's for Raytheon during wartime. Agnetrons generated the high-frequency waves powering vital allied radar equipment. Spencer redesigned a British Megatron for faster mass manufacture. In 1945, Spencer noticed his pocket canning melting. He next tested popcorn kernels beside the operating magtron tube. Popped, proving invisible energy could cook food. An egg test splashed a colleague confirming the effect. Spencer filed his first microwave cooking patent, that same year. It's title sounded simple, method of treating foodstuffs. But the first commercial oven was really no kitchen machine. Those ovens sold from 1947 stood almost six feet. It came close to 750 pounds each. Diners Not Homes bought them first back then. is patent-compared egg cooking against conventional retroheating. It also described a conveyor moving food through microwaves. Home Model arrived in 1955, still bulky. Cost $1,295 then. Smaller-Jatney's Megatron's later may compact Oven's practical finely. Mauna introduced a compact countertop model in 1967. Sold for $495 at a debut. Even then, household adoption took a couple of decades. Candy Story sounds too neat for real invention. The Library of Congress notes no source named it. But the patent, popcorn, and giant oven are documented. Radar scan skies, it's tube came to heat dinner.",
+  "per_utterance_hypothesis": [
+    "A wartime radar tube, melted candy inside an engineer's pocket.",
+    "that strange accident suddenly helped turn military radar into microwave cooking.",
+    "Percy Spencer worked on Megatron's for Raytheon during wartime.",
+    "Agnetrons generated the high-frequency waves powering vital allied radar equipment.",
+    "Spencer redesigned a British Megatron for faster mass manufacture.",
+    "In 1945, Spencer noticed his pocket canning melting.",
+    "He next tested popcorn kernels beside the operating magtron tube.",
+    "Popped, proving invisible energy could cook food.",
+    "An egg test splashed a colleague confirming the effect.",
+    "Spencer filed his first microwave cooking patent, that same year.",
+    "It's title sounded simple, method of treating foodstuffs.",
+    "But the first commercial oven was really no kitchen machine.",
+    "Those ovens sold from 1947 stood almost six feet.",
+    "It came close to 750 pounds each.",
+    "Diners Not Homes bought them first back then.",
+    "is patent-compared egg cooking against conventional retroheating.",
+    "It also described a conveyor moving food through microwaves.",
+    "Home Model arrived in 1955, still bulky.",
+    "Cost $1,295 then.",
+    "Smaller-Jatney's Megatron's later may compact Oven's practical finely.",
+    "Mauna introduced a compact countertop model in 1967.",
+    "Sold for $495 at a debut.",
+    "Even then, household adoption took a couple of decades.",
+    "Candy Story sounds too neat for real invention.",
+    "The Library of Congress notes no source named it.",
+    "But the patent, popcorn, and giant oven are documented.",
+    "Radar scan skies, it's tube came to heat dinner."
+  ],
+  "wer": 0.0714,
+  "wer_pct": 7.14,
+  "verdict": "PASS",
+  "substitutions": 11,
+  "deletions": 6,
+  "insertions": 0,
+  "ref_tokens": 238,
+  "errors": [
+    {
+      "type": "sub",
+      "ref": "candy",
+      "hyp": "canning",
+      "at": 56
+    },
+    {
+      "type": "del",
+      "ref": "it",
+      "hyp": "",
+      "at": 68
+    },
+    {
+      "type": "sub",
+      "ref": "they",
+      "hyp": "it",
+      "at": 122
+    },
+    {
+      "type": "sub",
+      "ref": "his",
+      "hyp": "is",
+      "at": 137
+    },
+    {
+      "type": "del",
+      "ref": "electric",
+      "hyp": "",
+      "at": 144
+    },
+    {
+      "type": "sub",
+      "ref": "heating",
+      "hyp": "retroheating",
+      "at": 145
+    },
+    {
+      "type": "del",
+      "ref": "a",
+      "hyp": "",
+      "at": 155
+    },
+    {
+      "type": "del",
+      "ref": "it",
+      "hyp": "",
+      "at": 163
+    },
+    {
+      "type": "sub",
+      "ref": "japanese",
+      "hyp": "jatneys",
+      "at": 169
+    },
+    {
+      "type": "sub",
+      "ref": "made",
+      "hyp": "may",
+      "at": 172
+    },
+    {
+      "type": "sub",
+      "ref": "finally",
+      "hyp": "finely",
+      "at": 176
+    },
+    {
+      "type": "sub",
+      "ref": "amana",
+      "hyp": "mauna",
+      "at": 177
+    },
+    {
+      "type": "del",
+      "ref": "it",
+      "hyp": "",
+      "at": 185
+    },
+    {
+      "type": "sub",
+      "ref": "its",
+      "hyp": "a",
+      "at": 191
+    },
+    {
+      "type": "sub",
+      "ref": "another",
+      "hyp": "a",
+      "at": 198
+    },
+    {
+      "type": "del",
+      "ref": "the",
+      "hyp": "",
+      "at": 202
+    },
+    {
+      "type": "sub",
+      "ref": "scanned",
+      "hyp": "scan",
+      "at": 230
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "voice": "af_heart",
+  "speed": 1.33,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "Your router has no camera, yet it can notice you moving."
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "Not your face. Not your name. Just your body disturbing radio waves."
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "Every Wi-Fi signal bounces off walls, furniture, floors, and people."
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "Your receiver measures those reflections to decode data correctly."
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "That measurement has a name: channel state information, or CSI."
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "Walk through the room, and the pattern changes instantly."
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "In lab systems, even breathing can alter that pattern."
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "Some home gateways already turn those changes into motion alerts."
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "No lens. No microphone. Just disrupted signals between devices."
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "But researchers pushed much further than simple motion detection."
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "At MIT, a custom radio turned reflections into a walking skeleton."
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "It kept working through a wall, where cameras saw nothing."
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "At Carnegie Mellon, Wi-Fi signals mapped twenty-four body regions."
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "Three transmitters and three receivers replaced the camera input."
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "That was a controlled lab, not your living room."
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "Models need training, placement, and the right radio access."
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "So no, your router is not secretly filming you."
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "But in September twenty twenty-five, sensing became an official standard."
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "IEEE published a sensing amendment for wireless LANs."
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "Devices can request sensing measurements and exchange feedback about presence."
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "That could help wellness monitoring, security, and occupancy-aware homes."
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "It also creates data about routines inside private spaces."
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "The camera was never the only way to watch a room."
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "Sometimes, the room itself becomes the sensor."
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "Check whether motion sensing is enabled on your gateway."
+    }
+  ]
+}

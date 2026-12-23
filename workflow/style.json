@@ -5,9 +5,9 @@
 
   "palette": {
     "count_max": 3,
-    "base": { "rgb_linear": [0.86, 0.86, 0.85], "reads_as": "machined off-white hardware", "surface": "hull_panel" },
-    "ground": { "rgb_linear": [0.17, 0.165, 0.155], "reads_as": "grey-brown dust at ~17% median albedo", "surface": "regolith" },
-    "accent": { "rgb_linear": [0.838, 0.52, 0.10], "reads_as": "Kapton gold, the only warm note in a shot", "surface": "mli_gold" },
+    "base": { "hex": "#efefed", "rgb_linear": [0.86, 0.86, 0.85], "reads_as": "machined off-white hardware", "surface": "hull_panel" },
+    "ground": { "hex": "#73716e", "rgb_linear": [0.17, 0.165, 0.155], "reads_as": "grey-brown dust at ~17% median albedo", "surface": "regolith" },
+    "accent": { "hex": "#d9822b", "rgb_linear": [0.6939, 0.2232, 0.0242], "oklch": "oklch(0.686 0.144 60.4)", "reads_as": "signature gold, the only warm note in a shot; reconciled 2026-12-16 round 2: the old linear [0.838, 0.52, 0.10] displayed as #ecbf59, a second gold beside graphics/video-system #d9822b, and the render already applied #d9822b", "surface": "mli_gold" },
     "rule": "one accent per shot, and never as the largest area"
   },
 
@@ -69,7 +69,7 @@
       "detector_recall_min": 0.7,
       "report_known_rhythm": false,
       "known_cuts_basis": "2026-11-18: the edit's own cuts come from the storyboard (tools/sound_design.py plan_events). On ask-chatgpt's first story cut the detector found 33 of 47 real cuts within 0.7 s; below 70% the rhythm reading is flagged as an undercount. Advice, not a gate: the gate keeps the detector so it stays comparable with the reference films",
-      "basis": "house style — measured with this detector on six reference films (fern x3, Veritasium x3): median shot 1.48-3.25 s, 17-51% of shots under 1.5 s, longest held shot 53-228 s. The rejected ask-chatgpt cut: median 5.53 s, 7% short. Uniform pacing is a slop tell (docs/research/fern-archive-blend.md section 4); the references are bimodal, quick montage plus long explanatory moves. docs/research/story-not-slides.md"
+      "basis": "house style — measured with this detector on six reference films (fern x3, Veritasium x3): median shot 1.48-3.25 s, 17-51% of shots under 1.5 s, longest held shot 53-228 s. The rejected ask-chatgpt cut: median 5.53 s, 7% short. Uniform pacing is a slop tell (docs/research/fern-archive-blend.md section 4); the references are bimodal, quick transform cuts plus long explanatory moves. docs/research/story-not-slides.md"
     },
     "motion_scale": "mean absolute greyscale difference between frames one second apart, measured on the graded master by tools/qc_episode.py. Calibrated 2026-11-10 on all 32 Artemis II shots: the still population (both cards, both manim shots) measures 0.618-0.937 and every 3D camera move measures 1.685 or more, so 1.3 sits in the empty band between them. look_pass adds film grain, which is why a frozen frame scores 0.62 rather than 0. The slow band ends at 2.0 because the next gap in the same distribution is 1.766 to 2.580."
   },
@@ -81,9 +81,9 @@
     "chart_scenes": ["bar-chart", "compare", "line-chart", "presenter-screen"],
     "chart_beats_max": 1,
     "chart_beats_basis": "house style — at most one beat in a film may be a chart; a number that matters gets a picture or a gag instead",
-    "montage_beats_min": 1,
+    "transform_beats_min": 1,
     "travel_beats_min_share": 0.4,
-    "cut_basis": "house style — the reference films are bimodal: median shot 1.3-3.2 s (montage) with held explanatory moves of 34-169 s; the rejected cut was uniform (median 5.4 s, longest 15.6 s). A storyboard needs both kinds"
+    "cut_basis": "house style — the reference films are bimodal: median shot 1.3-3.2 s (transform) with held explanatory moves of 34-169 s; the rejected cut was uniform (median 5.4 s, longest 15.6 s). A storyboard needs both kinds"
   },
 
   "canvas": {
@@ -279,7 +279,12 @@
       "depicts_doc": "list of the names the clip is evidence of, as the narration says them (e.g. [\"Abilene\"], [\"GB200 NVL72\"], [\"Charles Kao\"]); matched case-insensitively against the line text",
       "generic_terms": ["data centre", "data center", "server", "servers", "rack", "racks", "cable", "cables", "fibre", "fiber", "chip", "chips", "computer", "keyboard", "typing", "laptop", "phone", "cooling", "chiller", "chillers", "pipes", "hall", "warehouse", "network", "light", "laser", "memory", "processor", "gpu", "tower", "water", "office", "city", "people"],
       "generic_terms_why": "nouns that name a category rather than a thing; a depicts list made only of these is stock footage by definition",
-      "min_name_chars": 3
+      "min_name_chars": 3,
+      "roles": {
+        "evidence": "the default role: depicts names the specific thing shown and the record may only play under a line that names it",
+        "place-establishing": "depicts names a specific place, the record carries a visible date_label and an establishes editorial note, and it is placed only where the author hints it; the line under it need not name the place, because establishing where the story sits is not evidence of the event (owner decision 2026-12-15, docs/DESIGN-BIBLE.md P-1). Rights, source card, duration and share caps still apply through their own gates"
+      },
+      "roles_why": "one rule for both made a truthful establishing still (Parliament Hill, Ottawa under a line about the Canadian government) fail as texture, while the matcher could not evaluate Greek at all. The split keeps evidence strict and judges establishing inserts on place, date label and note instead"
     },
 
     "episode_profile": {
@@ -815,5 +820,186 @@
       "pixel_rules": "warn until measured — a bound taken from a vendor checklist or a forum rather than from our own frames ships false positives, and a gate that blocks on an uncalibrated number gets bypassed. Promote to error only with the measured distribution in the finding text, the way rhythm.motion_static_max was placed in the empty band between 0.937 and 1.685",
       "calibration_owner": "the first episode that carries archival shots produces the distributions these bounds are set from"
     }
+  },
+  "fern_grade": {
+    "basis": "Measured 2026-12-16 on 8 reference documentaries (187.6 min) + 28-video catalog: 164.5wpm, 12.5-word sentences, 68 words first 30s, 13.7 cuts/min median shot 2.4s, recent hooks 37-38 cuts first minute, cold-open scene+stamp -> stakes 15-30s -> promise 35-115s -> branding after, continuous music 0-2 silences>0.7s at -15.7 LUFS, dark base + one signature colour, 1-4 word labels in ~31% frames, titles median 33 chars/6 words, thumbnails 1-3 complementary words. Logic only; own identity, no copied branding/assets/music/voice.",
+    "hook": {
+      "words_first_30s": [
+        45,
+        90
+      ],
+      "stakes_by_seconds": 30,
+      "promise_by_seconds": 115,
+      "branding_after_seconds": 35,
+      "first_sentence_max_words": 22
+    },
+    "script": {
+      "wpm": [
+        145,
+        185
+      ],
+      "sentence_mean_words": [
+        8,
+        16
+      ],
+      "sentence_p90_max_words": 24,
+      "turns_per_min_min": 1.2,
+      "questions_per_min": [
+        0.15,
+        1.2
+      ],
+      "max_gap_without_turn_seconds": 75,
+      "numbers_per_min_min": 0.8
+    },
+    "loops": {
+      "min_loops": 3,
+      "max_open_seconds": 240,
+      "rehook_each_chapter": true
+    },
+    "rhythm": {
+      "cuts_per_min": [
+        8,
+        20
+      ],
+      "hook_cuts_first_minute_min": 18,
+      "median_shot_seconds": [
+        1.6,
+        5.0
+      ],
+      "short_shot_share_min": 0.25,
+      "long_shot_share_max": 0.18,
+      "max_shot_seconds": 24,
+      "max_shot_basis": "revised 2026-12-18 (Keyframes phase A/B, not a silent loosening): the old 20s ceiling contradicted the house rule that a held explanatory shot runs at least 20s, and the reference distribution behind rhythm.cuts (Fern/Veritasium detector basis) holds shots 53-228s. A declared held payoff of 21s with camera drift and labels is the design, not a defect; 24s keeps a ceiling with headroom over the 20s floor. Cuts/min was NOT loosened: 23.66 known cuts/min is brought under the existing 20 ceiling editorially, by anchor transforms replacing cuts in document/server/scale/hook beats.",
+      "shot_cov_min": 0.35,
+      "labels_per_min": [
+        0.8,
+        3.2
+      ],
+      "label_max_words": 4
+    },
+    "packaging": {
+      "title_chars": [
+        18,
+        55
+      ],
+      "title_words": [
+        3,
+        9
+      ],
+      "thumbnail_words_max": 3,
+      "variants": 3,
+      "promise_met_by_seconds": 60
+    },
+    "type": {
+      "label_fraction": [
+        0.055,
+        0.075
+      ],
+      "title_fraction": [
+        0.14,
+        0.24
+      ],
+      "lower_third_fraction": [
+        0.045,
+        0.07
+      ],
+      "min_contrast": 4.5,
+      "faces": {
+        "display": "InterDisplay-Bold",
+        "label": "Inter-Bold",
+        "body": "Inter-Regular"
+      },
+      "rule": "one type scale everywhere: Blender labels, assembler cards, graphics, poster, thumbnails"
+    },
+    "color": {
+      "max_colours_per_shot": 3,
+      "signature_colours": 1,
+      "dark_base_share_min": 0.2,
+      "rule": "style.json is the single palette source; video-system hex not in style palette = palette-drift error; one signature colour per episode on dark base",
+      "drift_severity": "error",
+      "drift_check": "tools/blender/techniques/lighting.py palette_drift(): graphics hex, palette rgb_linear, this table and any video-system palette must all agree; a declared episode accent swap in this block is the only legal difference",
+      "palette": {
+        "ink":    { "hex": "#14181f", "rgb_linear": [0.007, 0.0091, 0.0137], "oklch": "oklch(0.208 0.015 261.6)", "role": "dark base / titles" },
+        "paper":  { "hex": "#f4efe6", "rgb_linear": [0.9047, 0.8632, 0.7913], "oklch": "oklch(0.954 0.013 82.4)", "role": "cards / light surfaces" },
+        "accent": { "hex": "#d9822b", "rgb_linear": [0.6939, 0.2232, 0.0242], "oklch": "oklch(0.686 0.144 60.4)", "role": "one signature colour per episode, hairline/trim, never largest area" },
+        "warm":   { "hex": "#e0a458", "rgb_linear": [0.7454, 0.3712, 0.0976], "oklch": "oklch(0.761 0.117 70.9)", "role": "warm practical light / highlight step of accent family" },
+        "cool":   { "hex": "#2f6f9f", "rgb_linear": [0.0284, 0.159, 0.3467], "oklch": "oklch(0.523 0.100 244.2)", "role": "cool data / rim / fill" },
+        "data_b": { "hex": "#b84a30", "rgb_linear": [0.4793, 0.0685, 0.0296], "oklch": "oklch(0.551 0.148 34.6)", "role": "second data colour" },
+        "danger": { "hex": "#b3261e", "rgb_linear": [0.4508, 0.0194, 0.013], "oklch": "oklch(0.501 0.178 28.7)", "role": "danger, used sparingly" },
+        "mat":    { "hex": "#15171c", "rgb_linear": [0.0075, 0.0086, 0.0116], "oklch": "oklch(0.205 0.010 268.2)", "role": "dark mat behind archive stills" }
+      }
+    },
+    "look": {
+      "environment_layers_min": 4,
+      "environment_kinds": ["studio", "campus", "office", "server", "document", "map", "street", "stage"],
+      "environment_default": "studio",
+      "environment_rule": "every studio beat is dressed by look.shoot (foreground/midground/background/practicals from lighting.environment_plan) unless the storyboard declares environment null for a deliberate void; foreground stays outside the central cone and below focal height",
+      "practicals_per_shot": [3, 8],
+      "practicals_rule": "visible emissive light sources in the set, not extra lamps; one key light per shot still holds",
+      "tone_steps": 3,
+      "materials_rule": "matte tone steps of the canonical palette (look.tone_material / lighting.tone_steps), relief from raking light and geometry, no photoreal PBR",
+      "atmosphere_rule": "haze world + backdrop panels + floor distance fade; no volumetrics in draft (render cost)",
+      "accent_share_max": 0.05,
+      "empty_shot_rule": "a frame with a subject in a void is a defect: dressing, practicals and a ground/wall surface with procedural texture are part of the shot, not decoration"
+    },
+    "cast": {
+      "roles": ["official", "engineer", "citizen", "researcher", "student", "presenter", "security", "guide"],
+      "rule": "cast is declared per beat (storyboard cast: [{role, lead}]) and built by characters.cast_row/cast_member in one stylized faceless family; cast_beats=0 is a failed decision, not a style",
+      "accent_trim": "lead only",
+      "faces": "faceless documentary figure or dot-eye guide; no likenesses, no uncanny faces"
+    },
+    "sound": {
+      "lufs": [
+        -16,
+        -13.5
+      ],
+      "true_peak_max": -1.0,
+      "lra_max": 7.0,
+      "max_silence_seconds": 0.7,
+      "max_silences": 3,
+      "music_under_voice_db": [
+        7,
+        14
+      ],
+      "cue_every_seconds_max": 45,
+      "rule": "continuous music bed, ducked under voice, cue sheet per beat with licence/provenance and synth fallback"
+    },
+    "moves": {
+      "basis": "Keyframes research 2026-12-18: motion vocabulary pre-decided, not guessed per beat. Entrance 350-500ms ease-out cubic-bezier(0.16,1,0.3,1), exit half the entrance, stagger 0.09s, anticipation 80-120ms, follow-through overshoot 3-6% only where declared, push-in on holds, pan/zoom transform instead of a cut where the anchor stays. workflow/moves.py reads these numbers; a preset lock_under_s below the house 2.5s is a declared short push, not a locked frame.",
+      "easing": [0.16, 1.0, 0.3, 1.0],
+      "presets": {
+        "reveal_pop": {"enter_s": 0.45, "exit_s": 0.225, "stagger_s": 0.09, "anticipation_s": 0.10, "overshoot": 0.045, "lock_under_s": 0.0, "push_rate": 0.02, "push_cap": 0.15},
+        "push_in_hold": {"enter_s": 0.45, "exit_s": 0.225, "stagger_s": 0.09, "anticipation_s": 0.0, "overshoot": 0.0, "lock_under_s": 0.8, "push_rate": 0.02, "push_cap": 0.15},
+        "anchor_pan": {"enter_s": 0.30, "exit_s": 0.15, "stagger_s": 0.09, "anticipation_s": 0.08, "overshoot": 0.0, "lock_under_s": 0.0, "push_rate": 0.02, "push_cap": 0.15},
+        "held_payoff": {"enter_s": 0.50, "exit_s": 0.25, "stagger_s": 0.09, "anticipation_s": 0.0, "overshoot": 0.0, "lock_under_s": 2.5, "push_rate": 0.01, "push_cap": 0.08},
+        "count_up": {"enter_s": 0.65, "exit_s": 0.325, "stagger_s": 0.09, "anticipation_s": 0.0, "overshoot": 0.0, "lock_under_s": 0.0, "push_rate": 0.0, "push_cap": 0.0}
+      }
+    },
+    "keyframes": {
+      "basis": "Keyframes research 2026-12-18, warn-first long-form calibration. Word-lock target from the measured Shorts distribution (median event-to-word 80ms, 96% within 0.3s) kept as the aspiration; warn thresholds are the long-form reality line until two of our own episodes are measured. Still gate: no undeclared still over 2s. Method: 10fps decode, 320x180 grey, 5x5 block average to 64x36 (film grain otherwise reads as motion), lag-1 diff peaks for events, lag-5 (0.5s) diff for stillness (workflow/motion_measure.py). Baseline round-2 master measured 2026-12-18 in qc/keyframes-baseline-en.json.",
+      "word_lock_median_ms_target": 100,
+      "word_lock_median_ms_warn": 160,
+      "word_lock_within_seconds": 0.3,
+      "word_lock_within_share_target": 0.90,
+      "word_lock_within_share_warn": 0.80,
+      "motion_event_min_diff": 2.0,
+      "motion_event_refractory_s": 0.3,
+      "still_max_diff": 0.5,
+      "still_lag_samples": 5,
+      "still_max_undeclared_s": 2.0,
+      "count_up_seconds": [0.5, 0.8],
+      "hidden_layer_accent": "#d9822b",
+      "hidden_layer_rule": "the canonical accent always means the hidden/critical layer (document highlight, server drawer cards, scale fill, label leader); warm #e0a458 is practical light/highlight step only, never the hidden layer"
+    },
+    "camera_presets": [
+      "cold_open_push",
+      "evidence_punch",
+      "map_dive",
+      "board_scan",
+      "hook_burst",
+      "held_payoff",
+      "steady_explain"
+    ],
+    "scene_mix_rule": "mix follows subject: 3D scene / map-diagram / document-screen / archive / people; no single scene type should dominate by default, cast is a declared decision not an absence"
   }
 }

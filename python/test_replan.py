@@ -1,7 +1,7 @@
 """The storyboard replan: the replanned board, the gates it must pass, and the motion-carry gate.
 
-The replan (docs/storyboard-replan.md) restructured all 19 beats of work/canada-ai-cyber
-around the video system: 4 montage beats, 15 travel beats, no steady beat, 14 labels
+The replan (docs/DESIGN-BIBLE.md) restructured all 19 beats of work/canada-ai-cyber
+around the video system: 4 transform beats, 15 travel beats, no steady beat, 14 labels
 against a 15.6 budget, and a motion-carry gate that forbids dead cuts. These tests pin the
 replan down on the episode's own data, and test the motion-carry gate on synthetic boards
 built to pass and to fail it — a gate that cannot fail is not a gate.
@@ -40,17 +40,17 @@ class ReplanShape(unittest.TestCase):
                                 .read_text(encoding="utf-8"))
         cls.words = load("word_timing.json")
 
-    def test_nineteen_beats_four_montage_fifteen_travel_no_steady(self):
+    def test_nineteen_beats_four_transform_fifteen_travel_no_steady(self):
         self.assertEqual(len(self.beats), 19)
-        cuts = Counter(b.get("cut") for b in self.beats.values())
-        self.assertEqual(cuts, {"montage": 4, "travel": 15})
+        cuts = Counter({"montage": "transform"}.get(b.get("cut"), b.get("cut")) for b in self.beats.values())  # legacy alias
+        self.assertEqual(cuts, {"transform": 4, "travel": 15})
         resolved = Counter(SB.cut_of(n, b, self.lengths) for n, b in self.beats.items())
-        self.assertEqual(resolved, {"montage": 4, "travel": 15})
+        self.assertEqual(resolved, {"transform": 4, "travel": 15})
 
     def test_the_storyboard_and_the_video_system_agree_on_every_cut(self):
         for name, beat in self.beats.items():
             with self.subTest(beat=name):
-                self.assertEqual(beat.get("cut"), self.system["per_beat"][name]["cut"])
+                self.assertEqual({"montage": "transform"}.get(beat.get("cut"), beat.get("cut")), self.system["per_beat"][name]["cut"])  # legacy alias
                 self.assertTrue(self.system["per_beat"][name].get("accent"))
                 self.assertTrue(self.system["per_beat"][name].get("sfx"))
 
@@ -76,12 +76,10 @@ class ReplanShape(unittest.TestCase):
 
     def test_the_video_system_lint_passes(self):
         # The lint needs the shot lengths: without them a multi-shot beat derives as
-        # "explicit" and every system cut override looks like a lie. The one remaining
-        # finding is the known palette-drift warning, not an error.
+        # "explicit" and every system cut override looks like a lie. Round 2 made the
+        # accent canonical (#d9822b) and palette drift an error, so the lint is clean.
         findings = VS.lint_storyboard(self.board, self.system, self.lengths)
-        self.assertEqual([f for f in findings if f["severity"] == "error"], [])
-        self.assertEqual([(f["field"], f["severity"]) for f in findings],
-                         [("palette.accent", "warn")])
+        self.assertEqual(findings, [])
 
     def test_every_explicit_shot_is_long_enough_to_be_a_shot(self):
         for name, beat in self.beats.items():
@@ -142,8 +140,8 @@ class MotionCarryGate(unittest.TestCase):
         self.assertTrue(rep["passed"])
         self.assertEqual(rep["cuts"], 0)
 
-    def test_a_montage_beat_passes_when_every_cut_changes_view(self):
-        rep = self.report({"a": {"scene": "document", "cut": "montage",
+    def test_a_transform_beat_passes_when_every_cut_changes_view(self):
+        rep = self.report({"a": {"scene": "document", "cut": "transform",
                                  "shots": [{"view": "wide", "start": 0},
                                            {"view": "mark", "start": 2},
                                            {"view": "wide", "start": 4}]}},
@@ -151,8 +149,8 @@ class MotionCarryGate(unittest.TestCase):
         self.assertTrue(rep["passed"])
         self.assertEqual(rep["cuts"], 2)
 
-    def test_a_montage_cut_to_the_same_view_is_dead(self):
-        rep = self.report({"a": {"scene": "document", "cut": "montage",
+    def test_a_transform_cut_to_the_same_view_is_dead(self):
+        rep = self.report({"a": {"scene": "document", "cut": "transform",
                                  "shots": [{"view": "wide", "start": 0},
                                            {"view": "wide", "start": 2}]}},
                           {"a": 8})
@@ -306,7 +304,7 @@ class ProjectWide(unittest.TestCase):
     def test_the_gate_reads_a_cut_list_episode_off_its_cut(self):
         from edit import cutlist
         ep = ROOT / "work" / "semmelweis-pilot"
-        cut = cutlist.episode_cut(ep)
+        cut = cutlist.episode_cut(ep, lang="el")
         self.assertIsNotNone(cut)
         spans = cutlist.beat_spans(cut)
         shots = json.loads((ep / "shots.json").read_text(encoding="utf-8"))
@@ -333,8 +331,8 @@ class ProjectWide(unittest.TestCase):
 
     def test_beat_texts_prefers_the_cut_when_an_episode_has_one(self):
         pilot = ROOT / "work" / "semmelweis-pilot"
-        script = QS.read_script(pilot)
-        beats = QS.beat_texts(script, pilot)
+        script = QS.read_script(pilot, "el")
+        beats = QS.beat_texts(script, pilot, "el")
         self.assertEqual(len(beats), 21)
         self.assertTrue(all(name.startswith("v6-") for name, _, _ in beats))
         beats = QS.beat_texts(QS.read_script(EP), EP)

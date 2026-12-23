@@ -1,4 +1,4 @@
-"""QC cut rhythm: an even pace fails, the reference shape (quick montage plus long holds) passes."""
+"""QC cut rhythm: an even pace fails, the reference shape (quick transform cuts plus long holds) passes."""
 import sys
 import unittest
 from pathlib import Path
@@ -24,9 +24,9 @@ class CutRhythm(unittest.TestCase):
     def test_an_even_five_second_pace_fails_all_three_ways(self):
         cuts, duration = cuts_from([5.5] * 100)
         codes = {f.code for f in Q.check_cut_rhythm(cuts, duration, CONTRACT)}
-        self.assertEqual(codes, {"cut_rhythm_slow", "cut_rhythm_no_montage", "cut_rhythm_no_hold"})
+        self.assertEqual(codes, {"cut_rhythm_slow", "cut_rhythm_no_quick", "cut_rhythm_no_hold"})
 
-    def test_montage_with_held_moves_passes(self):
+    def test_transform_with_held_moves_passes(self):
         lengths = [0.8, 1.2, 1.0, 2.1, 1.4, 3.0, 2.5] * 20 + [45.0, 60.0, 30.0]
         cuts, duration = cuts_from(lengths)
         self.assertEqual(Q.check_cut_rhythm(cuts, duration, CONTRACT), [])

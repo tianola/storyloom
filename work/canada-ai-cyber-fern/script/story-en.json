@@ -1,0 +1,52 @@
+{
+  "follow": "tools",
+  "guess": "u002",
+  "reversal": "u011",
+  "payoff": "u033",
+  "question": "u002",
+  "hook": {
+    "kind": "shock",
+    "image": "Ottawa stamp, document marked 125,000, question what did the tool do"
+  },
+  "people": [],
+  "institutions": [
+    {
+      "line": "u033",
+      "name": "Government of Canada"
+    },
+    {
+      "line": "u017",
+      "name": "Canadian Centre for Cyber Security"
+    }
+  ],
+  "loops": [
+    {
+      "id": "tool-step",
+      "open": "u002",
+      "close": "u033",
+      "rehook": "u010"
+    },
+    {
+      "id": "affected-meaning",
+      "open": "u007",
+      "close": "u025",
+      "rehook": "u024"
+    },
+    {
+      "id": "chain-speed",
+      "open": "u012",
+      "close": "u020"
+    },
+    {
+      "id": "defense-speed",
+      "open": "u021",
+      "close": "u031"
+    }
+  ],
+  "rehooks": [
+    "u010",
+    "u021",
+    "u028"
+  ],
+  "promise": "separate confirmed facts, tool capability, and what remains unproved by u003"
+}

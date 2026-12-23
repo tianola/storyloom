@@ -1,0 +1,476 @@
+{
+ "episode": "wifi-sensing",
+ "version": "v6",
+ "setups": [
+  {
+   "id": "V6-01",
+   "start_s": 0.0,
+   "end_s": 2.5,
+   "cause": "router (object): the router is the named subject, so it fills the frame alone"
+  },
+  {
+   "id": "V6-02",
+   "start_s": 2.5,
+   "end_s": 4.4,
+   "cause": "signal_field (object): moving is named before any body, so the field disturbance is shown"
+  },
+  {
+   "id": "V6-03",
+   "start_s": 4.4,
+   "end_s": 5.8,
+   "cause": "body (person): the body is named, so the body enters large in profile"
+  },
+  {
+   "id": "V6-04",
+   "start_s": 5.8,
+   "end_s": 8.5,
+   "cause": "wall_sofa (object): walls and furniture are named, so one reflection surface fills frame"
+  },
+  {
+   "id": "V6-05",
+   "start_s": 8.5,
+   "end_s": 9.4,
+   "cause": "floor_body (person): floors then people are named, so the path lands on the body"
+  },
+  {
+   "id": "V6-06",
+   "start_s": 9.4,
+   "end_s": 12.6,
+   "cause": "receiver (object): the receiver measures, so the receiver is the subject"
+  },
+  {
+   "id": "V6-07",
+   "start_s": 12.6,
+   "end_s": 15.7,
+   "cause": "csi (macro): CSI is named, so the bars fill the frame with nothing in front"
+  },
+  {
+   "id": "V6-08",
+   "start_s": 15.7,
+   "end_s": 18.1,
+   "cause": "body_walk (person): walking changes the pattern, so body large with CSI behind it"
+  },
+  {
+   "id": "V6-09",
+   "start_s": 18.1,
+   "end_s": 20.7,
+   "cause": "chest (macro): breathing is the event, so the torso fills the frame"
+  },
+  {
+   "id": "V6-10",
+   "start_s": 20.7,
+   "end_s": 23.8,
+   "cause": "gateway_alert (object): gateways turn changes into alerts, so the alert UI is the subject"
+  },
+  {
+   "id": "V6-11",
+   "start_s": 23.8,
+   "end_s": 27.3,
+   "cause": "tx_body_rx (object): disrupted signals between devices, so TX body RX in depth"
+  },
+  {
+   "id": "V6-12",
+   "start_s": 27.3,
+   "end_s": 30.1,
+   "cause": "body_lab (person): researchers pushed further is a change of world, hard cut to lab"
+  },
+  {
+   "id": "V6-13",
+   "start_s": 30.1,
+   "end_s": 33.7,
+   "cause": "skeleton (person): reflections became a walking skeleton, built on the body"
+  },
+  {
+   "id": "V6-14",
+   "start_s": 33.7,
+   "end_s": 36.0,
+   "cause": "wall_skeleton (person): it kept working through a wall, skeleton behind the partition"
+  },
+  {
+   "id": "V6-15",
+   "start_s": 36.0,
+   "end_s": 39.3,
+   "cause": "body_regions (person): Carnegie Mellon is a different study, hard cut to the mapped body"
+  },
+  {
+   "id": "V6-16",
+   "start_s": 39.3,
+   "end_s": 42.1,
+   "cause": "lab_array (person): three transmitters and three receivers must be countable"
+  },
+  {
+   "id": "V6-17",
+   "start_s": 42.1,
+   "end_s": 49.3,
+   "cause": "router_home (object): a controlled lab not a living room, lab withdraws to the router"
+  },
+  {
+   "id": "V6-18",
+   "start_s": 49.3,
+   "end_s": 55.4,
+   "cause": "document (macro): the official standard is a new act, hard cut to the document"
+  },
+  {
+   "id": "V6-19",
+   "start_s": 55.4,
+   "end_s": 59.0,
+   "cause": "devices (object): devices request and exchange feedback, two devices in depth"
+  },
+  {
+   "id": "V6-20",
+   "start_s": 59.0,
+   "end_s": 62.4,
+   "cause": "uses (person): wellness security occupancy are three states, shown in turn"
+  },
+  {
+   "id": "V6-21",
+   "start_s": 62.4,
+   "end_s": 65.4,
+   "cause": "timeline (object): routines become data in private spaces, privacy darken cut"
+  },
+  {
+   "id": "V6-22",
+   "start_s": 65.4,
+   "end_s": 69.7,
+   "cause": "room (payoff): the room itself becomes the sensor, the one wide payoff"
+  },
+  {
+   "id": "V6-23",
+   "start_s": 69.7,
+   "end_s": 73.041,
+   "cause": "gateway_toggle (object): check whether sensing is enabled, locked on the real toggle"
+  }
+ ],
+ "shots": [
+  {
+   "id": "V6-01",
+   "start_s": 0.0,
+   "end_s": 2.5,
+   "subject": "router",
+   "kind": "object",
+   "word": "router",
+   "transition": "open",
+   "cause": "the router is the named subject, so it fills the frame alone",
+   "frames": [
+    1,
+    75
+   ]
+  },
+  {
+   "id": "V6-02",
+   "start_s": 2.5,
+   "end_s": 4.4,
+   "subject": "signal_field",
+   "kind": "object",
+   "word": "moving",
+   "transition": "dolly",
+   "cause": "moving is named before any body, so the field disturbance is shown",
+   "frames": [
+    76,
+    132
+   ]
+  },
+  {
+   "id": "V6-03",
+   "start_s": 4.4,
+   "end_s": 5.8,
+   "subject": "body",
+   "kind": "person",
+   "word": "body",
+   "transition": "track",
+   "cause": "the body is named, so the body enters large in profile",
+   "frames": [
+    133,
+    174
+   ]
+  },
+  {
+   "id": "V6-04",
+   "start_s": 5.8,
+   "end_s": 8.5,
+   "subject": "wall_sofa",
+   "kind": "object",
+   "word": "walls",
+   "transition": "dolly",
+   "cause": "walls and furniture are named, so one reflection surface fills frame",
+   "frames": [
+    175,
+    255
+   ]
+  },
+  {
+   "id": "V6-05",
+   "start_s": 8.5,
+   "end_s": 9.4,
+   "subject": "floor_body",
+   "kind": "person",
+   "word": "floors",
+   "transition": "dolly",
+   "cause": "floors then people are named, so the path lands on the body",
+   "frames": [
+    256,
+    282
+   ]
+  },
+  {
+   "id": "V6-06",
+   "start_s": 9.4,
+   "end_s": 12.6,
+   "subject": "receiver",
+   "kind": "object",
+   "word": "measures",
+   "transition": "track",
+   "cause": "the receiver measures, so the receiver is the subject",
+   "frames": [
+    283,
+    378
+   ]
+  },
+  {
+   "id": "V6-07",
+   "start_s": 12.6,
+   "end_s": 15.7,
+   "subject": "csi",
+   "kind": "macro",
+   "word": "CSI",
+   "transition": "dolly",
+   "cause": "CSI is named, so the bars fill the frame with nothing in front",
+   "frames": [
+    379,
+    471
+   ]
+  },
+  {
+   "id": "V6-08",
+   "start_s": 15.7,
+   "end_s": 18.1,
+   "subject": "body_walk",
+   "kind": "person",
+   "word": "Walk",
+   "transition": "dolly",
+   "cause": "walking changes the pattern, so body large with CSI behind it",
+   "frames": [
+    472,
+    543
+   ]
+  },
+  {
+   "id": "V6-09",
+   "start_s": 18.1,
+   "end_s": 20.7,
+   "subject": "chest",
+   "kind": "macro",
+   "word": "breathing",
+   "transition": "dolly",
+   "cause": "breathing is the event, so the torso fills the frame",
+   "frames": [
+    544,
+    621
+   ]
+  },
+  {
+   "id": "V6-10",
+   "start_s": 20.7,
+   "end_s": 23.8,
+   "subject": "gateway_alert",
+   "kind": "object",
+   "word": "alerts",
+   "transition": "dolly",
+   "cause": "gateways turn changes into alerts, so the alert UI is the subject",
+   "frames": [
+    622,
+    714
+   ]
+  },
+  {
+   "id": "V6-11",
+   "start_s": 23.8,
+   "end_s": 27.3,
+   "subject": "tx_body_rx",
+   "kind": "object",
+   "word": "disrupted",
+   "transition": "dolly",
+   "cause": "disrupted signals between devices, so TX body RX in depth",
+   "frames": [
+    715,
+    819
+   ]
+  },
+  {
+   "id": "V6-12",
+   "start_s": 27.3,
+   "end_s": 30.1,
+   "subject": "body_lab",
+   "kind": "person",
+   "word": "further",
+   "transition": "cut",
+   "cause": "researchers pushed further is a change of world, hard cut to lab",
+   "frames": [
+    820,
+    903
+   ]
+  },
+  {
+   "id": "V6-13",
+   "start_s": 30.1,
+   "end_s": 33.7,
+   "subject": "skeleton",
+   "kind": "person",
+   "word": "skeleton",
+   "transition": "track",
+   "cause": "reflections became a walking skeleton, built on the body",
+   "frames": [
+    904,
+    1011
+   ]
+  },
+  {
+   "id": "V6-14",
+   "start_s": 33.7,
+   "end_s": 36.0,
+   "subject": "wall_skeleton",
+   "kind": "person",
+   "word": "wall",
+   "transition": "track",
+   "cause": "it kept working through a wall, skeleton behind the partition",
+   "frames": [
+    1012,
+    1080
+   ]
+  },
+  {
+   "id": "V6-15",
+   "start_s": 36.0,
+   "end_s": 39.3,
+   "subject": "body_regions",
+   "kind": "person",
+   "word": "twenty-four",
+   "transition": "cut",
+   "cause": "Carnegie Mellon is a different study, hard cut to the mapped body",
+   "frames": [
+    1081,
+    1179
+   ]
+  },
+  {
+   "id": "V6-16",
+   "start_s": 39.3,
+   "end_s": 42.1,
+   "subject": "lab_array",
+   "kind": "person",
+   "word": "transmitters",
+   "transition": "dolly",
+   "cause": "three transmitters and three receivers must be countable",
+   "frames": [
+    1180,
+    1263
+   ]
+  },
+  {
+   "id": "V6-17",
+   "start_s": 42.1,
+   "end_s": 49.3,
+   "subject": "router_home",
+   "kind": "object",
+   "word": "lab",
+   "transition": "dolly",
+   "cause": "a controlled lab not a living room, lab withdraws to the router",
+   "frames": [
+    1264,
+    1479
+   ]
+  },
+  {
+   "id": "V6-18",
+   "start_s": 49.3,
+   "end_s": 55.4,
+   "subject": "document",
+   "kind": "macro",
+   "word": "standard",
+   "transition": "cut",
+   "cause": "the official standard is a new act, hard cut to the document",
+   "frames": [
+    1480,
+    1662
+   ]
+  },
+  {
+   "id": "V6-19",
+   "start_s": 55.4,
+   "end_s": 59.0,
+   "subject": "devices",
+   "kind": "object",
+   "word": "request",
+   "transition": "dolly",
+   "cause": "devices request and exchange feedback, two devices in depth",
+   "frames": [
+    1663,
+    1770
+   ]
+  },
+  {
+   "id": "V6-20",
+   "start_s": 59.0,
+   "end_s": 62.4,
+   "subject": "uses",
+   "kind": "person",
+   "word": "wellness",
+   "transition": "dolly",
+   "cause": "wellness security occupancy are three states, shown in turn",
+   "frames": [
+    1771,
+    1872
+   ]
+  },
+  {
+   "id": "V6-21",
+   "start_s": 62.4,
+   "end_s": 65.4,
+   "subject": "timeline",
+   "kind": "object",
+   "word": "routines",
+   "transition": "cut",
+   "cause": "routines become data in private spaces, privacy darken cut",
+   "frames": [
+    1873,
+    1962
+   ]
+  },
+  {
+   "id": "V6-22",
+   "start_s": 65.4,
+   "end_s": 69.7,
+   "subject": "room",
+   "kind": "payoff",
+   "word": "sensor",
+   "transition": "dolly",
+   "cause": "the room itself becomes the sensor, the one wide payoff",
+   "frames": [
+    1963,
+    2091
+   ]
+  },
+  {
+   "id": "V6-23",
+   "start_s": 69.7,
+   "end_s": 73.041,
+   "subject": "gateway_toggle",
+   "kind": "object",
+   "word": "enabled",
+   "transition": "cut",
+   "cause": "check whether sensing is enabled, locked on the real toggle",
+   "frames": [
+    2092,
+    2191
+   ]
+  }
+ ],
+ "locked_camera_share": 0.811,
+ "geography": "TX router left, body centre, RX right, gateway foreground right; signal left-to-right; no circles/rings",
+ "signal_exaggerations": {
+  "fresnel_radius_scale": 1.5,
+  "packet_speed_m_s": 2.5,
+  "packet_burst_hz": 2.5,
+  "csi_phase_scale": 40
+ }
+}

@@ -1,0 +1,2253 @@
+{
+  "schema_version": "4.0",
+  "video_id": "wifi-sensing-v4-proof-hook",
+  "duration_s": 13.92,
+  "transcript": [
+    {
+      "word": "Your",
+      "start_s": 0.0,
+      "end_s": 0.32
+    },
+    {
+      "word": "router",
+      "start_s": 0.36,
+      "end_s": 0.68
+    },
+    {
+      "word": "is",
+      "start_s": 0.72,
+      "end_s": 1.04
+    },
+    {
+      "word": "watching",
+      "start_s": 1.08,
+      "end_s": 1.4
+    },
+    {
+      "word": "you",
+      "start_s": 1.44,
+      "end_s": 1.76
+    },
+    {
+      "word": "breathe",
+      "start_s": 1.8,
+      "end_s": 2.12
+    },
+    {
+      "word": "Every",
+      "start_s": 2.16,
+      "end_s": 2.48
+    },
+    {
+      "word": "wave",
+      "start_s": 2.52,
+      "end_s": 2.84
+    },
+    {
+      "word": "bounces",
+      "start_s": 2.88,
+      "end_s": 3.2
+    },
+    {
+      "word": "off",
+      "start_s": 3.24,
+      "end_s": 3.56
+    },
+    {
+      "word": "your",
+      "start_s": 3.6,
+      "end_s": 3.92
+    },
+    {
+      "word": "body",
+      "start_s": 3.96,
+      "end_s": 4.28
+    },
+    {
+      "word": "and",
+      "start_s": 4.32,
+      "end_s": 4.64
+    },
+    {
+      "word": "the",
+      "start_s": 4.68,
+      "end_s": 5.0
+    },
+    {
+      "word": "returning",
+      "start_s": 5.04,
+      "end_s": 5.36
+    },
+    {
+      "word": "signal",
+      "start_s": 5.4,
+      "end_s": 5.72
+    },
+    {
+      "word": "changes",
+      "start_s": 5.76,
+      "end_s": 6.08
+    },
+    {
+      "word": "A",
+      "start_s": 6.12,
+      "end_s": 6.44
+    },
+    {
+      "word": "chip",
+      "start_s": 6.48,
+      "end_s": 6.8
+    },
+    {
+      "word": "measures",
+      "start_s": 6.84,
+      "end_s": 7.16
+    },
+    {
+      "word": "those",
+      "start_s": 7.2,
+      "end_s": 7.52
+    },
+    {
+      "word": "tiny",
+      "start_s": 7.56,
+      "end_s": 7.88
+    },
+    {
+      "word": "shifts",
+      "start_s": 7.92,
+      "end_s": 8.24
+    },
+    {
+      "word": "and",
+      "start_s": 8.28,
+      "end_s": 8.6
+    },
+    {
+      "word": "reconstructs",
+      "start_s": 8.64,
+      "end_s": 8.96
+    },
+    {
+      "word": "your",
+      "start_s": 9.0,
+      "end_s": 9.32
+    },
+    {
+      "word": "skeleton",
+      "start_s": 9.36,
+      "end_s": 9.68
+    },
+    {
+      "word": "through",
+      "start_s": 9.72,
+      "end_s": 10.04
+    },
+    {
+      "word": "the",
+      "start_s": 10.08,
+      "end_s": 10.4
+    },
+    {
+      "word": "wall",
+      "start_s": 10.44,
+      "end_s": 10.76
+    },
+    {
+      "word": "The",
+      "start_s": 10.8,
+      "end_s": 11.12
+    },
+    {
+      "word": "room",
+      "start_s": 11.16,
+      "end_s": 11.48
+    },
+    {
+      "word": "itself",
+      "start_s": 11.52,
+      "end_s": 11.84
+    },
+    {
+      "word": "has",
+      "start_s": 11.88,
+      "end_s": 12.2
+    },
+    {
+      "word": "become",
+      "start_s": 12.24,
+      "end_s": 12.56
+    },
+    {
+      "word": "a",
+      "start_s": 12.6,
+      "end_s": 12.92
+    },
+    {
+      "word": "sensor",
+      "start_s": 12.96,
+      "end_s": 13.28
+    }
+  ],
+  "objects": [
+    {
+      "id": "router",
+      "label": "Wi-Fi router"
+    },
+    {
+      "id": "body",
+      "label": "human body"
+    },
+    {
+      "id": "wavefront",
+      "label": "radio wavefront"
+    },
+    {
+      "id": "chip",
+      "label": "Wi-Fi chip"
+    },
+    {
+      "id": "csi_grid",
+      "label": "CSI subcarrier grid"
+    },
+    {
+      "id": "skeleton",
+      "label": "reconstructed skeleton"
+    },
+    {
+      "id": "wall",
+      "label": "interior wall"
+    }
+  ],
+  "initial_state": {
+    "space": "living_room",
+    "time": "present",
+    "scale": 1.0,
+    "question": "q_can_router_see",
+    "framing": {
+      "shot_scale": "extreme_wide",
+      "camera_zone": "doorway",
+      "focal_mm": 18
+    },
+    "objects": {
+      "router": {
+        "present": true,
+        "zone": "shelf",
+        "state": "idle"
+      },
+      "body": {
+        "present": true,
+        "zone": "sofa",
+        "state": "breathing"
+      },
+      "wavefront": {
+        "present": false,
+        "zone": "",
+        "state": ""
+      },
+      "chip": {
+        "present": true,
+        "zone": "inside_router",
+        "state": "dormant"
+      },
+      "csi_grid": {
+        "present": false,
+        "zone": "",
+        "state": ""
+      },
+      "skeleton": {
+        "present": false,
+        "zone": "",
+        "state": ""
+      },
+      "wall": {
+        "present": true,
+        "zone": "far_wall",
+        "state": "solid"
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "wifi-01-establish-room",
+      "type": "shot",
+      "timestamp_s": 0.36,
+      "trigger_word": "router",
+      "trigger_word_index": 1,
+      "cause": {
+        "kind": "narration_claim",
+        "description": "The narration names the router so the shot must establish the router in the room"
+      },
+      "meaning": {
+        "kind": "establish_context",
+        "description": "The viewer learns the ordinary room and router before anything impossible is claimed"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "extreme_wide",
+            "camera_zone": "doorway",
+            "focal_mm": 18
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "wide",
+            "camera_zone": "room_corner",
+            "focal_mm": 24
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "camera_optics",
+        "description": "The camera moves through real space while every object keeps its world position"
+      },
+      "motivation": {
+        "purpose": "establish",
+        "subject_object": "router"
+      }
+    },
+    {
+      "id": "wifi-02-camera-reveal-router",
+      "type": "camera",
+      "timestamp_s": 1.08,
+      "trigger_word": "watching",
+      "trigger_word_index": 3,
+      "cause": {
+        "kind": "reveal_of_hidden",
+        "description": "Watching claims the router has a hidden sensing role that the closer framing must reveal"
+      },
+      "meaning": {
+        "kind": "reveal_mechanism",
+        "description": "The viewer sees the router antennas as the sensing organ of the whole room"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "wide",
+            "camera_zone": "room_corner",
+            "focal_mm": 24
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "shelf_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "camera_optics",
+        "description": "The camera moves through real space while every object keeps its world position"
+      },
+      "motivation": {
+        "reason": "reveal",
+        "target_object": "router"
+      }
+    },
+    {
+      "id": "wifi-03-wavefront-emission",
+      "type": "visual",
+      "timestamp_s": 2.52,
+      "trigger_word": "wave",
+      "trigger_word_index": 7,
+      "cause": {
+        "kind": "physical_action",
+        "description": "The wave leaves the router antennas and must become visible as a propagating wavefront"
+      },
+      "meaning": {
+        "kind": "reveal_mechanism",
+        "description": "The viewer understands an invisible radio wave now fills the room air"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "shelf_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "shelf_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "room_air",
+              "state": "propagating"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": [
+          {
+            "object": "wavefront",
+            "change": "appear",
+            "mechanism": "emission"
+          }
+        ]
+      },
+      "physics": {
+        "model": "electromagnetic",
+        "description": "Radio energy propagates outward from the antennas through the room at light speed"
+      },
+      "motivation": {
+        "subject_object": "wavefront",
+        "transformation": "emission"
+      }
+    },
+    {
+      "id": "wifi-04-router-emission-sfx",
+      "type": "sfx",
+      "timestamp_s": 2.52,
+      "trigger_word": "wave",
+      "trigger_word_index": 7,
+      "cause": {
+        "kind": "physical_action",
+        "description": "The router emits the wave so its antennas produce the faint electronic emission sound"
+      },
+      "meaning": {
+        "kind": "reveal_mechanism",
+        "description": "The viewer hears the emission as a physical product of the router hardware"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "shelf_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "room_air",
+              "state": "propagating"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "shelf_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "room_air",
+              "state": "propagating"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "acoustic",
+        "description": "Antenna driver vibration and coil noise produce a faint high electronic tone"
+      },
+      "motivation": {
+        "physical_source": {
+          "object_id": "router",
+          "action": "electronic_emission"
+        }
+      }
+    },
+    {
+      "id": "wifi-05-camera-follow-bounce",
+      "type": "camera",
+      "timestamp_s": 2.88,
+      "trigger_word": "bounces",
+      "trigger_word_index": 8,
+      "cause": {
+        "kind": "physical_action",
+        "description": "The wavefront bounces off the body so the camera follows the wavefront to the body surface"
+      },
+      "meaning": {
+        "kind": "show_consequence",
+        "description": "The viewer sees the body interrupt and reflect the wave instead of passing through"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "shelf_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "room_air",
+              "state": "propagating"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "room_side",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "body_surface",
+              "state": "reflecting"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": [
+          {
+            "object": "wavefront",
+            "change": "move",
+            "mechanism": "physical_motion"
+          },
+          {
+            "object": "wavefront",
+            "change": "transform",
+            "mechanism": "transformation"
+          }
+        ]
+      },
+      "physics": {
+        "model": "camera_optics",
+        "description": "The camera moves through real space while every object keeps its world position"
+      },
+      "motivation": {
+        "reason": "follow",
+        "target_object": "wavefront"
+      }
+    },
+    {
+      "id": "wifi-06-wavefront-return",
+      "type": "visual",
+      "timestamp_s": 5.04,
+      "trigger_word": "returning",
+      "trigger_word_index": 14,
+      "cause": {
+        "kind": "physical_action",
+        "description": "The returning wavefront travels back toward the router carrying body-shaped distortions"
+      },
+      "meaning": {
+        "kind": "reveal_mechanism",
+        "description": "The viewer understands the returning signal differs from the emitted one"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "room_side",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "body_surface",
+              "state": "reflecting"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "room_side",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "router_antennas",
+              "state": "returning"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": [
+          {
+            "object": "wavefront",
+            "change": "move",
+            "mechanism": "physical_motion"
+          },
+          {
+            "object": "wavefront",
+            "change": "transform",
+            "mechanism": "transformation"
+          }
+        ]
+      },
+      "physics": {
+        "model": "electromagnetic",
+        "description": "Reflected radio energy propagates back to the antennas with changed amplitude and phase"
+      },
+      "motivation": {
+        "subject_object": "wavefront",
+        "transformation": "reflection"
+      }
+    },
+    {
+      "id": "wifi-07-zoom-chip-detail",
+      "type": "zoom",
+      "timestamp_s": 6.48,
+      "trigger_word": "chip",
+      "trigger_word_index": 18,
+      "cause": {
+        "kind": "scale_inspection",
+        "description": "The chip is too small to read at room scale so the zoom inspects the chip surface"
+      },
+      "meaning": {
+        "kind": "reveal_mechanism",
+        "description": "The viewer sees the chip as the place where returning waves become measurements"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "room_side",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "router_antennas",
+              "state": "returning"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "macro",
+            "camera_zone": "room_side",
+            "focal_mm": 100
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "router_antennas",
+              "state": "returning"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "camera_optics",
+        "description": "Focal length doubles from a fixed camera position so perspective stays unchanged"
+      },
+      "motivation": {
+        "reason": "detail",
+        "target_object": "chip"
+      }
+    },
+    {
+      "id": "wifi-08-cut-scale-into-chip",
+      "type": "cut",
+      "timestamp_s": 6.84,
+      "trigger_word": "measures",
+      "trigger_word_index": 19,
+      "cause": {
+        "kind": "scale_inspection",
+        "description": "Measures happens inside the chip so the cut changes scale into the chip interior"
+      },
+      "meaning": {
+        "kind": "reveal_mechanism",
+        "description": "The viewer enters the measurement layer where waves become numbers"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "macro",
+            "camera_zone": "room_side",
+            "focal_mm": 100
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "router_antennas",
+              "state": "returning"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "dormant"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "chip_interior",
+          "time": "present",
+          "scale": 40.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "extreme_macro",
+            "camera_zone": "chip_surface",
+            "focal_mm": 100
+          },
+          "objects": {
+            "router": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "body": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "chip_die",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": true,
+              "zone": "grid_plane",
+              "state": "measuring"
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            }
+          }
+        },
+        "explained_changes": [
+          {
+            "object": "body",
+            "change": "disappear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "chip",
+            "change": "move",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "chip",
+            "change": "transform",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "csi_grid",
+            "change": "appear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "router",
+            "change": "disappear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "wall",
+            "change": "disappear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "wavefront",
+            "change": "disappear",
+            "mechanism": "cut_space_change"
+          }
+        ]
+      },
+      "physics": {
+        "model": "spatial_continuity",
+        "description": "The destination space pre-exists and the cut changes only the viewpoint, nothing teleports"
+      },
+      "motivation": {
+        "change": "scale"
+      }
+    },
+    {
+      "id": "wifi-09-csi-deformation",
+      "type": "visual",
+      "timestamp_s": 7.92,
+      "trigger_word": "shifts",
+      "trigger_word_index": 22,
+      "cause": {
+        "kind": "physical_action",
+        "description": "The shifts deform the csi_grid because each subcarrier amplitude changes with body movement"
+      },
+      "meaning": {
+        "kind": "provide_proof",
+        "description": "The viewer sees measurable deformation instead of a decorative signal graphic"
+      },
+      "continuity": {
+        "from": {
+          "space": "chip_interior",
+          "time": "present",
+          "scale": 40.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "extreme_macro",
+            "camera_zone": "chip_surface",
+            "focal_mm": 100
+          },
+          "objects": {
+            "router": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "body": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "chip_die",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": true,
+              "zone": "grid_plane",
+              "state": "measuring"
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            }
+          }
+        },
+        "to": {
+          "space": "chip_interior",
+          "time": "present",
+          "scale": 40.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "extreme_macro",
+            "camera_zone": "chip_surface",
+            "focal_mm": 100
+          },
+          "objects": {
+            "router": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "body": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "chip_die",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": true,
+              "zone": "grid_plane",
+              "state": "deformed"
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            }
+          }
+        },
+        "explained_changes": [
+          {
+            "object": "csi_grid",
+            "change": "transform",
+            "mechanism": "transformation"
+          }
+        ]
+      },
+      "physics": {
+        "model": "signal_processing",
+        "description": "Channel state information samples amplitude and phase across subcarriers over time"
+      },
+      "motivation": {
+        "subject_object": "csi_grid",
+        "transformation": "deformation"
+      }
+    },
+    {
+      "id": "wifi-10-music-meaning-turn",
+      "type": "music",
+      "timestamp_s": 8.64,
+      "trigger_word": "reconstructs",
+      "trigger_word_index": 24,
+      "cause": {
+        "kind": "meaning_turn",
+        "description": "Reconstructs turns measurement into recognition so the music texture must turn with the meaning"
+      },
+      "meaning": {
+        "kind": "emotional_turn",
+        "description": "The viewer feels the shift from raw data to a recognised human shape"
+      },
+      "continuity": {
+        "from": {
+          "space": "chip_interior",
+          "time": "present",
+          "scale": 40.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "extreme_macro",
+            "camera_zone": "chip_surface",
+            "focal_mm": 100
+          },
+          "objects": {
+            "router": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "body": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "chip_die",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": true,
+              "zone": "grid_plane",
+              "state": "deformed"
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            }
+          }
+        },
+        "to": {
+          "space": "chip_interior",
+          "time": "present",
+          "scale": 40.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "extreme_macro",
+            "camera_zone": "chip_surface",
+            "focal_mm": 100
+          },
+          "objects": {
+            "router": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "body": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "chip_die",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": true,
+              "zone": "grid_plane",
+              "state": "deformed"
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "acoustic",
+        "description": "Added harmonic layers enter on the turn while the pulse keeps the measurement rhythm"
+      },
+      "motivation": {
+        "meaning_turn": {
+          "from_state": "uncertainty",
+          "to_state": "revelation"
+        },
+        "change": {
+          "parameter": "texture",
+          "from": "sparse_pulse",
+          "to": "full_harmony"
+        }
+      }
+    },
+    {
+      "id": "wifi-11-cut-space-behind-wall",
+      "type": "cut",
+      "timestamp_s": 10.44,
+      "trigger_word": "wall",
+      "trigger_word_index": 29,
+      "cause": {
+        "kind": "space_change",
+        "description": "The wall separates the router from the skeleton so the cut crosses into the space behind the wall"
+      },
+      "meaning": {
+        "kind": "provide_proof",
+        "description": "The viewer sees the reconstructed skeleton where no camera could see it"
+      },
+      "continuity": {
+        "from": {
+          "space": "chip_interior",
+          "time": "present",
+          "scale": 40.0,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "extreme_macro",
+            "camera_zone": "chip_surface",
+            "focal_mm": 100
+          },
+          "objects": {
+            "router": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "body": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": true,
+              "zone": "chip_die",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": true,
+              "zone": "grid_plane",
+              "state": "deformed"
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            }
+          }
+        },
+        "to": {
+          "space": "behind_wall",
+          "time": "present",
+          "scale": 1.2,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "wide",
+            "camera_zone": "behind_wall",
+            "focal_mm": 24
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "reconstructed"
+            },
+            "wall": {
+              "present": true,
+              "zone": "foreground",
+              "state": "translucent"
+            }
+          }
+        },
+        "explained_changes": [
+          {
+            "object": "body",
+            "change": "appear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "chip",
+            "change": "disappear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "csi_grid",
+            "change": "disappear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "router",
+            "change": "appear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "skeleton",
+            "change": "appear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "wall",
+            "change": "appear",
+            "mechanism": "cut_space_change"
+          }
+        ]
+      },
+      "physics": {
+        "model": "spatial_continuity",
+        "description": "The destination space pre-exists and the cut changes only the viewpoint, nothing teleports"
+      },
+      "motivation": {
+        "change": "space"
+      }
+    },
+    {
+      "id": "wifi-12-camera-skeleton-detail",
+      "type": "camera",
+      "timestamp_s": 11.16,
+      "trigger_word": "room",
+      "trigger_word_index": 31,
+      "cause": {
+        "kind": "scale_inspection",
+        "description": "The room claim depends on joint detail so the camera inspects the skeleton joints closely"
+      },
+      "meaning": {
+        "kind": "provide_proof",
+        "description": "The viewer checks the skeleton joints move like a real breathing body"
+      },
+      "continuity": {
+        "from": {
+          "space": "behind_wall",
+          "time": "present",
+          "scale": 1.2,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "wide",
+            "camera_zone": "behind_wall",
+            "focal_mm": 24
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "reconstructed"
+            },
+            "wall": {
+              "present": true,
+              "zone": "foreground",
+              "state": "translucent"
+            }
+          }
+        },
+        "to": {
+          "space": "behind_wall",
+          "time": "present",
+          "scale": 1.2,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "skeleton_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "reconstructed"
+            },
+            "wall": {
+              "present": true,
+              "zone": "foreground",
+              "state": "translucent"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "camera_optics",
+        "description": "The camera moves through real space while every object keeps its world position"
+      },
+      "motivation": {
+        "reason": "detail",
+        "target_object": "skeleton"
+      }
+    },
+    {
+      "id": "wifi-13-body-footsteps-sfx",
+      "type": "sfx",
+      "timestamp_s": 11.52,
+      "trigger_word": "itself",
+      "trigger_word_index": 32,
+      "cause": {
+        "kind": "physical_action",
+        "description": "The body shifts its weight so the body produces soft footsteps behind the wall"
+      },
+      "meaning": {
+        "kind": "show_consequence",
+        "description": "The viewer hears the hidden body move and connects sound to skeleton motion"
+      },
+      "continuity": {
+        "from": {
+          "space": "behind_wall",
+          "time": "present",
+          "scale": 1.2,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "skeleton_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "reconstructed"
+            },
+            "wall": {
+              "present": true,
+              "zone": "foreground",
+              "state": "translucent"
+            }
+          }
+        },
+        "to": {
+          "space": "behind_wall",
+          "time": "present",
+          "scale": 1.2,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "skeleton_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "reconstructed"
+            },
+            "wall": {
+              "present": true,
+              "zone": "foreground",
+              "state": "translucent"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "acoustic",
+        "description": "Feet compress the floorboards and produce low thuds transmitted through the wall"
+      },
+      "motivation": {
+        "physical_source": {
+          "object_id": "body",
+          "action": "footsteps"
+        }
+      }
+    },
+    {
+      "id": "wifi-14-cut-question-room-sensor",
+      "type": "cut",
+      "timestamp_s": 12.96,
+      "trigger_word": "sensor",
+      "trigger_word_index": 36,
+      "cause": {
+        "kind": "question_answered",
+        "description": "Sensor answers the opening question so the cut returns to the room as a sensor"
+      },
+      "meaning": {
+        "kind": "answer_question",
+        "description": "The viewer re-reads the ordinary room as one large sensing instrument"
+      },
+      "continuity": {
+        "from": {
+          "space": "behind_wall",
+          "time": "present",
+          "scale": 1.2,
+          "question": "q_can_router_see",
+          "framing": {
+            "shot_scale": "medium",
+            "camera_zone": "skeleton_side",
+            "focal_mm": 35
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "chip": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": true,
+              "zone": "behind_wall",
+              "state": "reconstructed"
+            },
+            "wall": {
+              "present": true,
+              "zone": "foreground",
+              "state": "translucent"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_room_is_sensor",
+          "framing": {
+            "shot_scale": "wide",
+            "camera_zone": "room_corner",
+            "focal_mm": 24
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "sensing"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "room_air",
+              "state": "propagating"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": [
+          {
+            "object": "body",
+            "change": "move",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "chip",
+            "change": "appear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "router",
+            "change": "transform",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "skeleton",
+            "change": "disappear",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "wall",
+            "change": "move",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "wall",
+            "change": "transform",
+            "mechanism": "cut_space_change"
+          },
+          {
+            "object": "wavefront",
+            "change": "appear",
+            "mechanism": "cut_space_change"
+          }
+        ]
+      },
+      "physics": {
+        "model": "spatial_continuity",
+        "description": "The destination space pre-exists and the cut changes only the viewpoint, nothing teleports"
+      },
+      "motivation": {
+        "change": "question"
+      }
+    },
+    {
+      "id": "wifi-15-field-mapped-final",
+      "type": "visual",
+      "timestamp_s": 12.96,
+      "trigger_word": "sensor",
+      "trigger_word_index": 36,
+      "cause": {
+        "kind": "narration_claim",
+        "description": "Sensor claims the whole room is mapped so the wavefront field must show the mapped room"
+      },
+      "meaning": {
+        "kind": "summarise",
+        "description": "The viewer leaves with the field covering the room as the final image"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_room_is_sensor",
+          "framing": {
+            "shot_scale": "wide",
+            "camera_zone": "room_corner",
+            "focal_mm": 24
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "sensing"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "room_air",
+              "state": "propagating"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q_room_is_sensor",
+          "framing": {
+            "shot_scale": "wide",
+            "camera_zone": "room_corner",
+            "focal_mm": 24
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "sensing"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            },
+            "wavefront": {
+              "present": true,
+              "zone": "room_air",
+              "state": "field_mapped"
+            },
+            "chip": {
+              "present": true,
+              "zone": "inside_router",
+              "state": "measuring"
+            },
+            "csi_grid": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "skeleton": {
+              "present": false,
+              "zone": "",
+              "state": ""
+            },
+            "wall": {
+              "present": true,
+              "zone": "far_wall",
+              "state": "solid"
+            }
+          }
+        },
+        "explained_changes": [
+          {
+            "object": "wavefront",
+            "change": "transform",
+            "mechanism": "transformation"
+          }
+        ]
+      },
+      "physics": {
+        "model": "electromagnetic",
+        "description": "The mapped field is the steady interference pattern of emitted and reflected waves"
+      },
+      "motivation": {
+        "subject_object": "wavefront",
+        "transformation": "state_change"
+      }
+    }
+  ]
+}

@@ -46,17 +46,17 @@ class CutSound(unittest.TestCase):
         return ep
 
     def test_every_shot_change_is_a_cut_of_the_right_kind(self):
-        ev = sound_design.plan_events(self.episode())
+        ev = sound_design.plan_events(self.episode(), lang="el")
         self.assertEqual(ev["cuts"], [(3.0, "hit"), (6.0, "thud"), (9.0, "thud")])
 
     def test_a_travelling_shot_and_the_actions_land_on_the_film_clock(self):
-        ev = sound_design.plan_events(self.episode())
+        ev = sound_design.plan_events(self.episode(), lang="el")
         self.assertEqual(ev["travels"], [(3.0, 6.0)])
         self.assertEqual(ev["actions"], [4.0])
         self.assertEqual([r[:2] for r in ev["rooms"]], [(0.0, 6.0), (6.0, 9.0), (9.0, 12.0)])
 
     def test_the_j_cut_bell_is_heard_before_its_shot(self):
-        ev = sound_design.plan_events(self.episode())
+        ev = sound_design.plan_events(self.episode(), lang="el")
         self.assertEqual(ev["sfx"], [(8.2, "bell")])
         track = sound_design.design_track(24000, 24000 * 12, ev, 0.05)
         bell_part = track[int(8.25 * 24000):int(8.6 * 24000)]
@@ -68,12 +68,12 @@ class CutSound(unittest.TestCase):
 
     def test_the_gate_reads_the_shots_the_cut_published(self):
         ep = self.episode()
-        shots = qc_episode.load_timeline(ep)
+        shots = qc_episode.load_timeline(ep, lang="el")
         self.assertEqual([(s.id, s.kind, s.start, s.duration) for s in shots],
                          [("s01", "3d", 0.0, 3.0), ("s02", "3d", 3.0, 3.0),
                           ("s03", "archive", 6.0, 3.0), ("s04", "3d", 9.0, 3.0)])
-        self.assertEqual(qc_episode.check_coverage(shots, qc_episode.manifest_ids(ep), {}), [])
-        self.assertEqual(qc_episode.known_cuts(ep), [3.0, 6.0, 9.0])
+        self.assertEqual(qc_episode.check_coverage(shots, qc_episode.manifest_ids(ep, lang="el"), {}), [])
+        self.assertEqual(qc_episode.known_cuts(ep, lang="el"), [3.0, 6.0, 9.0])
 
     def test_a_line_no_shot_plays_over_is_a_coverage_error(self):
         ep = self.episode()
@@ -81,8 +81,8 @@ class CutSound(unittest.TestCase):
         for s in cut["shots"]:
             s["lines"] = ["u001"]
         (ep / "cut.resolved.json").write_text(json.dumps(cut))
-        codes = [f.code for f in qc_episode.check_coverage(qc_episode.load_timeline(ep),
-                                                           qc_episode.manifest_ids(ep), {})]
+        codes = [f.code for f in qc_episode.check_coverage(qc_episode.load_timeline(ep, lang="el"),
+                                                           qc_episode.manifest_ids(ep, lang="el"), {})]
         self.assertEqual(codes, ["shot_missing"])
 
 

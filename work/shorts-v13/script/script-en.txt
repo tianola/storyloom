@@ -1,0 +1,27 @@
+Wait. What is your router seeing?
+Remember this ripple. Can it tell you are home?
+No camera. Your body disturbs the radio waves.
+It bounces off walls. Off furniture. Off floors. And off you.
+A receiver measures that changing pattern.
+Its name is channel state information. CSI.
+Walk across the room. The pattern jumps.
+Stand still. In a lab, breathing can move it.
+Some home gateways already send motion alerts.
+No lens. No microphone. Just a changing pattern.
+But how far can this go?
+At MIT, reflections formed a walking skeleton.
+It worked through a wall. Cameras saw nothing.
+Not your router. A custom radio, one thousand times weaker.
+Then real Wi-Fi mapped twenty-four body regions.
+Three transmitters sent. Three receivers listened.
+But it worked in one lab room. Not your living room.
+It needed training. Exact placement. And access to the signal.
+So no. Your router is not filming you.
+Why care now? In September 2025, sensing became a standard.
+Devices can report presence, without a picture.
+That standard is IEEE 802.11bf.
+It could support wellness, security, and occupancy checks.
+It could also reveal when you sleep, leave, and return.
+A camera was never the only way to watch a room.
+Remember the ripple? It returned changed. The room became the sensor.
+So who gets that pattern? And who controls the switch?

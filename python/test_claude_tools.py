@@ -1,4 +1,4 @@
-"""The Claude-backed tools: the API wrapper, the API planner and the frame critic.
+"""The Claude-backed tools: the API wrapper and the API planner.
 
 No network and no credits: the SDK client and the model's answers are replaced.
 """
@@ -19,7 +19,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 
 import claude_client as CC  # noqa: E402
-import frame_critic as FC  # noqa: E402
 import plan_storyboard as P  # noqa: E402
 
 
@@ -180,78 +179,6 @@ class ModelRouting(unittest.TestCase):
         config = CC.load_model_routing()
         self.assertIn("UNVERIFIED", config["status"])
         self.assertIn("verification_step", config)
-
-
-@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg is not installed")
-class FrameCritic(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        self.ep = Path(self.tmp.name) / "ep"
-        (self.ep / "renders" / "3d").mkdir(parents=True)
-        board = {"beats": {"beat-01": {"scene": "ward", "note": "the ward at night"},
-                           "beat-02": {"scene": "asylum", "note": "not rendered yet"}}}
-        (self.ep / "storyboard.json").write_text(json.dumps(board), encoding="utf-8")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=320x180:r=30:d=2",
-                        "-pix_fmt", "yuv420p", str(self.ep / "renders" / "3d" / "beat-01.mp4")], check=True)
-        self.asked = []
-
-    def ask(self, system, user, images):
-        self.asked.append((system, user, [Path(p).name for p in images]))
-        for p in images:
-            self.assertTrue(Path(p).is_file())
-        return {"verdict": "fix", "summary": "Figure too small.",
-                "problems": [{"kind": "subject_too_small", "severity": "major", "frame": 2, "note": "Move in."}]}
-
-    def run_review(self, **kw):
-        with redirect_stdout(io.StringIO()):
-            return FC.review(self.ep, ask=self.ask, log=print, **kw)
-
-    def test_rendered_beats_are_sent_with_their_storyboard_entry_and_reported(self):
-        report = self.run_review()
-        self.assertEqual(list(report["beats"]), ["beat-01"])          # beat-02 has no render
-        system, user, images = self.asked[0]
-        self.assertEqual(len(images), 3)
-        self.assertIn("the ward at night", user)
-        written = json.loads((self.ep / "qc" / "frame-critic.json").read_text(encoding="utf-8"))
-        self.assertEqual(written["beats"]["beat-01"]["verdict"], "fix")
-
-    def test_an_unchanged_beat_is_not_sent_twice(self):
-        self.run_review()
-        self.run_review()
-        self.assertEqual(len(self.asked), 1)
-        board = json.loads((self.ep / "storyboard.json").read_text(encoding="utf-8"))
-        board["beats"]["beat-01"]["note"] = "the ward at dawn"
-        (self.ep / "storyboard.json").write_text(json.dumps(board), encoding="utf-8")
-        self.run_review()
-        self.assertEqual(len(self.asked), 2)
-
-    def test_a_dry_run_sends_nothing_and_writes_nothing(self):
-        with redirect_stdout(io.StringIO()):
-            FC.review(self.ep, dry_run=True)
-        self.assertFalse((self.ep / "qc" / "frame-critic.json").exists())
-
-    def test_strict_fails_the_run_on_a_major_problem(self):
-        self.run_review()
-        original = FC.review
-        FC.review = lambda *a, **k: json.loads((self.ep / "qc" / "frame-critic.json").read_text(encoding="utf-8"))
-        try:
-            with redirect_stdout(io.StringIO()):
-                self.assertEqual(FC.main(["--episode", str(self.ep), "--strict"]), 1)
-                self.assertEqual(FC.main(["--episode", str(self.ep)]), 0)
-        finally:
-            FC.review = original
-
-    def test_the_schema_is_strict_enough_for_structured_outputs(self):
-        def walk(node):
-            if node.get("type") == "object":
-                self.assertIs(node["additionalProperties"], False)
-                self.assertEqual(sorted(node["required"]), sorted(node["properties"]))
-                for child in node["properties"].values():
-                    walk(child)
-            if node.get("type") == "array":
-                walk(node["items"])
-        walk(FC.SCHEMA)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,69 @@ COOL_INK = (0.45, 0.85, 1.0)
 OUTFITS = {
     "worker": {"body": (0.10, 0.22, 0.42), "hat": (0.95, 0.62, 0.06), "trim": (0.85, 0.85, 0.80)},
     "explorer": {"body": (0.20, 0.27, 0.13), "hat": (0.80, 0.72, 0.55), "trim": (0.45, 0.22, 0.08)},
+    # cast roles in the same family: muted tone steps, role by colour+prop
+    "official": {"body": (0.030, 0.038, 0.055), "hat": (0.05, 0.04, 0.035), "trim": (0.72, 0.70, 0.66)},
+    "engineer": {"body": (0.055, 0.10, 0.16), "hat": (0.69, 0.22, 0.024), "trim": (0.30, 0.34, 0.05)},
+    "citizen": {"body": (0.14, 0.10, 0.07), "hat": (0.16, 0.10, 0.06), "trim": (0.028, 0.165, 0.351)},
+    "researcher": {"body": (0.09, 0.11, 0.10), "hat": (0.05, 0.04, 0.035), "trim": (0.55, 0.56, 0.54)},
+    "student": {"body": (0.10, 0.07, 0.14), "hat": (0.08, 0.06, 0.05), "trim": (0.16, 0.10, 0.22)},
+    "presenter": {"body": (0.045, 0.045, 0.05), "hat": (0.05, 0.04, 0.035), "trim": (0.72, 0.70, 0.66)},
+    "security": {"body": (0.025, 0.03, 0.04), "hat": (0.025, 0.03, 0.04), "trim": (0.55, 0.52, 0.45)},
+    "guide": {"body": (0.12, 0.09, 0.05), "hat": (0.16, 0.10, 0.06), "trim": (0.028, 0.165, 0.351)},
 }
+
+# The declared cast: one stylized family, role read from silhouette, outfit
+# step, one prop and posture. No likenesses and no uncanny faces: the
+# documentary figure (sets.figure) is faceless by design, the guide person
+# keeps dot eyes. A beat declares roles, e.g.
+#   "cast": [{"role": "official"}, {"role": "engineer", "lead": true}]
+# and the builder calls cast_row / cast_member; cast_beats in QC counts
+# beats with a declared cast, so an empty cast is a decision, not a default.
+CAST = {
+    "official": {"pose": "stand", "prop": "folder", "reads_as": "ink suit, tie, folder"},
+    "engineer": {"pose": "point", "prop": "hardhat", "reads_as": "hard hat, vest, pointing"},
+    "citizen": {"pose": "stand", "prop": "scarf", "reads_as": "warm coat, cool scarf"},
+    "researcher": {"pose": "work", "prop": "laptop", "reads_as": "lab coat, laptop"},
+    "student": {"pose": "stand", "prop": "backpack", "reads_as": "hoodie, backpack"},
+    "presenter": {"pose": "point", "prop": "folder", "reads_as": "stage jacket, folder"},
+    "security": {"pose": "stand", "prop": "badge", "reads_as": "dark uniform, cap, badge"},
+    "guide": {"pose": "point", "prop": "scarf", "reads_as": "warm coat, scarf, pointing"},
+}
+
+
+def cast_member(name, role, loc, *, facing=0.0, scale=1.45, tone_index=0,
+                accent_trim=False, pose=None):
+    """One declared cast member in the documentary figure family."""
+    if role not in CAST:
+        raise ValueError(f"unknown cast role {role!r}; expected {tuple(CAST)}")
+    import sets
+    return sets.figure(name, loc, facing=facing, role=role,
+                       pose=pose or CAST[role]["pose"], tone_index=tone_index,
+                       accent_trim=accent_trim, scale=scale)
+
+
+def cast_row(roles, centre=(0.0, 0.0, 0.14), *, lead=None, spacing=1.75,
+             scale=1.45, plinth=True):
+    """A people-row of declared roles (see sets.people_row)."""
+    import sets
+    return sets.people_row(roles, centre=centre, lead=lead, spacing=spacing,
+                           scale=scale, plinth=plinth)
+
+
+def declare_cast(beat_cast):
+    """Validate a storyboard beat's declared cast; returns the role list.
+
+    Accepts [{"role": "official", "lead": true}, ...] or plain role
+    strings. Raises on an unknown role so a typo fails at build time,
+    not as a silently empty frame.
+    """
+    roles = []
+    for entry in beat_cast or []:
+        role = entry.get("role") if isinstance(entry, dict) else entry
+        if role not in CAST:
+            raise ValueError(f"unknown cast role {role!r}; expected {tuple(CAST)}")
+        roles.append(role)
+    return roles
 
 
 def _mats(outfit):
@@ -114,7 +176,12 @@ def person(name, loc, *, pose="stand", outfit="worker", facing=0.0, scale=1.0):
                                scale=(1, 0.6, 1.25 if pose != "wait" else 0.7), sub=2))
     upper.append(kit.box(f"{name}-mouth", (0, -0.205, head_z - 0.09), (0.06 if pose != "point" else 0.08, 0.02, 0.014),
                          m["eye"], bevel=0.005))
-    if outfit == "worker":
+    if outfit not in ("worker", "explorer"):
+        upper.append(_ball(f"{name}-hair", (0, 0.015, head_z + 0.10), 0.225, m["hat"],
+                           scale=(1, 1, 0.72)))
+        upper.append(kit.box(f"{name}-trim", (0, -0.19, head_z - 0.34),
+                             (0.20, 0.03, 0.30), m["trim"], bevel=0.01))
+    elif outfit == "worker":
         upper.append(_ball(f"{name}-hat", (0, 0.01, head_z + 0.12), 0.225, m["hat"], scale=(1, 1, 0.7)))
         upper.append(kit.cyl(f"{name}-brim", (0, -0.02, head_z + 0.115), 0.25, 0.025, m["hat"], verts=32))
         upper.append(kit.box(f"{name}-strap", (0, 0.0, 0.3), (0.3, 0.02, 0.05), m["trim"], bevel=0.01))

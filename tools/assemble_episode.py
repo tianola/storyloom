@@ -39,8 +39,9 @@ import captions
 from workflow.capabilities import REFUSED, stage_report  # noqa: E402
 from workflow.config import style_contract  # noqa: E402
 from workflow.episode import (  # noqa: E402
-    archive_sources, cut_path, graded_path, master, music_bed_path, render_dir, require_coverage,
-    resolve, segments_dir, shot_lengths_path, shots, vo_dir,
+    archive_sources, cut_path, full_audio_path, full_audio_with_bed_path, graded_path,
+    manifest_path, master, music_bed_path, render_dir, require_coverage, resolve,
+    segments_dir, shot_lengths_path, shot_parts, shots, shots_path, vo_dir,
 )
 
 # The delivery spec is the contract's, not this file's: qc_episode.py judges the master against
@@ -94,14 +95,19 @@ def narration_seconds(manifest, shot_map):
     seconds = {}
     for u in manifest["utterances"]:
         entry = shot_map.get(u["id"])
-        if not entry or entry[0] in PER_UTTERANCE_CLIPS:
+        if not entry:
             continue
-        seconds[entry[1]] = seconds.get(entry[1], 0.0) + u["samples"] / rate
+        # a split line (archive establishing, then a 3D beat) sizes each part
+        # by the seconds it is actually on screen, not the whole line
+        for kind, name, secs in shot_parts(entry, u["samples"] / rate):
+            if kind in PER_UTTERANCE_CLIPS:
+                continue
+            seconds[name] = seconds.get(name, 0.0) + (secs or 0.0)
     return seconds
 
 
-def load_manifest(episode):
-    with open(vo_dir(episode) / "manifest.json", encoding="utf-8") as f:
+def load_manifest(episode, lang="en"):
+    with open(manifest_path(episode, lang), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -123,7 +129,7 @@ def file_print(path):
     return f"{p.resolve()}|{st.st_size}|{st.st_mtime_ns}"
 
 
-def concat_audio(episode, manifest):
+def concat_audio(episode, manifest, lang="en"):
     """Concatenate all utterance WAVs into one file.
 
     The file is reused only when it was made from these very utterance files: an episode whose
@@ -132,8 +138,8 @@ def concat_audio(episode, manifest):
     """
     print("Concatenating audio...", flush=True)
     audio_dir = vo_dir(episode)
-    audio_path = audio_dir / "full-audio.wav"
-    stamp_path = audio_dir / "full-audio.stamp"
+    audio_path = full_audio_path(episode, lang)
+    stamp_path = audio_path.with_suffix(".stamp")
     stamp = "\n".join(file_print(audio_dir / u["file"]) for u in manifest["utterances"])
     if audio_path.exists() and stamp_path.exists() and stamp_path.read_text(encoding="utf-8") == stamp:
         return audio_path
@@ -205,7 +211,6 @@ def _scan_band(axis, lo, hi, colour, peak_alpha):
     dolly or zoom, and a move that only shifts thin strokes measures as a photograph. A wide
     soft band crossing the frame changes a lot of area per second, which is what the gate's
     motion score actually responds to. manim gets the same idea as `scan_sweep`
-    (tools/manim/artemis_manim.py).
     """
     span = hi - lo
     if span <= 1:
@@ -249,7 +254,6 @@ def card_frame(entry, t, duration_s):
     measures it as one (0.62-0.67 on Artemis II, against a grain floor of 0.62). Two devices
     keep it alive: content arrives in stages, and one soft band of light crosses the frame over
     the shot — the same scan sweep the manim diagrams use
-    (tools/manim/artemis_manim.py: scan_sweep). Motion a viewer registers needs *area*
     changing, and a card is mostly empty background, so a zoom or a pan would not do it.
 
     The band travels one band-height past the frame on each side, so it enters and leaves
@@ -430,12 +434,12 @@ def motion_checklist(entry, duration_s):
 # ---------------------------------------------------------------- motion carry
 
 # A cut carries motion when the motion on one side of it continues, or starts, on the other:
-# the incoming shot is travelling, the beat is a montage (the view change is the motion),
+# the incoming shot is travelling, the beat is a transform beat (the view change is the motion),
 # or an action, a label or a cast move lands within a second after the cut. A cut with none
 # of those is a dead cut: two still frames with narration over them, the slideshow the film
 # sounded like before the sound design existed. A travel beat has no internal cuts at all —
 # one continuous move is the motion — and a beat's opening carries when the beat starts with
-# a travelling shot, a montage, or an action, label or cast move in its first 1.5 s.
+# a travelling shot, a transform beat, or an action, label or cast move in its first 1.5 s.
 MOTION_CARRY_WINDOW_S = 1.0
 MOTION_CARRY_OPENING_S = 1.5
 
@@ -574,8 +578,8 @@ def motion_carry_findings(board, lengths, words_by_beat=None, mouths_by_beat=Non
                 continue
             t = starts[i]
             carried, reason = False, ""
-            if cut == "montage" and shot.get("view") != shots[i - 1].get("view"):
-                carried, reason = True, "montage cut: the view changes, the change is the motion"
+            if cut in ("transform", "montage") and shot.get("view") != shots[i - 1].get("view"):
+                carried, reason = True, "transform cut: the view changes, the change is the motion"
             elif _shot_moves(shot, spans[i][1] - spans[i][0]):
                 carried, reason = True, ("the incoming shot is travelling" if "to" in shot else
                                          "the incoming shot pushes or pulls")
@@ -585,7 +589,7 @@ def motion_carry_findings(board, lengths, words_by_beat=None, mouths_by_beat=Non
                 reason = ("dead cut: the incoming shot holds still and nothing lands within "
                           f"{MOTION_CARRY_WINDOW_S:.0f} s after it")
             findings.append({"beat": name, "cut_at": round(t, 3), "carried": carried, "reason": reason})
-        opening = (cut == "montage" or (shots and _shot_moves(shots[0], spans[0][1] - spans[0][0]))
+        opening = (cut in ("transform", "montage") or (shots and _shot_moves(shots[0], spans[0][1] - spans[0][0]))
                    or _motion_at(spec, seconds, words, 0.0, MOTION_CARRY_OPENING_S, spans, speaking))
         findings.append({"beat": name, "cut_at": 0.0,
                          "carried": bool(opening),
@@ -612,7 +616,7 @@ def motion_carry_from_cut(cut, words_by_beat=None, board=None, mouths_by_beat=No
     renderer's own per-beat shots, on the beat's clock) and beat lengths from
     `cutlist.beat_spans`. The cut a beat is read with is inferred the way
     `workflow/storyboard.py:cut_of` infers it for a hand-cut board — several short shots
-    with changing views read as a montage, a travel covering most of the beat reads as
+    with changing views read as a transform beat, a travel covering most of the beat reads as
     travel — because a cut carries no cut key of its own. Overlays arriving on a beat
     count as labels arriving: something appearing is motion. Actions and labels from a
     storyboard, when one is given, are read alongside the overlays. `mouths_by_beat` is
@@ -636,8 +640,8 @@ def motion_carry_from_cut(cut, words_by_beat=None, board=None, mouths_by_beat=No
         ends = starts[1:] + [seconds]
         held = max((e - s for s, e, e2 in zip(starts, ends, entries) if "to" in e2), default=0.0)
         ordered = sorted(e - s for s, e in zip(starts, ends))
-        if len(ordered) >= 4 and ordered[len(ordered) // 2] <= max(timing.MONTAGE_LENGTHS):
-            cut_kind = "montage"
+        if len(ordered) >= 4 and ordered[len(ordered) // 2] <= max(timing.TRANSFORM_LENGTHS):
+            cut_kind = "transform"
         elif held >= 0.6 * seconds:
             cut_kind = "travel"
         else:
@@ -658,9 +662,12 @@ def motion_carry_from_cut(cut, words_by_beat=None, board=None, mouths_by_beat=No
     lengths = {name: float((spans[name]["end"] - spans[name]["origin"]))
                for name in synth["beats"] if name in spans}
     return motion_carry_report(synth, lengths, words_by_beat, mouths_by_beat)
+
+
+def generate_cards(episode, manifest, shot_map, lang="en"):
     """Render every card as a clip sized to the utterance it plays under."""
     print("Generating scene cards...", flush=True)
-    cards_dir = render_dir(episode, "cards", CONTRACT)
+    cards_dir = render_dir(episode, "cards", CONTRACT, lang)
     cards_dir.mkdir(parents=True, exist_ok=True)
     rate = narration_rate(manifest)
 
@@ -677,7 +684,7 @@ def motion_carry_from_cut(cut, words_by_beat=None, board=None, mouths_by_beat=No
     print(f"  Generated {len(seen)} animated scene cards", flush=True)
 
 
-def ingest_archive(episode, manifest, shot_map, contract, root=PROJECT_ROOT):
+def ingest_archive(episode, manifest, shot_map, contract, root=PROJECT_ROOT, lang="en"):
     """Produce every archival shot's canvas-shaped clip before anything is cut from it.
 
     Called next to `generate_cards`, so that all four layers exist before `build_segments` starts
@@ -709,7 +716,7 @@ def ingest_archive(episode, manifest, shot_map, contract, root=PROJECT_ROOT):
     the bound to disagree with itself. Clips already on disk are not re-ingested — caching is how
     this pipeline survives a re-run — and the return value is the list of what was made now.
     """
-    sources = archive_sources(episode, contract)
+    sources = archive_sources(episode, contract, lang)
     if not sources:
         return []
     seconds = narration_seconds(manifest, shot_map)
@@ -735,7 +742,7 @@ def ingest_archive(episode, manifest, shot_map, contract, root=PROJECT_ROOT):
     return made
 
 
-def visual_for(episode, uid, entry, contract):
+def visual_for(episode, uid, entry, contract, lang="en"):
     """The source clip an utterance is cut from, or a refusal naming the shot that has none.
 
     Each layer keeps its own directory, and the archival layer's is contract data rather than a
@@ -749,7 +756,7 @@ def visual_for(episode, uid, entry, contract):
     came from a photograph.
     """
     kind, name = entry[0], entry[1]
-    directory = render_dir(episode, kind, contract)
+    directory = render_dir(episode, kind, contract, lang)
     clip = directory / f"{clip_stem(kind, uid, name)}.mp4"
     if clip.is_file():
         return clip
@@ -762,7 +769,7 @@ def visual_for(episode, uid, entry, contract):
         "render it (python tools/rollout_render.py) or reassign the shot before assembling")
 
 
-def write_shot_lengths(episode, manifest, shot_map):
+def write_shot_lengths(episode, manifest, shot_map, lang="en"):
     """Publish how much narration sits on each beat, for the renderers to size to.
 
     A beat is one continuous camera move, so it has to run as long as every utterance that
@@ -781,17 +788,54 @@ def write_shot_lengths(episode, manifest, shot_map):
     run overwrite somebody's shot list with its own reading of it.
     """
     seconds = narration_seconds(manifest, shot_map)
-    path = shot_lengths_path(episode)
+    path = shot_lengths_path(episode, lang)
     path.write_text(json.dumps({k: int(np.ceil(v)) for k, v in seconds.items()},
                                indent=1), encoding="utf-8")
     print(f"  Wrote {len(seconds)} shot lengths to {path}", flush=True)
     return path
 
 
-def build_segments(episode, manifest, shot_map):
-    """Build individual video segments for each utterance."""
+def _cut_slice(visual_path, start, frames, out_path):
+    """One slice of one visual clip, exactly `frames` long at the canvas size."""
+    ext = visual_path.suffix.lower()
+    vf = (f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,"
+          f"pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2")
+    if ext == ".png":
+        subprocess.run([
+            "ffmpeg", "-y", "-loop", "1", "-i", str(visual_path),
+            "-frames:v", str(frames), "-vf", vf,
+            "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-preset", "ultrafast", "-crf", "23", "-r", str(FPS), str(out_path),
+        ], capture_output=True, check=True)
+    elif ext == ".mp4":
+        # Each utterance takes the next slice of its beat instead of replaying it from
+        # frame 0: two sentences over one shot are two halves of one camera move, and
+        # restarting the move at every sentence boundary is the rewind the episode
+        # reads as motion graphics. A short source loops only when the narration asks for
+        # more screen time; cloning its last frame would turn archival motion into a still.
+        src_dur = probe_duration(visual_path)
+        duration_s = frames / FPS
+        overrun = start + duration_s - src_dur
+        if overrun > 0:
+            input_args = ["-stream_loop", "-1", "-i", str(visual_path), "-ss", f"{start:.3f}"]
+        else:
+            input_args = ["-ss", f"{start:.3f}", "-i", str(visual_path)]
+        subprocess.run([
+            "ffmpeg", "-y", *input_args, "-frames:v", str(frames), "-vf", vf,
+            "-c:v", "libx264", "-pix_fmt", "yuv420p",
+            "-preset", "ultrafast", "-crf", "23", "-r", str(FPS), "-an", str(out_path),
+        ], capture_output=True, check=True)
+
+
+def build_segments(episode, manifest, shot_map, lang="en"):
+    """Build individual video segments for each utterance.
+
+    A split entry (archive establishing for its first seconds, then a 3D
+    beat) is cut as sub-slices concatenated into the one utterance segment,
+    so the film clock and segment list are unchanged.
+    """
     print("Building video segments...", flush=True)
-    seg_dir = segments_dir(episode)
+    seg_dir = segments_dir(episode, lang)
     seg_dir.mkdir(parents=True, exist_ok=True)
     consumed = {}
     rate = narration_rate(manifest)
@@ -814,71 +858,50 @@ def build_segments(episode, manifest, shot_map):
         begin = u.get("startSample", clock)
         clock = u.get("endSample", begin + u["samples"])
         frames = round(clock / rate * FPS) - round(begin / rate * FPS)
-        visual_path = visual_for(episode, uid, shot_map[uid], CONTRACT)
         seg_path = seg_dir / f"{uid}.mp4"
-
-        # The cursor advances whether or not this segment is already cached: a cached slice
-        # still occupies its span of the beat, and skipping the bookkeeping would hand every
-        # later utterance the first slice again — a half-populated segments/ directory would
-        # then assemble a rewindy episode that looks like the fix did nothing.
-        start = None
-        if visual_path.suffix.lower() == ".mp4":
-            start = consumed.get(str(visual_path), 0.0)
-            consumed[str(visual_path)] = start + duration_s
-
-        key = f"{file_print(visual_path)}|{start if start is not None else 0.0:.3f}|{duration_s:.4f}|{frames}f"
+        parts = shot_parts(shot_map[uid], duration_s)
+        # frame counts per part by cumulative rounding, so parts sum to the segment
+        part_frames, acc = [], 0.0
+        for _kind, _name, secs in parts:
+            acc += secs or 0.0
+            part_frames.append(round(acc / duration_s * frames) - sum(part_frames))
+        slices = []
+        for (kind, name, secs), pframes in zip(parts, part_frames):
+            visual_path = visual_for(episode, uid, (kind, name), CONTRACT, lang)
+            # The cursor advances whether or not this segment is already cached: a cached slice
+            # still occupies its span of the beat, and skipping the bookkeeping would hand every
+            # later utterance the first slice again.
+            start = None
+            if visual_path.suffix.lower() == ".mp4":
+                start = consumed.get(str(visual_path), 0.0)
+                consumed[str(visual_path)] = start + (secs or duration_s)
+            slices.append((visual_path, start or 0.0, pframes))
+        key = "|".join(f"{file_print(v)}|{st:.3f}|{fr}f" for v, st, fr in slices) + f"|{duration_s:.4f}"
         if seg_path.exists() and stamps.get(uid) == key:
             continue
         stamps.pop(uid, None)
-
-        ext = visual_path.suffix.lower()
-        if ext == ".png":
-            subprocess.run([
-                "ffmpeg", "-y",
-                "-loop", "1", "-i", str(visual_path),
-                "-frames:v", str(frames),
-                "-vf", f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2",
-                "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                "-preset", "ultrafast", "-crf", "23",
-                "-r", str(FPS),
-                str(seg_path),
-            ], capture_output=True, check=True)
-        elif ext == ".mp4":
-            # Each utterance takes the next slice of its beat instead of replaying it from
-            # frame 0: two sentences over one shot are two halves of one camera move, and
-            # restarting the move at every sentence boundary is the rewind the episode
-            # reads as motion graphics. A short source loops only when the narration asks for
-            # more screen time; cloning its last frame would turn archival motion into a still.
-            src_dur = probe_duration(visual_path)
-            vf = (f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,"
-                  f"pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2")
-            overrun = start + duration_s - src_dur
-            if overrun > 0:
-                input_args = ["-stream_loop", "-1", "-i", str(visual_path),
-                              "-ss", f"{start:.3f}"]
-            else:
-                input_args = ["-ss", f"{start:.3f}", "-i", str(visual_path)]
-            subprocess.run([
-                "ffmpeg", "-y",
-                *input_args,
-                "-frames:v", str(frames),
-                "-vf", vf,
-                "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                "-preset", "ultrafast", "-crf", "23",
-                "-r", str(FPS),
-                "-an",
-                str(seg_path),
-            ], capture_output=True, check=True)
+        if len(slices) == 1:
+            _cut_slice(slices[0][0], slices[0][1], slices[0][2], seg_path)
+        else:
+            sub_paths = []
+            for i, (visual_path, start, pframes) in enumerate(slices):
+                sub = seg_dir / f"{uid}.part{i + 1}.mp4"
+                _cut_slice(visual_path, start, pframes, sub)
+                sub_paths.append(sub)
+            list_file = seg_dir / f"{uid}.parts.txt"
+            list_file.write_text(concat_list(sub_paths), encoding="utf-8")
+            subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(list_file),
+                            "-c", "copy", str(seg_path)], capture_output=True, check=True)
         stamps[uid] = key
         stamps_path.write_text(json.dumps(stamps, indent=0), encoding="utf-8")
 
     print(f"  Built {len(manifest['utterances'])} segments", flush=True)
 
 
-def concat_segments(episode, manifest):
+def concat_segments(episode, manifest, lang="en"):
     """Concatenate all segments into one video (no audio)."""
     print("Concatenating segments...", flush=True)
-    seg_dir = segments_dir(episode)
+    seg_dir = segments_dir(episode, lang)
     video_only = episode / "video-only.mp4"
 
     list_file = episode / "segment-list.txt"
@@ -894,14 +917,14 @@ def concat_segments(episode, manifest):
     return video_only
 
 
-def mux_final(episode, video_path, audio_path, output=None, captions_path=None):
+def mux_final(episode, video_path, audio_path, output=None, captions_path=None, lang="en"):
     """Combine video and audio into the final episode, at the contract's loudness and rate.
 
     The video is copied, never re-encoded: the grade already happened in `look_pass`, and a
     second x264 pass would only cost quality and an hour. Everything here is an audio decision.
     """
     print("Muxing final episode...", flush=True)
-    output = Path(output) if output else master(episode)
+    output = Path(output) if output else master(episode, lang)
     measured = loudness.measure(audio_path)
     print(f"  Narration measures {measured['input_i']} LUFS, {measured['input_tp']} dBFS true peak; "
           f"target {AUDIO['integrated_lufs_target']} LUFS", flush=True)
@@ -939,11 +962,11 @@ def probe_duration(path):
     return float(result.stdout.strip())
 
 
-def verify(episode, manifest, output=None):
+def verify(episode, manifest, output=None, lang="en"):
     """Verify the final episode."""
     print("\n=== Verification ===", flush=True)
-    output = Path(output) if output else master(episode)
-    audio_dur = probe_duration(vo_dir(episode) / "full-audio.wav")
+    output = Path(output) if output else master(episode, lang)
+    audio_dur = probe_duration(full_audio_path(episode, lang))
     episode_dur = probe_duration(output)
     expected_dur = manifest["totalSamples"] / narration_rate(manifest)
 
@@ -959,14 +982,14 @@ def verify(episode, manifest, output=None):
     print(f"  Output: {output}", flush=True)
 
 
-def edit_mode(episode):
-    """"cut" when the episode is cut from a cut list (cut.json), "legacy" when from shots.json.
+def edit_mode(episode, lang="en"):
+    """"cut" when the episode is cut from a cut list (cut[-en].json), "legacy" when from shots[-en].json.
 
     The legacy path is the code that has always cut the older films, left as it was: an episode
     without a cut list assembles byte for byte as before, and `tools/edit/legacy.py` is the bridge
     that lets the newer tools read those films as cut lists anyway.
     """
-    return "cut" if cut_path(episode).is_file() else "legacy"
+    return "cut" if cut_path(episode, lang).is_file() else "legacy"
 
 
 def pad_audio(path, seconds):
@@ -980,39 +1003,46 @@ def pad_audio(path, seconds):
     return padded
 
 
-def assemble_cut(episode, manifest, args, root):
-    """The v6 path: cut list -> resolved cut -> pieces -> grade -> mux."""
+def assemble_cut(episode, manifest, args, root, lang="en"):
+    """The v6 path: cut list -> resolved cut -> pieces -> grade -> mux.
+
+    The cut-list reader (`tools/edit/assemble.py`) resolves `cut[-en].json` and publishes
+    `cut[-en].resolved.json` and `shot_lengths[-en].json` for the requested language, and
+    writes the cut's shot timings into `storyboard[-en].json`; everything this function
+    owns — the voice, the finish, the bed, the captions, the grade, the master — follows
+    `lang` too.
+    """
     from edit import assemble as cut_assembly
-    resolved = cut_assembly.resolve_episode(episode, manifest, CONTRACT)
-    cut_assembly.publish(episode, resolved)
-    lengths = cut_assembly.write_lengths(episode, resolved)
+    resolved = cut_assembly.resolve_episode(episode, manifest, CONTRACT, lang)
+    cut_assembly.publish(episode, resolved, lang)
+    lengths = cut_assembly.write_lengths(episode, resolved, lang)
     print(f"  Resolved {len(resolved['shots'])} shots over {resolved['duration']:.2f}s; "
           f"{len(lengths)} rendered sources sized", flush=True)
     if args.shot_lengths_only:
         return 0
-    voice_path = concat_audio(episode, manifest)
+    voice_path = concat_audio(episode, manifest, lang)
     finish_report = {}
     if not args.no_finish:
         print("Finishing the narration (levels, level rides, transitions)...", flush=True)
-        voice_path, finish_report = audio_finish.finish_voice(episode, manifest, resolved)
+        voice_path, finish_report = audio_finish.finish_voice(episode, manifest, resolved, lang=lang)
     voice_path = pad_audio(voice_path, resolved["duration"])
     audio_path = add_music_bed(voice_path, music_bed_path(episode),
-                               vo_dir(episode) / "full-audio-with-bed.wav",
+                               full_audio_with_bed_path(episode, lang),
                                drops=finish_report.get("_sound", {}).get("music_drops", ()))
-    captions_path = captions.write_all(episode, manifest)
+    captions_path = captions.write_all(episode, manifest, lang)
     if args.remux:
-        video_path = graded_path(episode)
+        video_path = graded_path(episode, lang)
     else:
         print("Cutting from the cut list...", flush=True)
         sources = cut_assembly.prepare_sources(episode, resolved, CONTRACT, root=root)
         video_path = cut_assembly.build_pieces(episode, resolved, CONTRACT, sources)
-        video_path = look_pass.apply(video_path, graded_path(episode))
-    output = Path(args.out) if args.out else master(episode)
-    mux_final(episode, video_path, audio_path, output=output, captions_path=captions_path)
+        video_path = look_pass.apply(video_path, graded_path(episode, lang))
+    output = Path(args.out) if args.out else master(episode, lang)
+    mux_final(episode, video_path, audio_path, output=output, captions_path=captions_path, lang=lang)
     if args.burn_captions:
         burned = output.with_name(output.stem + "-burned.mp4")
-        captions.attach(output, captions_path, burned, burn=True)
-    verify(episode, manifest, output)
+        captions.attach(output, captions_path, burned, burn=True, lang=lang)
+    verify(episode, manifest, output, lang)
     print("\nDone!", flush=True)
     return 0
 
@@ -1044,18 +1074,21 @@ def main(argv=None, host=None, root=None):
                         help="also burn the captions into the picture (re-encodes the video)")
     parser.add_argument("--shot-lengths-only", action="store_true",
                         help="publish the per-beat narration lengths and stop, without building")
+    parser.add_argument("--lang", choices=["el", "en"], default="en",
+                        help="language variant to assemble (default en: manifest-en.json, "
+                             "shots-en.json, <episode>-en.mp4)")
     args = parser.parse_args(argv)
 
     episode = resolve(root, args.episode)
-    manifest = load_manifest(episode)
-    if edit_mode(episode) == "cut":
+    manifest = load_manifest(episode, args.lang)
+    if edit_mode(episode, args.lang) == "cut":
         print(f"=== {episode.name}: episode assembly from cut.json ===\n", flush=True)
-        return assemble_cut(episode, manifest, args, root)
-    shot_map = shots(episode, CONTRACT)
+        return assemble_cut(episode, manifest, args, root, args.lang)
+    shot_map = shots(episode, CONTRACT, args.lang)
 
     # Coverage is checked before the first ffmpeg call: assembling a film whose shot table and
     # narration describe different timelines produces a master that looks finished.
-    require_coverage(episode, shot_map, [u["id"] for u in manifest["utterances"]])
+    require_coverage(episode, shot_map, [u["id"] for u in manifest["utterances"]], args.lang)
 
     print(f"=== {episode.name}: episode assembly ===\n", flush=True)
     print(f"Loaded manifest: {len(manifest['utterances'])} utterances, "
@@ -1063,38 +1096,39 @@ def main(argv=None, host=None, root=None):
           f"({manifest['totalSamples'] / narration_rate(manifest):.1f}s) "
           f"over {len(shot_map)} shots\n", flush=True)
 
-    write_shot_lengths(episode, manifest, shot_map)
+    write_shot_lengths(episode, manifest, shot_map, args.lang)
     if args.shot_lengths_only:
         return 0
 
-    voice_path = concat_audio(episode, manifest)
+    voice_path = concat_audio(episode, manifest, args.lang)
     finish_report = {}
     if not args.no_finish:
         print("Finishing the narration (levels, level rides, transitions)...", flush=True)
         voice_path, finish_report = audio_finish.finish_voice(episode, manifest, json.loads(
-            (episode / "shots.json").read_text(encoding="utf-8")))
+            shots_path(episode, args.lang).read_text(encoding="utf-8")), lang=args.lang)
     audio_path = add_music_bed(voice_path, music_bed_path(episode),
-                               vo_dir(episode) / "full-audio-with-bed.wav",
+                               full_audio_with_bed_path(episode, args.lang),
                                drops=finish_report.get("_sound", {}).get("music_drops", ()))
-    captions_path = captions.write_all(episode, manifest)
+    captions_path = captions.write_all(episode, manifest, args.lang)
     if args.remux:
-        video_path = graded_path(episode)
+        video_path = graded_path(episode, args.lang)
         if not video_path.is_file():
             print(f"assemble_episode: --remux needs the graded video {video_path}", file=sys.stderr)
             return 1
     else:
-        generate_cards(episode, manifest, shot_map)
-        ingest_archive(episode, manifest, shot_map, CONTRACT, root=root)
-        build_segments(episode, manifest, shot_map)
-        video_path = concat_segments(episode, manifest)
-        video_path = look_pass.apply(video_path, graded_path(episode))
-    output = Path(args.out) if args.out else master(episode)
-    mux_final(episode, video_path, audio_path, output=output, captions_path=captions_path)
+        generate_cards(episode, manifest, shot_map, args.lang)
+        ingest_archive(episode, manifest, shot_map, CONTRACT, root=root, lang=args.lang)
+        build_segments(episode, manifest, shot_map, args.lang)
+        video_path = concat_segments(episode, manifest, args.lang)
+        video_path = look_pass.apply(video_path, graded_path(episode, args.lang))
+    output = Path(args.out) if args.out else master(episode, args.lang)
+    mux_final(episode, video_path, audio_path, output=output, captions_path=captions_path,
+              lang=args.lang)
     if args.burn_captions:
         burned = output.with_name(output.stem + "-burned.mp4")
-        captions.attach(output, captions_path, burned, burn=True)
+        captions.attach(output, captions_path, burned, burn=True, lang=args.lang)
         print(f"  Burned captions: {burned}", flush=True)
-    verify(episode, manifest, output)
+    verify(episode, manifest, output, args.lang)
 
     print("\nDone!", flush=True)
     return 0

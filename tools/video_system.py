@@ -6,7 +6,7 @@
 The system file is resolved per episode: an episode-specific file
 (workflow/video_system_<slug>.json) wins over the reusable default
 (workflow/video_system.json); --system names one explicitly. The episode file is where the
-per-beat cuts live (beat-01 is a montage in the canada system, while its storyboard entry
+per-beat cuts live (beat-01 is a transform beat in the canada system, while its storyboard entry
 names no cut at all), so a check that only ever read the default never saw them — that is
 how the hook shipped as one long travel.
 
@@ -28,7 +28,7 @@ The spec is consumed by the Blender render path (tools/blender/video_system_appl
 the palette becomes the look's warm/cool and the lights, the fonts become the text faces,
 the element sizes become the label/HUD sizes, the camera move becomes a camera_plan move
 governed by the system's degrees-per-second cap, and the effective cut drives the shot
-plan. See workflow/video_system.md and docs/qc-gates-replan.md.
+plan. See workflow/video_system.md and docs/DESIGN-BIBLE.md.
 
 This is an original Storyloom implementation of the public technique (wrap the output in a
 named video system). It uses only the free stack already in the repo (Blender, ffmpeg, Python,
@@ -44,6 +44,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from workflow.episode import (shot_lengths_path, storyboard_path,  # noqa: E402
+                              video_system_spec_path)
+
 DEFAULT_SYSTEM = ROOT / "workflow" / "video_system.json"
 SPEC_FILENAME = "video-system-spec.json"
 
@@ -53,7 +56,8 @@ REQUIRED_FONTS = ("display", "bold", "regular")
 REQUIRED_TIMING = ("ease_in", "ease_out", "settle", "title_in_seconds")
 NUMERIC_TIMING = ("title_in_seconds", "card_build_stagger_seconds", "camera_max_deg_per_second",
                   "label_in_seconds", "title_settle_seconds", "hook_max_seconds", "transition_seconds")
-CUTS = ("travel", "montage", "steady")
+CUTS = ("travel", "transform", "steady")
+LEGACY_CUTS = {"montage": "transform"}  # pre-remake episode data; read as transform
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 # The moves the render path implements (tools/blender/video_system_apply.py). A system file
@@ -211,28 +215,46 @@ def validate_system(system):
 
 
 def palette_drift(system, contract=None):
-    """Warnings (never errors) where the video-system palette disagrees with workflow/style.json.
+    """Errors where the video-system palette disagrees with workflow/style.json.
 
-    The style contract's accent is the gold the scenes build with (kit.ACCENT); the video
-    system's accent is the gold the look is graded in. Two golds in one film is a real
-    divergence — the render applies the spec's palette and says so — but it is a
-    reconciliation to schedule, not a reason to refuse a render, so it warns."""
+    Round 2: style.json is the single palette source and drift is an error,
+    not a warning. The round-1 second gold (style linear displayed #ecbf59
+    beside video-system #d9822b) was reconciled to canonical #d9822b; any
+    future second spelling of a role — accent or any other — refuses the
+    spec instead of quietly grading the film in a colour the scenes did
+    not build with. A declared episode accent swap in style.json
+    fern_grade.color is the only legal difference, and it is declared
+    there, not typed into a consumer.
+    """
     if contract is None:
         path = ROOT / "workflow" / "style.json"
         if not path.is_file():
             return []
         contract = json.loads(path.read_text(encoding="utf-8"))
     findings = []
-    style_accent = ((contract.get("palette") or {}).get("accent") or {}).get("rgb_linear")
-    system_accent = ((system.get("palette") or {}).get("accent") or {}).get("hex")
-    if style_accent and system_accent:
-        style_hex = linear_rgb_to_hex(style_accent)
-        if style_hex.lower() != system_accent.lower():
-            findings.append({"severity": "warn", "beat": None, "field": "palette.accent",
-                             "message": f"palette drift: video system accent {system_accent} is not "
-                             f"the style contract accent {style_hex} (workflow/style.json); the render "
-                             f"applies the video system palette, the scenes still build with the "
-                             f"contract's — reconcile the two files before the look is final"})
+    canonical = {}
+    for role, entry in ((contract.get("fern_grade") or {}).get("color") or {}).get("palette", {}).items():
+        if isinstance(entry, dict) and entry.get("hex"):
+            canonical[role] = entry["hex"].lower()
+    for role, hex_colour in ((contract.get("graphics") or {}).get("palette") or {}).items():
+        canonical.setdefault(role, str(hex_colour).lower())
+    # the 3D spelling too: palette.<role>.rgb_linear must display as canonical
+    for role, entry in (contract.get("palette") or {}).items():
+        if isinstance(entry, dict) and entry.get("rgb_linear") and role in canonical:
+            shown = linear_rgb_to_hex(entry["rgb_linear"]).lower()
+            if shown != canonical[role]:
+                findings.append({"severity": "error", "beat": None, "field": f"palette.{role}",
+                                 "message": f"palette drift: style.json palette.{role} rgb_linear "
+                                            f"displays as {shown}, not the canonical {canonical[role]} "
+                                            f"(workflow/style.json fern_grade.color.palette)"})
+    for role, entry in (system.get("palette") or {}).items():
+        hex_colour = entry.get("hex") if isinstance(entry, dict) else entry
+        if hex_colour and role in canonical and str(hex_colour).lower() != canonical[role]:
+            findings.append({"severity": "error", "beat": None, "field": f"palette.{role}",
+                             "message": f"palette drift: video system {role} {hex_colour} is not "
+                                        f"the canonical {canonical[role]} "
+                                        f"(workflow/style.json fern_grade.color.palette); "
+                                        f"drift is an error, reconcile the files"})
     return findings
 
 
@@ -272,18 +294,18 @@ def system_prompt_text(system):
 
 def cut_of(beat):
     """The cut a beat is planned with: its declared cut, else the house default (travel)."""
-    cut = (beat or {}).get("cut") or "travel"
+    cut = LEGACY_CUTS.get((beat or {}).get("cut"), (beat or {}).get("cut")) or "travel"
     return cut if cut in CUTS else "travel"
 
 
 def effective_cut(name, beat, system):
     """The cut the render applies to a beat: the system's per-beat override wins, then the
     storyboard's own cut, then travel. The override is the whole point of the episode file —
-    beat-01 is a montage there and names no cut in its storyboard entry — so the storyboard
+    beat-01 is a transform beat there and names no cut in its storyboard entry — so the storyboard
     alone cannot answer this, and neither can the default system."""
     override = (system.get("per_beat") or {}).get(name) or {}
-    if override.get("cut") in CUTS:
-        return override["cut"]
+    if LEGACY_CUTS.get(override.get("cut"), override.get("cut")) in CUTS:
+        return LEGACY_CUTS.get(override.get("cut"), override.get("cut"))
     return cut_of(beat)
 
 
@@ -291,7 +313,8 @@ def beat_spec(name, beat, system, seconds=None):
     """The concrete motion spec for one beat: look, font, colours, timing and moves."""
     override = (system.get("per_beat") or {}).get(name) or {}
     cut = effective_cut(name, beat, system)
-    moves = (system.get("moves_by_cut") or {}).get(cut, {})
+    moves_by_cut = system.get("moves_by_cut") or {}
+    moves = moves_by_cut.get(cut) or moves_by_cut.get("montage" if cut == "transform" else cut, {})
     elements = system.get("elements") or {}
     timing = system.get("timing") or {}
     spec = {
@@ -349,6 +372,13 @@ def generate_spec(board, system, lengths=None):
                       for name, beat in beats.items()}}
 
 
+def _flat_path(value):
+    """A path as provenance text: forward slashes on every OS, so a spec generated on
+    Windows (`workflow\\video_system.json`) and one written by hand or on POSIX
+    (`workflow/video_system.json`) describe the same file instead of reading stale."""
+    return None if value is None else str(value).replace("\\", "/")
+
+
 def spec_freshness(spec, board, system, episode=None, system_file=None):
     """Reasons a spec no longer describes this storyboard and system; empty means fresh.
 
@@ -364,7 +394,8 @@ def spec_freshness(spec, board, system, episode=None, system_file=None):
         reasons.append("the storyboard changed since this spec was generated")
     if episode is not None and spec.get("episode") not in (None, episode):
         reasons.append(f"the spec is for episode {spec.get('episode')!r}, not {episode!r}")
-    if system_file is not None and spec.get("system_file") not in (None, system_file):
+    if system_file is not None and _flat_path(spec.get("system_file")) not in (
+            None, _flat_path(system_file)):
         reasons.append(f"the spec was generated from {spec.get('system_file')!r}, not {system_file!r}")
     spec_beats = set((spec.get("beats") or {}))
     board_beats = set((board.get("beats") or {}))
@@ -436,7 +467,7 @@ def lint_spec(spec):
 
 
 def lint_storyboard(board, system, lengths=None, contract=None):
-    """System errors plus spec findings plus palette-drift warnings for a storyboard.
+    """System errors plus spec findings plus palette-drift errors for a storyboard.
 
     A per-beat cut override that disagrees with the beat's explicit shots is an error
     here, not a silent loss: the shots win in the render, so an override that names
@@ -461,22 +492,22 @@ def lint_storyboard(board, system, lengths=None, contract=None):
     return lint_spec(spec) + palette_drift(system, contract)
 
 
-def load_board(episode):
+def load_board(episode, lang="en"):
     episode = Path(episode)
-    board = json.loads((episode / "storyboard.json").read_text(encoding="utf-8"))
-    lengths_path = episode / "shot_lengths.json"
+    board = json.loads(storyboard_path(episode, lang).read_text(encoding="utf-8"))
+    lengths_path = shot_lengths_path(episode, lang)
     lengths = json.loads(lengths_path.read_text(encoding="utf-8")) if lengths_path.exists() else {}
     return board, lengths
 
 
-def spec_path_for(episode):
-    """Where the episode's generated spec lives: <episode>/video-system-spec.json."""
-    return Path(episode) / SPEC_FILENAME
+def spec_path_for(episode, lang="en"):
+    """Where the episode's generated spec lives: <episode>/video-system-spec[-en].json."""
+    return video_system_spec_path(episode, lang)
 
 
-def load_spec(episode):
+def load_spec(episode, lang="en"):
     """The episode's generated spec dict, or None when it has never been generated."""
-    path = spec_path_for(episode)
+    path = spec_path_for(episode, lang)
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
@@ -489,11 +520,14 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="lint the storyboard against the system, no output file")
     ap.add_argument("--out", type=Path, nargs="?", const="DEFAULT",
                     help="write the generated per-beat spec here (bare --out: "
-                         "<episode>/video-system-spec.json)")
+                         "<episode>/video-system-spec[-en].json)")
+    ap.add_argument("--lang", choices=["el", "en"], default="en",
+                    help="language variant to check / generate for (default en: "
+                         "storyboard-en.json, video-system-spec-en.json)")
     args = ap.parse_args(argv)
     episode = args.episode if args.episode.is_absolute() else ROOT / args.episode
     system, system_path = resolve_system(episode, args.system)
-    board, lengths = load_board(episode)
+    board, lengths = load_board(episode, args.lang)
     if args.check:
         findings = lint_storyboard(board, system, lengths)
         for f in findings:
@@ -504,16 +538,16 @@ def main(argv=None):
     spec = generate_spec(board, system, lengths)
     spec["episode"] = episode.name
     try:
-        spec["system_file"] = str(system_path.relative_to(ROOT))
+        spec["system_file"] = _flat_path(system_path.relative_to(ROOT))
     except ValueError:
-        spec["system_file"] = str(system_path)
+        spec["system_file"] = _flat_path(system_path)
     findings = lint_spec(spec) + palette_drift(system)
     errors = [f for f in findings if f["severity"] == "error"]
     for f in findings:
         print(f"{f['severity'].upper():5} {f['beat'] or 'system':8} {f['field']:14} {f['message']}")
     if errors:
         return 1
-    out = spec_path_for(episode) if args.out is None or str(args.out) == "DEFAULT" else args.out
+    out = spec_path_for(episode, args.lang) if args.out is None or str(args.out) == "DEFAULT" else args.out
     out = out if out.is_absolute() else ROOT / out
     out.write_text(json.dumps(spec, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"video system spec for {len(spec['beats'])} beat(s) -> {out}")

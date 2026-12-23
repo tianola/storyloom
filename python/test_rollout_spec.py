@@ -54,7 +54,7 @@ class EpisodeHarness:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("# a builder for another layer\n", encoding="utf-8")
             root = self.tmp
-        R.select_episode(str(self.ep), root=root)
+        R.select_episode(str(self.ep), root=root, lang="el")
         return self
 
     def __exit__(self, *exc):
@@ -73,12 +73,12 @@ class SpecRefusal(unittest.TestCase):
 
     def test_a_fresh_spec_passes(self):
         with tempfile.TemporaryDirectory() as tmp, EpisodeHarness(tmp) as h:
-            self.assertEqual(V.main(["--episode", str(h.ep), "--out"]), 0)
+            self.assertEqual(V.main(["--episode", str(h.ep), "--lang", "el", "--out"]), 0)
             R.require_fresh_spec()   # no exception
 
     def test_a_stale_spec_is_a_refusal(self):
         with tempfile.TemporaryDirectory() as tmp, EpisodeHarness(tmp) as h:
-            self.assertEqual(V.main(["--episode", str(h.ep), "--out"]), 0)
+            self.assertEqual(V.main(["--episode", str(h.ep), "--lang", "el", "--out"]), 0)
             board = json.loads((h.ep / "storyboard.json").read_text(encoding="utf-8"))
             board["beats"]["c"] = {"scene": "document"}
             (h.ep / "storyboard.json").write_text(json.dumps(board), encoding="utf-8")
@@ -112,6 +112,7 @@ class BuilderArgs(unittest.TestCase):
             args = R.builder_args(["--only", "a"])
             self.assertIn("--video-system", args)
             self.assertIn(str(R.EPISODE / "video-system-spec.json"), args)
+            self.assertEqual(args[args.index("--lang") + 1], "el")
             self.assertIn("--beat", args)
             self.assertNotIn("--only", args)
 
@@ -140,7 +141,7 @@ class CostAccounting(unittest.TestCase):
 
     def test_a_cost_without_a_shot_length_is_an_error_not_a_key_error(self):
         with tempfile.TemporaryDirectory() as tmp, EpisodeHarness(tmp) as h:
-            self.assertEqual(V.main(["--episode", str(h.ep), "--out"]), 0)
+            self.assertEqual(V.main(["--episode", str(h.ep), "--lang", "el", "--out"]), 0)
             orig_guard = R.guard
             R.guard = lambda: None
             orig_blender = R.run_blender
@@ -161,7 +162,7 @@ class PlanStage(unittest.TestCase):
 
     def test_plan_prints_the_dry_run_with_a_fresh_spec(self):
         with tempfile.TemporaryDirectory() as tmp, EpisodeHarness(tmp) as h:
-            self.assertEqual(V.main(["--episode", str(h.ep), "--out"]), 0)
+            self.assertEqual(V.main(["--episode", str(h.ep), "--lang", "el", "--out"]), 0)
             self.assertEqual(R.plan(), 0)
 
 

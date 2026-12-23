@@ -1,0 +1,232 @@
+{
+  "sampleRate": 24000,
+  "voice": "af_heart",
+  "speed": 1.335,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "This little restaurant square first began tracking car factory parts.",
+      "samples": 70144,
+      "startSample": 0,
+      "endSample": 70144
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "It was never ever originally designed for menus, payments, or tickets.",
+      "samples": 69632,
+      "startSample": 70144,
+      "endSample": 139776
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "In nineteen ninety-four, DENSO WAVE announced the QR Code.",
+      "samples": 64000,
+      "startSample": 139776,
+      "endSample": 203776
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "Engineer Masahiro Hara wanted barcodes to carry more information.",
+      "samples": 73216,
+      "startSample": 203776,
+      "endSample": 276992
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "Factory barcodes held only about twenty alphanumeric characters then.",
+      "samples": 72192,
+      "startSample": 276992,
+      "endSample": 349184
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "Dirt and stains also made them difficult to read.",
+      "samples": 53248,
+      "startSample": 349184,
+      "endSample": 402432
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "Automotive parts needed faster scanning in much smaller spaces.",
+      "samples": 68608,
+      "startSample": 402432,
+      "endSample": 471040
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "They also needed codes readable despite oil contamination.",
+      "samples": 65024,
+      "startSample": 471040,
+      "endSample": 536064
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "It also supported Kanji characters Japanese factories actually needed.",
+      "samples": 79872,
+      "startSample": 536064,
+      "endSample": 615936
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "Hara's code stored information vertically and horizontally at once.",
+      "samples": 75776,
+      "startSample": 615936,
+      "endSample": 691712
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "That square could hold about seven thousand characters total.",
+      "samples": 54784,
+      "startSample": 691712,
+      "endSample": 746496
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "Quick Response named its defining trick: high-speed scanning itself.",
+      "samples": 70656,
+      "startSample": 746496,
+      "endSample": 817152
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "DENSO says it handled two hundred times barcode information.",
+      "samples": 62976,
+      "startSample": 817152,
+      "endSample": 880128
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "Its first mission was managing automotive parts production lines.",
+      "samples": 69120,
+      "startSample": 880128,
+      "endSample": 949248
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "Then contact-lens packages carried it onto general commercial products.",
+      "samples": 76288,
+      "startSample": 949248,
+      "endSample": 1025536
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "DENSO WAVE made specifications and patents openly available worldwide.",
+      "samples": 86528,
+      "startSample": 1025536,
+      "endSample": 1112064
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "Standardization let others use it free of charge.",
+      "samples": 52736,
+      "startSample": 1112064,
+      "endSample": 1164800
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "International standardization followed, reaching ISO in two thousand finally.",
+      "samples": 84992,
+      "startSample": 1164800,
+      "endSample": 1249792
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "In two thousand two, phones learned to scan them.",
+      "samples": 48640,
+      "startSample": 1249792,
+      "endSample": 1298432
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "Suddenly a factory label could open websites and coupons.",
+      "samples": 62464,
+      "startSample": 1298432,
+      "endSample": 1360896
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "Smartphones later turned scanning into an everyday reflex everywhere.",
+      "samples": 67072,
+      "startSample": 1360896,
+      "endSample": 1427968
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "Payments, tickets, and vehicle certificates moved inside the square.",
+      "samples": 69120,
+      "startSample": 1427968,
+      "endSample": 1497088
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "The code did not change; its surrounding world did.",
+      "samples": 51200,
+      "startSample": 1497088,
+      "endSample": 1548288
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "Cameras became scanners, and every surface became an interface.",
+      "samples": 66048,
+      "startSample": 1548288,
+      "endSample": 1614336
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "But every scan still trusts whoever printed that square.",
+      "samples": 51200,
+      "startSample": 1614336,
+      "endSample": 1665536
+    },
+    {
+      "id": "L26",
+      "file": "L26-en.wav",
+      "text": "A menu, payment, or login can hide behind it.",
+      "samples": 52224,
+      "startSample": 1665536,
+      "endSample": 1717760
+    },
+    {
+      "id": "L27",
+      "file": "L27-en.wav",
+      "text": "Check the destination before tapping through any unfamiliar code.",
+      "samples": 67584,
+      "startSample": 1717760,
+      "endSample": 1785344
+    },
+    {
+      "id": "L28",
+      "file": "L28-en.wav",
+      "text": "The factory shortcut became the internet's smallest doorway today.",
+      "samples": 65024,
+      "startSample": 1785344,
+      "endSample": 1850368
+    }
+  ],
+  "totalSamples": 1850368
+}

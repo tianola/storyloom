@@ -1,0 +1,410 @@
+{
+  "schema_version": "4.0",
+  "video_id": "wifi-v3-style-random",
+  "duration_s": 3.0,
+  "transcript": [
+    {
+      "word": "router",
+      "start_s": 0.0,
+      "end_s": 0.32
+    },
+    {
+      "word": "watches",
+      "start_s": 0.36,
+      "end_s": 0.68
+    },
+    {
+      "word": "you",
+      "start_s": 0.72,
+      "end_s": 1.04
+    },
+    {
+      "word": "breathe",
+      "start_s": 1.08,
+      "end_s": 1.4
+    },
+    {
+      "word": "tonight",
+      "start_s": 1.44,
+      "end_s": 1.76
+    }
+  ],
+  "objects": [
+    {
+      "id": "router",
+      "label": "Wi-Fi router"
+    },
+    {
+      "id": "body",
+      "label": "human body"
+    }
+  ],
+  "initial_state": {
+    "space": "living_room",
+    "time": "present",
+    "scale": 1.0,
+    "question": "q1",
+    "framing": {
+      "shot_scale": "wide",
+      "camera_zone": "corner",
+      "focal_mm": 24
+    },
+    "objects": {
+      "router": {
+        "present": true,
+        "zone": "shelf",
+        "state": "idle"
+      },
+      "body": {
+        "present": true,
+        "zone": "sofa",
+        "state": "breathing"
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "r1-random-camera",
+      "type": "camera",
+      "timestamp_s": 0.0,
+      "trigger_word": "router",
+      "trigger_word_index": 0,
+      "cause": {
+        "kind": "narration_claim",
+        "description": "adds energy and looks cool for pacing"
+      },
+      "meaning": {
+        "kind": "reveal_mechanism",
+        "description": "adds energy and looks cool for pacing"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "wide",
+            "camera_zone": "corner",
+            "focal_mm": 24
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "sofa",
+              "state": "breathing"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "electromagnetic",
+        "description": "waves"
+      },
+      "motivation": {
+        "reason": "energy",
+        "target_object": "router"
+      }
+    },
+    {
+      "id": "r2-random-cut",
+      "type": "cut",
+      "timestamp_s": 0.36,
+      "trigger_word": "watches",
+      "trigger_word_index": 1,
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "explained_changes": []
+      }
+    },
+    {
+      "id": "r3-random-sfx",
+      "type": "sfx",
+      "timestamp_s": 0.72,
+      "trigger_word": "you",
+      "trigger_word_index": 2,
+      "cause": {
+        "kind": "physical_action",
+        "description": "A whoosh happens because the beat needs extra sound right here"
+      },
+      "meaning": {
+        "kind": "show_consequence",
+        "description": "The viewer hears something happen at this exact moment in time"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "acoustic",
+        "description": "A synthesised whoosh sound plays over the narration track"
+      },
+      "motivation": {
+        "physical_source": {
+          "object_id": "air",
+          "action": "whoosh"
+        }
+      }
+    },
+    {
+      "id": "r4-random-music",
+      "type": "music",
+      "timestamp_s": 1.08,
+      "trigger_word": "breathe",
+      "trigger_word_index": 3,
+      "cause": {
+        "kind": "narration_claim",
+        "description": "The track changes here to keep attention during the breathe line"
+      },
+      "meaning": {
+        "kind": "emotional_turn",
+        "description": "The viewer feels the mood change at this point in the video"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "acoustic",
+        "description": "A different music track starts playing under the narration"
+      },
+      "motivation": {}
+    },
+    {
+      "id": "r5-random-visual",
+      "type": "visual",
+      "timestamp_s": 1.44,
+      "trigger_word": "explosion",
+      "trigger_word_index": 99,
+      "cause": {
+        "kind": "physical_action",
+        "description": "Something visual happens in the room for visual interest and variety"
+      },
+      "meaning": {
+        "kind": "emotional_turn",
+        "description": "The viewer feels the mood change at this point in the video"
+      },
+      "continuity": {
+        "from": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "to": {
+          "space": "living_room",
+          "time": "present",
+          "scale": 1.0,
+          "question": "q1",
+          "framing": {
+            "shot_scale": "close",
+            "camera_zone": "corner",
+            "focal_mm": 50
+          },
+          "objects": {
+            "router": {
+              "present": true,
+              "zone": "shelf",
+              "state": "idle"
+            },
+            "body": {
+              "present": true,
+              "zone": "kitchen",
+              "state": "breathing"
+            }
+          }
+        },
+        "explained_changes": []
+      },
+      "physics": {
+        "model": "electromagnetic",
+        "description": "Radio waves propagate through the room and reflect off surfaces"
+      },
+      "motivation": {
+        "subject_object": "router",
+        "transformation": "state_change"
+      }
+    }
+  ]
+}

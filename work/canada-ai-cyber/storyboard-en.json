@@ -2,23 +2,83 @@
  "beats": {
   "beat-01": {
    "scene": "document",
+   "cut": "montage",
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0.0,
+     "move": "push"
+    },
+    {
+     "view": "at:title",
+     "start": 4.0
+    },
+    {
+     "view": "at:mark",
+     "start": 5.4
+    },
+    {
+     "view": "mark",
+     "start": 7.6
+    },
+    {
+     "view": "wide",
+     "start": 8.8,
+     "move": "push"
+    },
+    {
+     "view": "at:title",
+     "start": 11.4
+    },
+    {
+     "view": "at:mark",
+     "start": 13.0
+    },
+    {
+     "view": "mark",
+     "start": 14.9
+    },
+    {
+     "view": "wide",
+     "start": 16.3,
+     "move": "push"
+    },
+    {
+     "view": "at:title",
+     "start": 18.5
+    },
+    {
+     "view": "at:mark",
+     "start": 19.7
+    },
+    {
+     "view": "mark",
+     "start": 22.3
+    },
+    {
+     "view": "wide",
+     "start": 23.9
+    }
+   ],
    "labels": [
     {
      "text": "125,000 documents",
      "anchor": "title",
-     "at": 0.08
-    },
-    {
-     "text": "4,600 people",
-     "anchor": "mark",
-     "at": 0.42
+     "at": "word:documents"
     },
     {
      "text": "what did the tool do?",
      "anchor": "mark",
-     "at": 0.82
+     "at": "word:question"
     }
-   ]
+   ],
+   "actions": [
+    {
+     "name": "mark",
+     "at": "word:affected"
+    }
+   ],
+   "note": "hook: quick cuts across the document; the number lands on its word and the question is asked on screen before any explanation"
   },
   "beat-02": {
    "scene": "flow-diagram",
@@ -32,13 +92,39 @@
   },
   "beat-03": {
    "scene": "timeline",
+   "cut": "travel",
    "params": {
     "events": [
      "Announcement",
      "NEXCOL",
      "December 2"
     ]
-   }
+   },
+   "shots": [
+    {
+     "view": "wide",
+     "to": "start",
+     "start": 0,
+     "glide": "log"
+    },
+    {
+     "view": "start",
+     "start": 10,
+     "move": "push"
+    },
+    {
+     "view": "end",
+     "start": 15,
+     "move": "drift"
+    }
+   ],
+   "actions": [
+    {
+     "name": "run",
+     "at": "word:NEXCOL"
+    }
+   ],
+   "note": "the camera travels to the first announcement, holds while NEXCOL is named, then cuts to December 2 so no date is dragged half out of frame"
   },
   "beat-04": {
    "scene": "document",
@@ -47,16 +133,6 @@
      "text": "Affected",
      "anchor": "title",
      "at": 0.1
-    },
-    {
-     "text": "Which documents?",
-     "anchor": "mark",
-     "at": 0.35
-    },
-    {
-     "text": "Temporary outage",
-     "anchor": "mark",
-     "at": 0.72
     }
    ]
   },
@@ -65,13 +141,7 @@
    "params": {
     "mood": "cool"
    },
-   "labels": [
-    {
-     "text": "The official wording",
-     "anchor": "centre",
-     "at": 0.4
-    }
-   ]
+   "labels": []
   },
   "beat-06": {
    "scene": "flow-diagram",
@@ -103,41 +173,91 @@
    "params": {
     "many": 100
    },
-   "labels": [
-    {
-     "text": "Speed × scale",
-     "anchor": "many",
-     "at": 0.55
-    }
-   ]
+   "labels": []
   },
   "beat-09": {
    "scene": "server-racks",
+   "cut": "montage",
    "params": {
     "count": 3,
     "pull": 1
    },
+   "shots": [
+    {
+     "view": "wide",
+     "start": 0.0
+    },
+    {
+     "view": "at:racks",
+     "start": 4.0
+    },
+    {
+     "view": "at:drawer",
+     "start": 5.2
+    },
+    {
+     "view": "drawer",
+     "start": 7.0
+    },
+    {
+     "view": "wide",
+     "start": 8.0
+    },
+    {
+     "view": "at:racks",
+     "start": 9.6
+    },
+    {
+     "view": "at:drawer",
+     "start": 10.7
+    },
+    {
+     "view": "drawer",
+     "start": 12.2
+    },
+    {
+     "view": "wide",
+     "start": 13.4
+    },
+    {
+     "view": "at:racks",
+     "start": 15.2
+    },
+    {
+     "view": "at:drawer",
+     "start": 16.2
+    },
+    {
+     "view": "drawer",
+     "start": 18.3
+    },
+    {
+     "view": "wide",
+     "start": 19.6
+    },
+    {
+     "view": "at:drawer",
+     "start": 21.2
+    }
+   ],
    "labels": [
     {
      "text": "Known gaps",
      "anchor": "drawer",
-     "at": 0.45
-    },
-    {
-     "text": "Exposed service",
-     "anchor": "racks",
-     "at": 0.75
+     "at": "word:gap"
     }
-   ]
+   ],
+   "actions": [
+    {
+     "name": "open",
+     "at": "word:access"
+    }
+   ],
+   "note": "second montage: quick cuts down the rack hall; the drawer opens when the tools need access to real systems and the known gap is named at the end"
   },
   "beat-10": {
    "scene": "document",
    "labels": [
-    {
-     "text": "Tests",
-     "anchor": "title",
-     "at": 0.15
-    },
     {
      "text": "Does not prove a vulnerability",
      "anchor": "mark",
@@ -170,11 +290,6 @@
     ]
    },
    "labels": [
-    {
-     "text": "Network log",
-     "anchor": "input",
-     "at": 0.1
-    },
     {
      "text": "Unusual traffic",
      "anchor": "output",
@@ -211,11 +326,6 @@
      "text": "Withdrawing services",
      "anchor": "drawer",
      "at": 0.6
-    },
-    {
-     "text": "Fixes",
-     "anchor": "racks",
-     "at": 0.8
     }
    ]
   },
@@ -254,11 +364,6 @@
      "text": "Segmentation",
      "anchor": "racks",
      "at": 0.2
-    },
-    {
-     "text": "Isolation",
-     "anchor": "drawer",
-     "at": 0.62
     }
    ]
   },

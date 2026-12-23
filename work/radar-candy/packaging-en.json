@@ -1,0 +1,21 @@
+{
+  "title": "Radar Melted Candy, Invented Microwave Cooking",
+  "thumbnail_text": "750 POUNDS",
+  "thumbnail_sub": "THE FIRST MICROWAVE",
+  "thumbnail_line": 14,
+  "promise": "contradiction 0-6s, answer key by ~12s, promise fulfilled <=30s",
+  "sources": [
+    "https://invention.si.edu/invention-stories/devil-details-researching-inventors-biography",
+    "https://blogs.loc.gov/inside_adams/2021/01/microwaves"
+  ],
+  "claim_notes": "The candy scene is anecdotal and the exact candy/brand is uncertain: script says only 'candy' and closes with that caveat on screen (Library of Congress: no source named it). Spencer improved/mass-produced the magnetron, he did not invent it from zero. Prices are period prices.",
+  "language": "en",
+  "canvas": [
+    1080,
+    1920
+  ],
+  "preview_canvas": [
+    720,
+    1280
+  ]
+}

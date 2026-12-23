@@ -1,10 +1,10 @@
 {
- "_note": "Bilingual episodes: one language per render, Greek by default. Every stage that reads words takes --lang el|en (default el) and reads the matching files: script/narration[-en].md, script/chapters[-en].json, script/story[-en].json, script/narration-request[-en].json, vo/manifest[-en].json, vo/captions[-en].srt/.vtt, vo/words[-en].json. Claims (script/claims.json) and research/sources.md are language-independent and shared. No Greek file is ever overwritten by an English run.",
+ "_note": "Bilingual episodes: one language per render, English by default. Every stage takes --lang el|en (default en) and reads the matching files: script/narration[-en].md, script/chapters[-en].json, script/story[-en].json, script/narration-request[-en].json, vo/manifest[-en].json, vo/captions[-en].srt/.vtt, vo/words[-en].json, storyboard[-en].json, shots[-en].json, shot_lengths[-en].json, word_timing[-en].json. Claims (script/claims.json) and research/sources.md are language-independent and shared. A run builds ONE master in the requested language only — English <episode>-en.mp4 by default, Greek <episode>.mp4 with --lang el. No Greek file is ever overwritten by an English run, and no run emits two masters.",
  "caption_language_tag": {
   "el": "ell",
   "en": "eng"
  },
- "default": "el",
+ "default": "en",
  "files": {
   "captions_srt": "vo/captions.srt",
   "captions_srt_en": "vo/captions-en.srt",
@@ -27,7 +27,33 @@
   "word_timing": "word_timing.json",
   "word_timing_en": "word_timing-en.json",
   "words": "vo/words.json",
-  "words_en": "vo/words-en.json"
+  "words_en": "vo/words-en.json",
+  "storyboard": "storyboard.json",
+  "storyboard_en": "storyboard-en.json",
+  "shots": "shots.json",
+  "shots_en": "shots-en.json",
+  "shot_lengths": "shot_lengths.json",
+  "shot_lengths_en": "shot_lengths-en.json",
+  "mouth_timing": "mouth_timing.json",
+  "mouth_timing_en": "mouth_timing-en.json",
+  "cut": "cut.json",
+  "cut_en": "cut-en.json",
+  "cut_resolved": "cut.resolved.json",
+  "cut_resolved_en": "cut-en.resolved.json",
+  "master": "{episode}.mp4",
+  "master_en": "{episode}-en.mp4",
+  "dist": "dist/{episode}-broadcast.mp4",
+  "dist_en": "dist/{episode}-en-broadcast.mp4",
+  "graded": "video-graded.mp4",
+  "graded_en": "video-graded-en.mp4",
+  "qc_report": "qc/qc-report.json",
+  "qc_report_en": "qc/qc-report-en.json",
+  "spec": "video-system-spec.json",
+  "spec_en": "video-system-spec-en.json",
+  "full_audio": "vo/full-audio.wav",
+  "full_audio_en": "vo/full-audio-en.wav",
+  "levelling": "vo/levelling.json",
+  "levelling_en": "vo/levelling-en.json"
  },
  "gap_words": {
   "el": [

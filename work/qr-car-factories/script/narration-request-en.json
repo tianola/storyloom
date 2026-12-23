@@ -1,0 +1,146 @@
+{
+  "voice": "af_heart",
+  "speed": 1.335,
+  "utterances": [
+    {
+      "id": "L01",
+      "file": "L01-en.wav",
+      "text": "This little restaurant square first began tracking car factory parts."
+    },
+    {
+      "id": "L02",
+      "file": "L02-en.wav",
+      "text": "It was never ever originally designed for menus, payments, or tickets."
+    },
+    {
+      "id": "L03",
+      "file": "L03-en.wav",
+      "text": "In nineteen ninety-four, DENSO WAVE announced the QR Code."
+    },
+    {
+      "id": "L04",
+      "file": "L04-en.wav",
+      "text": "Engineer Masahiro Hara wanted barcodes to carry more information."
+    },
+    {
+      "id": "L05",
+      "file": "L05-en.wav",
+      "text": "Factory barcodes held only about twenty alphanumeric characters then."
+    },
+    {
+      "id": "L06",
+      "file": "L06-en.wav",
+      "text": "Dirt and stains also made them difficult to read."
+    },
+    {
+      "id": "L07",
+      "file": "L07-en.wav",
+      "text": "Automotive parts needed faster scanning in much smaller spaces."
+    },
+    {
+      "id": "L08",
+      "file": "L08-en.wav",
+      "text": "They also needed codes readable despite oil contamination."
+    },
+    {
+      "id": "L09",
+      "file": "L09-en.wav",
+      "text": "It also supported Kanji characters Japanese factories actually needed."
+    },
+    {
+      "id": "L10",
+      "file": "L10-en.wav",
+      "text": "Hara's code stored information vertically and horizontally at once."
+    },
+    {
+      "id": "L11",
+      "file": "L11-en.wav",
+      "text": "That square could hold about seven thousand characters total."
+    },
+    {
+      "id": "L12",
+      "file": "L12-en.wav",
+      "text": "Quick Response named its defining trick: high-speed scanning itself."
+    },
+    {
+      "id": "L13",
+      "file": "L13-en.wav",
+      "text": "DENSO says it handled two hundred times barcode information."
+    },
+    {
+      "id": "L14",
+      "file": "L14-en.wav",
+      "text": "Its first mission was managing automotive parts production lines."
+    },
+    {
+      "id": "L15",
+      "file": "L15-en.wav",
+      "text": "Then contact-lens packages carried it onto general commercial products."
+    },
+    {
+      "id": "L16",
+      "file": "L16-en.wav",
+      "text": "DENSO WAVE made specifications and patents openly available worldwide."
+    },
+    {
+      "id": "L17",
+      "file": "L17-en.wav",
+      "text": "Standardization let others use it free of charge."
+    },
+    {
+      "id": "L18",
+      "file": "L18-en.wav",
+      "text": "International standardization followed, reaching ISO in two thousand finally."
+    },
+    {
+      "id": "L19",
+      "file": "L19-en.wav",
+      "text": "In two thousand two, phones learned to scan them."
+    },
+    {
+      "id": "L20",
+      "file": "L20-en.wav",
+      "text": "Suddenly a factory label could open websites and coupons."
+    },
+    {
+      "id": "L21",
+      "file": "L21-en.wav",
+      "text": "Smartphones later turned scanning into an everyday reflex everywhere."
+    },
+    {
+      "id": "L22",
+      "file": "L22-en.wav",
+      "text": "Payments, tickets, and vehicle certificates moved inside the square."
+    },
+    {
+      "id": "L23",
+      "file": "L23-en.wav",
+      "text": "The code did not change; its surrounding world did."
+    },
+    {
+      "id": "L24",
+      "file": "L24-en.wav",
+      "text": "Cameras became scanners, and every surface became an interface."
+    },
+    {
+      "id": "L25",
+      "file": "L25-en.wav",
+      "text": "But every scan still trusts whoever printed that square."
+    },
+    {
+      "id": "L26",
+      "file": "L26-en.wav",
+      "text": "A menu, payment, or login can hide behind it."
+    },
+    {
+      "id": "L27",
+      "file": "L27-en.wav",
+      "text": "Check the destination before tapping through any unfamiliar code."
+    },
+    {
+      "id": "L28",
+      "file": "L28-en.wav",
+      "text": "The factory shortcut became the internet's smallest doorway today."
+    }
+  ]
+}

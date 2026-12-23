@@ -1,0 +1,308 @@
+{
+  "duration_s": 73.041,
+  "lufs_integrated": -14.03,
+  "true_peak_dbtp": -1.37,
+  "sample_peak_dbfs": -1.54,
+  "lra_lu": 3.4,
+  "shortterm_p10_lufs": -15.63,
+  "shortterm_p95_lufs": -12.24,
+  "crest_db": 13.31,
+  "clipping_samples": 0,
+  "silences_over_0.7s": [],
+  "silences_over_0.35s": [],
+  "onset_count": 159,
+  "onsets_per_s": 2.177,
+  "spectral_centroid_hz": 2892,
+  "low200_share": 0.452,
+  "stereo_correlation": 0.971,
+  "cue_count": 30,
+  "cue_gap_max_s": 3.79,
+  "events_per_min": 24.64,
+  "voice_input_lufs": -19.69,
+  "bed_states": [
+    "intro",
+    "calm",
+    "theme",
+    "tension",
+    "calm",
+    "drop",
+    "outro"
+  ],
+  "bed_under_voice_db": 9.3,
+  "duck_gr_db_median": 3.01,
+  "duck_gr_db_p90": 4.65,
+  "limiter_max_gr_db": 5.9,
+  "cues": [
+    {
+      "kind": "soft_radio_pulse",
+      "sfx": "radio_pulse",
+      "at_word": "moving#1",
+      "t_word_s": 2.14,
+      "t_start_s": 2.14,
+      "lead_s": 0.0,
+      "intensity": 1.15
+    },
+    {
+      "kind": "two_muted_stamps",
+      "sfx": "stamp",
+      "at_word": "body#1",
+      "t_word_s": 4.407,
+      "t_start_s": 4.407,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "path_ticks_stagger",
+      "sfx": "path_ticks",
+      "at_word": "bounces#1",
+      "t_word_s": 6.743,
+      "t_start_s": 6.743,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "packet_lock_click",
+      "sfx": "lock_click",
+      "at_word": "measures#1",
+      "t_word_s": 10.219,
+      "t_start_s": 10.219,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "That#1",
+      "t_word_s": 12.669,
+      "t_start_s": 12.669,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "grid_rise_tone",
+      "sfx": "grid_rise",
+      "at_word": "CSI#1",
+      "t_word_s": 15.219,
+      "t_start_s": 15.219,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "footstep_wave_sweep",
+      "sfx": "wave_sweep",
+      "at_word": "changes#1",
+      "t_word_s": 17.213,
+      "t_start_s": 17.163,
+      "lead_s": 0.05,
+      "intensity": 1.0
+    },
+    {
+      "kind": "breath_sine_soft",
+      "sfx": "breath",
+      "at_word": "breathing#1",
+      "t_word_s": 19.409,
+      "t_start_s": 19.409,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "gateways#1",
+      "t_word_s": 21.205,
+      "t_start_s": 21.205,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "alert_chime_soft",
+      "sfx": "alert_chime",
+      "at_word": "alerts#1",
+      "t_word_s": 23.38,
+      "t_start_s": 23.38,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "icon_off_clicks",
+      "sfx": "icon_off",
+      "at_word": "disrupted#1",
+      "t_word_s": 25.68,
+      "t_start_s": 25.68,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "riser_low",
+      "sfx": "riser",
+      "at_word": "further#1",
+      "t_word_s": 28.611,
+      "t_start_s": 27.711,
+      "lead_s": 0.9,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "a#2",
+      "t_word_s": 31.049,
+      "t_start_s": 31.049,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "joint_ticks",
+      "sfx": "joint_ticks",
+      "at_word": "skeleton#1",
+      "t_word_s": 33.299,
+      "t_start_s": 33.299,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "wall_thud_field_hum",
+      "sfx": "wall_thud",
+      "at_word": "wall#1",
+      "t_word_s": 34.54,
+      "t_start_s": 34.54,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "count_up_ticks",
+      "sfx": "count_ticks",
+      "at_word": "twenty-four#1",
+      "t_word_s": 38.126,
+      "t_start_s": 38.126,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "node_pop_stagger",
+      "sfx": "node_pops",
+      "at_word": "receivers#1",
+      "t_word_s": 40.54,
+      "t_start_s": 40.54,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "marker_snap",
+      "sfx": "marker_snap",
+      "at_word": "lab#2",
+      "t_word_s": 42.898,
+      "t_start_s": 42.898,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "lock_clicks",
+      "sfx": "lock_clicks",
+      "at_word": "training#1",
+      "t_word_s": 44.75,
+      "t_start_s": 44.75,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "field_settle",
+      "sfx": "settle",
+      "at_word": "not#4",
+      "t_word_s": 48.23,
+      "t_start_s": 48.23,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "paper_rise_seal_stamp",
+      "sfx": "seal_stamp",
+      "at_word": "standard#1",
+      "t_word_s": 52.02,
+      "t_start_s": 52.02,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "plate_click",
+      "sfx": "plate_click",
+      "at_word": "amendment#1",
+      "t_word_s": 53.778,
+      "t_start_s": 53.778,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "request#1",
+      "t_word_s": 56.157,
+      "t_start_s": 56.157,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "packet_pings",
+      "sfx": "packet_pings",
+      "at_word": "presence#1",
+      "t_word_s": 58.532,
+      "t_start_s": 58.532,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "room_state_soft_hits",
+      "sfx": "room_hits",
+      "at_word": "wellness#1",
+      "t_word_s": 59.548,
+      "t_start_s": 59.548,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "ui_tick",
+      "sfx": "ui_tick",
+      "at_word": "occupancy-aware#1",
+      "t_word_s": 61.298,
+      "t_start_s": 61.298,
+      "lead_s": 0.0,
+      "intensity": 0.7
+    },
+    {
+      "kind": "timeline_ticks",
+      "sfx": "timeline_ticks",
+      "at_word": "routines#1",
+      "t_word_s": 63.744,
+      "t_start_s": 63.744,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "icon_exit_whoosh",
+      "sfx": "exit_whoosh",
+      "at_word": "never#1",
+      "t_word_s": 66.241,
+      "t_start_s": 66.241,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "low_warm_hit",
+      "sfx": "warm_hit",
+      "at_word": "sensor#1",
+      "t_word_s": 69.32,
+      "t_start_s": 69.32,
+      "lead_s": 0.0,
+      "intensity": 1.0
+    },
+    {
+      "kind": "toggle_click_end",
+      "sfx": "toggle_end",
+      "at_word": "Check#1",
+      "t_word_s": 69.754,
+      "t_start_s": 69.754,
+      "lead_s": 0.0,
+      "intensity": 1.15
+    }
+  ],
+  "gates_failures": []
+}

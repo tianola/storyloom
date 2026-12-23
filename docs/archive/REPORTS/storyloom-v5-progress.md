@@ -1,0 +1,17 @@
+# Storyloom v5 progress (restart 2026-12-20)
+- [x] Specs read: v5-motivation-spec, v5-sound-qc-spec
+- [ ] PC state verified (repo, branch, v3 assets, processes, tasks)
+- [ ] v5 implementation on PC (v3 visuals + motivated logic only)
+- [ ] Render Wi-Fi v5 full + preview
+- [ ] Gates: visual regression vs v3, motivation manifest, QC/ASR/REA/captions
+- [ ] Contact + side-by-side, commit storyloom-remake
+- [x] PC verified: branch storyloom-remake, v5 render existed, finish task completed 02:01
+- [x] Gates: all PASS except ASR WER 5.06% > 4% spec (skeleton/pattern/check masked)
+- [x] Visual contact+side-by-side inspected: dark realistic, no pastel/circles
+- [ ] ASR fix via targeted mix ducking, re-QC
+- [x] ASR fix: cue timing/levels (C6/C8/C14 offset so they don't mask their words), stereo width; WER 2.95%, audio gates []
+- [ ] Final finish + QC
+- [x] Final finish V5_DONE pass=True, all 24 gates PASS
+- [x] Files transferred to your_files (FULL/preview/contact/side-by-side/thumbnail/pack/qc), verified 1080x1920 73.041s audio+subtitles
+- [x] Scheduled V5 tasks Disabled
+- [x] Commit storyloom-remake (see report)

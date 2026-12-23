@@ -1,0 +1,1253 @@
+{
+ "segments": [
+  {
+   "words": [
+    {
+     "w": "A",
+     "start": 0.04,
+     "end": 0.14
+    },
+    {
+     "w": "wartime",
+     "start": 0.14,
+     "end": 0.465
+    },
+    {
+     "w": "radar",
+     "start": 0.49,
+     "end": 0.715
+    },
+    {
+     "w": "tube",
+     "start": 0.74,
+     "end": 1.04
+    },
+    {
+     "w": "melted",
+     "start": 1.14,
+     "end": 1.365
+    },
+    {
+     "w": "candy",
+     "start": 1.415,
+     "end": 1.79
+    },
+    {
+     "w": "inside",
+     "start": 1.865,
+     "end": 2.115
+    },
+    {
+     "w": "an",
+     "start": 2.165,
+     "end": 2.19
+    },
+    {
+     "w": "engineer's",
+     "start": 2.215,
+     "end": 2.515
+    },
+    {
+     "w": "pocket.",
+     "start": 2.54,
+     "end": 2.901
+    },
+    {
+     "w": "That",
+     "start": 2.938,
+     "end": 3.063
+    },
+    {
+     "w": "strange",
+     "start": 3.113,
+     "end": 3.388
+    },
+    {
+     "w": "accident",
+     "start": 3.438,
+     "end": 3.938
+    },
+    {
+     "w": "suddenly",
+     "start": 4.038,
+     "end": 4.263
+    },
+    {
+     "w": "helped",
+     "start": 4.313,
+     "end": 4.463
+    },
+    {
+     "w": "turn",
+     "start": 4.513,
+     "end": 4.638
+    },
+    {
+     "w": "military",
+     "start": 4.663,
+     "end": 4.963
+    },
+    {
+     "w": "radar",
+     "start": 4.988,
+     "end": 5.263
+    },
+    {
+     "w": "into",
+     "start": 5.288,
+     "end": 5.413
+    },
+    {
+     "w": "microwave",
+     "start": 5.438,
+     "end": 5.763
+    },
+    {
+     "w": "cooking.",
+     "start": 5.788,
+     "end": 6.101
+    },
+    {
+     "w": "Percy",
+     "start": 6.138,
+     "end": 6.388
+    },
+    {
+     "w": "Spencer",
+     "start": 6.438,
+     "end": 6.913
+    },
+    {
+     "w": "worked",
+     "start": 6.963,
+     "end": 7.113
+    },
+    {
+     "w": "on",
+     "start": 7.163,
+     "end": 7.213
+    },
+    {
+     "w": "magnetrons",
+     "start": 7.238,
+     "end": 7.663
+    },
+    {
+     "w": "for",
+     "start": 7.688,
+     "end": 7.788
+    },
+    {
+     "w": "Raytheon",
+     "start": 7.813,
+     "end": 8.213
+    },
+    {
+     "w": "during",
+     "start": 8.263,
+     "end": 8.438
+    },
+    {
+     "w": "wartime.",
+     "start": 8.463,
+     "end": 8.917
+    },
+    {
+     "w": "Magnetrons",
+     "start": 8.957,
+     "end": 9.582
+    },
+    {
+     "w": "generated",
+     "start": 9.657,
+     "end": 9.982
+    },
+    {
+     "w": "the",
+     "start": 10.007,
+     "end": 10.057
+    },
+    {
+     "w": "high-frequency",
+     "start": 10.107,
+     "end": 10.607
+    },
+    {
+     "w": "waves",
+     "start": 10.632,
+     "end": 11.107
+    },
+    {
+     "w": "powering",
+     "start": 11.182,
+     "end": 11.507
+    },
+    {
+     "w": "vital",
+     "start": 11.582,
+     "end": 11.832
+    },
+    {
+     "w": "Allied",
+     "start": 11.882,
+     "end": 12.107
+    },
+    {
+     "w": "radar",
+     "start": 12.132,
+     "end": 12.357
+    },
+    {
+     "w": "equipment.",
+     "start": 12.382,
+     "end": 12.757
+    },
+    {
+     "w": "Spencer",
+     "start": 12.84,
+     "end": 13.165
+    },
+    {
+     "w": "redesigned",
+     "start": 13.215,
+     "end": 13.615
+    },
+    {
+     "w": "a",
+     "start": 13.615,
+     "end": 13.715
+    },
+    {
+     "w": "British",
+     "start": 13.715,
+     "end": 13.915
+    },
+    {
+     "w": "magnetron",
+     "start": 13.94,
+     "end": 14.565
+    },
+    {
+     "w": "for",
+     "start": 14.64,
+     "end": 14.74
+    },
+    {
+     "w": "faster",
+     "start": 14.79,
+     "end": 15.09
+    },
+    {
+     "w": "mass",
+     "start": 15.14,
+     "end": 15.34
+    },
+    {
+     "w": "manufacture.",
+     "start": 15.365,
+     "end": 15.893
+    },
+    {
+     "w": "In",
+     "start": 15.933,
+     "end": 15.983
+    },
+    {
+     "w": "nineteen",
+     "start": 16.008,
+     "end": 16.283
+    },
+    {
+     "w": "forty-five,",
+     "start": 16.333,
+     "end": 17.033
+    },
+    {
+     "w": "Spencer",
+     "start": 17.083,
+     "end": 17.358
+    },
+    {
+     "w": "noticed",
+     "start": 17.383,
+     "end": 17.583
+    },
+    {
+     "w": "his",
+     "start": 17.608,
+     "end": 17.683
+    },
+    {
+     "w": "pocket",
+     "start": 17.733,
+     "end": 18.008
+    },
+    {
+     "w": "candy",
+     "start": 18.058,
+     "end": 18.233
+    },
+    {
+     "w": "melting.",
+     "start": 18.258,
+     "end": 18.624
+    },
+    {
+     "w": "He",
+     "start": 18.661,
+     "end": 18.736
+    },
+    {
+     "w": "next",
+     "start": 18.761,
+     "end": 18.911
+    },
+    {
+     "w": "tested",
+     "start": 18.936,
+     "end": 19.211
+    },
+    {
+     "w": "popcorn",
+     "start": 19.261,
+     "end": 19.536
+    },
+    {
+     "w": "kernels",
+     "start": 19.561,
+     "end": 19.986
+    },
+    {
+     "w": "beside",
+     "start": 20.061,
+     "end": 20.286
+    },
+    {
+     "w": "the",
+     "start": 20.311,
+     "end": 20.336
+    },
+    {
+     "w": "operating",
+     "start": 20.411,
+     "end": 20.736
+    },
+    {
+     "w": "magnetron",
+     "start": 20.761,
+     "end": 21.086
+    },
+    {
+     "w": "tube.",
+     "start": 21.111,
+     "end": 21.376
+    },
+    {
+     "w": "It",
+     "start": 21.413,
+     "end": 21.463
+    },
+    {
+     "w": "popped,",
+     "start": 21.488,
+     "end": 21.813
+    },
+    {
+     "w": "proving",
+     "start": 21.863,
+     "end": 22.063
+    },
+    {
+     "w": "invisible",
+     "start": 22.088,
+     "end": 22.363
+    },
+    {
+     "w": "energy",
+     "start": 22.388,
+     "end": 22.663
+    },
+    {
+     "w": "could",
+     "start": 22.688,
+     "end": 22.763
+    },
+    {
+     "w": "cook",
+     "start": 22.788,
+     "end": 22.888
+    },
+    {
+     "w": "food.",
+     "start": 22.938,
+     "end": 23.232
+    },
+    {
+     "w": "An",
+     "start": 23.294,
+     "end": 23.319
+    },
+    {
+     "w": "egg",
+     "start": 23.369,
+     "end": 23.469
+    },
+    {
+     "w": "test",
+     "start": 23.519,
+     "end": 23.694
+    },
+    {
+     "w": "splashed",
+     "start": 23.744,
+     "end": 23.969
+    },
+    {
+     "w": "a",
+     "start": 23.969,
+     "end": 24.069
+    },
+    {
+     "w": "colleague,",
+     "start": 24.069,
+     "end": 24.544
+    },
+    {
+     "w": "confirming",
+     "start": 24.569,
+     "end": 24.894
+    },
+    {
+     "w": "the",
+     "start": 24.919,
+     "end": 24.944
+    },
+    {
+     "w": "effect.",
+     "start": 24.994,
+     "end": 25.344
+    },
+    {
+     "w": "Spencer",
+     "start": 25.427,
+     "end": 25.752
+    },
+    {
+     "w": "filed",
+     "start": 25.802,
+     "end": 25.977
+    },
+    {
+     "w": "his",
+     "start": 26.002,
+     "end": 26.102
+    },
+    {
+     "w": "first",
+     "start": 26.152,
+     "end": 26.302
+    },
+    {
+     "w": "microwave",
+     "start": 26.352,
+     "end": 26.677
+    },
+    {
+     "w": "cooking",
+     "start": 26.702,
+     "end": 26.877
+    },
+    {
+     "w": "patent",
+     "start": 26.902,
+     "end": 27.327
+    },
+    {
+     "w": "that",
+     "start": 27.377,
+     "end": 27.502
+    },
+    {
+     "w": "same",
+     "start": 27.552,
+     "end": 27.677
+    },
+    {
+     "w": "year.",
+     "start": 27.702,
+     "end": 27.904
+    },
+    {
+     "w": "Its",
+     "start": 27.941,
+     "end": 28.016
+    },
+    {
+     "w": "title",
+     "start": 28.041,
+     "end": 28.291
+    },
+    {
+     "w": "sounded",
+     "start": 28.341,
+     "end": 28.541
+    },
+    {
+     "w": "simple:",
+     "start": 28.591,
+     "end": 29.116
+    },
+    {
+     "w": "Method",
+     "start": 29.166,
+     "end": 29.366
+    },
+    {
+     "w": "of",
+     "start": 29.391,
+     "end": 29.441
+    },
+    {
+     "w": "Treating",
+     "start": 29.491,
+     "end": 29.741
+    },
+    {
+     "w": "Foodstuffs.",
+     "start": 29.791,
+     "end": 30.293
+    },
+    {
+     "w": "But",
+     "start": 30.326,
+     "end": 30.426
+    },
+    {
+     "w": "the",
+     "start": 30.451,
+     "end": 30.501
+    },
+    {
+     "w": "first",
+     "start": 30.576,
+     "end": 30.726
+    },
+    {
+     "w": "commercial",
+     "start": 30.751,
+     "end": 31.001
+    },
+    {
+     "w": "oven",
+     "start": 31.026,
+     "end": 31.376
+    },
+    {
+     "w": "was",
+     "start": 31.426,
+     "end": 31.501
+    },
+    {
+     "w": "really",
+     "start": 31.551,
+     "end": 31.701
+    },
+    {
+     "w": "no",
+     "start": 31.726,
+     "end": 31.826
+    },
+    {
+     "w": "kitchen",
+     "start": 31.851,
+     "end": 32.051
+    },
+    {
+     "w": "machine.",
+     "start": 32.076,
+     "end": 32.448
+    },
+    {
+     "w": "Those",
+     "start": 32.488,
+     "end": 32.638
+    },
+    {
+     "w": "ovens",
+     "start": 32.688,
+     "end": 32.913
+    },
+    {
+     "w": "sold",
+     "start": 32.963,
+     "end": 33.138
+    },
+    {
+     "w": "from",
+     "start": 33.163,
+     "end": 33.263
+    },
+    {
+     "w": "nineteen",
+     "start": 33.288,
+     "end": 33.538
+    },
+    {
+     "w": "forty-seven",
+     "start": 33.588,
+     "end": 34.213
+    },
+    {
+     "w": "stood",
+     "start": 34.288,
+     "end": 34.413
+    },
+    {
+     "w": "almost",
+     "start": 34.438,
+     "end": 34.663
+    },
+    {
+     "w": "six",
+     "start": 34.713,
+     "end": 34.838
+    },
+    {
+     "w": "feet.",
+     "start": 34.863,
+     "end": 35.093
+    },
+    {
+     "w": "They",
+     "start": 35.126,
+     "end": 35.201
+    },
+    {
+     "w": "came",
+     "start": 35.226,
+     "end": 35.351
+    },
+    {
+     "w": "close",
+     "start": 35.376,
+     "end": 35.551
+    },
+    {
+     "w": "to",
+     "start": 35.576,
+     "end": 35.601
+    },
+    {
+     "w": "seven",
+     "start": 35.676,
+     "end": 35.826
+    },
+    {
+     "w": "hundred",
+     "start": 35.851,
+     "end": 36.051
+    },
+    {
+     "w": "fifty",
+     "start": 36.076,
+     "end": 36.226
+    },
+    {
+     "w": "pounds",
+     "start": 36.251,
+     "end": 36.476
+    },
+    {
+     "w": "each.",
+     "start": 36.501,
+     "end": 36.821
+    },
+    {
+     "w": "Diners,",
+     "start": 36.879,
+     "end": 37.229
+    },
+    {
+     "w": "not",
+     "start": 37.254,
+     "end": 37.379
+    },
+    {
+     "w": "homes,",
+     "start": 37.404,
+     "end": 37.829
+    },
+    {
+     "w": "bought",
+     "start": 37.854,
+     "end": 37.979
+    },
+    {
+     "w": "them",
+     "start": 38.004,
+     "end": 38.104
+    },
+    {
+     "w": "first",
+     "start": 38.129,
+     "end": 38.279
+    },
+    {
+     "w": "back",
+     "start": 38.304,
+     "end": 38.429
+    },
+    {
+     "w": "then.",
+     "start": 38.454,
+     "end": 38.72
+    },
+    {
+     "w": "His",
+     "start": 38.757,
+     "end": 38.832
+    },
+    {
+     "w": "patent",
+     "start": 38.882,
+     "end": 39.132
+    },
+    {
+     "w": "compared",
+     "start": 39.182,
+     "end": 39.407
+    },
+    {
+     "w": "egg",
+     "start": 39.457,
+     "end": 39.557
+    },
+    {
+     "w": "cooking",
+     "start": 39.607,
+     "end": 40.057
+    },
+    {
+     "w": "against",
+     "start": 40.132,
+     "end": 40.332
+    },
+    {
+     "w": "conventional",
+     "start": 40.382,
+     "end": 40.732
+    },
+    {
+     "w": "electric",
+     "start": 40.757,
+     "end": 40.982
+    },
+    {
+     "w": "heating.",
+     "start": 41.007,
+     "end": 41.323
+    },
+    {
+     "w": "It",
+     "start": 41.338,
+     "end": 41.363
+    },
+    {
+     "w": "also",
+     "start": 41.413,
+     "end": 41.638
+    },
+    {
+     "w": "described",
+     "start": 41.663,
+     "end": 41.963
+    },
+    {
+     "w": "a",
+     "start": 41.963,
+     "end": 42.063
+    },
+    {
+     "w": "conveyor",
+     "start": 42.063,
+     "end": 42.563
+    },
+    {
+     "w": "moving",
+     "start": 42.638,
+     "end": 42.813
+    },
+    {
+     "w": "food",
+     "start": 42.888,
+     "end": 43.113
+    },
+    {
+     "w": "through",
+     "start": 43.163,
+     "end": 43.263
+    },
+    {
+     "w": "microwaves.",
+     "start": 43.288,
+     "end": 43.798
+    },
+    {
+     "w": "A",
+     "start": 43.834,
+     "end": 43.884
+    },
+    {
+     "w": "home",
+     "start": 43.884,
+     "end": 44.009
+    },
+    {
+     "w": "model",
+     "start": 44.034,
+     "end": 44.209
+    },
+    {
+     "w": "arrived",
+     "start": 44.259,
+     "end": 44.509
+    },
+    {
+     "w": "in",
+     "start": 44.534,
+     "end": 44.584
+    },
+    {
+     "w": "nineteen",
+     "start": 44.609,
+     "end": 44.859
+    },
+    {
+     "w": "fifty-five,",
+     "start": 44.884,
+     "end": 45.584
+    },
+    {
+     "w": "still",
+     "start": 45.659,
+     "end": 46.009
+    },
+    {
+     "w": "bulky.",
+     "start": 46.034,
+     "end": 46.378
+    },
+    {
+     "w": "It",
+     "start": 46.416,
+     "end": 46.466
+    },
+    {
+     "w": "cost",
+     "start": 46.491,
+     "end": 46.666
+    },
+    {
+     "w": "one",
+     "start": 46.716,
+     "end": 46.816
+    },
+    {
+     "w": "thousand",
+     "start": 46.841,
+     "end": 47.041
+    },
+    {
+     "w": "two",
+     "start": 47.091,
+     "end": 47.191
+    },
+    {
+     "w": "hundred",
+     "start": 47.216,
+     "end": 47.466
+    },
+    {
+     "w": "ninety-five",
+     "start": 47.516,
+     "end": 47.841
+    },
+    {
+     "w": "dollars",
+     "start": 47.866,
+     "end": 48.116
+    },
+    {
+     "w": "then.",
+     "start": 48.141,
+     "end": 48.406
+    },
+    {
+     "w": "Smaller",
+     "start": 48.488,
+     "end": 48.738
+    },
+    {
+     "w": "Japanese",
+     "start": 48.763,
+     "end": 49.063
+    },
+    {
+     "w": "magnetrons",
+     "start": 49.088,
+     "end": 49.563
+    },
+    {
+     "w": "later",
+     "start": 49.588,
+     "end": 50.038
+    },
+    {
+     "w": "made",
+     "start": 50.063,
+     "end": 50.188
+    },
+    {
+     "w": "compact",
+     "start": 50.213,
+     "end": 50.538
+    },
+    {
+     "w": "ovens",
+     "start": 50.588,
+     "end": 50.813
+    },
+    {
+     "w": "practical",
+     "start": 50.863,
+     "end": 51.138
+    },
+    {
+     "w": "finally.",
+     "start": 51.188,
+     "end": 51.52
+    },
+    {
+     "w": "Amana",
+     "start": 51.56,
+     "end": 51.835
+    },
+    {
+     "w": "introduced",
+     "start": 51.885,
+     "end": 52.16
+    },
+    {
+     "w": "a",
+     "start": 52.16,
+     "end": 52.26
+    },
+    {
+     "w": "compact",
+     "start": 52.26,
+     "end": 52.61
+    },
+    {
+     "w": "countertop",
+     "start": 52.66,
+     "end": 53.06
+    },
+    {
+     "w": "model",
+     "start": 53.085,
+     "end": 53.51
+    },
+    {
+     "w": "in",
+     "start": 53.585,
+     "end": 53.635
+    },
+    {
+     "w": "nineteen",
+     "start": 53.66,
+     "end": 53.935
+    },
+    {
+     "w": "sixty-seven.",
+     "start": 53.985,
+     "end": 54.528
+    },
+    {
+     "w": "It",
+     "start": 54.565,
+     "end": 54.64
+    },
+    {
+     "w": "sold",
+     "start": 54.69,
+     "end": 54.865
+    },
+    {
+     "w": "for",
+     "start": 54.89,
+     "end": 54.99
+    },
+    {
+     "w": "four",
+     "start": 55.065,
+     "end": 55.215
+    },
+    {
+     "w": "hundred",
+     "start": 55.24,
+     "end": 55.44
+    },
+    {
+     "w": "ninety-five",
+     "start": 55.49,
+     "end": 55.865
+    },
+    {
+     "w": "dollars",
+     "start": 55.89,
+     "end": 56.315
+    },
+    {
+     "w": "at",
+     "start": 56.39,
+     "end": 56.415
+    },
+    {
+     "w": "its",
+     "start": 56.465,
+     "end": 56.54
+    },
+    {
+     "w": "debut.",
+     "start": 56.565,
+     "end": 56.96
+    },
+    {
+     "w": "Even",
+     "start": 57.0,
+     "end": 57.15
+    },
+    {
+     "w": "then,",
+     "start": 57.175,
+     "end": 57.5
+    },
+    {
+     "w": "household",
+     "start": 57.55,
+     "end": 57.875
+    },
+    {
+     "w": "adoption",
+     "start": 57.9,
+     "end": 58.275
+    },
+    {
+     "w": "took",
+     "start": 58.325,
+     "end": 58.425
+    },
+    {
+     "w": "another",
+     "start": 58.45,
+     "end": 58.6
+    },
+    {
+     "w": "couple",
+     "start": 58.625,
+     "end": 58.775
+    },
+    {
+     "w": "of",
+     "start": 58.8,
+     "end": 58.85
+    },
+    {
+     "w": "decades.",
+     "start": 58.875,
+     "end": 59.307
+    },
+    {
+     "w": "The",
+     "start": 59.34,
+     "end": 59.39
+    },
+    {
+     "w": "candy",
+     "start": 59.415,
+     "end": 59.59
+    },
+    {
+     "w": "story",
+     "start": 59.615,
+     "end": 59.865
+    },
+    {
+     "w": "sounds",
+     "start": 59.915,
+     "end": 60.09
+    },
+    {
+     "w": "too",
+     "start": 60.14,
+     "end": 60.24
+    },
+    {
+     "w": "neat",
+     "start": 60.265,
+     "end": 60.465
+    },
+    {
+     "w": "for",
+     "start": 60.515,
+     "end": 60.615
+    },
+    {
+     "w": "real",
+     "start": 60.665,
+     "end": 60.815
+    },
+    {
+     "w": "invention.",
+     "start": 60.84,
+     "end": 61.312
+    },
+    {
+     "w": "The",
+     "start": 61.349,
+     "end": 61.399
+    },
+    {
+     "w": "Library",
+     "start": 61.424,
+     "end": 61.774
+    },
+    {
+     "w": "of",
+     "start": 61.799,
+     "end": 61.849
+    },
+    {
+     "w": "Congress",
+     "start": 61.874,
+     "end": 62.324
+    },
+    {
+     "w": "notes",
+     "start": 62.399,
+     "end": 62.549
+    },
+    {
+     "w": "no",
+     "start": 62.599,
+     "end": 62.699
+    },
+    {
+     "w": "source",
+     "start": 62.749,
+     "end": 62.974
+    },
+    {
+     "w": "named",
+     "start": 62.999,
+     "end": 63.149
+    },
+    {
+     "w": "it.",
+     "start": 63.199,
+     "end": 63.317
+    },
+    {
+     "w": "But",
+     "start": 63.354,
+     "end": 63.454
+    },
+    {
+     "w": "the",
+     "start": 63.479,
+     "end": 63.529
+    },
+    {
+     "w": "patent,",
+     "start": 63.579,
+     "end": 64.029
+    },
+    {
+     "w": "popcorn,",
+     "start": 64.079,
+     "end": 64.579
+    },
+    {
+     "w": "and",
+     "start": 64.604,
+     "end": 64.679
+    },
+    {
+     "w": "giant",
+     "start": 64.704,
+     "end": 64.929
+    },
+    {
+     "w": "oven",
+     "start": 64.954,
+     "end": 65.154
+    },
+    {
+     "w": "are",
+     "start": 65.204,
+     "end": 65.279
+    },
+    {
+     "w": "documented.",
+     "start": 65.304,
+     "end": 65.792
+    },
+    {
+     "w": "Radar",
+     "start": 65.857,
+     "end": 66.132
+    },
+    {
+     "w": "scanned",
+     "start": 66.182,
+     "end": 66.457
+    },
+    {
+     "w": "skies;",
+     "start": 66.507,
+     "end": 67.082
+    },
+    {
+     "w": "its",
+     "start": 67.132,
+     "end": 67.257
+    },
+    {
+     "w": "tube",
+     "start": 67.307,
+     "end": 67.532
+    },
+    {
+     "w": "came",
+     "start": 67.582,
+     "end": 67.707
+    },
+    {
+     "w": "to",
+     "start": 67.732,
+     "end": 67.757
+    },
+    {
+     "w": "heat",
+     "start": 67.832,
+     "end": 67.982
+    },
+    {
+     "w": "dinner.",
+     "start": 68.032,
+     "end": 68.309
+    }
+   ]
+  }
+ ]
+}

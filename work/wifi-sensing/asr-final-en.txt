@@ -1,0 +1,28 @@
+id        sec    wer  hypothesis
+L01      2.47  0.000   Your router has no camera, yet it can notice you moving.
+L02      3.24  0.000   Not your face, not your name, just your body disturbing radio waves.
+L03      3.63  0.000   Every Wi-Fi signal bounces off walls, furniture, floors and people.
+L04      3.16  0.000   Your receiver measures those reflections to decode data correctly.
+L05      3.09  0.000   that measurement has a name, Channel State Information or CSI.
+L06      2.33  0.000   Walk through the room and the pattern changes instantly.
+L07      2.56  0.111   and lab systems even breathing can alter that pattern.
+L08      3.03  0.000   Some home gateways already turn those changes into motion alerts.
+L09      3.54  0.000   No lens, no microphone.  Just disrupted signals between devices.
+L10      2.69  0.000   But researchers pushed much further than simple motion detection.
+L11      3.56  0.000   At MIT, a custom radio turned reflections into a walking skeleton.
+L12      2.26  0.100   Kept working through a wall, where cameras saw nothing.
+L13      3.24  0.100   at Carnegie Mellon, Wi-Fi signals map 24-body regions.
+L14      2.86  0.111   Three transmitters and three receivers replace the camera input.
+L15      2.03  0.000   That was a controlled lab, not your living room.
+L16      2.90  0.111   Audals need training, placement, and the right radio access.
+L17      2.11  0.000   So no, your router is not secretly filming you.
+L18      3.16  0.000   But in September 2025, sensing became an official standard.
+L19      2.99  0.250   IEE published a sensing amendment for wireless LAans.
+L20      3.50  0.000   Devices can request sensing measurements and exchange feedback about presence.
+L21      3.35  0.000   that could help wellness monitoring, security and occupancy aware homes.
+L22      2.92  0.111   It also creates data but routines inside private spaces.
+L23      2.26  0.000   The camera was never the only way to watch a room.
+L24      1.92  0.000   Sometimes, the room itself becomes the sensor.
+L25      2.60  0.111   Check weather motion sensing is enabled on your gateway.
+
+overall WER = 0.038 over 239 reference tokens

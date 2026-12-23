@@ -1,0 +1,1273 @@
+{
+ "segments": [
+  {
+   "words": [
+    {
+     "w": "The",
+     "start": 0.037,
+     "end": 0.087
+    },
+    {
+     "w": "first",
+     "start": 0.137,
+     "end": 0.387
+    },
+    {
+     "w": "webcam",
+     "start": 0.437,
+     "end": 0.712
+    },
+    {
+     "w": "watched",
+     "start": 0.762,
+     "end": 0.962
+    },
+    {
+     "w": "shared",
+     "start": 1.012,
+     "end": 1.212
+    },
+    {
+     "w": "coffee,",
+     "start": 1.262,
+     "end": 1.762
+    },
+    {
+     "w": "not",
+     "start": 1.812,
+     "end": 1.962
+    },
+    {
+     "w": "people",
+     "start": 1.987,
+     "end": 2.262
+    },
+    {
+     "w": "or",
+     "start": 2.287,
+     "end": 2.362
+    },
+    {
+     "w": "streets.",
+     "start": 2.412,
+     "end": 2.816
+    },
+    {
+     "w": "Researchers",
+     "start": 2.856,
+     "end": 3.431
+    },
+    {
+     "w": "just",
+     "start": 3.481,
+     "end": 3.631
+    },
+    {
+     "w": "wanted",
+     "start": 3.656,
+     "end": 3.856
+    },
+    {
+     "w": "to",
+     "start": 3.881,
+     "end": 3.906
+    },
+    {
+     "w": "know",
+     "start": 3.956,
+     "end": 4.331
+    },
+    {
+     "w": "if",
+     "start": 4.406,
+     "end": 4.456
+    },
+    {
+     "w": "the",
+     "start": 4.481,
+     "end": 4.531
+    },
+    {
+     "w": "shared",
+     "start": 4.581,
+     "end": 4.806
+    },
+    {
+     "w": "pot",
+     "start": 4.856,
+     "end": 5.056
+    },
+    {
+     "w": "was",
+     "start": 5.081,
+     "end": 5.156
+    },
+    {
+     "w": "empty.",
+     "start": 5.206,
+     "end": 5.568
+    },
+    {
+     "w": "In",
+     "start": 5.608,
+     "end": 5.658
+    },
+    {
+     "w": "nineteen",
+     "start": 5.683,
+     "end": 5.933
+    },
+    {
+     "w": "ninety-one,",
+     "start": 5.958,
+     "end": 6.608
+    },
+    {
+     "w": "fifteen",
+     "start": 6.658,
+     "end": 6.933
+    },
+    {
+     "w": "Cambridge",
+     "start": 6.983,
+     "end": 7.233
+    },
+    {
+     "w": "researchers",
+     "start": 7.258,
+     "end": 7.733
+    },
+    {
+     "w": "shared",
+     "start": 7.808,
+     "end": 7.933
+    },
+    {
+     "w": "one",
+     "start": 7.958,
+     "end": 8.058
+    },
+    {
+     "w": "machine.",
+     "start": 8.083,
+     "end": 8.469
+    },
+    {
+     "w": "It",
+     "start": 8.484,
+     "end": 8.534
+    },
+    {
+     "w": "sat",
+     "start": 8.584,
+     "end": 8.734
+    },
+    {
+     "w": "in",
+     "start": 8.759,
+     "end": 8.809
+    },
+    {
+     "w": "the",
+     "start": 8.809,
+     "end": 8.859
+    },
+    {
+     "w": "Trojan",
+     "start": 8.884,
+     "end": 9.109
+    },
+    {
+     "w": "Room,",
+     "start": 9.134,
+     "end": 9.559
+    },
+    {
+     "w": "away",
+     "start": 9.609,
+     "end": 9.784
+    },
+    {
+     "w": "from",
+     "start": 9.809,
+     "end": 9.909
+    },
+    {
+     "w": "their",
+     "start": 9.934,
+     "end": 10.009
+    },
+    {
+     "w": "scattered",
+     "start": 10.059,
+     "end": 10.284
+    },
+    {
+     "w": "offices.",
+     "start": 10.309,
+     "end": 10.816
+    },
+    {
+     "w": "Fresh",
+     "start": 10.899,
+     "end": 11.074
+    },
+    {
+     "w": "coffee",
+     "start": 11.099,
+     "end": 11.324
+    },
+    {
+     "w": "mattered,",
+     "start": 11.349,
+     "end": 11.799
+    },
+    {
+     "w": "but",
+     "start": 11.824,
+     "end": 11.924
+    },
+    {
+     "w": "wasted",
+     "start": 11.974,
+     "end": 12.224
+    },
+    {
+     "w": "trips",
+     "start": 12.249,
+     "end": 12.399
+    },
+    {
+     "w": "mattered",
+     "start": 12.424,
+     "end": 12.624
+    },
+    {
+     "w": "even",
+     "start": 12.674,
+     "end": 12.824
+    },
+    {
+     "w": "more.",
+     "start": 12.849,
+     "end": 13.099
+    },
+    {
+     "w": "Quentin",
+     "start": 13.136,
+     "end": 13.436
+    },
+    {
+     "w": "Stafford-Fraser",
+     "start": 13.461,
+     "end": 14.136
+    },
+    {
+     "w": "and",
+     "start": 14.186,
+     "end": 14.261
+    },
+    {
+     "w": "Paul",
+     "start": 14.311,
+     "end": 14.486
+    },
+    {
+     "w": "Jardetzky",
+     "start": 14.511,
+     "end": 15.236
+    },
+    {
+     "w": "rigged",
+     "start": 15.361,
+     "end": 15.536
+    },
+    {
+     "w": "a",
+     "start": 15.536,
+     "end": 15.661
+    },
+    {
+     "w": "spare",
+     "start": 15.661,
+     "end": 15.886
+    },
+    {
+     "w": "camera.",
+     "start": 15.936,
+     "end": 16.278
+    },
+    {
+     "w": "A",
+     "start": 16.314,
+     "end": 16.414
+    },
+    {
+     "w": "frame",
+     "start": 16.414,
+     "end": 16.639
+    },
+    {
+     "w": "grabber",
+     "start": 16.689,
+     "end": 16.989
+    },
+    {
+     "w": "sent",
+     "start": 17.039,
+     "end": 17.189
+    },
+    {
+     "w": "small",
+     "start": 17.264,
+     "end": 17.514
+    },
+    {
+     "w": "grainy",
+     "start": 17.564,
+     "end": 17.814
+    },
+    {
+     "w": "images",
+     "start": 17.839,
+     "end": 18.389
+    },
+    {
+     "w": "across",
+     "start": 18.464,
+     "end": 18.689
+    },
+    {
+     "w": "internal",
+     "start": 18.714,
+     "end": 19.014
+    },
+    {
+     "w": "desktops.",
+     "start": 19.064,
+     "end": 19.648
+    },
+    {
+     "w": "The",
+     "start": 19.685,
+     "end": 19.735
+    },
+    {
+     "w": "picture",
+     "start": 19.76,
+     "end": 19.985
+    },
+    {
+     "w": "refreshed",
+     "start": 20.01,
+     "end": 20.41
+    },
+    {
+     "w": "only",
+     "start": 20.485,
+     "end": 20.635
+    },
+    {
+     "w": "about",
+     "start": 20.66,
+     "end": 20.81
+    },
+    {
+     "w": "three",
+     "start": 20.86,
+     "end": 20.985
+    },
+    {
+     "w": "times",
+     "start": 21.01,
+     "end": 21.31
+    },
+    {
+     "w": "each",
+     "start": 21.335,
+     "end": 21.46
+    },
+    {
+     "w": "minute.",
+     "start": 21.485,
+     "end": 21.739
+    },
+    {
+     "w": "Stafford-Fraser",
+     "start": 21.801,
+     "end": 22.576
+    },
+    {
+     "w": "called",
+     "start": 22.626,
+     "end": 22.776
+    },
+    {
+     "w": "his",
+     "start": 22.801,
+     "end": 22.876
+    },
+    {
+     "w": "client",
+     "start": 22.926,
+     "end": 23.226
+    },
+    {
+     "w": "program",
+     "start": 23.251,
+     "end": 23.551
+    },
+    {
+     "w": "XCoffee",
+     "start": 23.601,
+     "end": 24.201
+    },
+    {
+     "w": "for",
+     "start": 24.251,
+     "end": 24.351
+    },
+    {
+     "w": "desktops.",
+     "start": 24.401,
+     "end": 24.982
+    },
+    {
+     "w": "That",
+     "start": 25.018,
+     "end": 25.118
+    },
+    {
+     "w": "tiny",
+     "start": 25.168,
+     "end": 25.418
+    },
+    {
+     "w": "window",
+     "start": 25.443,
+     "end": 25.743
+    },
+    {
+     "w": "answered",
+     "start": 25.793,
+     "end": 26.043
+    },
+    {
+     "w": "one",
+     "start": 26.093,
+     "end": 26.193
+    },
+    {
+     "w": "question",
+     "start": 26.218,
+     "end": 26.693
+    },
+    {
+     "w": "before",
+     "start": 26.743,
+     "end": 26.943
+    },
+    {
+     "w": "anyone",
+     "start": 26.993,
+     "end": 27.218
+    },
+    {
+     "w": "walked.",
+     "start": 27.268,
+     "end": 27.605
+    },
+    {
+     "w": "Is",
+     "start": 27.667,
+     "end": 27.742
+    },
+    {
+     "w": "there",
+     "start": 27.767,
+     "end": 27.842
+    },
+    {
+     "w": "coffee",
+     "start": 27.892,
+     "end": 28.117
+    },
+    {
+     "w": "left,",
+     "start": 28.142,
+     "end": 28.467
+    },
+    {
+     "w": "or",
+     "start": 28.517,
+     "end": 28.592
+    },
+    {
+     "w": "is",
+     "start": 28.617,
+     "end": 28.667
+    },
+    {
+     "w": "the",
+     "start": 28.692,
+     "end": 28.742
+    },
+    {
+     "w": "pot",
+     "start": 28.767,
+     "end": 28.942
+    },
+    {
+     "w": "empty?",
+     "start": 28.967,
+     "end": 29.333
+    },
+    {
+     "w": "Two",
+     "start": 29.395,
+     "end": 29.52
+    },
+    {
+     "w": "years",
+     "start": 29.545,
+     "end": 29.72
+    },
+    {
+     "w": "later,",
+     "start": 29.745,
+     "end": 30.17
+    },
+    {
+     "w": "browsers",
+     "start": 30.22,
+     "end": 30.62
+    },
+    {
+     "w": "finally",
+     "start": 30.67,
+     "end": 31.02
+    },
+    {
+     "w": "learned",
+     "start": 31.07,
+     "end": 31.32
+    },
+    {
+     "w": "to",
+     "start": 31.37,
+     "end": 31.395
+    },
+    {
+     "w": "display",
+     "start": 31.445,
+     "end": 31.77
+    },
+    {
+     "w": "images",
+     "start": 31.82,
+     "end": 32.145
+    },
+    {
+     "w": "online.",
+     "start": 32.195,
+     "end": 32.554
+    },
+    {
+     "w": "On",
+     "start": 32.642,
+     "end": 32.692
+    },
+    {
+     "w": "twenty-two",
+     "start": 32.742,
+     "end": 33.167
+    },
+    {
+     "w": "November",
+     "start": 33.192,
+     "end": 33.417
+    },
+    {
+     "w": "nineteen",
+     "start": 33.442,
+     "end": 33.692
+    },
+    {
+     "w": "ninety-three,",
+     "start": 33.717,
+     "end": 34.417
+    },
+    {
+     "w": "the",
+     "start": 34.442,
+     "end": 34.492
+    },
+    {
+     "w": "pot",
+     "start": 34.542,
+     "end": 34.792
+    },
+    {
+     "w": "reached",
+     "start": 34.842,
+     "end": 35.042
+    },
+    {
+     "w": "wider",
+     "start": 35.092,
+     "end": 35.267
+    },
+    {
+     "w": "web.",
+     "start": 35.292,
+     "end": 35.542
+    },
+    {
+     "w": "Anyone",
+     "start": 35.603,
+     "end": 35.853
+    },
+    {
+     "w": "connected",
+     "start": 35.878,
+     "end": 36.353
+    },
+    {
+     "w": "could",
+     "start": 36.428,
+     "end": 36.503
+    },
+    {
+     "w": "watch",
+     "start": 36.528,
+     "end": 36.703
+    },
+    {
+     "w": "coffee",
+     "start": 36.753,
+     "end": 37.003
+    },
+    {
+     "w": "from",
+     "start": 37.028,
+     "end": 37.128
+    },
+    {
+     "w": "across",
+     "start": 37.153,
+     "end": 37.353
+    },
+    {
+     "w": "the",
+     "start": 37.378,
+     "end": 37.428
+    },
+    {
+     "w": "planet.",
+     "start": 37.453,
+     "end": 37.738
+    },
+    {
+     "w": "An",
+     "start": 37.801,
+     "end": 37.826
+    },
+    {
+     "w": "Australian",
+     "start": 37.876,
+     "end": 38.251
+    },
+    {
+     "w": "viewer",
+     "start": 38.276,
+     "end": 38.476
+    },
+    {
+     "w": "complained",
+     "start": 38.526,
+     "end": 38.826
+    },
+    {
+     "w": "the",
+     "start": 38.851,
+     "end": 38.876
+    },
+    {
+     "w": "image",
+     "start": 38.926,
+     "end": 39.326
+    },
+    {
+     "w": "looked",
+     "start": 39.426,
+     "end": 39.601
+    },
+    {
+     "w": "dark",
+     "start": 39.651,
+     "end": 39.826
+    },
+    {
+     "w": "overnight.",
+     "start": 39.851,
+     "end": 40.235
+    },
+    {
+     "w": "The",
+     "start": 40.272,
+     "end": 40.322
+    },
+    {
+     "w": "team",
+     "start": 40.372,
+     "end": 40.572
+    },
+    {
+     "w": "added",
+     "start": 40.622,
+     "end": 40.747
+    },
+    {
+     "w": "a",
+     "start": 40.747,
+     "end": 40.847
+    },
+    {
+     "w": "lamp",
+     "start": 40.847,
+     "end": 41.122
+    },
+    {
+     "w": "for",
+     "start": 41.172,
+     "end": 41.272
+    },
+    {
+     "w": "Southern",
+     "start": 41.322,
+     "end": 41.497
+    },
+    {
+     "w": "Hemisphere",
+     "start": 41.522,
+     "end": 41.797
+    },
+    {
+     "w": "daytime.",
+     "start": 41.822,
+     "end": 42.24
+    },
+    {
+     "w": "Visitors",
+     "start": 42.28,
+     "end": 42.555
+    },
+    {
+     "w": "arrived,",
+     "start": 42.605,
+     "end": 43.105
+    },
+    {
+     "w": "newspapers",
+     "start": 43.155,
+     "end": 43.555
+    },
+    {
+     "w": "noticed,",
+     "start": 43.58,
+     "end": 44.005
+    },
+    {
+     "w": "and",
+     "start": 44.03,
+     "end": 44.105
+    },
+    {
+     "w": "the",
+     "start": 44.13,
+     "end": 44.18
+    },
+    {
+     "w": "pot",
+     "start": 44.205,
+     "end": 44.38
+    },
+    {
+     "w": "became",
+     "start": 44.405,
+     "end": 44.605
+    },
+    {
+     "w": "famous.",
+     "start": 44.655,
+     "end": 45.013
+    },
+    {
+     "w": "After",
+     "start": 45.05,
+     "end": 45.25
+    },
+    {
+     "w": "three",
+     "start": 45.3,
+     "end": 45.425
+    },
+    {
+     "w": "years,",
+     "start": 45.45,
+     "end": 45.875
+    },
+    {
+     "w": "it",
+     "start": 45.925,
+     "end": 45.975
+    },
+    {
+     "w": "reached",
+     "start": 46.0,
+     "end": 46.175
+    },
+    {
+     "w": "its",
+     "start": 46.2,
+     "end": 46.275
+    },
+    {
+     "w": "millionth",
+     "start": 46.325,
+     "end": 46.575
+    },
+    {
+     "w": "view",
+     "start": 46.6,
+     "end": 46.725
+    },
+    {
+     "w": "online.",
+     "start": 46.75,
+     "end": 47.146
+    },
+    {
+     "w": "Yet",
+     "start": 47.209,
+     "end": 47.309
+    },
+    {
+     "w": "the",
+     "start": 47.334,
+     "end": 47.384
+    },
+    {
+     "w": "feed",
+     "start": 47.434,
+     "end": 47.609
+    },
+    {
+     "w": "still",
+     "start": 47.659,
+     "end": 47.784
+    },
+    {
+     "w": "showed",
+     "start": 47.834,
+     "end": 47.959
+    },
+    {
+     "w": "almost",
+     "start": 47.984,
+     "end": 48.209
+    },
+    {
+     "w": "nothing",
+     "start": 48.259,
+     "end": 48.459
+    },
+    {
+     "w": "happening",
+     "start": 48.484,
+     "end": 48.709
+    },
+    {
+     "w": "daily.",
+     "start": 48.734,
+     "end": 49.088
+    },
+    {
+     "w": "That",
+     "start": 49.125,
+     "end": 49.225
+    },
+    {
+     "w": "ordinariness",
+     "start": 49.275,
+     "end": 49.925
+    },
+    {
+     "w": "was",
+     "start": 49.975,
+     "end": 50.05
+    },
+    {
+     "w": "exactly",
+     "start": 50.075,
+     "end": 50.375
+    },
+    {
+     "w": "the",
+     "start": 50.4,
+     "end": 50.45
+    },
+    {
+     "w": "breakthrough",
+     "start": 50.475,
+     "end": 50.85
+    },
+    {
+     "w": "hiding",
+     "start": 50.9,
+     "end": 51.125
+    },
+    {
+     "w": "in",
+     "start": 51.15,
+     "end": 51.2
+    },
+    {
+     "w": "plain",
+     "start": 51.225,
+     "end": 51.375
+    },
+    {
+     "w": "sight.",
+     "start": 51.425,
+     "end": 51.669
+    },
+    {
+     "w": "Live",
+     "start": 51.709,
+     "end": 51.934
+    },
+    {
+     "w": "pictures",
+     "start": 51.984,
+     "end": 52.559
+    },
+    {
+     "w": "no",
+     "start": 52.634,
+     "end": 52.734
+    },
+    {
+     "w": "longer",
+     "start": 52.759,
+     "end": 52.959
+    },
+    {
+     "w": "belonged",
+     "start": 53.009,
+     "end": 53.359
+    },
+    {
+     "w": "only",
+     "start": 53.409,
+     "end": 53.659
+    },
+    {
+     "w": "to",
+     "start": 53.709,
+     "end": 53.734
+    },
+    {
+     "w": "television",
+     "start": 53.809,
+     "end": 54.234
+    },
+    {
+     "w": "broadcasters.",
+     "start": 54.284,
+     "end": 54.954
+    },
+    {
+     "w": "In",
+     "start": 54.995,
+     "end": 55.095
+    },
+    {
+     "w": "two",
+     "start": 55.145,
+     "end": 55.245
+    },
+    {
+     "w": "thousand",
+     "start": 55.27,
+     "end": 55.495
+    },
+    {
+     "w": "one,",
+     "start": 55.52,
+     "end": 55.895
+    },
+    {
+     "w": "the",
+     "start": 55.92,
+     "end": 55.97
+    },
+    {
+     "w": "laboratory",
+     "start": 55.995,
+     "end": 56.345
+    },
+    {
+     "w": "moved",
+     "start": 56.395,
+     "end": 56.545
+    },
+    {
+     "w": "buildings",
+     "start": 56.57,
+     "end": 56.895
+    },
+    {
+     "w": "finally.",
+     "start": 56.945,
+     "end": 57.323
+    },
+    {
+     "w": "The",
+     "start": 57.36,
+     "end": 57.41
+    },
+    {
+     "w": "camera",
+     "start": 57.46,
+     "end": 57.71
+    },
+    {
+     "w": "switched",
+     "start": 57.76,
+     "end": 57.935
+    },
+    {
+     "w": "off",
+     "start": 57.96,
+     "end": 58.135
+    },
+    {
+     "w": "during",
+     "start": 58.16,
+     "end": 58.335
+    },
+    {
+     "w": "that",
+     "start": 58.36,
+     "end": 58.46
+    },
+    {
+     "w": "clear-out",
+     "start": 58.485,
+     "end": 58.785
+    },
+    {
+     "w": "that",
+     "start": 58.835,
+     "end": 58.935
+    },
+    {
+     "w": "August.",
+     "start": 58.96,
+     "end": 59.328
+    },
+    {
+     "w": "That",
+     "start": 59.365,
+     "end": 59.49
+    },
+    {
+     "w": "longest-serving",
+     "start": 59.54,
+     "end": 60.04
+    },
+    {
+     "w": "pot",
+     "start": 60.065,
+     "end": 60.415
+    },
+    {
+     "w": "sold",
+     "start": 60.515,
+     "end": 60.69
+    },
+    {
+     "w": "for",
+     "start": 60.715,
+     "end": 60.815
+    },
+    {
+     "w": "three",
+     "start": 60.865,
+     "end": 60.99
+    },
+    {
+     "w": "thousand",
+     "start": 61.015,
+     "end": 61.215
+    },
+    {
+     "w": "three",
+     "start": 61.265,
+     "end": 61.39
+    },
+    {
+     "w": "hundred",
+     "start": 61.415,
+     "end": 61.615
+    },
+    {
+     "w": "fifty",
+     "start": 61.64,
+     "end": 61.815
+    },
+    {
+     "w": "pounds.",
+     "start": 61.84,
+     "end": 62.208
+    },
+    {
+     "w": "Der",
+     "start": 62.248,
+     "end": 62.448
+    },
+    {
+     "w": "Spiegel",
+     "start": 62.498,
+     "end": 62.873
+    },
+    {
+     "w": "bought",
+     "start": 62.923,
+     "end": 63.098
+    },
+    {
+     "w": "it",
+     "start": 63.148,
+     "end": 63.298
+    },
+    {
+     "w": "and",
+     "start": 63.348,
+     "end": 63.423
+    },
+    {
+     "w": "put",
+     "start": 63.448,
+     "end": 63.548
+    },
+    {
+     "w": "it",
+     "start": 63.573,
+     "end": 63.623
+    },
+    {
+     "w": "back",
+     "start": 63.648,
+     "end": 63.798
+    },
+    {
+     "w": "online.",
+     "start": 63.823,
+     "end": 64.256
+    },
+    {
+     "w": "This",
+     "start": 64.318,
+     "end": 64.418
+    },
+    {
+     "w": "time,",
+     "start": 64.443,
+     "end": 64.618
+    },
+    {
+     "w": "however,",
+     "start": 64.643,
+     "end": 65.118
+    },
+    {
+     "w": "the",
+     "start": 65.143,
+     "end": 65.193
+    },
+    {
+     "w": "famous",
+     "start": 65.243,
+     "end": 65.418
+    },
+    {
+     "w": "pot",
+     "start": 65.443,
+     "end": 65.593
+    },
+    {
+     "w": "contained",
+     "start": 65.618,
+     "end": 65.868
+    },
+    {
+     "w": "no",
+     "start": 65.918,
+     "end": 66.018
+    },
+    {
+     "w": "coffee.",
+     "start": 66.068,
+     "end": 66.432
+    },
+    {
+     "w": "Video",
+     "start": 66.494,
+     "end": 66.769
+    },
+    {
+     "w": "calls",
+     "start": 66.819,
+     "end": 67.044
+    },
+    {
+     "w": "inherited",
+     "start": 67.094,
+     "end": 67.444
+    },
+    {
+     "w": "a",
+     "start": 67.444,
+     "end": 67.544
+    },
+    {
+     "w": "machine",
+     "start": 67.544,
+     "end": 67.994
+    },
+    {
+     "w": "built",
+     "start": 68.069,
+     "end": 68.244
+    },
+    {
+     "w": "to",
+     "start": 68.294,
+     "end": 68.319
+    },
+    {
+     "w": "avoid",
+     "start": 68.394,
+     "end": 68.669
+    },
+    {
+     "w": "walking.",
+     "start": 68.719,
+     "end": 69.077
+    }
+   ]
+  }
+ ]
+}
