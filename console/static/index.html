@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyloom</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <strong>Storyloom</strong>
+  <nav>
+    <button data-tab="production" class="on">Παραγωγή</button>
+    <button data-tab="request">Νέο αίτημα</button>
+    <button data-tab="chat">Συνομιλία</button>
+  </nav>
+  <span id="ai" title="Ελεύθερα AI backends"></span>
+</header>
+
+<main>
+<section id="production">
+  <div class="cols">
+    <div>
+      <h2>Επεισόδια</h2>
+      <ul id="episodes" class="list"></ul>
+      <h2>Αιτήματα</h2>
+      <ul id="requests" class="list"></ul>
+    </div>
+    <div>
+      <h2 id="epTitle">Διάλεξε επεισόδιο</h2>
+      <ol id="stages" class="stages"></ol>
+      <div id="controls" hidden>
+        <label>Από στάδιο <select id="from"></select></label>
+        <label>Γλώσσα <select id="lang"><option value="el">el</option><option value="en">en</option></select></label>
+        <label><input type="checkbox" id="force"> force</label>
+        <button id="dry">Τι θα τρέξει (dry run)</button>
+        <button id="run" class="primary">Τρέξε</button>
+        <button id="stop" hidden>Σταμάτα</button>
+      </div>
+      <p id="jobLabel" class="muted"></p>
+      <pre id="log"></pre>
+    </div>
+  </div>
+</section>
+
+<section id="request" hidden>
+  <h2>Νέο αίτημα</h2>
+  <form id="reqForm">
+    <div class="kinds">
+      <label><input type="radio" name="kind" value="long" checked> Long-form (documentary)</label>
+      <label><input type="radio" name="kind" value="short"> Short-form (Reels / Shorts)</label>
+    </div>
+    <label>Θέμα <textarea name="topic" rows="3" required></textarea></label>
+    <label>Τίτλος <input name="title"></label>
+    <label>Hook (πρώτη φράση) <input name="hook"></label>
+    <div class="row">
+      <label>Γλώσσα <select name="language"><option value="el">Ελληνικά</option><option value="en">English</option></select></label>
+      <label>Διάρκεια (sec) <input name="length_s" inputmode="numeric" placeholder="45 ή 480"></label>
+    </div>
+    <label>Σημειώσεις <textarea name="notes" rows="3"></textarea></label>
+    <button class="primary">Αποθήκευση αιτήματος</button>
+    <span id="reqMsg" class="muted"></span>
+  </form>
+</section>
+
+<section id="chat" hidden>
+  <h2>Συνομιλία με το AI</h2>
+  <div id="messages"></div>
+  <div id="briefBox" hidden>
+    <p>Το AI πρότεινε αίτημα:</p>
+    <pre id="briefText"></pre>
+    <button id="briefSave" class="primary">Αποθήκευση ως αίτημα</button>
+  </div>
+  <form id="chatForm">
+    <textarea id="chatInput" rows="2" placeholder="π.χ. θέλω ένα short για το GPS, τι hook να βάλω;"></textarea>
+    <button class="primary">Στείλε</button>
+  </form>
+  <p id="chatNote" class="muted"></p>
+</section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
