@@ -40,3 +40,5 @@ form input, form textarea, form select { color:var(--text); width:100%; }
 #chatForm { display:flex; gap:8px; max-width:760px; } #chatForm textarea { flex:1; }
 #briefBox { max-width:760px; margin-bottom:12px; }
 @media (max-width:800px) { .cols { grid-template-columns:1fr; } }
+
+[hidden] { display: none !important; }

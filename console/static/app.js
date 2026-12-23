@@ -1,6 +1,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-let state = { episodes: [], requests: [], stages: [] };
+let state = { episodes: [], requests: [], stages: [], short_stages: [] };
+let fromFor = null;
 let selected = null;
 let jobId = null;
 let logOffset = 0;
@@ -39,7 +40,8 @@ function render() {
   ul.replaceChildren(...state.episodes.map((e) =>
     li(e.name, e.kind === "short" ? "short" : "long", e.name === selected, () => { selected = e.name; render(); })));
   $("requests").replaceChildren(...state.requests.map((r) =>
-    li(r.title, r.kind === "short" ? "short" : "long", false, null)));
+    li(r.title, r.kind === "short" ? "φτιάξε draft" : "long", false,
+      r.kind === "short" ? () => runRequest(r) : null)));
   if (!state.requests.length) $("requests").append(li("Κανένα ακόμα", "", false, null));
 
   const ep = state.episodes.find((e) => e.name === selected);
@@ -59,10 +61,15 @@ function render() {
     return row;
   }));
   if (ep && !ep.runnable) $("jobLabel").textContent = "Αυτός ο φάκελος δεν έχει script/ ή make-episode.json, άρα δεν τρέχει από εδώ.";
-  const fromSel = $("from");
-  if (!fromSel.options.length) {
-    fromSel.append(new Option("(αυτόματα)", ""), ...state.stages.map((s) => new Option(s, s)));
+  const short = Boolean(ep && ep.builder === "short");
+  if (fromFor !== selected) {
+    fromFor = selected;
+    $("from").replaceChildren(new Option("(αυτόματα)", ""),
+      ...(short ? state.short_stages : state.stages).map((s) => new Option(s, s)));
+    if (short && ep.lang) $("lang").value = ep.lang;
   }
+  $("finalBox").hidden = !short;
+  $("forceBox").hidden = short;
   const busy = state.job && state.job.running;
   $("run").disabled = $("dry").disabled = busy;
   $("stop").hidden = !busy;
@@ -74,15 +81,24 @@ async function refresh() {
   render();
 }
 
-async function startJob(dry) {
-  const opts = { episode: selected, dry_run: dry, force: $("force").checked, lang: $("lang").value };
+function startJob(dry) {
+  const opts = { episode: selected, dry_run: dry, force: $("force").checked, lang: $("lang").value,
+    final: !$("finalBox").hidden && $("final").checked };
   if ($("from").value) opts.from = $("from").value;
+  return launch(opts, selected + (dry ? " (dry run)" : ""));
+}
+
+function runRequest(r) {
+  return launch({ request: r.id }, r.title);
+}
+
+async function launch(opts, label) {
   try {
     const { id } = await api("/api/jobs", opts);
     jobId = id;
     logOffset = 0;
     $("log").textContent = "";
-    $("jobLabel").textContent = "Τρέχει: " + selected + (dry ? " (dry run)" : "");
+    $("jobLabel").textContent = "Τρέχει: " + label;
     clearInterval(poll);
     poll = setInterval(tail, 1500);
   } catch (e) {

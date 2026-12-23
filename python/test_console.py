@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.request
 from datetime import datetime
@@ -56,6 +57,45 @@ class ConsoleTests(unittest.TestCase):
             self.assertIn("--dry-run", cmd)
             self.assertEqual(cmd[cmd.index("--only") + 1], "qc")
             self.assertEqual(cmd[cmd.index("--from") + 1], "render")
+
+    def test_a_short_folder_and_a_short_request_run_make_short(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "short-gps" / "qc").mkdir(parents=True)
+            (work / "short-gps" / "brief.json").write_text(json.dumps({"kind": "short", "topic": "GPS", "language": "en"}))
+            (work / "short-gps" / "qc" / "make-short.json").write_text(json.dumps(
+                {"script:en": {"finished": "2026-12-01T10:00:00"}, "render:en:short-draft": {"finished": "2026-12-01T11:00:00"},
+                 "render:en:short": {"finished": "2026-12-02T11:00:00"}}))
+            row = S.scan_episodes(work)[0]
+            self.assertEqual((row["kind"], row["builder"], row["lang"]), ("short", "short", "en"))
+            stages = {s["id"]: s["finished"] for s in row["stages"]}
+            self.assertEqual(stages["render"], "2026-12-02T11:00:00")
+            self.assertIsNone(stages["qc"])
+
+            runner = S.JobRunner(work / "runs")
+            cmd = runner.command("short-gps", {"from": "render", "final": True, "force": True}, work)
+            self.assertTrue(cmd[1].endswith("make_short.py"))
+            self.assertIn("--final", cmd)
+            self.assertNotIn("--force", cmd)          # make_short has no such flag
+
+            requests = work / "requests"
+            short = S.save_request({"kind": "short", "topic": "GPS"}, requests)
+            long = S.save_request({"kind": "long", "topic": "GPS"}, requests)
+            cmd = runner.request_command(short["id"], requests)
+            self.assertEqual(Path(cmd[cmd.index("--brief") + 1]), requests / short["id"] / "brief.json")
+            for bad in (long["id"], "../x", "nope", None):
+                with self.assertRaises(ValueError):
+                    runner.request_command(bad, requests)
+
+    @unittest.skipIf(sys.platform == "win32", "uses a POSIX shell")
+    def test_stop_ends_the_children_of_a_job(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner, mark = S.JobRunner(Path(tmp) / "runs"), Path(tmp) / "child-survived"
+            job = runner.start(["sh", "-c", f"(sleep 1; touch {mark}) & wait"], "x")
+            self.assertTrue(runner.stop(job))
+            runner.find(job)["proc"].wait(5)
+            time.sleep(1.3)
+            self.assertFalse(mark.exists())
 
     def test_one_job_at_a_time(self):
         with tempfile.TemporaryDirectory() as tmp:
