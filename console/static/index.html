@@ -70,15 +70,16 @@
             <label>Γλώσσα
               <select id="lang"><option value="el">Ελληνικά</option><option value="en">English</option></select>
             </label>
-            <label class="check"><input type="checkbox" id="force"> Ξανατρέξε και ό,τι είναι έτοιμο</label>
+            <label class="check" id="forceBox"><input type="checkbox" id="force"> Ξανατρέξε και ό,τι είναι έτοιμο</label>
+            <label class="check" id="finalBox" hidden><input type="checkbox" id="final"> Τελική ποιότητα 1080x1920, αφού εγκρίνεις το draft</label>
           </details>
         </div>
         <p id="notRunnable" class="muted" hidden></p>
 
-        <div id="logBox" hidden>
-          <h2 id="jobLabel">Τι γίνεται</h2>
-          <pre id="log" tabindex="0"></pre>
-        </div>
+      </div>
+      <div id="logBox" hidden>
+        <h2 id="jobLabel">Τι γίνεται</h2>
+        <pre id="log" tabindex="0"></pre>
       </div>
     </section>
   </div>
@@ -119,7 +120,7 @@
         <button class="primary">Αποθήκευση ιδέας</button>
         <span id="reqMsg" class="muted" role="status"></span>
       </div>
-      <p class="foot">Η ιδέα σώζεται στο <code>work/requests/</code>. Από εκεί συνεχίζεις τη ροή παραγωγής του επεισοδίου.</p>
+      <p class="foot">Η ιδέα σώζεται στο <code>work/requests/</code>. Ένα short ξεκινά με το «Φτιάξε draft» δίπλα στην ιδέα του. Για long-form συνεχίζεις τη ροή παραγωγής του επεισοδίου.</p>
     </form>
 
     <aside>

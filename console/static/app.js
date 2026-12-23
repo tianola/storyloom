@@ -4,6 +4,7 @@ const $ = (id) => document.getElementById(id);
 const STAGE_INFO = {
   script: ["Σενάριο", "Ελέγχει ότι το κείμενο στέκει πριν γίνει φωνή."],
   narration: ["Φωνή", "Φτιάχνει την αφήγηση."],
+  voice: ["Φωνή", "Αφήγηση και ακριβής χρόνος κάθε λέξης."],
   shots: ["Πλάνα", "Χωρίζει το κείμενο σε πλάνα."],
   captions: ["Υπότιτλοι", "Χρόνος ανά λέξη, υπότιτλοι, κίνηση στόματος."],
   lengths: ["Διάρκειες", "Πόσο κρατά κάθε σκηνή."],
@@ -17,7 +18,8 @@ const KIND_LABEL = { long: "Long-form", short: "Short-form" };
 const DEFAULT_LENGTH = { long: "480", short: "45" };
 const FIELD_LABEL = { kind: "Είδος", title: "Τίτλος", topic: "Θέμα", hook: "Hook", language: "Γλώσσα", length_s: "Διάρκεια (δευτ.)", notes: "Σημειώσεις" };
 
-let state = { episodes: [], requests: [], stages: [], job: null };
+let state = { episodes: [], requests: [], stages: [], short_stages: [], job: null };
+let optionsFor = null;
 let selected = null;
 let jobId = null;
 let logOffset = 0;
@@ -122,6 +124,13 @@ function renderRequests() {
     ul.replaceChildren(...state.requests.map((r) => {
       const li = el("li");
       li.append(el("span", "t", r.title), el("span", "m", `${KIND_LABEL[r.kind]} · ${when(r.created)}`));
+      if (r.kind === "short") {
+        const b = el("button", "", "Φτιάξε draft");
+        b.type = "button";
+        b.disabled = !!(state.job && state.job.running);
+        b.addEventListener("click", () => { showTab("production"); launch({ request: r.id }, "Φτιάχνεται το draft…"); });
+        li.append(b);
+      }
       return li;
     }));
     if (!state.requests.length) ul.append(el("li", "muted", "Καμία ακόμα. Φτιάξε μία από το «Νέο βίντεο» ή με τον βοηθό."));
@@ -159,10 +168,17 @@ function render() {
   renderEpisodes();
   renderRequests();
   renderDetail();
-  const from = $("from");
-  if (!from.options.length) {
-    from.append(new Option("Από το επόμενο που λείπει", ""), ...state.stages.map((s) => new Option(STAGE_INFO[s][0], s)));
+  const ep = state.episodes.find((e) => e.name === selected);
+  const short = !!ep && ep.builder === "short";
+  if (optionsFor !== selected) {
+    optionsFor = selected;
+    $("from").replaceChildren(new Option("Από το επόμενο που λείπει", ""),
+      ...(short ? state.short_stages : state.stages).map((s) => new Option(STAGE_INFO[s][0], s)));
+    $("final").checked = false;
+    if (short && ep.lang) $("lang").value = ep.lang;
   }
+  $("finalBox").hidden = !short;
+  $("forceBox").hidden = short;
 }
 
 async function refresh() {
@@ -174,20 +190,23 @@ async function refresh() {
   render();
 }
 
-async function startJob(dry) {
-  const opts = { episode: selected, dry_run: dry, force: $("force").checked, lang: $("lang").value };
+function startJob(dry) {
+  const opts = { episode: selected, dry_run: dry, force: $("force").checked, lang: $("lang").value, final: $("final").checked };
   if ($("from").value) opts.from = $("from").value;
+  return launch(opts, dry ? "Τι θα τρέξει" : "Τρέχει…");
+}
+
+async function launch(opts, label) {
+  $("logBox").hidden = false;
   try {
     const { id } = await api("/api/jobs", opts);
     jobId = id;
     logOffset = 0;
     $("log").textContent = "";
-    $("logBox").hidden = false;
-    $("jobLabel").textContent = dry ? "Τι θα τρέξει" : "Τρέχει…";
+    $("jobLabel").textContent = label;
     clearInterval(poll);
     poll = setInterval(tail, 1500);
   } catch (e) {
-    $("logBox").hidden = false;
     $("jobLabel").textContent = e.message;
   }
   refresh();

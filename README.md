@@ -39,6 +39,10 @@ python -m storyloom.cli smoke --mode short --word-timing work/<ep>/word_timing-e
 python -m storyloom.cli qc    --mode long  --video work/<ep>/<master>.mp4 `
   --word-timing work/<ep>/word_timing-en.json
 python tools/make_episode.py --episode work/canada-ai-cyber-fern --dry-run
+
+# short σε οποιοδήποτε θέμα: σενάριο από δωρεάν LLM, φωνή, 3D σκηνές, captions, ήχος, QC
+python tools/make_short.py --topic "Why GPS needs relativity"        # draft 540x960
+python tools/make_short.py --episode work/short-<slug> --final       # 1080x1920, αφού εγκριθεί το draft
 ```
 
 ## Develop

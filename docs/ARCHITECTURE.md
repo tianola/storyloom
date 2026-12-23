@@ -17,7 +17,8 @@ render backends (υπάρχοντα, δουλεύουν):
   long-form  tools/blender/ + tools/rollout_render.py + tools/assemble_episode.py
              orchestrated από tools/make_episode.py, contract workflow/stage_contract.py,
              house style workflow/style.json (accent cross-check με τον πυρήνα)
-  short-form storyloom.render (Pillow/ffmpeg) για draft/smoke· ίδιο plan/QC
+  short-form tools/make_short.py: ίδια 3D σκηνικά με το long-form σε κάθετο καμβά (profiles short, short-draft),
+             captions_v3, sound_v3, storyloom.qc· storyloom.render (Pillow/ffmpeg) μένει για smoke
 ```
 
 ## Γιατί έτσι

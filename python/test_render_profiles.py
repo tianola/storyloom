@@ -47,6 +47,14 @@ class FullProfile(unittest.TestCase):
                          {"width": 1280, "height": 720, "fps": 30})
         self.assertEqual(P.cost_tag(draft, CONTRACT), "1280x720-draft")
 
+    def test_the_short_profiles_are_vertical_and_the_final_is_the_shorts_canvas(self):
+        import json
+        canvas = json.loads((ROOT / "storyloom" / "config.json").read_text(encoding="utf-8"))["modes"]["short"]["canvas"]
+        self.assertEqual(list(P.resolve_profile("short")["resolution"]), canvas)
+        draft = P.resolve_profile("short-draft")
+        self.assertEqual(draft["resolution"], (540, 960))
+        self.assertLess(draft["taa_samples"], P.resolve_profile("short")["taa_samples"])
+
     def test_an_unknown_profile_or_override_is_refused(self):
         with self.assertRaises(ValueError):
             P.resolve_profile("turbo")

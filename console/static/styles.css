@@ -125,3 +125,5 @@ pre { background: #090909; border: 1px solid var(--line); border-radius: var(--r
   .path .state { grid-column: 2; text-align: left; }
   .brief dl { grid-template-columns: 1fr; }
 }
+
+[hidden] { display: none !important; }

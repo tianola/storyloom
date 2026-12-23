@@ -4,7 +4,7 @@
 Standard library only. Binds to 127.0.0.1. It does four things:
   - lists episodes under work/ and shows each make_episode stage from qc/make-episode.json;
   - saves a request (long-form or short-form) as work/requests/<id>/brief.json;
-  - runs tools/make_episode.py as a job, one at a time, with a live log;
+  - runs tools/make_episode.py (long) or tools/make_short.py (short) as a job, one at a time, with a live log;
   - chats with a free LLM (OmniRoute on localhost, then Ollama) and turns a decided idea into a request.
 
 Nothing here calls a paid API. The chat never starts a job by itself.
@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import threading
@@ -31,6 +32,7 @@ RUNS = ROOT / "console" / "runs"
 STATIC = Path(__file__).resolve().parent / "static"
 
 STAGES = ["script", "narration", "shots", "captions", "lengths", "plan", "ingest", "render", "assemble", "qc"]
+SHORT_STAGES = ["script", "voice", "plan", "render", "assemble", "qc"]      # tools/make_short.py
 KINDS = {"long": "Long-form", "short": "Short-form"}
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 
@@ -66,6 +68,25 @@ def llm_backends(env=None):
 
 # ---------------------------------------------------------------- episodes
 
+def python_for_jobs():
+    """The project's venv when it is there: the voice, scipy and Pillow live in it, not in the system Python."""
+    for name in ("Scripts/python.exe", "bin/python"):
+        if (ROOT / ".venv" / name).is_file():
+            return str(ROOT / ".venv" / name)
+    return sys.executable
+
+
+def is_short(folder):
+    """True for a folder tools/make_short.py owns (the older work/shorts-vNN have their own scripts)."""
+    return folder.name.startswith("short-") and (folder / "brief.json").is_file()
+
+
+def short_stages(state):
+    """Latest finish of each short stage over languages and draft/final (keys are stage:lang[:profile])."""
+    return [{"id": s, "finished": max((r.get("finished") or "" for k, r in state.items() if k.split(":")[0] == s),
+                                      default="") or None} for s in SHORT_STAGES]
+
+
 def slugify(text):
     text = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return text[:48].strip("-")
@@ -89,6 +110,13 @@ def scan_episodes(work=None):
         is_episode = state is not None or (d / "script").is_dir() or (d / "storyboard.json").exists()
         kind = "short" if d.name.startswith("shorts-") or "short" in d.name else "long"
         if not is_episode and kind != "short":
+            continue
+        if is_short(d):
+            log = d / "qc" / "make-short.json"
+            rows.append({"name": d.name, "kind": "short", "stages": short_stages(_read_json(log) or {}),
+                         "touched": max(f.stat().st_mtime for f in (log, d) if f.exists()), "runnable": True,
+                         "builder": "short", "lang": (_read_json(d / "brief.json") or {}).get("language"),
+                         "has_storyboard": any(d.glob("storyboard*.json"))})
             continue
         state = state or {}
         stages = [{"id": s, "finished": (state.get(s) or {}).get("finished")} for s in STAGES]
@@ -159,7 +187,17 @@ class JobRunner:
         work = Path(work or WORK)
         if not SLUG_RE.match(episode or "") or not (work / episode).is_dir():
             raise ValueError("unknown episode")
-        cmd = [sys.executable, str(ROOT / "tools" / "make_episode.py"), "--episode", str(work / episode)]
+        if is_short(work / episode):
+            cmd = [python_for_jobs(), str(ROOT / "tools" / "make_short.py"), "--episode", str(work / episode)]
+            if opts.get("lang") in ("el", "en"):
+                cmd += ["--lang", opts["lang"]]
+            if opts.get("from") in SHORT_STAGES:
+                cmd += ["--from", opts["from"]]
+            for flag in ("final", "dry_run"):
+                if opts.get(flag):
+                    cmd.append("--" + flag.replace("_", "-"))
+            return cmd
+        cmd = [python_for_jobs(), str(ROOT / "tools" / "make_episode.py"), "--episode", str(work / episode)]
         if opts.get("lang") in ("el", "en"):
             cmd += ["--lang", opts["lang"]]
         if opts.get("dry_run"):
@@ -173,6 +211,16 @@ class JobRunner:
             cmd.append("--force")
         return cmd
 
+    def request_command(self, request, requests_dir=None):
+        """A saved short request -> the draft of it. A long request still needs its script written first."""
+        path = Path(requests_dir or REQUESTS) / str(request) / "brief.json"
+        brief = _read_json(path) if SLUG_RE.match(request or "") else None
+        if not isinstance(brief, dict):
+            raise ValueError("unknown request")
+        if brief.get("kind") != "short":
+            raise ValueError("Μόνο τα short τρέχουν κατευθείαν από αίτημα")
+        return [python_for_jobs(), str(ROOT / "tools" / "make_short.py"), "--brief", str(path)]
+
     def start(self, cmd, label):
         with self.lock:
             if self.current and self.current["proc"].poll() is None:
@@ -182,6 +230,7 @@ class JobRunner:
             log_path = self.runs / f"{job_id}.log"
             log = open(log_path, "wb")
             proc = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                                    start_new_session=os.name != "nt",
                                     env={**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"})
             self.current = {"id": job_id, "label": label, "cmd": cmd, "proc": proc, "log": log, "path": log_path,
                             "started": time.time()}
@@ -206,7 +255,11 @@ class JobRunner:
     def stop(self, job_id):
         job = self.find(job_id)
         if job and job["proc"].poll() is None:
-            job["proc"].terminate()
+            # the job's own children too: a Blender left running would write into the next job's files
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/T", "/F", "/PID", str(job["proc"].pid)], capture_output=True)
+            else:
+                os.killpg(job["proc"].pid, signal.SIGTERM)
             return True
         return False
 
@@ -332,7 +385,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/state":
             return self._send(200, {"episodes": scan_episodes(), "requests": list_requests(),
                                     "job": JOBS.describe(JOBS.current) if JOBS.current else None,
-                                    "jobs": [JOBS.describe(j) for j in JOBS.history[:10]], "stages": STAGES})
+                                    "jobs": [JOBS.describe(j) for j in JOBS.history[:10]], "stages": STAGES,
+                                    "short_stages": SHORT_STAGES})
         if path == "/api/ai":
             return self._send(200, {"backends": ai_status()})
         m = re.match(r"^/api/jobs/([0-9-]+)$", path)
@@ -354,6 +408,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/api/requests":
                 return self._send(200, save_request(data))
+            if path == "/api/jobs" and data.get("request"):
+                return self._send(200, {"id": JOBS.start(JOBS.request_command(data["request"]), data["request"])})
             if path == "/api/jobs":
                 cmd = JOBS.command(data.get("episode"), data)
                 label = f"{data['episode']}" + (" (dry run)" if data.get("dry_run") else "")
