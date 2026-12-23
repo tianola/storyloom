@@ -49,11 +49,6 @@ def norm_token(word: str) -> str:
     return word.strip().lower().strip(".,!?;:\"'()[]")
 
 
-def content_words(script: str) -> list[str]:
-    return [t for t in (norm_token(w) for w in script.split())
-            if t and t not in FUNCTION_WORDS]
-
-
 def is_number_word(token: str) -> bool:
     return bool(re.search(r"\d", token)) or token in {
         "zero", "one", "two", "three", "four", "five", "six",

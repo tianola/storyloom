@@ -129,28 +129,6 @@ def check(words, duration_s, thresholds=DEFAULT):
     return gate(measure(words, duration_s), thresholds)
 
 
-def bind_events(lines):
-    """Verify every storyboard line's trigger word binds to an exact mark.
-
-    lines: [{"id", "trigger_word", "words": [[w, a, b], ...]}, ...]
-    Returns event list; raises ValueError on a missing trigger. Multiple
-    occurrences bind to the first (make.py load_lines behaviour) and are
-    reported in 'trigger_occurrences' so ambiguity is visible, not silent.
-    """
-    events = []
-    for ln in lines:
-        trig = ln["trigger_word"].lower()
-        hits = [w for w in ln["words"]
-                if w[0].strip('.,:;?"').lower() == trig]
-        if not hits:
-            raise ValueError(f"{ln['id']}: trigger word {ln['trigger_word']!r} "
-                             f"not found in line words")
-        events.append({"line_id": ln["id"], "trigger_word": ln["trigger_word"],
-                       "trigger_at_s": hits[0][1],
-                       "trigger_occurrences": len(hits)})
-    return events
-
-
 # ---------- input loaders ----------
 
 def load_timing(path, duration_s=None):

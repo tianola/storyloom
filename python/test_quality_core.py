@@ -23,8 +23,8 @@ def _measured(**over):
             "loudness": {"lufs_i": -14.1, "true_peak_dbtp": -1.4},
             "word_sync": {"median_dist_s": 0.025, "within_0_3_pct": 100.0, "words": 237},
             "audio_channels": 2, "audio_sample_rate": 48000, "subtitle_streams": 1,
-            "hook": {"events_first_6s": 2, "events_first_12s": 4, "first_event_t": 2.1},
-            "color": {"saturation_mean": 0.2, "black_clip_pct": 10.0, "white_clip_pct": 0.5}}
+            "hook": {"events_first_6s": 3, "events_first_12s": 5, "first_event_t": 2.1},
+            "color": {"saturation_mean": 0.2, "black_clip_pct": 1.0, "white_clip_pct": 0.5}}
     base.update(over)
     return base
 

@@ -82,13 +82,6 @@ class Scene:
             self._cache[key] = builder()
         return self._cache[key]
 
-    def _composite(self, layer, xy=(0, 0)):
-        # base stays RGB: ImageDraw "RGBA" blending needs an RGB target,
-        # otherwise alpha is stored then dropped by convert("RGB") and
-        # every translucent glow turns opaque (first stills proved it)
-        if self._img is not None:
-            self._img.paste(layer, xy, layer)
-
     def _soft_shadow(self, cx, cy, rw, rh, alpha=120):
         if self._img is not None:
             self.finisher.soft_shadow(self._img, cx, cy, rw, rh, alpha)

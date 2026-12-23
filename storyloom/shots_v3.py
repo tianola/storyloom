@@ -23,7 +23,7 @@ object), so v3 demands *more* setup changes than REA's hard-cut median.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 import statistics as st
 
 SCALES = ["ECU", "CU", "MS", "WS", "XWS", "MACRO", "DIAGRAM"]
@@ -286,7 +286,3 @@ def validate(shots, duration_s, still_pct=0.0, max_still_s=0.0,
              "rendered proof: frames 4s apart must differ in >=20% of "
              "pixels (v2 measured 7.95% median)")
     return all(g.passed for g in G), G, m
-
-
-def shots_to_dicts(shots):
-    return [asdict(s) for s in shots]

@@ -243,28 +243,6 @@ def wer(reference, hypothesis):
     return round(prev[-1] / len(ref) * 100, 2)
 
 
-def bind_events(lines):
-    """Επαλήθευση word-lock: κάθε trigger word δένεται σε exact mark.
-
-    lines: [{"id", "trigger_word", "words": [[w, a, b], ...]}, ...]
-    Missing trigger → ValueError (ποτέ guessed timing). Πολλαπλές
-    εμφανίσεις δένονται στην πρώτη και αναφέρονται (ambiguity ορατή).
-    """
-    events = []
-    for ln in lines:
-        trig = ln["trigger_word"].lower()
-        hits = [w for w in ln["words"]
-                if w[0].strip('.,:;?"').lower() == trig]
-        if not hits:
-            raise ValueError(f"{ln['id']}: trigger word "
-                             f"{ln['trigger_word']!r} not found in line words")
-        events.append({"line_id": ln["id"],
-                       "trigger_word": ln["trigger_word"],
-                       "trigger_at_s": hits[0][1],
-                       "trigger_occurrences": len(hits)})
-    return events
-
-
 # ---------- input loaders (ίδια formats με v2) ----------
 
 def load_timing(path, duration_s=None):

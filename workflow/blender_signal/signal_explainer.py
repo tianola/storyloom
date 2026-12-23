@@ -360,11 +360,6 @@ def explode(obj, dx, dy, dz, drot=(0, 0, 0), f0=8, f1=52):
     key(obj, f1, loc1, rot1)
     key(obj, FRAME_END, (loc1[0], loc1[1], loc1[2] + 0.035), rot1)
 
-def _mark_animated(S, obj):
-    for p in S.parts:
-        if p['name'] == obj.name:
-            p['animated'] = True
-
 # ------------------------------------------------------------ signal pieces
 def add_wavefront_shells(S, centre, radii=(0.45, 0.85, 1.30, 1.80),
                          accent=False, expand=True):

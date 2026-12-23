@@ -7,12 +7,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from storyloom import config as config_mod  # noqa: E402
 from storyloom.wifi import Scene, load_episode  # noqa: E402
+from toolchain import require_file  # noqa: E402
 
 EP = Path(__file__).resolve().parents[1] / "work" / "wifi-sensing"
 
 
+def _episode():
+    require_file(EP / "vo" / "word_marks-en.json", "the Wi-Fi voice timing")
+    return load_episode(EP)
+
+
 def test_episode_loads_with_trigger_on_real_word():
-    board, lines, words, duration = load_episode(EP)
+    board, lines, words, duration = _episode()
     assert len(lines) == 25 and len(words) == 237
     assert 60 <= duration <= 90
     for line in lines:
@@ -26,7 +32,7 @@ def test_episode_loads_with_trigger_on_real_word():
 
 def test_frame_renders_anchor_canvas():
     mode = config_mod.mode("short")
-    board, lines, words, duration = load_episode(EP)
+    board, lines, words, duration = _episode()
     scene = Scene(mode, lines)
     img = scene.frame(2.5, mode.canvas)
     assert img.size == (1080, 1920)
@@ -44,7 +50,7 @@ def test_storyboard_declares_every_line():
 def test_clean_frame_and_soft_captions(tmp_path):
     from storyloom.wifi import _captions_srt
     mode = config_mod.mode("short")
-    board, lines, words, duration = load_episode(EP)
+    board, lines, words, duration = _episode()
     scene = Scene(mode, lines)
     img = scene.frame(35.0, (1080, 1920), clean=True)
     assert img.size == (1080, 1920)

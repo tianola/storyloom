@@ -334,13 +334,6 @@ def material_xray_shell(name, color=(0.55, 0.8, 1.0), mix_factor=0.5):
 # Primitive helpers
 # ---------------------------------------------------------------------------
 
-def _link_and_select(obj):
-    bpy.context.scene.collection.objects.link(obj)
-    bpy.context.view_layer.objects.active = obj
-    obj.select_set(True)
-    return obj
-
-
 def add_sphere(name, location, radius, material=None, segments=32):
     bpy.ops.mesh.primitive_uv_sphere_add(
         segments=segments, radius=radius, location=location)

@@ -175,9 +175,12 @@ def prose_files():
 
     docs/ also holds specs and plans written in English for other agents; requiring Greek in
     them would fail the wrong files, so an English file is out of scope rather than a defect.
+    docs/archive/ holds dated reports kept as they were written, so it is out of scope too.
     """
     out = []
     for path in sorted((ROOT / "docs").rglob("*.md")):
+        if (ROOT / "docs" / "archive") in path.parents:
+            continue
         text = path.read_text(encoding="utf-8", errors="replace")
         if re.search("[\u0370-\u03ff]", text):
             out.append(path)

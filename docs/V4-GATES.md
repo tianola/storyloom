@@ -58,7 +58,7 @@ Scope εφαρμογής: **μόνο Wi-Fi proof** μέχρι κρίση Θαν�
 | `M4-SFX-SOURCE` | physical source: registered object + φυσική δράση + cause `physical_action` |
 | `M4-SFX-SOURCE-ABSENT` | το source object παρόν στη σκηνή |
 | `M4-MUSIC-TURN` | meaning turn from≠to + cause `meaning_turn` + ταιριαστό meaning kind |
-| `M4-MUSIC-NO-CHANGE` | πραγματική αλλαγή παραμέτρου from≠to |
+| `M4-MUSIC-NO-CHANGE` | πραγματική αλλαγή παραμέτρου `from≠to` |
 | `M4-SHOT-PURPOSE` / `M4-SUBJECT-ABSENT` | shot purpose με ταιριαστό meaning· subject παρόν |
 | `M4-VISUAL-TRANSFORMATION` / `M4-VISUAL-NO-CHANGE` | transformation enum· πραγματικό object delta |
 | `M4-NOOP-EVENT` | κανένα event που δεν αλλάζει τίποτα |
@@ -127,7 +127,7 @@ manifest ήταν καθαρό. Αυτό κλείνει το κενό «καθα
 | Gate v3 | v4 | Λόγος |
 |---|---|---|
 | cue_gap_max 4,5s (ελάχιστη πυκνότητα) | **καταργείται** → max gap ≤12s + κάθε κενό >6s δηλωμένη σιωπή | γέννησε 5 ui_tick gap-fillers χωρίς γεγονός (audit) |
-| events_per_min_min 15 | **καταργείται** → events/min ≤13,2 (max) | μπουκωμα: 30 cues/73s, στοιβαγμένα triggers |
+| events_per_min_min 15 | **καταργείται** → events/min ≤13,2 (max) | μπούκωμα: 30 cues/73s, στοιβαγμένα triggers |
 | onset_rate_min 1,0/s | **καταργείται** ως density floor | μετρούσε ποσότητα, όχι αιτία· bed/φωνή δίνουν onsets |
 | camera 100%, cuts 6–20/min, scenes ≥20/min | locked κάμερα νόμιμη· 4 moves + 8 cuts με αιτία· still ≤8%, max still ≤0,8s (REA) | κίνηση από μηχανισμό, όχι από κάμερα-μετρονόμο |
 | labels ≤24/min | label μόνο όταν ονομάζει ορατό πράγμα· αρίθμηση καταργείται | 12/25 labels επαναλάμβαναν captions (audit) |
