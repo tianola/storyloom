@@ -284,16 +284,16 @@ class ProjectWide(unittest.TestCase):
                 self.assertEqual(rep["beats"], len(json.loads(
                     (ROOT / "work" / name / "storyboard.json").read_text(encoding="utf-8"))["beats"]))
 
-    def test_jensen_huang_and_the_light_machine_pass(self):
-        for name in ("jensen-huang", "the-light-machine"):
+    def test_the_recut_episodes_pass(self):
+        for name in ("jensen-huang", "the-light-machine", "semmelweis-pilot"):
             with self.subTest(episode=name):
                 self.assertTrue(self.episode_report(name)["passed"])
 
     def test_the_rejected_cut_and_the_unreplanned_episodes_fail(self):
-        # ask-chatgpt is the cut the owner rejected; euv-machine and the pilot predate
-        # the gate and are full of held views. Their dead cuts are real findings, not
+        # ask-chatgpt is the cut the owner rejected; euv-machine predates the gate and
+        # is full of held views. The Semmelweis pilot was re-cut for v6 and now passes. Their dead cuts are real findings, not
         # gate noise: every one is a held shot with nothing landing after it.
-        for name in ("ask-chatgpt", "euv-machine", "semmelweis-pilot"):
+        for name in ("ask-chatgpt", "euv-machine"):
             with self.subTest(episode=name):
                 rep = self.episode_report(name)
                 self.assertFalse(rep["passed"])
