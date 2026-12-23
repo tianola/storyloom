@@ -19,6 +19,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import webbrowser
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -371,12 +372,35 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"error": "not found"})
 
 
+class ConsoleServer(ThreadingHTTPServer):
+    # On Windows SO_REUSEADDR lets a second process bind a port that is already
+    # in use, so the console would share it silently with another app.
+    allow_reuse_address = False
+
+
+def bind_free(start, tries=100, host="127.0.0.1"):
+    """Serves on the first free port from `start`. Raises OSError when none of `tries` ports is free."""
+    for port in range(start, start + tries):
+        try:
+            return ConsoleServer((host, port), Handler)
+        except OSError:
+            continue
+    raise OSError(f"no free port in {start}-{start + tries - 1}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=8765, help="first port to try; the next free one is used")
+    ap.add_argument("--open", action="store_true", help="open the browser on the port that was bound")
     args = ap.parse_args()
-    httpd = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"Storyloom console: http://127.0.0.1:{args.port}/")
+    httpd = bind_free(args.port)
+    port = httpd.server_address[1]
+    url = f"http://127.0.0.1:{port}/"
+    if port != args.port:
+        print(f"Port {args.port} is taken, using {port}.")
+    print(f"Storyloom console: {url}")
+    if args.open:
+        threading.Timer(0.5, webbrowser.open, [url]).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

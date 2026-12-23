@@ -102,6 +102,18 @@ class ConsoleTests(unittest.TestCase):
         self.assertIsNone(S.extract_brief("```brief\n{nope}\n```"))
         self.assertIsNone(S.extract_brief("plain"))
 
+    def test_bind_free_skips_a_taken_port(self):
+        first = S.bind_free(18700)
+        try:
+            taken = first.server_address[1]
+            second = S.bind_free(taken)
+            try:
+                self.assertGreater(second.server_address[1], taken)
+            finally:
+                second.server_close()
+        finally:
+            first.server_close()
+
     def test_http_serves_page_and_refuses_foreign_origin(self):
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), S.Handler)
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
