@@ -18,6 +18,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
+sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 
 import eleven  # noqa: E402
@@ -186,6 +187,25 @@ class Takes(Calls):
         e.create_take(LINES, V4)
         self.assertEqual(len(calls), 1)
 
+    def test_late_timing_neither_clips_a_line_nor_delays_its_first_word(self):
+        """Measured on real takes: the full stop holds the pause and the next word is marked up to 0.3 s
+        after it is heard, so cutting between the two marks cut into the word."""
+        answer = take_answer()
+        times = answer["alignment"]
+        starts, ends = times["character_start_times_seconds"], times["character_end_times_seconds"]
+        for line in LINES[1:]:
+            i = "".join(times["characters"]).index(line)
+            ends[i - 2] = starts[i - 1] = starts[i] + 0.12      # the full stop, then the space
+            ends[i - 1] = starts[i] = starts[i] + 0.18
+            ends[i] = max(ends[i], starts[i])
+        e, _ = self.engine([answer])
+        e.sample_rate = 48000
+        for i, (pcm, moved) in enumerate(e.create_take(LINES, V4)):
+            loud = np.flatnonzero(np.abs(pcm) > 0.05) / 48000
+            self.assertAlmostEqual(loud[-1] - loud[0], 0.6, delta=0.03)          # the whole line is there
+            self.assertAlmostEqual(moved["character_start_times_seconds"][0], loud[0], delta=0.03)
+            self.assertLess(np.abs(pcm[:480]).max(), 0.01)
+
     def test_a_take_without_timing_cannot_be_cut(self):
         e, _ = self.engine([dict(take_answer(), alignment=None)])
         e.sample_rate = 48000
@@ -217,6 +237,27 @@ class Takes(Calls):
             marks = eleven.word_marks(u["text"], timing["alignment"])
             self.assertEqual([w for w, _, _ in marks], u["text"].split())
             self.assertLessEqual(marks[-1][2], u["samples"] / 48000 + 0.001)
+
+    def test_exact_word_times_need_no_onnx(self):
+        """word_marks.py used to stop at the missing package before it looked at who spoke."""
+        import word_marks
+        e, _ = self.engine([take_answer()])
+        film = Path(self.tmp.name) / "film"
+        request = {"voice": V4, "speed": 1.0, "utterances": [
+            {"id": f"u{i:03d}", "text": t.split("] ")[-1], "spoken": t, "take": 1} for i, t in enumerate(LINES, 1)]}
+        (film / "script").mkdir(parents=True)
+        (film / "script" / "narration-request-en.json").write_text(json.dumps(request), encoding="utf-8")
+
+        def cloud(cache, rate):
+            e.sample_rate = rate
+            return e
+        with mock.patch.object(narrate, "eleven_engine", cloud), mock.patch.dict(sys.modules, {"onnx": None}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            narrate.write_manifest(narrate.synthesize(request, film / "vo", narrate.NoLocalEngine()),
+                                   film / "vo" / "manifest-en.json")
+            self.assertEqual(word_marks.main(["--episode", str(film)]), 0)
+        marks = json.loads((film / "vo" / "word_marks-en.json").read_text(encoding="utf-8"))
+        self.assertEqual([len(m["words"]) for m in marks.values()], [2, 1, 3])
 
     def test_only_a_voice_that_reads_in_takes_may_be_given_one(self):
         request = {"voice": VOICE, "speed": 1.0, "utterances": [{"id": "u001", "text": "Bad air.", "take": 1}]}

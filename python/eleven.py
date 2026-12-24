@@ -11,7 +11,7 @@ did not change. The character alignment ElevenLabs returns is kept next to each 
 `<id>.align.json`; word_marks.py turns it into exact word and mouth timings.
 
 A model that carries its tone from sentence to sentence reads several lines in one take
-(`create_take`), and the take is cut at the quietest instant between two lines.
+(`create_take`), and the take is cut in the pause between two lines.
 """
 import base64
 import hashlib
@@ -124,7 +124,10 @@ class ElevenEngine:
             partial = path.with_name(f"{path.name}.{os.getpid()}.tmp")
             partial.write_text(json.dumps(data), encoding="utf-8")
             os.replace(partial, path)
-        return decode(base64.b64decode(data["audio_base64"]), spec, self.sample_rate), data.get("alignment")
+        pcm, alignment = decode(base64.b64decode(data["audio_base64"]), spec, self.sample_rate), data.get("alignment")
+        if alignment and spec["late_words"]:
+            alignment = settle(pcm, alignment, self.sample_rate)
+        return pcm, alignment
 
 
 def decode(raw, spec, rate):
@@ -138,8 +141,31 @@ def decode(raw, spec, rate):
     return numpy.frombuffer(raw, dtype="<i2").astype(numpy.float32) / 32767.0
 
 
+def silences(pcm, rate, shortest):
+    """[(start, end)] in seconds of the silences of at least `shortest` that have sound after them."""
+    hop = max(1, int(rate * 0.005))
+    n = len(pcm) // hop
+    level = 10 * numpy.log10((pcm[: n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12)
+    edges = numpy.flatnonzero(numpy.diff(numpy.concatenate([[False], level < SILENT_DB, [False]]).astype(int)))
+    return [(a * hop / rate, b * hop / rate) for a, b in zip(edges[::2], edges[1::2])
+            if (b - a) * hop / rate >= shortest and b < n]
+
+
+def settle(pcm, alignment, rate):
+    """The timing with every word that follows a pause moved to where the sound comes back. eleven_v4
+    places most of those words within 0.05 s and some 0.1 to 0.3 s late (31 pauses measured)."""
+    chars, starts = alignment["characters"], list(alignment["character_start_times_seconds"])
+    ends = [min(t, len(pcm) / rate) for t in alignment["character_end_times_seconds"]]
+    words = [i for i, c in enumerate(chars) if not c.isspace() and (i == 0 or chars[i - 1].isspace())]
+    for begin, back in silences(pcm, rate, WORD_GAP):
+        i = next((i for i in words if starts[i] > begin), None)
+        if i is not None and back < starts[i] <= back + LATE_MAX:
+            starts[i] = round(back, 3)
+    return dict(alignment, character_start_times_seconds=starts, character_end_times_seconds=ends)
+
+
 def split_take(pcm, alignment, lines, rate):
-    """[(pcm, alignment)] per line of a take, cut at the quietest instant between two lines."""
+    """[(pcm, alignment)] per line of a take, cut in the middle of the pause between two lines."""
     chars = alignment["characters"]
     starts, ends = alignment["character_start_times_seconds"], alignment["character_end_times_seconds"]
     said, spans, at = "".join(chars), [], 0
@@ -151,17 +177,14 @@ def split_take(pcm, alignment, lines, rate):
             raise RuntimeError(f"the take's timing does not contain the line {line!r}")
         spans.append((i, i + len(line)))
         at = i + len(line)
-    hop = max(1, int(rate * 0.01))
+    quiet = silences(pcm, rate, 0.03)
     cuts = [0]
-    for (_, end), (begin, _) in zip(spans, spans[1:]):
-        a, b = int(ends[end - 1] * rate), int(starts[begin] * rate)
-        if b - a >= 3 * hop:
-            n = (b - a) // hop
-            level = (pcm[a:a + n * hop].reshape(n, hop) ** 2).mean(axis=1)
-            quiet = numpy.flatnonzero(level <= level.min() * 2 + 1e-9)
-            cuts.append(a + int(quiet[len(quiet) // 2]) * hop + hop // 2)
-        else:
-            cuts.append((a + b) // 2)
+    for (first, end), (begin, _) in zip(spans, spans[1:]):
+        letter = next((i for i in range(end - 1, first, -1) if chars[i].isalnum()), end - 1)
+        a, b = starts[letter], max(starts[begin], starts[letter])
+        between = [(min(y, b) - max(x, a), max(x, a), min(y, b)) for x, y in quiet if x < b and y > a]
+        _, x, y = max(between, default=(0, ends[letter], b))
+        cuts.append(int((x + y) / 2 * rate))
     cuts.append(len(pcm))
     out = []
     for (i, j), a, b in zip(spans, cuts, cuts[1:]):
@@ -192,6 +215,8 @@ MAX_PAUSE = 0.4    # s: a longer silence inside a line is cut down to this (v3 d
 EDGE = (0.05, 0.12)  # s kept before the first and after the last sound
 TAKE_EDGE = 0.3      # s of the voice's own pause kept on each side of a cut inside a take
 SILENT_DB = -45.0
+WORD_GAP = 0.12      # s: a silence this long is a pause between words, not a stop inside one
+LATE_MAX = 0.35      # s a word may be late and still be the one that follows the pause
 
 
 def tighten(pcm, alignment, rate, max_pause=MAX_PAUSE, edge=EDGE):

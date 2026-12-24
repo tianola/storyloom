@@ -21,10 +21,12 @@ KOKORO_RATE = 24000
 
 # What the Starter plan returns best for each model, and what the model takes. eleven_v3 stays on the
 # 24 kHz PCM its episodes were recorded with. MP3 at 44.1 kHz keeps the breath and the s sounds above
-# 12 kHz that 24 kHz cannot hold; it is decoded to `rate`.
+# 12 kHz that 24 kHz cannot hold; it is decoded to `rate`. `late_words`: eleven.settle corrects the timing.
 MODELS = {
-    "eleven_v3": {"format": "pcm_24000", "rate": 24000, "speed": True, "settings": {"stability": 0.5}, "takes": False},
-    "eleven_v4": {"format": "mp3_44100_128", "rate": 48000, "speed": False, "settings": None, "takes": True},
+    "eleven_v3": {"format": "pcm_24000", "rate": 24000, "speed": True, "settings": {"stability": 0.5}, "takes": False,
+                  "late_words": False},
+    "eleven_v4": {"format": "mp3_44100_128", "rate": 48000, "speed": False, "settings": None, "takes": True,
+                  "late_words": True},
 }
 
 
