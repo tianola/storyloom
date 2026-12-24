@@ -111,7 +111,8 @@
       },
       "cta": "as a scene, never a card",
       "builder": {
-        "script_wpm": 150,
+        "script_wpm": 174,
+        "script_wpm_basis": "measured on Mark (eleven_v4), 2026-12-24: 38 words in a 13.07 s short, pauses and tail included. The voice alone is at 208",
         "script_words_tolerance": 0.25,
         "line_words": [
           3,
