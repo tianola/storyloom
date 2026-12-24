@@ -42,6 +42,10 @@ media/texts/
 .env
 .env.*
 
+# the sound pack: made from licensed instrument libraries, and this repository is public.
+# workflow/sound_pack.json lists every file with its checksum; storyloom/sound_pack.py checks them
+assets/sound-pack/
+
 # downloaded CC0 assets (tools/fetch_assets.py fetches them again from workflow/assets.json)
 assets/polyhaven/*
 !assets/polyhaven/manifest.json

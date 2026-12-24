@@ -358,7 +358,7 @@
  },
  "words_per_second": {
   "el": 2.39,
-  "en": 2.36
+  "en": 2.5
  },
  "_number_words_el_note": "Greek μια/μία/ένα/ένας are also the indefinite article (a/an); counting them as numbers put 35% of sentences in the numeric bucket. They are excluded; the spelled-out thousands/hundreds still count."
 }

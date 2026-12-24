@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/edit.cutlist, like sound_design
 
 from speech_numbers import find_digits, spell_number  # noqa: E402
+from workflow.voices import ENGLISH_VOICE, rate_of  # noqa: E402
 
 SYMBOLS = re.compile(r"[$%&@#=+*/<>~^]|\d")
 MODEL_NAME = re.compile(r"\b[A-Z]{1,6}\d+[A-Za-z]*\b")
@@ -140,7 +141,6 @@ def read_cast(episode):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-ENGLISH_VOICE = re.compile(r"[ab][fm]_[a-z0-9_]{1,31}|eleven:[A-Za-z0-9]{16,32}")   # Kokoro English or ElevenLabs
 
 
 def check_cast(lines, cast, dramatisation, verified, add):
@@ -148,7 +148,7 @@ def check_cast(lines, cast, dramatisation, verified, add):
     person's mouth says what it rests on (verified claims) and that its words are imagined."""
     for name, entry in cast.items():
         if not isinstance(entry, dict) or not ENGLISH_VOICE.fullmatch(str(entry.get("voice", ""))):
-            add("error", "cast", None, f"cast.json: {name} needs an English Kokoro voice (af_/am_/bf_/bm_) or eleven:<voice_id>")
+            add("error", "cast", None, f"cast.json: {name} needs an English Kokoro voice (af_/am_/bf_/bm_) or eleven:<voice_id>[@<model>]")
     for uid, line in lines.items():
         who = line["speaker"]
         if who == NARRATOR:
@@ -688,7 +688,9 @@ def check_language_variant(episode, script, words, seconds, lang, add, file_lang
     else:
         request_path = episode / "script" / f"narration-request{suffix}.json"
         request = json.loads(request_path.read_text(encoding="utf-8")) if request_path.exists() else {}
-        expected_voice, expected_rate = request.get("voice"), 24000
+        expected_voice = request.get("voice")
+        voices = [u.get("voice") or expected_voice for u in request.get("utterances") or []]
+        expected_rate = min((rate_of(v) for v in voices if v), default=24000)
     manifest_path = episode / "vo" / f"manifest{suffix}.json"
     manifest, total = None, None
     if not manifest_path.exists():

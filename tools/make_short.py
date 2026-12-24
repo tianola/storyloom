@@ -11,12 +11,14 @@ Stages:
   voice     narration, exact word times, the silence between lines cut to a fixed pause
   plan      storyboard[-en].json, one 3D scene per line. Kept when it exists and is valid.
   render    tools/blender/storyboard_beats.py on a vertical canvas, only the beats that changed
-  assemble  cuts, burned word captions plus a soft track, voice, music bed, effects, loudness
+  assemble  cuts, burned word captions plus a soft track, voice, effects, loudness
   qc        storyloom.qc in short mode and a contact sheet
 
 The script and the storyboard are plain files: edit one and run again. Writing goes through
-tools/ask_free.py (OmniRoute, then Ollama) unless --ask-cmd names another command. Nothing here is paid
-and nothing is published. An LLM's claims are listed in script/facts-to-check.md and are not verified.
+tools/ask_free.py (OmniRoute, then Ollama) unless --ask-cmd names another command. The English voice is
+ElevenLabs and costs credits once per script; everything else is free, and nothing is published. The
+sounds come from the sound pack (storyloom/sound_pack.py), which is not in git. An LLM's claims are
+listed in script/facts-to-check.md and are not verified.
 
 The numbers are in storyloom/config.json, modes.short (`builder` for this file).
 """
@@ -41,9 +43,9 @@ import captions as line_captions  # noqa: E402
 import make_episode as ME  # noqa: E402
 import plan_storyboard as PS  # noqa: E402
 import qc_script  # noqa: E402
-from storyloom import captions_v3, qc, render, sound_v3  # noqa: E402
+from storyloom import captions_v3, qc, render, sound_pack, sound_v3  # noqa: E402
 from storyloom.captions import captions_srt  # noqa: E402
-from storyloom.config import mode as get_mode  # noqa: E402
+from storyloom.config import load_config, mode as get_mode  # noqa: E402
 from storyloom.voice import Word  # noqa: E402
 from workflow import storyboard as SB  # noqa: E402
 from workflow.config import blender_executable  # noqa: E402
@@ -54,6 +56,7 @@ from workflow.render_profiles import PROFILES  # noqa: E402
 STAGES = ["script", "voice", "plan", "render", "assemble", "qc"]
 MODE = get_mode("short")
 RULES = MODE.raw["builder"]
+AUDIO = load_config()["sound"]
 
 
 class Stop(Exception):
@@ -243,11 +246,15 @@ def make_voice(episode, lang, models):
         if not (ROOT / body["narration"]["interpreter"]).is_file():
             raise Stop(f"the Greek voice is not installed here ({body['narration']['interpreter']}); "
                        "it lives on the PC. Run there, or use an English brief")
-    elif not (Path(models) / "kokoro-v1.0.onnx").is_file():
-        raise Stop(f"no Kokoro model in {models}; pass --models")
-    request = ME.narration_request(episode, lang)
-    if voice["adapter"] == "kokoro":
-        request.update(voice=voice["voice"], speed=voice["speed"])
+        request = ME.narration_request(episode, lang)
+    else:
+        if voice["adapter"] == "kokoro" and not (Path(models) / "kokoro-v1.0.onnx").is_file():
+            raise Stop(f"no Kokoro model in {models}; pass --models")
+        request = ME.narration_request(episode, lang, narrator=voice["voice"])
+        request["speed"] = voice.get("speed", 1.0)
+    if voice["adapter"] == "eleven":
+        print(f"            {voice['name']} (ElevenLabs), {sum(len(u['text']) for u in request['utterances'])} characters; "
+              "lines already recorded cost nothing")
     write_json(episode / "script" / f"narration-request{lang_suffix(lang)}.json", request)
     args = SimpleNamespace(lang=lang, models=models)
     run(ME.commands("narration", episode, args)[0])
@@ -403,32 +410,31 @@ def make_render(episode, lang, profile, taa=None):
 
 # ---------------------------------------------------------------- assemble
 
-def sound_events(board, lengths, timing):
-    """Effects on things that happen: a scene change, a label, an action. Never closer than a second."""
-    events, at, previous = [], 0.0, None
+def sound_cues(board, lengths, timing):
+    """[(second, sound, dB)]: a sound on each thing that happens, from the reel's own set. The first
+    picture and the last have their own; between them scene changes, labels and actions take turns."""
+    rules = RULES["sound"]
+    turn = {kind: sound_pack.turns(rules[kind]) for kind in ("scene_change", "label", "action")}
+    happens, at, previous = [], 0.0, None
     for name, seconds in lengths.items():
         beat = board[name]
         if previous is not None and beat["scene"] != previous:
-            events.append((at, "whoosh", -4.0))
-        for kind, items in (("marker_snap", beat.get("labels")), ("servo", beat.get("actions"))):
+            happens.append((at, 0, "scene_change"))
+        for order, kind, items in ((1, "action", beat.get("actions")), (2, "label", beat.get("labels"))):
             for item in items or []:
                 if item.get("at") is not None:
-                    events.append((at + SB.when(item["at"], seconds, timing[name], default=0.0), kind, -5.0))
-        previous, at = beat["scene"], at + seconds
-    kept = []
-    for t, kind, gain in sorted(events):
-        if not kept or t - kept[-1].at_seconds >= 1.0:
-            kept.append(sound_v3.Event(kind, at_seconds=t, gain_db=gain))
-    return kept
-
-
-def bed_schedule(lengths):
-    """Quiet under the hook, fuller through the explanation, back down for the last line."""
-    starts = np.cumsum([0.0] + list(lengths.values()))[:-1]
-    n = len(starts)
-    marks = {0: "intro", max(1, round(n * 0.15)): "calm", max(2, round(n * 0.4)): "theme",
-             max(3, round(n * 0.65)): "tension", max(4, n - 1): "outro"}
-    return [(float(starts[i]), state) for i, state in sorted(marks.items()) if i < n]
+                    happens.append((at + SB.when(item["at"], seconds, timing[name], default=0.0), order, kind))
+        previous, last, at = beat["scene"], at, at + seconds
+    cues = [(0.0, *sound) for sound in rules["first_picture"]]
+    taken = [0.0] + ([last] if last > 0 else [])
+    if last > 0:
+        cues += [(last, *sound) for sound in rules["last_picture"]]
+    # a scene change keeps its sound when a label or an action falls next to it
+    for t, _, kind in sorted(happens, key=lambda h: (h[1], h[0])):
+        if all(abs(t - other) >= rules["min_gap_seconds"] for other in taken):
+            taken.append(t)
+            cues.append((t, kind, None))
+    return [(t, *next(turn[name])) if db is None else (t, name, db) for t, name, db in sorted(cues, key=lambda c: c[0])]
 
 
 def burn_captions(source, words, out):
@@ -485,7 +491,8 @@ def make_master(episode, lang, profile, final):
 
     voice, rate = sound_v3.read_wav(track_path(episode, lang))
     voice = sound_v3.resample_to(voice, rate)
-    mixed, report = sound_v3.mix(voice, sound_events(board, lengths, timing), [], bed_schedule(lengths))
+    mixed, report = sound_pack.mix_reel(voice, sound_cues(board, lengths, timing), AUDIO["lufs_integrated"],
+                                        AUDIO["true_peak_max_dbtp"])
     wav, srt = tmp / "mix.wav", episode / "vo" / f"short-captions{lang_suffix(lang)}.srt"
     sound_v3.write_wav(wav, mixed)
     write_json(episode / "qc" / "short-sound.json", report)
@@ -537,7 +544,8 @@ def stage_inputs(stage, episode, lang, profile, taa=None):
                                     RULES["pause_seconds"], RULES["tail_seconds"]),
             "plan": lambda: digest(board, *clock),
             "render": lambda: digest(profile, taa, board, *clock),
-            "assemble": lambda: digest(profile, taa, board, *clock, track_path(episode, lang), MODE.raw["caption"]),
+            "assemble": lambda: digest(profile, taa, board, *clock, track_path(episode, lang), MODE.raw["caption"],
+                                       RULES["sound"], sound_pack.CATALOGUE),
             "qc": lambda: digest(episode / f"{episode.name}{suffix}{'' if profile == 'short' else '-draft'}.mp4", MODE.raw)}[stage]()
 
 
@@ -590,7 +598,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         return build(args)
-    except (Stop, ConnectionError) as exc:
+    except (Stop, ConnectionError, sound_pack.Missing) as exc:
         print(f"\nstopped: {exc}", file=sys.stderr)
         return 1
 
@@ -619,6 +627,8 @@ def build(args):
     state_path = episode / "qc" / "make-short.json"
     state = read_json(state_path) if state_path.is_file() else {}
     print(f"{episode.name} ({lang}, {profile})")
+    if not args.dry_run and (not args.until or STAGES.index(args.until) >= STAGES.index("assemble")):
+        sound_pack.require()       # known now, not after the render
     verdict, redo = None, False
     for stage in STAGES[:STAGES.index(args.until) + 1 if args.until else None]:
         redo = redo or stage == args.first or (stage == "plan" and args.replan)

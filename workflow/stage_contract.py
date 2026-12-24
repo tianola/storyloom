@@ -108,7 +108,8 @@ def inputs_of(stage, episode, root=ROOT, lang="en"):
         + _optional(episode, f"mouth_timing{suffix}.json") + video_system_files(episode, root, lang),
         # a re-rendered beat changes the film, so the renders themselves are inputs of the edit
         "assemble": _files(episode, manifest, shots, f"shot_lengths{suffix}.json", f"storyboard{suffix}.json",
-                           *_beat_renders(episode, lang)),
+                           *_beat_renders(episode, lang))
+        + _optional(episode, f"script/music{suffix}.json"),
         # Keyframes phase A: the qc stage also judges word-lock/still/sentence
         # -image, so the artefacts those read are qc inputs — a storyboard or
         # cue-sheet edit reopens qc instead of leaving a stale verdict.
@@ -173,7 +174,7 @@ def outputs_older_than_inputs(stage, episode, root=ROOT, lang="en"):
 # were built with older code, so `--force --only <stage>` is a decision rather than a guess.
 CODE = {
     "script": ["tools/qc_script.py"],
-    "narration": ["python/narrate.py", "python/eleven.py"],
+    "narration": ["python/narrate.py", "python/eleven.py", "workflow/voices.py"],
     "shots": ["tools/plan_shots.py"],
     "captions": ["tools/captions.py", "tools/word_marks.py", "tools/lip_sync.py"],
     "lengths": ["tools/assemble_episode.py", "tools/edit/*.py"],

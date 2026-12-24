@@ -55,7 +55,8 @@ sys.path.insert(0, str(ROOT))
 # narration stage died with ModuleNotFoundError. Say it here instead of relying on argv[0].
 sys.path.insert(0, str(ROOT / "tools"))
 
-from workflow import stage_contract as SC  # noqa: E402
+from workflow import stage_contract as SC, voices  # noqa: E402
+from workflow.config import style_contract  # noqa: E402
 from workflow.episode import (  # noqa: E402
     beat_renders,
     cut_path as _cut_path,
@@ -132,14 +133,18 @@ def digest(paths):
 
 
 
-def narration_request(episode, lang="en"):
+def narration_request(episode, lang="en", narrator=None):
     """The request for the script: one utterance per line (ids as the script gate numbers them).
 
     --lang en (default) reads narration-en.md and writes narration-request-en.json with u001-en.wav files.
     A Piper episode's narrator voice is the episode's declared voice, else the language's
     configured Piper voice: the old default (the previous request's voice, else af_heart) wrote
     af_heart metadata for a Greek Piper episode, and narrate_piper now refuses a request whose
-    voice is not the configured one.
+    voice is not the configured one. Any other episode keeps the narrator it was recorded with; a new
+    one gets the house voice (workflow/style.json), unless the caller names a `narrator`.
+
+    A narrator who can read several lines in one go (workflow/voices.py) gets them in takes: a new take
+    at every chapter and after `take_chars` characters, so an edited line re-buys its own take only.
     """
     import qc_script
     suffix = "-en" if lang == "en" else ""
@@ -150,7 +155,9 @@ def narration_request(episode, lang="en"):
     say_path = episode / "script" / "pronounce.json"
     say = json.loads(say_path.read_text(encoding="utf-8")) if say_path.exists() else {}
     spec = narration_spec(episode)
-    if spec is not None:
+    if narrator is not None:
+        pass
+    elif spec is not None:
         # episode.json declares the voice of the episode's default language; the English variant
         # always takes its voice from workflow/language.json, or narrate_piper would refuse the
         # request for naming the Greek voice.
@@ -158,7 +165,7 @@ def narration_request(episode, lang="en"):
         declared = (document.get("narration") or {}).get("voice")
         narrator = (lang_voice(lang) if lang == "en" else (declared or lang_voice(lang))) or base.get("voice", "af_heart")
     else:
-        narrator = (cast.get(qc_script.NARRATOR) or {}).get("voice") or base.get("voice", "af_heart")
+        narrator = (cast.get(qc_script.NARRATOR) or {}).get("voice") or base.get("voice") or voices.house_voice()
     # declared Piper pacing (episode.json narration.length_scale) travels in
     # the request, so the synthesis that made the wav is reproducible from it
     pacing = {}
@@ -180,13 +187,27 @@ def narration_request(episode, lang="en"):
         if "speed" in role:              # a cast member's own pace (ElevenLabs takes 0.7-1.2)
             u["speed"] = role["speed"]
         # respelling helps the local voice; ElevenLabs reads names well and is given the real text
-        spoken = line["directed"] if voice.startswith("eleven:") else respell(line["text"], say)
+        spoken = line["directed"] if voices.is_eleven(voice) else respell(line["text"], say)
         if spoken != line["text"]:
             u["spoken"] = spoken
         if line["speaker"] != qc_script.NARRATOR:
             u.update(speaker=line["speaker"], mode=line["mode"], voice=voice)
         utterances.append(u)
-    return {"voice": narrator, "speed": base.get("speed", 1.0), "utterances": utterances}
+    speed = base.get("speed", 1.0) if narrator == base.get("voice") else 1.0
+    if voices.speaks_in_takes(narrator):
+        chapters = qc_script.script_file(episode, "chapters.json", lang)
+        starts = {c["from"] for c in json.loads(chapters.read_text(encoding="utf-8"))["chapters"]} \
+            if chapters.exists() else set()
+        limit, take, size, previous = style_contract(ROOT)["voice"]["take_chars"], 0, 0, None
+        for u in utterances:
+            if u.get("voice", narrator) != narrator:
+                previous = None
+                continue
+            length = len(u.get("spoken") or u["text"])
+            if previous is None or u["id"] in starts or size + length > limit:
+                take, size = take + 1, 0
+            u["take"], size, previous = take, size + length + 1, u
+    return {"voice": narrator, "speed": speed, "utterances": utterances}
 
 
 def respell(text, say):

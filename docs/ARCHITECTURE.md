@@ -18,7 +18,9 @@ render backends (υπάρχοντα, δουλεύουν):
              orchestrated από tools/make_episode.py, contract workflow/stage_contract.py,
              house style workflow/style.json (accent cross-check με τον πυρήνα)
   short-form tools/make_short.py: ίδια 3D σκηνικά με το long-form σε κάθετο καμβά (profiles short, short-draft),
-             captions_v3, sound_v3, storyloom.qc· storyloom.render (Pillow/ffmpeg) μένει για smoke
+             captions_v3, storyloom.qc· storyloom.render (Pillow/ffmpeg) μένει για smoke
+  ήχος       storyloom/sound_pack.py: εγκεκριμένη μουσική και εφέ και για τα δύο, κατάλογος
+             workflow/sound_pack.json· το long βάζει μουσική ανά κεφάλαιο, το short μόνο εφέ
 ```
 
 ## Γιατί έτσι

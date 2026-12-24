@@ -1,7 +1,7 @@
-"""Offline English narration through local Kokoro ONNX.
+"""English narration through local Kokoro ONNX or ElevenLabs (workflow/voices.py names the voices).
 
-Validates a data-only request, synthesizes one 24 kHz mono PCM WAV per
-utterance, and writes manifest[-en].json whose timings come from the audio arrays.
+Validates a data-only request, writes one mono PCM WAV per utterance (24 kHz, or 48 kHz when every
+line is an eleven_v4 voice) and manifest[-en].json, whose timings come from the audio arrays.
 One run narrates one language: English is the default (`--lang en` writes
 vo/manifest-en.json), `--lang el` the Greek manifest (vo/manifest.json).
 """
@@ -24,6 +24,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from workflow.capabilities import REFUSED, stage_report  # noqa: E402
 from workflow.episode import lang_suffix  # noqa: E402
+from workflow.voices import ENGLISH_VOICE, is_eleven, rate_of, speaks_in_takes  # noqa: E402
 
 
 SAMPLE_RATE = 24000
@@ -32,7 +33,6 @@ MAX_TEXT_CHARS = 5000
 SAFE_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
 SAFE_WAV = re.compile(r"[A-Za-z0-9_-]{1,64}\.wav")
 RESERVED_ID = re.compile(r"CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]", re.IGNORECASE)
-ENGLISH_VOICE = re.compile(r"[ab][fm]_[a-z0-9_]{1,31}|eleven:[A-Za-z0-9]{16,32}")   # Kokoro English, or ElevenLabs
 
 
 class EngineError(RuntimeError):
@@ -44,7 +44,7 @@ def validate_request(value: dict) -> dict:
         raise ValueError("Request must contain voice, speed and utterances")
     voice = value["voice"]
     if not isinstance(voice, str) or not ENGLISH_VOICE.fullmatch(voice):
-        raise ValueError("Voice must be an English Kokoro voice ID or eleven:<voice_id>")
+        raise ValueError("Voice must be an English Kokoro voice ID or eleven:<voice_id>[@<model>]")
     speed = value["speed"]
     wrong_type = type(speed) not in (int, float)
     if wrong_type or (isinstance(speed, float) and not math.isfinite(speed)) or not 0.5 <= speed <= 2.0:
@@ -88,13 +88,19 @@ def validate_request(value: dict) -> dict:
         own_speed = utterance.get("speed")
         if own_speed is not None and (type(own_speed) not in (int, float) or not 0.7 <= own_speed <= 1.2):
             raise ValueError(f"Utterance {identity!r}: speed must be a number from 0.7 to 1.2")
+        take = utterance.get("take")
+        if take is not None:
+            if type(take) is not int or take < 1:
+                raise ValueError(f"Utterance {identity!r}: take must be a positive whole number")
+            if not speaks_in_takes(voice_of(value, utterance)):
+                raise ValueError(f"Utterance {identity!r}: this voice cannot read several lines in one take")
         spoken = utterance.get("spoken")
         if spoken is not None:
             if not isinstance(spoken, str) or not spoken.strip() or len(spoken) > MAX_TEXT_CHARS:
                 raise ValueError(f"Utterance {identity!r}: spoken text must contain 1 to {MAX_TEXT_CHARS} characters")
             # a local voice's respelling must keep the word count (its word marks are matched by
             # position); an ElevenLabs line may carry [directions], which its alignment skips
-            if not voice_of(value, utterance).startswith("eleven:") and len(spoken.split()) != len(text.split()):
+            if not is_eleven(voice_of(value, utterance)) and len(spoken.split()) != len(text.split()):
                 raise ValueError(f"Utterance {identity!r}: spoken text must respell word for word")
     return value
 
@@ -119,14 +125,32 @@ def speed_for_wpm(current_wpm: float, target_wpm: float, current_speed: float = 
     return round(min(2.0, max(0.5, current_speed * target_wpm / current_wpm)), 4)
 
 
-def build_manifest(voice: str, chunks: list[dict]) -> dict:
+def takes_of(value: dict) -> list[list[dict]]:
+    """The lines grouped by who reads them in one go: neighbours with the same `take` and voice go
+    together, every other line stands alone."""
+    groups = []
+    for u in value["utterances"]:
+        key = (u["take"], voice_of(value, u)) if u.get("take") else None
+        if key and groups and groups[-1][0] == key:
+            groups[-1][1].append(u)
+        else:
+            groups.append((key, [u]))
+    return [group for _, group in groups]
+
+
+def output_rate(value: dict) -> int:
+    """The rate of the whole narration: the lowest rate among its voices, so none is stretched up."""
+    return min(rate_of(voice_of(value, u)) for u in value["utterances"])
+
+
+def build_manifest(voice: str, chunks: list[dict], rate: int = SAMPLE_RATE) -> dict:
     utterances = []
     total = 0
     for chunk in chunks:
         end = total + chunk["samples"]
         utterances.append({**chunk, "startSample": total, "endSample": end})
         total = end
-    return {"sampleRate": SAMPLE_RATE, "voice": voice, "utterances": utterances, "totalSamples": total}
+    return {"sampleRate": rate, "voice": voice, "utterances": utterances, "totalSamples": total}
 
 
 def to_pcm16(audio) -> bytes:
@@ -135,17 +159,38 @@ def to_pcm16(audio) -> bytes:
     return numpy.rint(scaled).astype("<i2").tobytes()
 
 
-def write_wav(path: Path, audio) -> int:
+def write_wav(path: Path, audio, rate: int = SAMPLE_RATE) -> int:
     pcm = to_pcm16(audio)
     frames = len(pcm) // SAMPLE_WIDTH
     temporary = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     with wave.open(str(temporary), "wb") as handle:
         handle.setnchannels(1)
         handle.setsampwidth(SAMPLE_WIDTH)
-        handle.setframerate(SAMPLE_RATE)
+        handle.setframerate(rate)
         handle.writeframes(pcm)
     os.replace(temporary, path)
     return frames
+
+
+def write_line(output_dir, value, utterance, audio, alignment, rate) -> dict:
+    """One line's wav and, when the voice gave one, its character timing -> its manifest entry."""
+    identity, text, voice = utterance["id"], utterance["text"], voice_of(value, utterance)
+    if len(audio) == 0:
+        raise EngineError(f"Utterance {identity!r} returned an empty waveform")
+    filename = utterance.get("file") or f"{identity}.wav"
+    samples = write_wav(output_dir / filename, audio, rate)
+    align = output_dir / f"{identity}.align.json"
+    if alignment:
+        align.write_text(json.dumps({"text": text, "alignment": alignment}), encoding="utf-8")
+    elif align.exists():
+        align.unlink()
+    # speed/voice provenance per line: pacing is re-measured from the manifest, and a
+    # later word-marks run must know the exact rate each wav was synthesised at
+    chunk = {"id": identity, "file": filename, "text": text, "samples": samples,
+             "voice": voice, "speed": utterance.get("speed", value["speed"])}
+    if utterance.get("speaker"):
+        chunk.update(speaker=utterance["speaker"], voice=voice, mode=utterance.get("mode", "say"))
+    return chunk
 
 
 def synthesize(request: dict, output_dir, engine) -> dict:
@@ -154,7 +199,7 @@ def synthesize(request: dict, output_dir, engine) -> dict:
     installed = getattr(engine, "voices", None)
     if installed is not None:
         for voice in [value["voice"]] + [u["voice"] for u in value["utterances"] if u.get("voice")]:
-            if voice not in installed and not voice.startswith("eleven:"):
+            if voice not in installed and not is_eleven(voice):
                 raise ValueError(f"Voice {voice!r} is not installed in the engine")
     engine_rate = getattr(engine, "sample_rate", SAMPLE_RATE)
     if engine_rate != SAMPLE_RATE:
@@ -162,41 +207,31 @@ def synthesize(request: dict, output_dir, engine) -> dict:
 
     chunks = []
     output_dir.mkdir(parents=True, exist_ok=True)
+    rate = output_rate(value)
     cloud = None
-    for utterance in value["utterances"]:
-        identity, text = utterance["id"], utterance["text"]
-        voice = voice_of(value, utterance)
+    for take in takes_of(value):
+        identity, voice = take[0]["id"], voice_of(value, take[0])
         speaker = engine
-        if voice.startswith("eleven:"):
+        if is_eleven(voice):
             if cloud is None:
-                cloud = eleven_engine(output_dir / "eleven-cache")
+                cloud = eleven_engine(output_dir / "eleven-cache", rate)
             speaker = cloud
         try:
-            audio, sample_rate = speaker.create(utterance.get("spoken") or text, voice,
-                                                speed=utterance.get("speed", value["speed"]))
+            if len(take) > 1:
+                parts = cloud.create_take([u.get("spoken") or u["text"] for u in take], voice)
+            else:
+                audio, sample_rate = speaker.create(take[0].get("spoken") or take[0]["text"], voice,
+                                                    speed=take[0].get("speed", value["speed"]))
+                if sample_rate != rate:
+                    raise EngineError(f"Utterance {identity!r} returned {sample_rate} Hz, expected {rate} Hz")
+                parts = [(audio, cloud.last_alignment if speaker is cloud else None)]
         except (ValueError, EngineError):
             raise
         except Exception as error:
             raise EngineError(f"Synthesis failed for {identity!r}: {error}") from error
-        if sample_rate != SAMPLE_RATE:
-            raise EngineError(f"Utterance {identity!r} returned {sample_rate} Hz, expected {SAMPLE_RATE} Hz")
-        if len(audio) == 0:
-            raise EngineError(f"Utterance {identity!r} returned an empty waveform")
-        filename = utterance.get("file") or f"{identity}.wav"
-        samples = write_wav(output_dir / filename, audio)
-        align = output_dir / f"{identity}.align.json"
-        if speaker is cloud and cloud is not None and cloud.last_alignment:
-            align.write_text(json.dumps({"text": text, "alignment": cloud.last_alignment}), encoding="utf-8")
-        elif align.exists():
-            align.unlink()
-        # speed/voice provenance per line: pacing is re-measured from the manifest, and a
-        # later word-marks run must know the exact rate each wav was synthesised at
-        chunk = {"id": identity, "file": filename, "text": text, "samples": samples,
-                 "voice": voice, "speed": utterance.get("speed", value["speed"])}
-        if utterance.get("speaker"):
-            chunk.update(speaker=utterance["speaker"], voice=voice, mode=utterance.get("mode", "say"))
-        chunks.append(chunk)
-    return build_manifest(value["voice"], chunks)
+        chunks += [write_line(output_dir, value, u, audio, alignment, rate)
+                   for u, (audio, alignment) in zip(take, parts, strict=True)]
+    return build_manifest(value["voice"], chunks, rate)
 
 
 def cloud_only(request) -> bool:
@@ -205,7 +240,7 @@ def cloud_only(request) -> bool:
         value = validate_request(request)
     except ValueError:
         return False
-    return all(voice_of(value, u).startswith("eleven:") for u in value["utterances"])
+    return all(is_eleven(voice_of(value, u)) for u in value["utterances"])
 
 
 class NoLocalEngine:
@@ -225,10 +260,10 @@ def _peek_request(path: Path):
         return None
 
 
-def eleven_engine(cache_dir):
+def eleven_engine(cache_dir, rate=SAMPLE_RATE):
     """The ElevenLabs engine (python/eleven.py); a seam tests replace."""
     import eleven
-    return eleven.ElevenEngine(cache_dir)
+    return eleven.ElevenEngine(cache_dir, sample_rate=rate)
 
 
 def write_manifest(manifest: dict, path: Path) -> Path:
@@ -336,7 +371,7 @@ def main(argv=None, engine_factory=load_engine, host=None) -> int:
         return 1
 
     path = write_manifest(manifest, manifest_path(output, args.lang))
-    audio_seconds = manifest["totalSamples"] / SAMPLE_RATE
+    audio_seconds = manifest["totalSamples"] / manifest["sampleRate"]
     print(
         f"narrate: wrote {len(manifest['utterances'])} utterances, "
         f"{manifest['totalSamples']} samples ({audio_seconds:.3f} s)",

@@ -50,7 +50,6 @@
       2.0,
       4.0
     ],
-    "music_below_voice_db": 9.0,
     "silence_max_seconds": 0.7,
     "cue_on_event_frame": true
   },
@@ -112,7 +111,8 @@
       },
       "cta": "as a scene, never a card",
       "builder": {
-        "script_wpm": 150,
+        "script_wpm": 174,
+        "script_wpm_basis": "measured on Mark (eleven_v4), 2026-12-24: 38 words in a 13.07 s short, pauses and tail included. The voice alone is at 208",
         "script_words_tolerance": 0.25,
         "line_words": [
           3,
@@ -123,11 +123,20 @@
         "tail_seconds": 0.8,
         "label_chars_max": 18,
         "same_scene_run_max": 2,
+        "sound": {
+          "basis": "2026-12-24: approved by ear in the reel demo. No music under a reel, like the reference reel; every sound is in workflow/sound_pack.json. [name, dB against its approved level]",
+          "first_picture": [["reel_drop", -14]],
+          "scene_change": [["reel_morph_1", 1], ["reel_morph_2", 0], ["reel_morph_3", 1]],
+          "label": [["reel_tick", 2]],
+          "action": [["ding_1", -4], ["pop_1", 0], ["ding_2", -2]],
+          "last_picture": [["riser_short", -3], ["reel_slam", -9], ["boom_soft", -15]],
+          "min_gap_seconds": 0.5
+        },
         "voice": {
           "en": {
-            "adapter": "kokoro",
-            "voice": "am_michael",
-            "speed": 1.0
+            "adapter": "eleven",
+            "voice": "eleven:UgBBYS2sOqTuMpoF3BR0@eleven_v4",
+            "name": "Mark"
           },
           "el": {
             "adapter": "piper",

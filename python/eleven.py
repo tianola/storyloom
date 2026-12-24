@@ -1,19 +1,24 @@
 """ElevenLabs voices for narrate.py: same `create(text, voice, speed)` shape as the Kokoro engine.
 
-A cast voice written `eleven:<voice_id>` (script/cast.json) is spoken by ElevenLabs; anything else
-stays with local Kokoro. The key is read from the environment (ELEVENLABS_API_KEY) or from a
-`.env.local` at the repository root (git-ignored), never from a file that is committed.
+A voice written `eleven:<voice_id>` or `eleven:<voice_id>@eleven_v4` (workflow/voices.py) is spoken by
+ElevenLabs; anything else stays with local Kokoro. The key is read from the environment
+(ELEVENLABS_API_KEY) or from a `.env.local` at the repository root (git-ignored), never from a file
+that is committed.
 
 Every synthesis is cached under `<vo>/eleven-cache/<hash>.json` (audio + character alignment), keyed
 by voice, model, settings and text: re-running the narration stage costs no credits for lines that
 did not change. The character alignment ElevenLabs returns is kept next to each line's wav as
 `<id>.align.json`; word_marks.py turns it into exact word and mouth timings.
+
+A model that carries its tone from sentence to sentence reads several lines in one take
+(`create_take`), and the take is cut in the pause between two lines.
 """
 import base64
 import hashlib
 import json
 import os
-import re
+import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -22,10 +27,12 @@ from pathlib import Path
 import numpy
 
 ROOT = Path(__file__).resolve().parents[1]
-API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=pcm_24000"
-MODEL = "eleven_v3"            # expressive: reads [softly], [desperate] ... directions in the text
-VOICE = re.compile(r"eleven:[A-Za-z0-9]{16,32}")
-SETTINGS = {"stability": 0.5}  # v3 takes 0.0 (creative), 0.5 (natural) or 1.0 (robust)
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from workflow.voices import MODELS, split_eleven  # noqa: E402
+
+API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format={format}"
 
 
 def api_key():
@@ -41,9 +48,9 @@ def api_key():
 
 
 class ElevenEngine:
-    sample_rate = 24000
-
-    def __init__(self, cache_dir, fetch=None, opener=None, sleep=time.sleep):
+    def __init__(self, cache_dir, fetch=None, opener=None, sleep=time.sleep, sample_rate=24000):
+        """`sample_rate` is what the caller gets back; an MP3 answer is decoded to it."""
+        self.sample_rate = sample_rate
         self.cache = Path(cache_dir)
         self.fetch = fetch or self._fetch
         self.open = opener or urllib.request.urlopen
@@ -58,7 +65,8 @@ class ElevenEngine:
         data = json.dumps(body).encode("utf-8")
         headers = {"xi-api-key": api_key(), "Content-Type": "application/json"}
         for attempt in range(len(RETRY_WAITS) + 1):
-            req = urllib.request.Request(API.format(voice=voice_id), data=data, headers=headers)
+            url = API.format(voice=voice_id, format=MODELS[body["model_id"]]["format"])
+            req = urllib.request.Request(url, data=data, headers=headers)
             try:
                 with self.open(req, timeout=120) as r:
                     return json.loads(r.read().decode("utf-8"))
@@ -72,9 +80,32 @@ class ElevenEngine:
             self.sleep(RETRY_WAITS[attempt])
 
     def create(self, text, voice, speed=1.0):
-        voice_id = voice.split(":", 1)[1]
-        body = {"text": text, "model_id": MODEL, "voice_settings": dict(SETTINGS)}
+        pcm, alignment = self._speak(text, voice, speed)
+        pcm, self.last_alignment = tighten(pcm, alignment, self.sample_rate)
+        return pcm, self.sample_rate
+
+    def create_take(self, lines, voice):
+        """Several lines read in one go: [(pcm, alignment)], one per line. The pause the voice left
+        between two lines is kept, up to TAKE_EDGE on each side."""
+        text = " ".join(lines)
+        pcm, alignment = self._speak(text, voice)
+        if not alignment:
+            raise RuntimeError("ElevenLabs returned no timing for a take, so it cannot be cut into lines")
+        last = len(lines) - 1
+        return [tighten(part, times, self.sample_rate,
+                        edge=(EDGE[0] if i == 0 else TAKE_EDGE, EDGE[1] if i == last else TAKE_EDGE))
+                for i, (part, times) in enumerate(split_take(pcm, alignment, lines, self.sample_rate))]
+
+    def _speak(self, text, voice, speed=1.0):
+        """(pcm, alignment) as the voice read it, from the cache or bought once."""
+        voice_id, model = split_eleven(voice)
+        spec = MODELS[model]
+        body = {"text": text, "model_id": model}
+        if spec["settings"]:             # a model without settings here keeps the voice's own
+            body["voice_settings"] = dict(spec["settings"])
         if speed != 1.0:                 # ElevenLabs honours 0.7-1.2; 1.0 stays out so old caches still hit
+            if not spec["speed"]:
+                raise ValueError(f"{model} has no speed setting; pace it with the script or a [slowly] direction")
             body["voice_settings"]["speed"] = min(1.2, max(0.7, float(speed)))
         h = hashlib.sha1(json.dumps([voice_id, body], sort_keys=True).encode("utf-8")).hexdigest()[:20]
         path = self.cache / f"{h}.json"
@@ -93,9 +124,75 @@ class ElevenEngine:
             partial = path.with_name(f"{path.name}.{os.getpid()}.tmp")
             partial.write_text(json.dumps(data), encoding="utf-8")
             os.replace(partial, path)
-        pcm = numpy.frombuffer(base64.b64decode(data["audio_base64"]), dtype="<i2").astype(numpy.float32) / 32767.0
-        pcm, self.last_alignment = tighten(pcm, data.get("alignment"), self.sample_rate)
-        return pcm, self.sample_rate
+        pcm, alignment = decode(base64.b64decode(data["audio_base64"]), spec, self.sample_rate), data.get("alignment")
+        if alignment and spec["late_words"]:
+            alignment = settle(pcm, alignment, self.sample_rate)
+        return pcm, alignment
+
+
+def decode(raw, spec, rate):
+    """Mono float32 samples of an answer at `rate`."""
+    if spec["format"].startswith("pcm_"):
+        if spec["rate"] != rate:
+            raise ValueError(f"the answer is {spec['rate']} Hz PCM, {rate} Hz was asked for")
+    else:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"],
+                             input=raw, capture_output=True, check=True).stdout
+    return numpy.frombuffer(raw, dtype="<i2").astype(numpy.float32) / 32767.0
+
+
+def silences(pcm, rate, shortest):
+    """[(start, end)] in seconds of the silences of at least `shortest` that have sound after them."""
+    hop = max(1, int(rate * 0.005))
+    n = len(pcm) // hop
+    level = 10 * numpy.log10((pcm[: n * hop].reshape(n, hop) ** 2).mean(axis=1) + 1e-12)
+    edges = numpy.flatnonzero(numpy.diff(numpy.concatenate([[False], level < SILENT_DB, [False]]).astype(int)))
+    return [(a * hop / rate, b * hop / rate) for a, b in zip(edges[::2], edges[1::2])
+            if (b - a) * hop / rate >= shortest and b < n]
+
+
+def settle(pcm, alignment, rate):
+    """The timing with every word that follows a pause moved to where the sound comes back. eleven_v4
+    places most of those words within 0.05 s and some 0.1 to 0.3 s late (31 pauses measured)."""
+    chars, starts = alignment["characters"], list(alignment["character_start_times_seconds"])
+    ends = [min(t, len(pcm) / rate) for t in alignment["character_end_times_seconds"]]
+    words = [i for i, c in enumerate(chars) if not c.isspace() and (i == 0 or chars[i - 1].isspace())]
+    for begin, back in silences(pcm, rate, WORD_GAP):
+        i = next((i for i in words if starts[i] > begin), None)
+        if i is not None and back < starts[i] <= back + LATE_MAX:
+            starts[i] = round(back, 3)
+    return dict(alignment, character_start_times_seconds=starts, character_end_times_seconds=ends)
+
+
+def split_take(pcm, alignment, lines, rate):
+    """[(pcm, alignment)] per line of a take, cut in the middle of the pause between two lines."""
+    chars = alignment["characters"]
+    starts, ends = alignment["character_start_times_seconds"], alignment["character_end_times_seconds"]
+    said, spans, at = "".join(chars), [], 0
+    if len(said) != len(chars):
+        raise RuntimeError("the take's timing does not have one entry per character")
+    for line in lines:
+        i = said.find(line, at)
+        if i < 0:
+            raise RuntimeError(f"the take's timing does not contain the line {line!r}")
+        spans.append((i, i + len(line)))
+        at = i + len(line)
+    quiet = silences(pcm, rate, 0.03)
+    cuts = [0]
+    for (first, end), (begin, _) in zip(spans, spans[1:]):
+        letter = next((i for i in range(end - 1, first, -1) if chars[i].isalnum()), end - 1)
+        a, b = starts[letter], max(starts[begin], starts[letter])
+        between = [(min(y, b) - max(x, a), max(x, a), min(y, b)) for x, y in quiet if x < b and y > a]
+        _, x, y = max(between, default=(0, ends[letter], b))
+        cuts.append(int((x + y) / 2 * rate))
+    cuts.append(len(pcm))
+    out = []
+    for (i, j), a, b in zip(spans, cuts, cuts[1:]):
+        inside = lambda t: round(min(max(0.0, t - a / rate), (b - a) / rate), 3)
+        out.append((pcm[a:b], {"characters": chars[i:j],
+                               "character_start_times_seconds": [inside(t) for t in starts[i:j]],
+                               "character_end_times_seconds": [inside(t) for t in ends[i:j]]}))
+    return out
 
 
 RETRY_STATUS = {429, 500, 502, 503, 504}
@@ -116,7 +213,10 @@ def _error_detail(exc):
 
 MAX_PAUSE = 0.4    # s: a longer silence inside a line is cut down to this (v3 drags its [pause]s)
 EDGE = (0.05, 0.12)  # s kept before the first and after the last sound
+TAKE_EDGE = 0.3      # s of the voice's own pause kept on each side of a cut inside a take
 SILENT_DB = -45.0
+WORD_GAP = 0.12      # s: a silence this long is a pause between words, not a stop inside one
+LATE_MAX = 0.35      # s a word may be late and still be the one that follows the pause
 
 
 def tighten(pcm, alignment, rate, max_pause=MAX_PAUSE, edge=EDGE):

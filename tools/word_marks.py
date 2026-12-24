@@ -362,6 +362,15 @@ def _is_kokoro_voice(voice):
     return re.fullmatch(r"[ab][fm]_[a-z0-9_]+", voice or "") is not None
 
 
+def _has_kokoro_line(episode, lang):
+    """Only a Kokoro line needs `onnx`; ElevenLabs returned its timing with the audio."""
+    path = Path(episode) / "script" / f"narration-request{'-en' if lang == 'en' else ''}.json"
+    if not path.is_file():
+        return False                     # build() says which file is missing
+    request = json.loads(path.read_text(encoding="utf-8"))
+    return any(_is_kokoro_voice(u.get("voice") or request["voice"]) for u in request["utterances"])
+
+
 def _write_marks(episode, suffix, marks, skipped, log, provenance):
     """Write word_marks + its provenance sidecar; the sidecar is what a word-bound label cites."""
     out = episode / "vo" / f"word_marks{suffix}.json"
@@ -499,7 +508,7 @@ def main(argv=None):
                     help="also transcribe each line with no prompt and record WER in provenance")
     args = ap.parse_args(argv)
     voices = args.voices or args.model.with_name("voices-v1.0.bin")
-    if args.engine == "auto":
+    if args.engine == "auto" and _has_kokoro_line(args.episode, args.lang):
         try:
             import onnx  # noqa: F401
         except ImportError:

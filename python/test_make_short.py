@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import ask_free  # noqa: E402
 import make_short as MS  # noqa: E402
+import tiny_sound_pack  # noqa: E402
 from storyloom import qc  # noqa: E402
 from workflow import storyboard as SB  # noqa: E402
 
@@ -172,19 +173,37 @@ def test_only_the_beats_that_changed_render_again(tmp_path, monkeypatch):
 
 # ---------------------------------------------------------------- assemble
 
-def test_sound_events_follow_the_pictures_and_keep_apart(tmp_path):
-    episode = voiced_episode(tmp_path)
+@pytest.fixture
+def pack(monkeypatch, tmp_path_factory):
+    yield tiny_sound_pack.install(monkeypatch, tmp_path_factory)
+    tiny_sound_pack.uninstall()
+
+
+def test_every_event_has_a_sound_and_none_crowd(tmp_path):
+    episode, rules = voiced_episode(tmp_path), MS.RULES["sound"]
     lengths, timing = (MS.read_json(p(episode, "en")) for p in (MS.shot_lengths_path, MS.word_timing_path))
-    events = MS.sound_events(BOARD["beats"], lengths, timing)
-    times = [e.at_seconds for e in events]
-    assert events[0].kind == "whoosh" and times[0] == pytest.approx(lengths["b01"])
-    assert all(b - a >= 1.0 for a, b in zip(times, times[1:]))
-    for n in (1, 2, 3, 5, 12):
-        schedule = MS.bed_schedule({str(i): 2.0 for i in range(n)})
-        assert schedule[0] == (0.0, "intro") and [t for t, _ in schedule] == sorted({t for t, _ in schedule})
+    cues = MS.sound_cues(BOARD["beats"], lengths, timing)
+    last = lengths["b01"] + lengths["b02"]
+    assert [c for c in cues if c[0] == 0.0] == [(0.0, *s) for s in rules["first_picture"]]
+    assert [c for c in cues if c[0] == pytest.approx(last)] == [(pytest.approx(last), *s) for s in rules["last_picture"]]
+    change = next(c for c in cues if c[0] == pytest.approx(lengths["b01"]))
+    assert list(change[1:]) == rules["scene_change"][0]
+    times = sorted({t for t, _, _ in cues})
+    assert len(times) > 3 and all(b - a >= rules["min_gap_seconds"] for a, b in zip(times, times[1:]))
+    one = MS.sound_cues({"b01": BOARD["beats"]["b01"]}, {"b01": 2.0}, {"b01": []})
+    assert [t for t, _, _ in one] == [0.0]                    # a single picture is only a first one
 
 
-def test_the_master_has_the_right_length_captions_and_loudness(tmp_path):
+def test_a_short_without_the_sound_pack_stops_before_it_renders(tmp_path, monkeypatch, capsys):
+    episode = voiced_episode(tmp_path)
+    MS.write_json(episode / "brief.json", BRIEF)
+    monkeypatch.setenv("STORYLOOM_SOUND_PACK", str(tmp_path / "nothing"))
+    monkeypatch.setattr(MS, "run", lambda *a, **k: pytest.fail("started work"))
+    assert MS.main(["--episode", str(episode)]) != 0
+    assert "sound pack" in capsys.readouterr().err
+
+
+def test_the_master_has_the_right_length_captions_and_loudness(tmp_path, pack):
     episode = voiced_episode(tmp_path)
     clips = MS.render_dir(episode, "en", "short-draft")
     clips.mkdir(parents=True)
@@ -210,7 +229,7 @@ def test_the_master_has_the_right_length_captions_and_loudness(tmp_path):
 
 # ---------------------------------------------------------------- the run
 
-def test_a_finished_stage_is_skipped_until_its_input_changes(tmp_path, monkeypatch, capsys):
+def test_a_finished_stage_is_skipped_until_its_input_changes(tmp_path, monkeypatch, capsys, pack):
     episode, ran = voiced_episode(tmp_path), []
     MS.write_json(episode / "brief.json", BRIEF)
     monkeypatch.setattr(MS, "make_voice", lambda *a: ran.append("voice"))

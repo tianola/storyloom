@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools/blender"))
 
+from workflow import voices  # noqa: E402
 from techniques.lighting import LUNAR_KEY_ELEVATION, MAX_FRONT_YAW  # noqa: E402
 from workflow.config import REQUIRED_STYLE_KEYS, style_contract  # noqa: E402
 
@@ -45,9 +46,11 @@ class StyleContractTests(unittest.TestCase):
         self.assertEqual(rhythm["max_static_seconds"], 10.0)
         self.assertLessEqual(rhythm["hook_max_seconds"], rhythm["max_static_seconds"])
 
-    def test_voice_names_the_installed_one_without_naming_a_key(self):
+    def test_the_house_voice_is_one_the_code_can_speak_and_names_no_key(self):
         voice = self.contract["voice"]
-        self.assertEqual(voice["voice"], "af_heart")
+        self.assertRegex(voice["voice"], voices.ENGLISH_VOICE)
+        self.assertEqual(voices.house_voice(), voice["voice"])
+        self.assertTrue(voices.speaks_in_takes(voice["voice"]))
         self.assertNotIn("key", {k.lower() for k in voice})
 
     def test_no_credential_shaped_string_anywhere_in_the_file(self):
