@@ -145,12 +145,14 @@
   },
 
   "voice": {
-    "engine": "kokoro_onnx",
-    "voice": "af_heart",
-    "sample_rate": 24000,
-    "speed": 1,
-    "rule": "one narrator voice for every episode; the API key stays in the environment, never in this file",
-    "characters": "characters who speak in their own voice (a `[name]` or `[name:thought]` line in narration.md) are cast per episode in script/cast.json with an installed English Kokoro voice or an ElevenLabs voice (`eleven:<voice_id>`, key in ELEVENLABS_API_KEY or the git-ignored .env.local; every line is cached in vo/eleven-cache so a re-run costs no credits); names the voice misreads are respelt for synthesis only in script/pronounce.json; every such line is declared in script/dramatisation.json (basis: verified claims, note: what is imagined)"
+    "engine": "elevenlabs",
+    "voice": "eleven:MFZUKuGQUsGJPQjTS4wC@eleven_v4",
+    "name": "Jon",
+    "basis": "2026-12-24: the owner heard ten ElevenLabs voices read the same text and picked Jon for long-form and Mark for reels (Mark is in storyloom/config.json, modes.short.builder.voice). The free Kokoro voices were rejected the same week",
+    "take_chars": 1000,
+    "take_basis": "the voice carries its tone from one sentence to the next only inside one request, so the narrator reads up to about a minute in one go and the take is cut into lines afterwards; an edited line re-buys its own take, not the chapter",
+    "rule": "one narrator voice for every new long-form episode; an episode already recorded keeps the voice in its narration request. ElevenLabs charges per character, once per take: every take is cached in the episode's vo/eleven-cache. The API key stays in the environment or .env.local, never in this file",
+    "characters": "characters who speak in their own voice (a `[name]` or `[name:thought]` line in narration.md) are cast per episode in script/cast.json with an installed English Kokoro voice or an ElevenLabs voice (`eleven:<voice_id>@eleven_v4`, or without the model for eleven_v3; key in ELEVENLABS_API_KEY or the git-ignored .env.local; every line is cached in vo/eleven-cache so a re-run costs no credits); names the voice misreads are respelt for synthesis only in script/pronounce.json; every such line is declared in script/dramatisation.json (basis: verified claims, note: what is imagined)"
   },
 
   "script": {

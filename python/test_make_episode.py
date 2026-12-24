@@ -126,6 +126,39 @@ class MakeEpisode(unittest.TestCase):
         with self.assertRaises(SystemExit):
             run(["--episode", "work/jensen-huang", "--only", "nope"])
 
+    def film(self, tmp, lines, **files):
+        ep = Path(tmp) / "film"
+        (ep / "script").mkdir(parents=True)
+        (ep / "script" / "narration-en.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        for name, value in files.items():
+            (ep / "script" / f"{name}.json").write_text(json.dumps(value), encoding="utf-8")
+        return ep
+
+    def test_a_new_film_is_read_by_the_house_voice_in_takes(self):
+        limit = M.style_contract(ROOT)["voice"]["take_chars"]
+        lines = [f"Line {i} " + "word " * 40 + "ends." for i in range(1, 9)]     # about 210 characters each
+        with tempfile.TemporaryDirectory() as tmp:
+            ep = self.film(tmp, lines, **{"chapters-en": {"chapters": [{"from": "u001"}, {"from": "u003"}]}})
+            req = M.narration_request(ep, "en")
+        self.assertEqual(req["voice"], M.voices.house_voice())
+        takes = [u["take"] for u in req["utterances"]]
+        self.assertEqual(takes[:3], [1, 1, 2])                  # a chapter starts its own take
+        self.assertEqual(takes, sorted(takes))
+        self.assertGreater(takes[-1], 2)                        # and a long one is split
+        for t in set(takes):
+            said = " ".join(u["text"] for u in req["utterances"] if u["take"] == t)
+            self.assertLessEqual(len(said), limit)
+
+    def test_a_film_already_cast_or_recorded_keeps_its_narrator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            recorded = {"voice": "bm_george", "speed": 1.1, "utterances": []}
+            ep = self.film(tmp, ["One.", "Two."], **{"narration-request-en": recorded})
+            req = M.narration_request(ep, "en")
+            self.assertEqual((req["voice"], req["speed"]), ("bm_george", 1.1))
+            self.assertNotIn("take", req["utterances"][0])
+            named = M.narration_request(ep, "en", narrator=M.voices.house_voice())
+            self.assertEqual((named["voice"], named["speed"]), (M.voices.house_voice(), 1.0))
+
     def test_narration_request_numbers_lines_like_the_script_gate(self):
         req = M.narration_request(ROOT / "work" / "jensen-huang", "el")
         self.assertEqual(req["utterances"][0]["id"], "u001")
