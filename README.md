@@ -25,7 +25,7 @@ still πάνω από 2s, σκοτεινή βάση με ένα accent `#d9822b`
 storyloom/   config.json · voice · plan · moves · sound · packaging · qc · render · cli
 workflow/    stage contract, house style (style.json), gates, storyboard, episode paths
 tools/       make_episode orchestrator, Blender beats, assemble, QC tools, sourcing
-python/      narration adapters (Kokoro default· ElevenLabs paid, μόνο με έγκριση) + tests
+python/      narration adapters (αγγλικά: ElevenLabs, Jon στα long και Mark στα reels· Kokoro τοπικά· ελληνικά: Piper) + tests
 work/<ep>/   ένα φάκελος ανά επεισόδιο· media git-ignored· masters δεν διαγράφονται
 ```
 
@@ -45,6 +45,21 @@ python tools/make_short.py --topic "Why GPS needs relativity"        # draft 540
 python tools/make_short.py --episode work/short-<slug> --final       # 1080x1920, αφού εγκριθεί το draft
 ```
 
+## Φωνές και ήχοι
+
+Ο Θανάσης ενέκρινε στις 2026-12-24 δύο φωνές, 6 μουσικές και 46 εφέ, και απέρριψε όσα συνθέτει ο κώδικας.
+
+- **Φωνές**: `voice` στο `workflow/style.json` (long) και `modes.short.builder.voice` στο
+  `storyloom/config.json` (short). Το κλειδί είναι το `ELEVENLABS_API_KEY` στο `.env.local`. Οι
+  προτάσεις διαβάζονται μαζί, ως 1.000 χαρακτήρες τη φορά, και κρατιούνται στο `vo/eleven-cache/`:
+  αλλαγή σε μία πρόταση ξαναπληρώνει μόνο το δικό της κομμάτι.
+- **Ήχοι**: `workflow/sound_pack.json` είναι ο κατάλογος. Τα αρχεία παίχτηκαν με τις βιβλιοθήκες του Θανάση
+  και το repo είναι δημόσιο, άρα δεν μπαίνουν στο git: ζουν στο `assets/sound-pack/` στο PC.
+  `python -m storyloom.sound_pack` λέει αν λείπει κάτι. Χωρίς αυτά το assemble σταματά.
+- **Μουσική ανά κεφάλαιο**: γράψε `script/music-en.json`, π.χ. `{"u001": "opening", "u014": "comic"}`.
+  Χωρίς αυτό: `opening` στην αρχή, `investigation` και `buildup` εναλλάξ, `epilogue` στο τέλος.
+- **Παλιό επεισόδιο με τον παλιό ήχο**: `{"audio": {"source": "synth"}}` στο `episode.json`.
+
 ## Develop
 
 ```
@@ -54,4 +69,4 @@ ruff check python tools workflow storyloom --select F821,F811,E9 --exclude work
 
 Ένα master ανά run, αγγλικά default, draft-first, full render μόνο μετά από
 stills και έγκριση. Blender 4.5.15 LTS pinned. Χωρίς paid εργαλείο χωρίς
-ρητή έγκριση του Θανάση.
+ρητή έγκριση του Θανάση (έχει εγκρίνει το ElevenLabs για φωνές).

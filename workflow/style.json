@@ -111,8 +111,33 @@
                 "basis": "2026-11-18, improvement 4 of docs/research/other-video-pipelines.md: editors duck music under dialogue (DaVinci Resolve, Audition auto-ducking). The bed is lifted 5 dB and keyed down by the narration in numpy (music_bed.duck_gain; ffmpeg's sidechaincompress gave a different file every run). Measured on ask-chatgpt, first 300 s in 100 ms windows: flat bed -35.8 dB under speech and -35.6 in pauses; ducked -36.0 under speech and -31.4 in pauses, so the words keep their distance and the pauses gain 4.2 dB"},
     "thought": {"gain_db": -4.0, "lowpass_hz": 6000, "slap_ms": 35, "slap_db": -18.0,
                 "why": "an inner-voice line ([name:thought]) must read as inside the head, not as a second person talking: 4 dB under the levelled sentence, the top rolled off above 6 kHz (a close, soft, slightly muffled voice) and one very quiet 35 ms slap for a room around it. Subtle on purpose, the words must stay as clear as the narrator's (staging.md section 7)"},
+    "sound_pack": {
+      "why": "2026-12-24: the owner rejected every synthesised sound and approved six cues and 46 effects by ear (workflow/sound_pack.json, storyloom/sound_pack.py). Each cue keeps the distance under the voice it was approved at, which follows the levels measured in fern's chapters",
+      "effects": {
+        "basis": "fern, The Strangest Place on the Internet, all 44 minutes measured: 5 to 6 effects a minute, nearly all short dings, pops and clicks on things that appear; 12% fall on a cut against 9% by chance, 4 whooshes in the whole film. So a cut has no sound of its own",
+        "min_gap_seconds": 8.0,
+        "travel_min_seconds": 4.0,
+        "travel_gap_seconds": 120.0,
+        "archive": [["shutter", 0.0], ["paper_1", 0.0]],
+        "label": [["ding_1", -3.0], ["ding_2", 0.0]],
+        "action": [["pop_1", 0.0], ["click_2", 0.0], ["pop_3", 0.0]],
+        "travel": [["whoosh_soft", -6.0]],
+        "reversal": [["riser_short", -4.0], ["boom", -8.0]]
+      },
+      "music": {
+        "basis": "fern's music never stops and changes with the chapter; the opening cue is written for the first minute and the epilogue for the last lines",
+        "opening": "opening",
+        "opening_max_seconds": 60.0,
+        "chapters": ["investigation", "buildup"],
+        "epilogue": "epilogue",
+        "epilogue_max_seconds": 45.0,
+        "epilogue_max_share": 0.2,
+        "lead_seconds": 0.25,
+        "pause_lift_db": 4.0
+      }
+    },
     "sound_design": {
-      "why": "2026-11-18, ask-chatgpt: the owner compared the cut with Fern and Veritasium and the track was one quiet sweep per beat change, 24 dB under the voice. The reference films lay a hit on every cut, air under every camera move, a sound on every part that switches on and a room tone for every place; tools/sound_design.py reads all of these off the storyboard",
+      "why": "2026-11-18, ask-chatgpt: the owner compared the cut with Fern and Veritasium and the track was one quiet sweep per beat change, 24 dB under the voice; tools/sound_design.py reads hits, air, switches and rooms off the storyboard. Used only by an episode pinned to audio.source synth in its episode.json. This block used to say the reference films lay a hit on every cut; measured on a whole film they do not (audio.sound_pack.effects)",
       "levels_db_under_voice": {"hit": 2.0, "whoosh": 3.0, "thud": 2.0, "travel": 6.0, "action": 5.0,
                                 "room": 21.0, "riser": 3.0, "boom": 1.0},
       "levels_basis": "house style: each sound's peak (rooms: their RMS) in dB under the voice's RMS. A 0.3 s knock at full peak carries about 12 dB less energy than its peak, so a hit 2 dB under the voice's RMS is heard about 14 LU under the voice; the first try at 15 dB put the whole effects track 28 LU under the voice, inaudible under a bed 9 LU down",

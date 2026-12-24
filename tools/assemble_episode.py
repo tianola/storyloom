@@ -35,12 +35,14 @@ import loudness
 import music_bed
 import audio_finish
 import captions
+import sound_design
 
+from storyloom import sound_pack, sound_v3  # noqa: E402
 from workflow.capabilities import REFUSED, stage_report  # noqa: E402
 from workflow.config import style_contract  # noqa: E402
 from workflow.episode import (  # noqa: E402
     archive_sources, cut_path, full_audio_path, full_audio_with_bed_path, graded_path,
-    manifest_path, master, music_bed_path, render_dir, require_coverage, resolve,
+    lang_suffix, manifest_path, master, music_bed_path, render_dir, require_coverage, resolve,
     segments_dir, shot_lengths_path, shot_parts, shots, shots_path, vo_dir,
 )
 
@@ -190,6 +192,39 @@ def add_music_bed(voice_path, bed_path, mixed_path, drops=()):
           f"{voice_duration:.1f}s narration", flush=True)
     print(f"  Mixed audio: {mixed_path}", flush=True)
     return Path(mixed_path)
+
+
+def lay_sound(episode, manifest, table, voice_path, args, lang, length=None):
+    """The finished voice with music and effects around it -> the track for the mux.
+
+    From the sound pack, in stereo at 48 kHz, whatever the voice was recorded at; an episode pinned to
+    its older synthesised track (`sound_design.audio_source`) goes through the bed it was approved with."""
+    pack = sound_design.audio_source(episode) == "pack"
+    report = {}
+    if pack:
+        sound_pack.require()
+    if not args.no_finish:
+        print("Finishing the narration (levels, level rides, transitions)...", flush=True)
+        voice_path, report = audio_finish.finish_voice(episode, manifest, table, sound=not pack, lang=lang)
+    if length is not None:
+        voice_path = pad_audio(voice_path, length)
+    mixed_path = full_audio_with_bed_path(episode, lang)
+    if not pack:
+        return add_music_bed(voice_path, music_bed_path(episode), mixed_path,
+                             drops=report.get("_sound", {}).get("music_drops", ()))
+    voice, rate = sound_v3.read_wav(voice_path)
+    voice = sound_v3.resample_to(voice, rate)
+    events = sound_design.plan_events(episode, lang)
+    cues = sound_design.pack_cues(events)
+    sections = sound_design.music_sections(episode, len(voice) / sound_pack.SR, lang)
+    mixed = sound_pack.mix_film(voice, sections, cues, CONTRACT["audio"]["sound_pack"]["music"]["pause_lift_db"],
+                                sound_design.music_drops(events))
+    sound_v3.write_wav(mixed_path, mixed)
+    log = episode / "qc" / f"sound{lang_suffix(lang)}.json"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(json.dumps({"music": sections, "effects": cues}, indent=1), encoding="utf-8")
+    print(f"  Sound: {len(sections)} music sections, {len(cues)} effects ({log.relative_to(episode)})", flush=True)
+    return mixed_path
 
 
 def _fade(colour, a):
@@ -1020,15 +1055,8 @@ def assemble_cut(episode, manifest, args, root, lang="en"):
           f"{len(lengths)} rendered sources sized", flush=True)
     if args.shot_lengths_only:
         return 0
-    voice_path = concat_audio(episode, manifest, lang)
-    finish_report = {}
-    if not args.no_finish:
-        print("Finishing the narration (levels, level rides, transitions)...", flush=True)
-        voice_path, finish_report = audio_finish.finish_voice(episode, manifest, resolved, lang=lang)
-    voice_path = pad_audio(voice_path, resolved["duration"])
-    audio_path = add_music_bed(voice_path, music_bed_path(episode),
-                               full_audio_with_bed_path(episode, lang),
-                               drops=finish_report.get("_sound", {}).get("music_drops", ()))
+    audio_path = lay_sound(episode, manifest, resolved, concat_audio(episode, manifest, lang), args, lang,
+                           length=resolved["duration"])
     captions_path = captions.write_all(episode, manifest, lang)
     if args.remux:
         video_path = graded_path(episode, lang)
@@ -1100,15 +1128,8 @@ def main(argv=None, host=None, root=None):
     if args.shot_lengths_only:
         return 0
 
-    voice_path = concat_audio(episode, manifest, args.lang)
-    finish_report = {}
-    if not args.no_finish:
-        print("Finishing the narration (levels, level rides, transitions)...", flush=True)
-        voice_path, finish_report = audio_finish.finish_voice(episode, manifest, json.loads(
-            shots_path(episode, args.lang).read_text(encoding="utf-8")), lang=args.lang)
-    audio_path = add_music_bed(voice_path, music_bed_path(episode),
-                               full_audio_with_bed_path(episode, args.lang),
-                               drops=finish_report.get("_sound", {}).get("music_drops", ()))
+    audio_path = lay_sound(episode, manifest, json.loads(shots_path(episode, args.lang).read_text(encoding="utf-8")),
+                           concat_audio(episode, manifest, args.lang), args, args.lang)
     captions_path = captions.write_all(episode, manifest, args.lang)
     if args.remux:
         video_path = graded_path(episode, args.lang)

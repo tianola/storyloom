@@ -2,15 +2,14 @@
 
     python tools/sound_design.py --episode work/X        # prints the events it would lay
 
-The reference films are never silent under the voice: every cut lands on a small hit, a camera
-move is carried by air, a part that switches on makes a sound, and each place has its own room
-(fans in a server hall, water in a cooling loop). Before this module the track had one quiet
-sweep per beat change, 24 dB under the voice, which is why the film sounded like a slideshow
-with a narrator.
+An episode is scored from the sound pack (storyloom/sound_pack.py): `pack_cues` puts a small sound on
+things that appear or switch on, five or six a minute, and `music_sections` gives each chapter a cue.
+The rules and what they were measured on are in `audio.sound_pack` in workflow/style.json.
 
-Everything is synthesised from noise and oscillators with fixed seeds, so it is owned outright
-(see music_bed.py for why that matters) and a re-assemble reproduces the approved track exactly.
-Levels and the scene-to-room map live in `audio.sound_design` in workflow/style.json.
+An episode whose episode.json says {"audio": {"source": "synth"}} keeps the older track, where every
+sound is synthesised from noise and oscillators with fixed seeds: a hit on every cut, air on camera
+moves, a room for each place (`design_track`, levels in `audio.sound_design`). A re-assemble of such
+an episode reproduces its approved track exactly. The owner rejected those sounds on 2026-12-24.
 
 Events come from data the pipeline already has:
   * manifest.json        - when each line starts (the beat clock)
@@ -86,7 +85,7 @@ def plan_events_from_cut(episode, cut, lang="en"):
     board_path = storyboard_path(episode, lang)
     board = read(board_path)["beats"] if board_path.exists() else {}
     rooms_by_scene = rules()["rooms"]
-    ev = {"cuts": [], "travels": [], "actions": [], "rooms": [], "reversal": None, "sfx": []}
+    ev = {"cuts": [], "travels": [], "actions": [], "rooms": [], "reversal": None, "sfx": [], "labels": [], "archive": []}
     shots = cut["shots"]
     runs = []
     for i, s in enumerate(shots):
@@ -94,6 +93,8 @@ def plan_events_from_cut(episode, cut, lang="en"):
         if i:
             prev = shots[i - 1]["source"]
             if src["name"] != prev["name"]:
+                if src["kind"] == "archive":
+                    ev["archive"].append(s["start"])
                 edge = (src["kind"] == "archive") != (prev["kind"] == "archive")
                 ev["cuts"].append((s["start"], "thud" if edge else "whoosh"))
             else:
@@ -111,10 +112,11 @@ def plan_events_from_cut(episode, cut, lang="en"):
         spec = board.get(r["name"]) if r["kind"] == "3d" else None
         room = rooms_by_scene.get(spec["scene"], rooms_by_scene["_default"]) if spec else rooms_by_scene["_archive"]
         ev["rooms"].append((r["start"], r["end"], room))
-        for action in (spec or {}).get("actions", []):
-            at = action.get("at")
-            if isinstance(at, (int, float)) and r["start"] <= r["origin"] + at < r["end"]:
-                ev["actions"].append(r["origin"] + at)
+        for kind in ("actions", "labels"):
+            for item in (spec or {}).get(kind) or []:
+                at = item.get("at")
+                if isinstance(at, (int, float)) and r["start"] <= r["origin"] + at < r["end"]:
+                    ev[kind].append(r["origin"] + at)
     for e in cutlist.audio_events(cut):
         ev["sfx"].append((e["at"], e["sfx"]))
     story = episode / "script" / "story.json"
@@ -144,9 +146,11 @@ def plan_events(episode, lang="en"):
     words = read(words_path) if words_path.exists() else {}
     rooms_by_scene = rules()["rooms"]
     catalog = timing.load_catalog()
-    ev = {"cuts": [], "travels": [], "actions": [], "rooms": [], "reversal": None}
+    ev = {"cuts": [], "travels": [], "actions": [], "rooms": [], "reversal": None, "labels": [], "archive": []}
     spans = beat_spans(manifest, shots)
     for i, (name, kind, t0, t1) in enumerate(spans):
+        if kind == "archive":
+            ev["archive"].append(t0)
         if i:
             prev_kind = spans[i - 1][1]
             ev["cuts"].append((t0, "thud" if (kind == "archive") != (prev_kind == "archive") else "whoosh"))
@@ -163,10 +167,11 @@ def plan_events(episode, lang="en"):
                 ev["cuts"].append((t0 + s, "hit"))
             if travels and e - s >= 2.0 and t0 + s < t1:
                 ev["travels"].append((t0 + s, min(t1, t0 + e)))
-        for action in spec.get("actions", []):
-            t = timing.when(action.get("at"), rendered, words.get(name, []))
-            if t is not None and t0 + t < t1:
-                ev["actions"].append(t0 + t)
+        for kind in ("actions", "labels"):
+            for item in spec.get(kind) or []:
+                t = timing.when(item.get("at"), rendered, words.get(name, []))
+                if t is not None and t0 + t < t1:
+                    ev[kind].append(t0 + t)
     story = episode / "script" / "story.json"
     if story.exists():
         r = json.loads(story.read_text(encoding="utf-8")).get("reversal")
@@ -175,6 +180,95 @@ def plan_events(episode, lang="en"):
             ev["reversal"] = hit["startSample"] / manifest["sampleRate"]
     ev["cuts"].sort()
     return ev
+
+
+# ---------------------------------------------------------------- the sound pack
+
+def audio_source(episode):
+    """"pack", or "synth" for an episode that is pinned to the track it was approved with."""
+    path = Path(episode) / "episode.json"
+    document = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    source = (document.get("audio") or {}).get("source", "pack")
+    if source not in ("pack", "synth"):
+        raise ValueError(f"{path}: audio.source is {source!r}; it is \"pack\" or \"synth\"")
+    return source
+
+
+def pack_cues(ev):
+    """[(second, sound, dB)] for `sound_pack.lay_effects`, few and small. The reversal and the sounds the
+    cut list names are always heard. Then a picture from the archive, a label, a part that switches on
+    and a long camera move are each given a sound if no other is near."""
+    from storyloom import sound_pack
+    rules = style_contract(ROOT)["audio"]["sound_pack"]["effects"]
+    known = sound_pack.catalogue()["sfx"]
+    cues = [(t, name, 0.0) for t, name in ev.get("sfx", []) if name in known]
+    if ev.get("reversal") is not None:
+        cues += [(ev["reversal"], name, db) for name, db in rules["reversal"]]
+    taken = [t for t, _, _ in cues] + [t for t, _ in ev.get("sfx", [])]
+    wanted = [("archive", t) for t in ev.get("archive", ())]
+    wanted += [("label", t) for t in ev.get("labels", ())]
+    wanted += [("action", t) for t in ev["actions"]]
+    chosen, moves = [], []
+    for kind, t in wanted:
+        if all(abs(t - other) >= rules["min_gap_seconds"] for other in taken):
+            taken.append(t)
+            chosen.append((t, kind))
+    for t0, t1 in ev["travels"]:
+        t = (t0 + t1) / 2
+        if (t1 - t0 >= rules["travel_min_seconds"] and all(abs(t - m) >= rules["travel_gap_seconds"] for m in moves)
+                and all(abs(t - other) >= rules["min_gap_seconds"] for other in taken)):
+            taken.append(t)
+            moves.append(t)
+            chosen.append((t, "travel"))
+    turn = {kind: sound_pack.turns(rules[kind]) for kind in ("archive", "label", "action", "travel")}
+    return sorted(cues + [(t, *next(turn[kind])) for t, kind in sorted(chosen)])
+
+
+def music_sections(episode, total, lang="en"):
+    """[(start, end, cue)] covering the film, one cue a chapter.
+
+    `script/music[-en].json` ({"u001": "opening", "u014": "comic"}: from this line on, this cue) decides
+    when it exists. Without it the film opens on `opening`, chapters alternate `investigation` and
+    `buildup`, and the last lines have `epilogue`. A cue changes just before a line starts."""
+    from storyloom import sound_pack
+    episode, suffix = Path(episode), "-en" if lang == "en" else ""
+    rules = style_contract(ROOT)["audio"]["sound_pack"]["music"]
+    known = sound_pack.catalogue()["music"]
+    manifest = json.loads(manifest_path(episode, lang).read_text(encoding="utf-8"))
+    cut = resolved_cut(episode, lang)
+    if cut is not None:
+        from edit import cutlist
+        starts = {line["id"]: line["start"] for line in cutlist.line_clock(manifest, episode / "vo")}
+    else:
+        starts = {u["id"]: u["startSample"] / manifest["sampleRate"] for u in manifest["utterances"]}
+    script = lambda name: episode / "script" / f"{name}{suffix}.json"
+    first = next(iter(starts))
+    if script("music").is_file():
+        plan = json.loads(script("music").read_text(encoding="utf-8"))
+        if first not in plan:
+            raise ValueError(f"{script('music').name} has no cue for the first line, {first}")
+    else:
+        chapters = [first]
+        if script("chapters").is_file():
+            chapters = [c["from"] for c in json.loads(script("chapters").read_text(encoding="utf-8"))["chapters"]]
+        turn = sound_pack.turns(rules["chapters"])
+        plan = {first: rules["opening"], **{u: next(turn) for u in chapters[1:]}}
+        # the opening cue is written for about a minute; a first chapter longer than that goes on without it
+        opened = next((u for u, t in starts.items() if t >= rules["opening_max_seconds"]), None)
+        if opened and all(starts.get(u, 0.0) > starts[opened] for u in chapters[1:]):
+            plan[opened] = rules["chapters"][-1]
+        tail = min(rules["epilogue_max_seconds"], total * rules["epilogue_max_share"])
+        ending = next((u for u, t in starts.items() if t >= total - tail), None)
+        if ending and ending != first:
+            plan = {u: name for u, name in plan.items() if starts.get(u, 0.0) < starts[ending]}
+            plan[ending] = rules["epilogue"]
+    unknown = sorted(set(plan.values()) - set(known)) + sorted(set(plan) - set(starts))
+    if unknown:
+        raise ValueError(f"the music plan names {unknown}; cues are {', '.join(known)} and lines are those of the manifest")
+    marks = sorted((starts[u], name) for u, name in plan.items())
+    marks = [m for i, m in enumerate(marks) if i == 0 or m[1] != marks[i - 1][1]]
+    edges = [0.0] + [max(0.0, t - rules["lead_seconds"]) for t, _ in marks[1:]] + [total]
+    return [(a, b, name) for (_, name), a, b in zip(marks, edges, edges[1:])]
 
 
 # ---------------------------------------------------------------- synthesis

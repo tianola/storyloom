@@ -44,7 +44,7 @@ class Events(unittest.TestCase):
     def test_shots_cuts_moves_actions_rooms_and_the_reversal(self):
         board = {"a": {"scene": "server-racks", "shots": [{"view": "at:x", "start": 0.0}, {"view": "at:y", "start": 1.2},
                                                            {"view": "wide", "to": "drawer", "start": 3.1}],
-                       "actions": [{"name": "open", "at": 0.5}]},
+                       "actions": [{"name": "open", "at": 0.5}], "labels": [{"text": "RACK", "at": 0.25}, {"text": "always"}]},
                  "b": {"scene": "heat-loop", "cut": "transform"}}
         with tempfile.TemporaryDirectory() as tmp:
             ev = S.plan_events(tiny_episode(tmp, board, {"reversal": "u004"}), lang="el")
@@ -55,6 +55,8 @@ class Events(unittest.TestCase):
         self.assertEqual(kinds[25.0], "thud")                 # and out of it
         self.assertEqual(ev["travels"], [(3.1, 20.0)])
         self.assertEqual(ev["actions"], [10.0])               # 0.5 of the 20 s render
+        self.assertEqual(ev["labels"], [5.0])                 # one that is always there makes no sound
+        self.assertEqual(ev["archive"], [20.0])               # coming back to 3D is not a new document
         self.assertEqual([r for _, _, r in ev["rooms"]], ["hum", "room", "flow"])
         self.assertEqual(ev["reversal"], 25.0)
         self.assertGreaterEqual(sum(k == "hit" and t > 25 for t, k in ev["cuts"]), 6)   # transform cuts in b
