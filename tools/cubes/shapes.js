@@ -395,3 +395,158 @@ export function drive(step, part) {
     step,
   );
 }
+
+// radius of a lava lamp at height y, for a lamp 3 units tall: two cones, the glass, the cap
+const lampRadius = (y) =>
+  y < 0.5 ? 0.6 - 0.56 * y : y < 0.95 ? 0.32 + 0.4 * (y - 0.5) : y < 2.62 ? 0.47 - 0.126 * (y - 0.95) : y < 3 ? 0.27 - 0.13 * (y - 2.62) : 0;
+
+/** A lava lamp, 3 tall. part 11 is the glass; `blobs` as the scene's `lamp` lights the wax that moves behind it. */
+export function lavaLamp(step) {
+  return voxels(
+    (x, y, z) => {
+      const r = lampRadius(y),
+        d = Math.hypot(x, z);
+      if (y < 0 || d > r) return;
+      if (y > 0.95 && y < 2.62) return { c: [0.16, 0.1, 0.08], g: HOT, part: 11 };
+      return { c: Math.abs(y - 0.95) < 0.05 || y > 2.95 ? GREY : WHITE };
+    },
+    [-0.62, 0, -0.62, 0.62, 3, 0.62],
+    step,
+  );
+}
+/** How brightly the wax glows at a point of the glass: six blobs that rise and sink, never two alike. */
+export const blobs = (x, y, z, t, part) => {
+  if (part !== 11) return 1;
+  let near = 0;
+  for (let i = 0; i < 6; i++) {
+    const h = 1.78 + 0.78 * Math.sin(t * (0.5 + 0.13 * i) + i * 2.1),
+      a = i * 2.4 + t * 0.35,
+      r = 0.2 + 0.07 * Math.sin(i * 1.7 + t * 0.8);
+    near += (r * r) / ((x - 0.3 * Math.cos(a)) ** 2 + ((y - h) * 0.8) ** 2 + (z - 0.3 * Math.sin(a)) ** 2 + 0.004);
+  }
+  const pool = Math.max(0, 1 - (y - 0.95) / 0.28);
+  return 0.05 + 0.95 * Math.min(1, Math.max(0, (near + pool - 0.85) * 5));
+};
+
+/** Shelves of small lamps, 99 of them. part 12 is their wax; `flicker` as the scene's `lamp` keeps each on its own
+ *  rhythm. */
+const SHELF = { cols: 9, rows: 11, w: 0.33, h: 0.38 };
+export function lampWall(step) {
+  const { cols, rows, w, h } = SHELF,
+    W = (cols * w) / 2,
+    tall = h - 2.4 * step;
+  return voxels(
+    (x, y, z) => {
+      const row = Math.floor(y / h),
+        v = y - row * h,
+        u = (((x + W) % w) + w) % w;
+      if (Math.abs(x) > W || row > rows || (row === rows && v > step * 1.1)) return;
+      if (v < step * 1.1) return z > -0.16 && z < 0.16 && { c: GREY };
+      if (z < -0.12) return z > -0.16 && { c: DARK };
+      const k = (v - step) / tall;
+      if (k > 1 || Math.hypot(u - w / 2, z) > Math.max(0.19 * lampRadius(k * 3), step * 0.75)) return;
+      return k > 0.32 && k < 0.87 ? { c: ORANGE, g: HOT, part: 12 } : { c: WHITE };
+    },
+    [-W - step, 0, -0.18, W + step, rows * h + step * 1.2, 0.2],
+    step,
+  );
+}
+export const flicker = (x, y, z, t, part) => {
+  if (part !== 12) return 1;
+  const i = Math.floor(x / SHELF.w + SHELF.cols / 2) * 7 + Math.floor(y / SHELF.h) * 13;
+  return 0.3 + 0.7 * Math.sin(t * (1.1 + (i % 5) * 0.27) + i + y * 9) ** 2;
+};
+
+/** A padlock. `open` lifts the shackle. */
+export function padlock(step, open = 0) {
+  return voxels(
+    (x, y, z) => {
+      const X = Math.max(0, Math.abs(x) - 0.62),
+        Y = Math.max(0, Math.abs(y - 0.72) - 0.52);
+      if (X * X + Y * Y < 0.04 && Math.abs(z) < 0.32) {
+        const hole = Math.hypot(x, y - 0.86) < 0.17 || (Math.abs(x) < 0.075 && y > 0.42 && y < 0.86);
+        if (hole && z > 0.18) return z < 0.25 && { c: DARK };
+        return { c: ORANGE, g: [0.2, 0.05, 0.004] };
+      }
+      const s = y - 1.75 - open,
+        d = s > 0 ? Math.hypot(Math.hypot(x, s) - 0.5, z) : Math.hypot(Math.abs(x) - 0.5, z);
+      return y > 1.3 && d < 0.14 && { c: WHITE };
+    },
+    [-0.9, 0, -0.35, 0.9, 2.5 + open, 0.35],
+    step,
+  );
+}
+
+/** A door key standing on its teeth, 3 tall. */
+export function key(step) {
+  return voxels(
+    (x, y, z) => {
+      if (Math.abs(z) > 0.13) return;
+      const d = Math.hypot(x, y - 2.35);
+      if (d < 0.66) return d > 0.3 && { c: ORANGE, g: [0.25, 0.06, 0.005] };
+      if (Math.abs(x) < 0.14 && y > 0 && y < 1.8) return { c: ORANGE, g: [0.25, 0.06, 0.005] };
+      const tooth = (y > 0.08 && y < 0.36 && x < 0.62) || (y > 0.52 && y < 0.74 && x < 0.46) || (y > 0.9 && y < 1.14 && x < 0.56);
+      return x > 0 && tooth && { c: ORANGE, g: [0.25, 0.06, 0.005] };
+    },
+    [-0.7, 0, -0.15, 0.7, 3.05, 0.15],
+    step,
+  );
+}
+
+/** The Golden Gate Bridge from the side, both towers in the picture. */
+export function bridge(step) {
+  const cable = (x) => (Math.abs(x) < 0.85 ? 0.98 + 1.55 * (x / 0.85) ** 2 : 2.53 - 1.75 * ((Math.abs(x) - 0.85) / 0.85));
+  return voxels(
+    (x, y, z) => {
+      const side = Math.abs(Math.abs(z) - 0.26);
+      const tower = Math.abs(Math.abs(x) - 0.85);
+      if (tower < 0.1 && y > 0 && y < 2.62) {
+        if (side < 0.075) return { c: ORANGE, g: [0.16, 0.04, 0.003] };
+        return Math.abs(z) < 0.26 && [0.3, 1.25, 1.75, 2.2, 2.55].some((h) => Math.abs(y - h) < 0.07) && { c: ORANGE };
+      }
+      if (y > 0.72 && y < 0.86 && Math.abs(z) < 0.33) return { c: y > 0.8 && Math.abs(z) < 0.2 ? GREY : ORANGE };
+      if (side > 0.05) return;
+      const h = cable(x);
+      if (Math.abs(y - h) < 0.055) return { c: ORANGE, g: [0.2, 0.05, 0.004] };
+      return y > 0.8 && y < h && Math.abs(((x + 5) % 0.17) - 0.085) < 0.02 && { c: [0.75, 0.73, 0.7] };
+    },
+    [-1.72, 0, -0.4, 1.72, 2.7, 0.4],
+    step,
+  );
+}
+
+/** A computer screen on its stand with a line of text on it, part 13. */
+export function monitor(text, step, size = 0.62) {
+  const m = textMask(text),
+    half = (m.width * size) / 2;
+  return voxels(
+    (x, y, z) => {
+      if (y < 0.09) return Math.abs(x) < 0.55 && Math.abs(z) < 0.32 && { c: GREY };
+      if (y < 0.62) return Math.abs(x) < 0.13 && z > -0.14 && z < 0.02 && { c: GREY };
+      if (Math.abs(x) > 1.42 || y > 2.5) return;
+      if (Math.abs(x) > 1.3 || y > 2.38 || y < 0.76) return z > -0.12 && z < 0.12 && { c: WHITE };
+      if (m((x + half) / size, (y - 1.57 + size * 0.5) / size)) return z > -0.1 && z < 0.1 && { c: ORANGE, g: HOT, part: 13 };
+      return z > -0.1 && z < 0.03 && { c: DARK };
+    },
+    [-1.45, 0, -0.34, 1.45, 2.55, 0.34],
+    step,
+  );
+}
+
+/** A camera on a tripod that looks along +x, 2.2 tall. */
+export function camera(step) {
+  return voxels(
+    (x, y, z) => {
+      if (box(x, y, z, [-0.55, 1.45, -0.3], [0.3, 2.05, 0.3])) return { c: y > 1.95 ? GREY : WHITE };
+      if (box(x, y, z, [-0.3, 2.05, -0.12], [0.05, 2.2, 0.12])) return { c: GREY };
+      const d = Math.hypot(y - 1.74, z);
+      if (x >= 0.3 && x < 0.72 && d < 0.25) return { c: x > 0.62 ? (d < 0.17 ? DARK : ORANGE) : GREY, g: x > 0.62 && d >= 0.17 ? HOT : OFF };
+      if (y < 1.45) {
+        const s = (1.45 - y) * 0.36;
+        for (const a of [0.4, 2.5, 4.5]) if (Math.hypot(x + 0.12 - s * Math.cos(a), z - s * Math.sin(a)) < 0.055) return { c: GREY };
+      }
+    },
+    [-0.7, 0, -0.65, 0.75, 2.25, 0.65],
+    step,
+  );
+}
