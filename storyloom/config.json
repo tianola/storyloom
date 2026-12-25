@@ -118,6 +118,7 @@
           3,
           22
         ],
+        "line_words_aim": 13,
         "line_words_basis": "18 forced clipped sentences; the reel text of 2026-12-24 needs 20 for 'It already had this tunnel from the fifties...'",
         "hook_words_max": 14,
         "pause_seconds": 0.2,

@@ -21,7 +21,7 @@ import make_episode as M  # noqa: E402
 import narrate_piper as NP  # noqa: E402
 import qc_script as Q  # noqa: E402
 import word_marks as WM  # noqa: E402
-from speech_numbers import find_digits, spell_number, spell_out_numbers  # noqa: E402
+from speech_numbers import find_digits, speak_english, spell_number, spell_out_numbers  # noqa: E402
 
 EPISODE = ROOT / "work" / "canada-ai-cyber"
 
@@ -94,6 +94,13 @@ class SpeechNumbers(unittest.TestCase):
         self.assertEqual(spell_number("100th", "en"), "one hundredth")
         self.assertEqual(find_digits("no digits here"), [])
         self.assertEqual(find_digits("it cost 40,000 in 1993"), ["40,000", "1993"])
+
+    def test_digits_become_the_words_a_person_says(self):
+        for written, said in (("since the 1940s", "since the nineteen forties"),
+                              ("in 1905, 1900 and 2021", "in nineteen oh five, nineteen hundred and twenty twenty-one"),
+                              ("$3.5 million or $1", "three point five million dollars or one dollar"),
+                              ("1,940 of them at 3:40", "one thousand nine hundred forty of them at 3:40")):
+            self.assertEqual(speak_english(written), said)
 
     def test_greek_spelling_matches_the_script(self):
         self.assertEqual(spell_out_numbers("125000", "el"), "εκατόν είκοσι πέντε χιλιάδες")

@@ -123,3 +123,31 @@ def spell_out_numbers(text, lang):
 def find_digits(text):
     """[digit tokens] in `text`, in order; [] means the line is speech-safe."""
     return [m.group(0) for m in _DIGITS.finditer(text)]
+
+
+YEAR = re.compile(r"(?<![\d,.$€£])(1[1-9]|20)(\d\d)(s?)(?![\d,.]\d|\d|%)")
+
+
+def speak_english(text):
+    """The digits of an English line as they are said: 1940s -> nineteen forties, 2009 -> two thousand nine,
+    $329 -> three hundred twenty-nine dollars. Digits it cannot say are left for the caller to report."""
+    def year(m):
+        century, rest, plural = m.group(1), int(m.group(2)), m.group(3)
+        if century == "20" and rest < 10:
+            said = spell_number(m.group(1) + m.group(2), "en")
+        else:
+            said = spell_number(century, "en") + (" " + ("oh " if 0 < rest < 10 else "") + spell_number(str(rest), "en") if rest else " hundred")
+        return (said[:-1] + "ies" if said.endswith("y") else said + "s") if plural else said
+
+    def number(m):
+        if re.search(r"\d[:/]$", text[:m.start()]) or re.match(r"[:/]\d", text[m.end():]):
+            return m.group()        # a time, a ratio, a date
+        try:
+            return spell_number(m.group(), "en")
+        except ValueError:
+            return m.group()
+
+    text = YEAR.sub(year, text)
+    text = re.sub(r"\$(\d+(?:,\d{3})*(?:\.\d+)?)( (?:thousand|million|billion|trillion))?",
+                  lambda m: f"{m.group(1)}{m.group(2) or ''} dollar{'' if m.group(1) == '1' and not m.group(2) else 's'}", text)
+    return _DIGITS.sub(number, text)

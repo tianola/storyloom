@@ -102,6 +102,35 @@ def test_a_script_that_never_passes_stops_without_writing_one(tmp_path):
     assert (tmp_path / "script" / "rejected.json").is_file()
 
 
+def test_a_worse_repair_does_not_replace_the_better_text(tmp_path):
+    better = json.dumps({"lines": ["Here is the promise: we follow one photo."] + LINES[1:]})
+    answers = iter([better, json.dumps({"lines": ["Hi.", "No.", "Yes.", "Well."]}), json.dumps(good_answer())])
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt)
+        return next(answers)
+    MS.write_script(tmp_path, BRIEF, ask)
+    assert "we follow one photo" in prompts[2]
+
+
+def test_a_model_that_repeats_its_text_starts_over(tmp_path):
+    stuck = json.dumps({"lines": ["Here is the promise: we follow one photo."] + LINES[1:]})
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt)
+        return stuck if len(prompts) < 3 else json.dumps(good_answer())
+    MS.write_script(tmp_path, BRIEF, ask)
+    assert "REJECTED" in prompts[1] and "REJECTED" not in prompts[2]
+
+
+def test_digits_in_an_english_script_are_spelled_by_the_code(tmp_path):
+    lines = LINES[:2] + [LINES[2].rstrip(".") + " since 2009."]
+    MS.write_script(tmp_path, BRIEF, lambda p: json.dumps({"lines": lines}), repairs=0)
+    assert "since two thousand nine." in MS.script_path(tmp_path, "en").read_text(encoding="utf-8")
+
+
 # ---------------------------------------------------------------- folders
 
 def test_a_brief_finds_its_folder_again_and_never_takes_another_ones(tmp_path):

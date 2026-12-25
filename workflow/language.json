@@ -342,7 +342,9 @@
    "\\bstay (?:tuned|until the end)\\b",
    "\\blet's (?:dive|explore|unpack|break (?:it|this|that) down)\\b",
    "\\ba testament to\\b",
-   "\\bisn't the end of the story\\b"
+   "\\bisn't the end of the story\\b",
+   "\\bmystery solved\\b",
+   "\\bholds? (?:a|the) secret\\b"
   ]
  },
  "turn_words": {
