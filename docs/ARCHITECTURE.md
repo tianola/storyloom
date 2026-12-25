@@ -21,6 +21,7 @@ render backends (υπάρχοντα, δουλεύουν):
              captions_v3, storyloom.qc· storyloom.render (Pillow/ffmpeg) μένει για smoke
   reel       tools/make_reel.py + tools/cubes/ (WebGL σε Chromium): ένα σύννεφο κύβων που αλλάζει σχήμα πάνω
              στη λέξη, χωρίς κοπές. Κάθε reel έχει δικό του reel.js, δες work/reel-paper-mill
+             και το skill storyloom-reels. Κοινά κομμάτια: tools/cubes/kit.js, αρχή: tools/cubes/starter/
   ήχος       storyloom/sound_pack.py: εγκεκριμένη μουσική και εφέ και για τα δύο, κατάλογος
              workflow/sound_pack.json· το long βάζει μουσική ανά κεφάλαιο, το short μόνο εφέ
 ```

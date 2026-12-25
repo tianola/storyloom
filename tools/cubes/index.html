@@ -23,6 +23,7 @@
   const g = mix.getContext('2d');
   window.reel = {
     sizes: reel.sizes,
+    scenes: reel.scenes,
     shot(t, f, dt) { const over = reel.frame(t, f, dt); g.drawImage(cv, 0, 0); g.drawImage(over, 0, 0); return mix.toDataURL('image/jpeg', 0.97); },
   };
 </script>

@@ -1,0 +1,14 @@
+{
+ "title": "",
+ "language": "en",
+ "duration": 0,
+ "fps": 60,
+ "voice": {
+  "file": "vo/voice.wav",
+  "name": "eleven:UgBBYS2sOqTuMpoF3BR0@eleven_v4"
+ },
+ "cues_note": "[seconds, name in workflow/sound_pack.json, dB against its approved level]",
+ "cues": [
+  [0.0, "reel_drop", -14]
+ ]
+}

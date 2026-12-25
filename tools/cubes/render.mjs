@@ -53,6 +53,10 @@ failed.catch(() => {});
 page.on('console', (message) => message.type() === 'error' && console.error(message.text().slice(0, 1500)));
 await page.goto(`http://127.0.0.1:${server.address().port}/tools/cubes/index.html?w=${width}&reel=/reel`);
 await Promise.race([page.waitForFunction('window.reel', null, { timeout: 180000 }), failed]);
+// a scene's sound goes in the middle of its change (reel.json, cues)
+if (arg('at'))
+  for (const { name, from, dur } of await page.evaluate('window.reel.scenes'))
+    console.log(`${name.padEnd(12)} from ${from.toFixed(2)}  whole at ${(from + dur).toFixed(2)}  sound at ${(from + dur / 2).toFixed(2)}`);
 const start = Date.now();
 for (const [i, [t, f, file]] of todo.entries()) {
   const data = await page.evaluate(([t, f, dt]) => window.reel.shot(t, f, dt), [t, f, 1 / fps]);

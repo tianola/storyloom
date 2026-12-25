@@ -18,7 +18,8 @@ const rr = (w, h, r) => {
   return s;
 };
 
-export function makePhone(stage) {
+/** screens: {name(c, p)} draws a reel's own screen on the 512x1090 canvas; phone.show(name, p) puts it up. */
+export function makePhone(stage, screens = {}) {
   const pm = new THREE.PMREMGenerator(stage.r),
     env = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   const g = new THREE.Group(),
@@ -120,6 +121,7 @@ export function makePhone(stage) {
       c.fill();
       c.textAlign = 'left';
     },
+    ...Object.fromEntries(Object.entries(screens).map(([name, draw]) => [name, (p) => draw(c, p)])),
   };
   let last = '';
   g.show = (name, p) => {
