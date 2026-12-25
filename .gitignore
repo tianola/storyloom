@@ -24,6 +24,7 @@ tools/mograph-gn-presets/
 work/probe-realism/
 work/*/segments/
 work/*/renders/
+work/reel-*/vo/
 dist/
 
 # local state

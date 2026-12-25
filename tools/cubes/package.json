@@ -1,0 +1,14 @@
+{
+  "name": "storyloom-cubes",
+  "private": true,
+  "type": "module",
+  "description": "Reels made of one cloud of cubes; see tools/make_reel.py",
+  "dependencies": {
+    "three": "0.170.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "optionalDependencies": {
+    "playwright": "1.63.0"
+  }
+}

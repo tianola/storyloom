@@ -19,6 +19,8 @@ render backends (υπάρχοντα, δουλεύουν):
              house style workflow/style.json (accent cross-check με τον πυρήνα)
   short-form tools/make_short.py: ίδια 3D σκηνικά με το long-form σε κάθετο καμβά (profiles short, short-draft),
              captions_v3, storyloom.qc· storyloom.render (Pillow/ffmpeg) μένει για smoke
+  reel       tools/make_reel.py + tools/cubes/ (WebGL σε Chromium): ένα σύννεφο κύβων που αλλάζει σχήμα πάνω
+             στη λέξη, χωρίς κοπές. Κάθε reel έχει δικό του reel.js, δες work/reel-paper-mill
   ήχος       storyloom/sound_pack.py: εγκεκριμένη μουσική και εφέ και για τα δύο, κατάλογος
              workflow/sound_pack.json· το long βάζει μουσική ανά κεφάλαιο, το short μόνο εφέ
 ```
