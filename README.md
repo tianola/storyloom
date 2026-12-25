@@ -45,6 +45,8 @@ python tools/make_short.py --topic "Why GPS needs relativity"        # draft 540
 python tools/make_short.py --episode work/short-<slug> --final       # 1080x1920, αφού εγκριθεί το draft
 
 # reel με κύβους που αλλάζουν σχήμα (στυλ AI FOR SAVAGES)· πρώτη φορά: npm install στο tools/cubes
+# τι κάνουμε, τι όχι και όλα τα βήματα: .claude/skills/storyloom-reels/SKILL.md
+python tools/make_reel.py --new work/reel-<slug>
 python tools/make_reel.py --episode work/reel-paper-mill --draft
 ```
 

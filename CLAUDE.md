@@ -13,6 +13,8 @@ Storyloom remake (2026-12-18). Πριν από κάθε δουλειά επει�
 - Ένα master ανά run, αγγλικά default, draft-first, full render μόνο με
   έγκριση. Χωρίς paid εργαλείο χωρίς ρητή έγκριση του Θανάση (έχει εγκρίνει
   το ElevenLabs για φωνές).
+- Reel: διάβασε πρώτα `.claude/skills/storyloom-reels/SKILL.md` (τι κάνουμε, τι όχι, βήματα). Κάθε γνώμη του
+  Θανάση για reel γράφεται εκεί, στο ΝΑΙ ή στο ΟΧΙ.
 - Μουσική και εφέ μόνο από το sound pack (`workflow/sound_pack.json`). Τα
   αρχεία ήχου δεν μπαίνουν ποτέ στο git: το repo είναι δημόσιο.
 - Τι σβήστηκε στο remake και πώς ανακτάται: `REMOVED.md`
