@@ -47,8 +47,8 @@ STORY_CYCLE = [
     "Ada Lovelace opened the lamp and found the wires were clean.",
     "But the flicker came back the next evening, right on time.",
     "Grace Hopper checked the street and saw the trams pass by.",
-    "Each tram pulls a lot of power from the same line.",
-    "That turns out to be the whole story of the lamp.",
+    "Each tram pulls a lot of power, and it's all from the same line.",
+    "It turns out that's the whole story of the lamp.",
     "The voltage sags, the filament cools, and the light dips.",
     "The tram schedule had about forty departures in the evening.",
     "So the lamp was keeping time with the trams all along.",
@@ -154,6 +154,17 @@ class ScriptGate(unittest.TestCase):
         self.assertIn(("speech", "u001"), rules(report))
         self.assertNotIn(("speech", "u002"), rules(report))
         self.assertIn(("speech", "u002"), rules(report, "warn"))
+
+    def test_a_script_that_sounds_written_fails(self):
+        tmp, ep = story_episode(["Here is the promise: we will separate three things."] + STORY_CYCLE[1:])
+        with tmp:
+            report = Q.check(ep)
+            (ep / "vo").mkdir()
+            (ep / "vo" / "words.json").write_text("{}", encoding="utf-8")
+            voiced = Q.check(ep)
+        self.assertIn(("spoken", "u001"), rules(report))
+        self.assertNotIn(("spoken", "u001"), rules(voiced))
+        self.assertIn(("spoken", "u001"), rules(voiced, "warn"))
 
     def test_framing_lines_need_no_source_but_other_lines_need_a_verified_one(self):
         tmp, ep = episode(["Hello there friend.", "A fact.", "A rumour.", "Nothing cited."],

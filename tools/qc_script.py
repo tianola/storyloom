@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/edit.cutlist, like sound_design
 
 from speech_numbers import find_digits, spell_number  # noqa: E402
+from storyloom import spoken  # noqa: E402
 from workflow.voices import ENGLISH_VOICE, rate_of  # noqa: E402
 
 SYMBOLS = re.compile(r"[$%&@#=+*/<>~^]|\d")
@@ -876,6 +877,13 @@ def check(episode, contract=None, lang=None):
                 except ValueError:
                     pass
             add("error", "speech", uid, message)
+
+    # An episode that already has its voice only gets warnings: a new render must not stop on an old text.
+    suffix = "-en" if file_lang == "en" else ""
+    voiced = any((episode / "vo" / f"{name}{suffix}.json").is_file() for name in ("words", "manifest"))
+    uids = list(script)
+    for i, why in spoken.problems(list(script.values()), lang):
+        add("warn" if voiced else "error", "spoken", uids[i] if i is not None else None, why)
 
     claims_path = episode / "script" / "claims.json"
     claims = json.loads(claims_path.read_text(encoding="utf-8")) if claims_path.exists() else {}

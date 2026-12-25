@@ -73,6 +73,16 @@ def test_a_good_script_passes_and_each_fault_is_named():
     assert MS.script_problems(["not", "an", "object"], BRIEF)
 
 
+def test_a_script_that_sounds_written_is_sent_back_with_the_reason():
+    lines = ["Here is the promise: we follow one photo."] + LINES[1:]
+    assert any("line 1: stock phrase" in e for e in MS.script_problems({"lines": lines}, BRIEF))
+
+
+@pytest.mark.parametrize("language", ["en", "el"])
+def test_the_prompt_says_how_the_text_must_sound(language):
+    assert MS.VOICE[language] in MS.script_prompt({**BRIEF, "language": language})
+
+
 def test_the_script_is_repaired_with_the_errors_and_its_claims_are_kept(tmp_path):
     prompts = []
 
