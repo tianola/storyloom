@@ -73,6 +73,16 @@ def test_a_good_script_passes_and_each_fault_is_named():
     assert MS.script_problems(["not", "an", "object"], BRIEF)
 
 
+def test_a_script_that_sounds_written_is_sent_back_with_the_reason():
+    lines = ["Here is the promise: we follow one photo."] + LINES[1:]
+    assert any("line 1: stock phrase" in e for e in MS.script_problems({"lines": lines}, BRIEF))
+
+
+@pytest.mark.parametrize("language", ["en", "el"])
+def test_the_prompt_says_how_the_text_must_sound(language):
+    assert MS.VOICE[language] in MS.script_prompt({**BRIEF, "language": language})
+
+
 def test_the_script_is_repaired_with_the_errors_and_its_claims_are_kept(tmp_path):
     prompts = []
 
@@ -90,6 +100,35 @@ def test_a_script_that_never_passes_stops_without_writing_one(tmp_path):
         MS.write_script(tmp_path, BRIEF, lambda p: json.dumps({"lines": ["Hi."]}), repairs=1)
     assert not MS.script_path(tmp_path, "en").exists()
     assert (tmp_path / "script" / "rejected.json").is_file()
+
+
+def test_a_worse_repair_does_not_replace_the_better_text(tmp_path):
+    better = json.dumps({"lines": ["Here is the promise: we follow one photo."] + LINES[1:]})
+    answers = iter([better, json.dumps({"lines": ["Hi.", "No.", "Yes.", "Well."]}), json.dumps(good_answer())])
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt)
+        return next(answers)
+    MS.write_script(tmp_path, BRIEF, ask)
+    assert "we follow one photo" in prompts[2]
+
+
+def test_a_model_that_repeats_its_text_starts_over(tmp_path):
+    stuck = json.dumps({"lines": ["Here is the promise: we follow one photo."] + LINES[1:]})
+    prompts = []
+
+    def ask(prompt):
+        prompts.append(prompt)
+        return stuck if len(prompts) < 3 else json.dumps(good_answer())
+    MS.write_script(tmp_path, BRIEF, ask)
+    assert "REJECTED" in prompts[1] and "REJECTED" not in prompts[2]
+
+
+def test_digits_in_an_english_script_are_spelled_by_the_code(tmp_path):
+    lines = LINES[:2] + [LINES[2].rstrip(".") + " since 2009."]
+    MS.write_script(tmp_path, BRIEF, lambda p: json.dumps({"lines": lines}), repairs=0)
+    assert "since two thousand nine." in MS.script_path(tmp_path, "en").read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------- folders

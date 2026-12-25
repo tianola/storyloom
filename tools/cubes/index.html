@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>cubes</title>
+<style>
+  @font-face { font-family: Inter; src: url(/tools/fonts/Inter-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Inter; src: url(/tools/fonts/Inter-Medium.ttf); font-weight: 500; }
+  @font-face { font-family: InterDisplay; src: url(/tools/fonts/InterDisplay-Bold.ttf); font-weight: 800; }
+  body { margin: 0; background: #000; }
+  canvas { display: block; height: 100vh; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/", "topojson-client": "/node_modules/topojson-client/src/index.js" } }
+</script>
+<canvas id="gl"></canvas>
+<script type="module">
+  // ?reel=/work/reel-<slug>&w=1080. render.mjs asks for one frame at a time through window.reel.shot.
+  const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = Math.round((W * 16) / 9), folder = q.get('reel');
+  await Promise.all(['700 20px Inter', '500 20px Inter', '800 20px InterDisplay'].map(f => document.fonts.load(f)));
+  const [world, words, about] = await Promise.all(['/node_modules/world-atlas/countries-50m.json', folder + '/words.json', folder + '/reel.json'].map(u => fetch(u).then(r => r.json())));
+  const { build } = await import(folder + '/reel.js');
+  const cv = document.getElementById('gl'), reel = await build(cv, W, H, world, words, about.duration);
+  const mix = document.createElement('canvas'); mix.width = W; mix.height = H;
+  const g = mix.getContext('2d');
+  window.reel = {
+    sizes: reel.sizes,
+    shot(t, f, dt) { const over = reel.frame(t, f, dt); g.drawImage(cv, 0, 0); g.drawImage(over, 0, 0); return mix.toDataURL('image/jpeg', 0.97); },
+  };
+</script>

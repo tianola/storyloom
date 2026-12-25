@@ -1,0 +1,397 @@
+// Shapes for the cube cloud. Every shape is a list of small cubes on a grid, only the visible skin.
+import { feature } from 'topojson-client';
+
+export const WHITE = [0.86, 0.84, 0.8],
+  GREY = [0.42, 0.42, 0.43],
+  DARK = [0.13, 0.14, 0.16];
+export const ORANGE = [0.8, 0.27, 0.035],
+  ICE = [0.5, 0.74, 0.88];
+export const HOT = [1.55, 0.35, 0.03],
+  COLD = [0.35, 0.95, 1.5],
+  OFF = [0, 0, 0];
+
+export function rng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** at(x,y,z) returns nothing outside the shape, else {c: colour, g: glow, part}. */
+export function voxels(at, [x0, y0, z0, x1, y1, z1], step) {
+  const nx = Math.ceil((x1 - x0) / step) + 2,
+    ny = Math.ceil((y1 - y0) / step) + 2,
+    nz = Math.ceil((z1 - z0) / step) + 2;
+  const grid = new Array(nx * ny * nz),
+    id = (i, j, k) => i + nx * (j + ny * k);
+  for (let k = 1; k < nz - 1; k++)
+    for (let j = 1; j < ny - 1; j++)
+      for (let i = 1; i < nx - 1; i++) grid[id(i, j, k)] = at(x0 + (i - 0.5) * step, y0 + (j - 0.5) * step, z0 + (k - 0.5) * step) || undefined;
+  const out = [];
+  for (let k = 1; k < nz - 1; k++)
+    for (let j = 1; j < ny - 1; j++)
+      for (let i = 1; i < nx - 1; i++) {
+        const v = grid[id(i, j, k)];
+        if (!v) continue;
+        if (
+          grid[id(i - 1, j, k)] &&
+          grid[id(i + 1, j, k)] &&
+          grid[id(i, j - 1, k)] &&
+          grid[id(i, j + 1, k)] &&
+          grid[id(i, j, k - 1)] &&
+          grid[id(i, j, k + 1)]
+        )
+          continue;
+        let near = 0,
+          all = 0;
+        for (let c = -2; c <= 2; c++)
+          for (let b = -2; b <= 2; b++)
+            for (let a = -2; a <= 2; a++) {
+              const I = i + a,
+                J = j + b,
+                K = k + c;
+              if (I < 0 || J < 0 || K < 0 || I >= nx || J >= ny || K >= nz) {
+                all++;
+                continue;
+              }
+              all++;
+              if (grid[id(I, J, K)]) near++;
+            }
+        // a flat face has about half its neighbourhood filled; more than that is a corner in shadow
+        const ao = Math.max(0.28, Math.min(1.08, 1.5 - (1.0 * near) / all));
+        out.push({
+          x: x0 + (i - 0.5) * step,
+          y: y0 + (j - 0.5) * step,
+          z: z0 + (k - 0.5) * step,
+          s: step,
+          ao,
+          c: v.c || WHITE,
+          g: v.g || OFF,
+          part: v.part || 0,
+        });
+      }
+  return out;
+}
+
+export function join(...lists) {
+  return lists.flat();
+}
+export function move(list, dx, dy, dz, k = 1) {
+  return list.map((v) => ({ ...v, x: v.x * k + dx, y: v.y * k + dy, z: v.z * k + dz, s: v.s * k }));
+}
+
+const box = (x, y, z, a, b) => x > a[0] && x < b[0] && y > a[1] && y < b[1] && z > a[2] && z < b[2];
+
+/** Test for text drawn in the house font: returns hit(u, v) with u, v in units of the text height. */
+export function textMask(text, font = '800 200px InterDisplay') {
+  const c = document.createElement('canvas'),
+    g = c.getContext('2d', { willReadFrequently: true });
+  g.font = font;
+  const w = Math.ceil(g.measureText(text).width) + 20,
+    h = 240;
+  c.width = w;
+  c.height = h;
+  g.font = font;
+  g.textBaseline = 'alphabetic';
+  g.fillStyle = '#fff';
+  g.fillText(text, 10, 195);
+  const d = g.getImageData(0, 0, w, h).data,
+    cap = 145; // cap height of Inter at 200 px
+  const hit = (u, v) => {
+    const px = Math.round(10 + u * cap),
+      py = Math.round(195 - v * cap);
+    return px >= 0 && py >= 0 && px < w && py < h && d[(py * w + px) * 4 + 3] > 128;
+  };
+  hit.width = (w - 20) / cap;
+  return hit;
+}
+
+/** The generic picture sign: frame, two hills, a sun. */
+export function photo(step, { w = 2.3, h = 1.75 } = {}) {
+  const W = w / 2,
+    H = h / 2;
+  return voxels(
+    (x, y, z) => {
+      const r = 0.16,
+        ax = Math.max(0, Math.abs(x) - (W - r)),
+        ay = Math.max(0, Math.abs(y) - (H - r));
+      if (ax * ax + ay * ay > r * r) return;
+      const frame = Math.abs(x) > W - 0.13 || Math.abs(y) > H - 0.13;
+      if (frame) return z > -0.12 && z < 0.13 && { c: WHITE };
+      const sun = Math.hypot(x - W * 0.42, y - H * 0.38);
+      if (sun < 0.235) return z > -0.1 && z < 0.17 && { c: ORANGE, g: [1.1, 0.3, 0.03] };
+      const hill1 = -0.02 + 0.52 - Math.abs(x + W * 0.32) * 0.95,
+        hill2 = -0.28 + 0.42 - Math.abs(x - W * 0.45) * 0.85;
+      if (y < hill1 - 0.0) return z > -0.1 && z < 0.1 && { c: WHITE };
+      if (y < hill2) return z > -0.1 && z < 0.03 && { c: [0.62, 0.61, 0.6] };
+      return z > -0.1 && z < -0.05 && { c: DARK };
+    },
+    [-W, -H, -0.2, W, H, 0.2],
+    step,
+  );
+}
+
+/** The mill: machine hall with a saw-tooth roof, a tall block and a chimney. The front looks to +z. */
+export function mill(step) {
+  const win = (x, y, x0, pitch, y0, rows, rowPitch) => {
+    const a = (((x - x0) % pitch) + pitch) % pitch,
+      r = Math.floor((y - y0) / rowPitch),
+      b = y - y0 - r * rowPitch;
+    return r >= 0 && r < rows && a > pitch * 0.28 && a < pitch * 0.74 && b > rowPitch * 0.28 && b < rowPitch * 0.8;
+  };
+  return voxels(
+    (x, y, z) => {
+      if (y < 0) return;
+      const r = Math.hypot(x + 0.78, z + 0.34),
+        rr = 0.17 - 0.018 * y;
+      if (y < 3.35 && r < rr && (y < 3.28 || r > rr - 0.07))
+        return y > 2.86 && y < 3.06 ? { c: ORANGE, g: [0.45, 0.12, 0.01] } : { c: y > 2.4 ? [0.72, 0.7, 0.68] : WHITE };
+      if (box(x, y, z, [-1.32, 0, -0.62], [0.42, 2, 0.6])) {
+        const t = ((x + 1.32) % 0.58) / 0.58,
+          roof = 0.92 + 0.36 * (1 - t);
+        if (y >= roof) return;
+        if (y > 0.9 && t < 0.14 && z < 0.52) return { c: DARK, g: [0.42, 0.12, 0.01] };
+        if (z > 0.52 && win(x, y, -1.32, 0.29, 0.16, 1, 0.62)) return { c: ORANGE, g: HOT };
+        return { c: y < 0.08 ? GREY : WHITE };
+      }
+      if (box(x, y, z, [0.42, 0, -0.7], [1.24, 2.42, 0.72])) {
+        if (z > 0.64 && win(x, y, 0.45, 0.26, 0.26, 5, 0.41)) return { c: ORANGE, g: HOT };
+        if (x > 1.16 && win(z, y, -0.66, 0.27, 0.26, 5, 0.41)) return { c: ORANGE, g: HOT };
+        return { c: y > 2.34 ? GREY : WHITE };
+      }
+    },
+    [-1.4, 0, -0.8, 1.3, 3.4, 0.8],
+    step,
+  );
+}
+
+/** Finland from Natural Earth, standing up, with a mark at Hamina (60.57 N, 27.20 E). */
+export function finland(world, step, height = 3.1) {
+  const f = feature(world, world.objects.countries).features.find((q) => q.properties.name === 'Finland');
+  const k = Math.cos((65 * Math.PI) / 180),
+    polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+  const proj = ([lon, lat]) => [lon * k, lat],
+    big = polys
+      .map((p) => p[0].map(proj))
+      .sort((a, b) => b.length - a.length)
+      .slice(0, 12);
+  const main = big[0],
+    ys = main.map((p) => p[1]),
+    xs = main.map((p) => p[0]);
+  const y0 = Math.min(...ys),
+    s = height / (Math.max(...ys) - y0),
+    cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const rings = big.map((r) => r.map(([x, y]) => [(x - cx) * s, (y - y0) * s]));
+  const inside = (x, y, r) => {
+    let c = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [a, b] = r[i],
+        [e, d] = r[j];
+      if (b > y !== d > y && x < ((e - a) * (y - b)) / (d - b) + a) c = !c;
+    }
+    return c;
+  };
+  const [hx, hy] = [(27.2 * k - cx) * s, (60.62 - y0) * s];
+  const list = voxels(
+    (x, y, z) => {
+      const d = Math.hypot(x - hx, y - hy);
+      if (d < 0.17) return z > -0.12 && z < 0.34 && { c: ORANGE, g: HOT };
+      if (z > -0.12 && z < 0.1 && rings.some((r) => inside(x, y, r))) return { c: d < 0.34 ? [0.6, 0.42, 0.3] : WHITE };
+    },
+    [-1.6, 0, -0.15, 1.6, height, 0.36],
+    step,
+  );
+  list.mark = [hx, hy];
+  return list;
+}
+
+/** Letters standing out of a slab. */
+export function slab(text, step, { w = 2.9, h = 1.9, size = 1.0, sub = '', depth = 0.3 } = {}) {
+  const m = textMask(text),
+    s = sub && textMask(sub),
+    S = size,
+    half = (m.width * S) / 2,
+    SS = 0.36,
+    halfs = s ? (s.width * SS) / 2 : 0;
+  const base = s ? 0.14 : -S / 2;
+  return voxels(
+    (x, y, z) => {
+      if (m((x + half) / S, (y - base) / S))
+        return z > -0.1 && z < depth && { c: ORANGE, g: z > depth - step * 1.2 ? [0.34, 0.085, 0.006] : [0.12, 0.03, 0] };
+      if (s && s((x + halfs) / SS, (y + 0.62) / SS)) return z > -0.1 && z < depth * 0.7 && { c: WHITE };
+      if (Math.abs(x) < w / 2 && Math.abs(y) < h / 2) return z > -0.1 && z < 0 && { c: [0.34, 0.34, 0.35] };
+    },
+    [-w / 2 - 0.1, -h / 2 - 0.1, -0.12, w / 2 + 0.1, h / 2 + 0.1, depth + 0.02],
+    step,
+  );
+}
+
+/** A corridor between two walls of server cabinets, running away from the camera. part 9 = lights, 10 = ceiling lamps. */
+export function aisle(step, { half = 0.78, near = 0.6, far = -9.2, h = 2.25, w = 0.62 } = {}) {
+  const r = rng(77),
+    lit = Array.from({ length: 997 }, () => r()),
+    out = [];
+  for (const side of [-1, 1])
+    out.push(
+      voxels(
+        (X, y, z) => {
+          const a = X * side - half; // 0 at the doors, growing into the cabinet
+          if (a < 0 || y < 0 || y > h || z > near || z < far) return;
+          if (a > 0.16 && z < near - 0.08 && y < h - 0.1) return;
+          const n = Math.floor((near - z) / w),
+            f = near - z - n * w;
+          if (f < 0.05 || f > w - 0.05 || y > h - 0.08 || y < 0.09) return { c: [0.66, 0.66, 0.67] };
+          if (a > step * 1.05) return z > near - 0.1 ? { c: [0.5, 0.5, 0.52] } : { c: [0.05, 0.05, 0.06] };
+          const row = Math.floor((y - 0.09) / 0.135),
+            v = y - 0.09 - row * 0.135;
+          if (v < 0.04) return { c: [0.045, 0.05, 0.06] };
+          const l = lit[(row * 31 + n * 57 + Math.floor(f / step) * 7 + (side > 0 ? 311 : 0)) % 997];
+          if (f > 0.11 && f < 0.4 && v > 0.05 && v < 0.05 + step * 1.02 && l > 0.22 && Math.floor(f / step) % 2 === 0)
+            return { c: ORANGE, g: HOT, part: 9 };
+          return { c: [0.25, 0.26, 0.28] };
+        },
+        side > 0 ? [half, 0, far, half + 0.5, h, near] : [-half - 0.5, 0, far, -half, h, near],
+        step,
+      ),
+    );
+  for (let z = near - 1.0; z > far; z -= 1.5)
+    out.push(
+      voxels(
+        (x, y, Z) => Math.abs(x) < 0.34 && Math.abs(Z - z) < 0.1 && y > h + 0.35 && y < h + 0.42 && { c: WHITE, g: [0.95, 1.12, 1.25], part: 10 },
+        [-0.36, h + 0.34, z - 0.12, 0.36, h + 0.44, z + 0.12],
+        step,
+      ),
+    );
+  return out.flat();
+}
+
+/** A tunnel bored along z, open towards the camera, with room for water in its lower half. */
+export function tunnel(step, { r = 1.25, len = 5.5, front = 1.2 } = {}) {
+  const wall = voxels(
+    (x, y, z) => {
+      const a = Math.hypot(x, y - r);
+      if (a > r + 0.16 || a < r) return;
+      const rib = ((z % 0.62) + 0.62) % 0.62 < 0.13;
+      if (a < r + 0.07 || rib || z > front - 0.16)
+        return { c: z > front - 0.16 ? WHITE : rib ? [0.74, 0.72, 0.69] : [0.4, 0.4, 0.41], g: rib && y > r * 1.72 && Math.abs(x) < 0.3 ? HOT : OFF };
+    },
+    [-r - 0.2, -0.18, front - len, r + 0.2, 2 * r + 0.2, front],
+    step,
+  );
+  return wall;
+}
+
+/** Flat sheet of cubes that the scene moves as water. */
+export function sheet(step, [x0, x1], [z0, z1], y, part, halfWidth) {
+  const out = [];
+  for (let x = x0; x <= x1; x += step)
+    for (let z = z0; z <= z1; z += step) if (!halfWidth || Math.abs(x) < halfWidth) out.push({ x, y, z, s: step, ao: 1, c: ICE, g: OFF, part });
+  return out;
+}
+
+export function cloud(step) {
+  const b = [
+    [-0.95, 0.42, 0, 0.42],
+    [-0.45, 0.78, 0.05, 0.56],
+    [0.18, 0.98, -0.04, 0.68],
+    [0.78, 0.62, 0.04, 0.52],
+    [1.18, 0.36, 0, 0.36],
+    [0, 0.4, 0.12, 0.52],
+    [-0.55, 0.34, 0.1, 0.42],
+    [0.6, 0.36, 0.12, 0.46],
+  ];
+  return voxels(
+    (x, y, z) => y > 0 && b.some(([a, c, d, r]) => (x - a) ** 2 + (y - c) ** 2 + ((z - d) * 1.15) ** 2 < r * r) && { c: WHITE },
+    [-1.6, 0, -0.8, 1.7, 1.8, 0.8],
+    step,
+  );
+}
+
+export function bin(step) {
+  return voxels(
+    (x, y, z) => {
+      if (y < 0 || y > 1.75) return;
+      const r = 0.68,
+        d = Math.hypot(x, z);
+      if (y > 1.58) return d < r + 0.1 && d > r - 0.1 && { c: WHITE };
+      if (d > r || d < r - 0.09) return d < r && y < 0.09 && { c: GREY };
+      const slot = Math.abs((((((Math.atan2(z, x) / Math.PI) * 7) % 1) + 1) % 1) - 0.5);
+      if (slot < 0.13 && y > 0.24 && y < 1.36) return { c: DARK };
+      return { c: WHITE };
+    },
+    [-1, 0, -1, 1, 1.8, 1],
+    step,
+  );
+}
+
+/** A technician in a winter hat, 1.78 tall. Parts: 1 body, 2 head, 3/4 arms, 5/6 legs. */
+export function person(step) {
+  const skin = [0.9, 0.6, 0.44],
+    shirt = [0.8, 0.79, 0.76],
+    vest = ORANGE,
+    jeans = [0.2, 0.26, 0.36],
+    hat = [0.24, 0.44, 0.56],
+    shoe = [0.62, 0.62, 0.62];
+  const body = voxels(
+    (x, y, z) => {
+      if (y > 1.33 && y < 1.42 && Math.hypot(x, z) < 0.075) return { c: skin, part: 1 };
+      if (!(y > 0.76 && y < 1.36)) return;
+      const w = 0.185 + (0.045 * (y - 0.76)) / 0.6;
+      if ((x / w) ** 4 + (z / 0.135) ** 4 > 1) return;
+      const strip = Math.abs(y - 0.98) < 0.035 || (Math.abs(Math.abs(x) - 0.11) < 0.028 && y > 0.98);
+      return y < 0.82 ? { c: jeans, part: 1 } : { c: strip ? [0.95, 0.93, 0.88] : vest, g: strip ? [0.2, 0.2, 0.18] : [0.05, 0.012, 0], part: 1 };
+    },
+    [-0.3, 0.74, -0.2, 0.3, 1.44, 0.2],
+    step,
+  );
+  const head = voxels(
+    (x, y, z) => {
+      const Y = y - 1.56,
+        q = (Math.abs(x) / 0.175) ** 3 + (Math.abs(Y) / 0.185) ** 3 + (Math.abs(z) / 0.165) ** 3;
+      if (Math.hypot(x, y - 1.8, z) < 0.062) return { c: [0.92, 0.92, 0.9], part: 2 };
+      if (Y > 0.045 && (Math.abs(x) / 0.195) ** 3 + (Math.abs(Y) / 0.2) ** 3 + (Math.abs(z) / 0.185) ** 3 < 1)
+        return { c: Y < 0.095 ? [0.9, 0.9, 0.88] : hat, part: 2 };
+      if (q > 1) return;
+      if (z > 0.115 && Math.abs(Y + 0.005) < 0.026 && Math.abs(Math.abs(x) - 0.068) < 0.021) return { c: [0.02, 0.02, 0.025], part: 2 };
+      if (z > 0.115 && Math.abs(Y + 0.098 - 3.2 * x * x) < 0.014 && Math.abs(x) < 0.062) return { c: [0.45, 0.16, 0.12], part: 2 };
+      return { c: skin, g: [0.035, 0.018, 0.01], part: 2 };
+    },
+    [-0.21, 1.36, -0.21, 0.21, 1.88, 0.21],
+    step,
+  );
+  const cap = (x, y, z, y0, y1, r) => (x / r) ** 2 + ((y - Math.max(y0 + r, Math.min(y1 - r, y))) / r) ** 2 + (z / r) ** 2 < 1;
+  const limb = (sx, y0, y1, r, part, col, end, endc) =>
+    voxels((x, y, z) => cap(x - sx, y, z, y0, y1, r) && { c: y < end ? endc : col, part }, [sx - r, y0, -r, sx + r, y1, r], step);
+  const shoes = (s) =>
+    voxels(
+      (x, y, z) => box(x, y, z, [s - 0.075, 0, -0.085], [s + 0.075, 0.085, 0.18]) && { c: shoe, part: s < 0 ? 5 : 6 },
+      [s - 0.08, 0, -0.1, s + 0.08, 0.09, 0.19],
+      step,
+    );
+  return join(
+    body,
+    head,
+    limb(-0.272, 0.76, 1.35, 0.068, 3, shirt, 0.9, skin),
+    limb(0.272, 0.76, 1.35, 0.068, 4, shirt, 0.9, skin),
+    limb(-0.1, 0.04, 0.84, 0.086, 5, jeans, 0, jeans),
+    limb(0.1, 0.04, 0.84, 0.086, 6, jeans, 0, jeans),
+    shoes(-0.1),
+    shoes(0.1),
+  );
+}
+
+/** A 3.5 inch drive: metal case, a label and one lit edge. */
+export function drive(step, part) {
+  return voxels(
+    (x, y, z) => {
+      if (Math.abs(x) > 0.15 || Math.abs(y) > 0.032 || Math.abs(z) > 0.105) return;
+      if (z > 0.08 || x > 0.13) return { c: ORANGE, g: HOT, part };
+      return { c: y > 0.015 && Math.abs(x + 0.02) < 0.08 && Math.abs(z) < 0.055 ? [0.92, 0.9, 0.86] : [0.48, 0.49, 0.51], part };
+    },
+    [-0.16, -0.04, -0.11, 0.16, 0.04, 0.11],
+    step,
+  );
+}

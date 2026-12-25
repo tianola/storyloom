@@ -195,6 +195,15 @@
     "sensitive_terms": ["marriage", "divorce", "personal life", "affair", "lawsuit", "arrest", "health", "illness", "death", "scandal"],
     "rule": "tools/qc_script.py runs before narration is synthesised: a script that is too short, opens slowly, has no chapters, carries a line no source stands behind, or writes numbers a voice cannot read never reaches the renderer",
 
+    "spoken": {
+      "why": "2026-12-24, the user on two scripts: completely AI text, not natural. storyloom/spoken.py runs these on every script, docs/NARRATION.md has the examples",
+      "contractions_per_100_min": 1.2,
+      "contractions_basis": "counted by storyloom/spoken.py on the transcripts of the two reference videos: 3.6 (AI FOR SAVAGES reel), 1.4 (fern, all 28 minutes, interviews included). Both rejected scripts had 0.0",
+      "contractions_from_words": 30,
+      "contrasts_per_1000_words": 2,
+      "fragment_words": 3,
+      "fragments_in_a_row": 2
+    },
     "story": {
       "why": "The owner rejected the ask-chatgpt cut as a presentation. Measured on six reference films (fern: Coca-Cola Freestyle, Secret Service, modern cars; Veritasium: fiber optics, Google Maps, jet engines; docs/research/story-not-slides.md) with the same regexes as here: they turn the story (but, problem, turns out...) 1.5-3.1 times a minute, ask 0.35-0.73 questions a minute, put numbers in 16-32% of sentences and never more than 6 numeric sentences in a row. The rejected cut: 0.9 turns, 0.27 questions, 47% numeric, a run of 10. A script reads as a fact list when numbers outrun problems.",
       "numeric_sentence_share_max": 0.32,

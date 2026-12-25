@@ -43,6 +43,9 @@ python tools/make_episode.py --episode work/canada-ai-cyber-fern --dry-run
 # short σε οποιοδήποτε θέμα: σενάριο από δωρεάν LLM, φωνή, 3D σκηνές, captions, ήχος, QC
 python tools/make_short.py --topic "Why GPS needs relativity"        # draft 540x960
 python tools/make_short.py --episode work/short-<slug> --final       # 1080x1920, αφού εγκριθεί το draft
+
+# reel με κύβους που αλλάζουν σχήμα (στυλ AI FOR SAVAGES)· πρώτη φορά: npm install στο tools/cubes
+python tools/make_reel.py --episode work/reel-paper-mill --draft
 ```
 
 ## Φωνές και ήχοι

@@ -43,7 +43,8 @@ import captions as line_captions  # noqa: E402
 import make_episode as ME  # noqa: E402
 import plan_storyboard as PS  # noqa: E402
 import qc_script  # noqa: E402
-from storyloom import captions_v3, qc, render, sound_pack, sound_v3  # noqa: E402
+from speech_numbers import speak_english  # noqa: E402
+from storyloom import captions_v3, qc, render, sound_pack, sound_v3, spoken  # noqa: E402
 from storyloom.captions import captions_srt  # noqa: E402
 from storyloom.config import load_config, mode as get_mode  # noqa: E402
 from storyloom.voice import Word  # noqa: E402
@@ -128,27 +129,63 @@ def open_episode(brief, work=None):
 
 # ---------------------------------------------------------------- script
 
+# How the narration has to sound. The good example is the reel text of 2026-12-24, the bad ones were rejected.
+VOICE = {
+    "en": """How it must sound: you found this out an hour ago and you are telling a friend across the table.
+- Use contractions everywhere you would say them: it's, that's, they're, don't.
+- Join thoughts the way speech does, with so, and, but, because, which. Mix long sentences with short ones.
+- Everyday words: "bought the whole place", "some guy walking around", not "acquired the facility", "personnel".
+- Say what is true. Do not knock down a claim first ("it is not a cloud, it is a building").
+- No trailer voice: no strings of two-word sentences, no "but here is the thing", no "that changes everything".
+Sounds like a person (another video, do not reuse the lines):
+  Google bought the whole place back in two thousand nine and filled it up with servers.
+  It already had this tunnel from the fifties that brings in seawater, so they use that to keep everything cool.
+  It's a building by the sea, with some guy walking around swapping out hard drives.
+Sounds like an AI, never write this:
+  Your photos are not in a cloud. A rack of machines writes them down.
+  One system. One breach. That single sentence contains a number and a mystery.
+  Here is the promise: we will separate three things.
+Read every line aloud before you answer. If you would not say it to that friend, rewrite it.""",
+    "el": """Πώς πρέπει να ακούγεται: το έμαθες πριν από μία ώρα και το λες σε έναν φίλο στο ίδιο τραπέζι.
+- Καθημερινά ελληνικά, όπως μιλιούνται: «το αγόρασε ολόκληρο», «κάποιος που γυρνάει και αλλάζει δίσκους», όχι
+  «προέβη στην απόκτηση της εγκατάστασης». Καμία μετάφραση από τα αγγλικά.
+- Οι σκέψεις δένουν με οπότε, και, αλλά, γιατί, που. Μακριές προτάσεις μαζί με κοντές.
+- Πες αυτό που ισχύει. Μη γκρεμίζεις πρώτα κάτι άλλο («δεν είναι σύννεφο, είναι κτίριο»).
+- Όχι φωνή τρέιλερ: όχι προτάσεις των δύο λέξεων στη σειρά, όχι «αυτό αλλάζει τα πάντα».
+Διάβασε κάθε γραμμή δυνατά πριν απαντήσεις. Αν δεν θα την έλεγες έτσι στον φίλο σου, γράψ' την ξανά.""",
+}
+
+
 def script_prompt(brief, errors=None, previous=None):
     lang = {"en": "English", "el": "Greek"}[brief["language"]]
     words = target_words(brief)
     low, high = RULES["line_words"]
+    count = round(words / RULES["line_words_aim"])
     parts = [f"""Write the narration of a {brief['length_s']}-second vertical video in {lang}.
 Topic: {brief['topic']}""" + (f"\nOpening line the author wants (keep its idea): {brief['hook']}" if brief.get("hook") else "")
              + (f"\nAuthor's notes: {brief['notes']}" if brief.get("notes") else ""),
              f"""Return ONE JSON object:
 {{"title": "...", "lines": ["...", "..."], "facts": ["each checkable claim the lines make"]}}
 Rules:
-- About {words} words in total. Each line is one picture on screen: {low} to {high} words.
-- Line 1 is the hook, at most {RULES['hook_words_max']} words: a contradiction or a question about something the viewer
-  uses or believes. No greeting, no "did you know", no "in this video".
-- By line 3 the viewer knows what question the video answers. Answer it only near the end.
-- Every line adds something new and concrete: a thing, a place, an action, a number. Cause leads to effect.
-- The last line gives the answer or turns the opening around. No "subscribe", no summary.
-- Short spoken sentences. Write numbers as words. No emoji, hashtags, dashes or stage directions.
-- State only what you are sure of. Leave out a number or a name rather than guess it."""]
+- Write {count} lines of {round(.7 * words / count)} to {round(1.4 * words / count)} words, {words} words in total. Fewer is not enough to tell it.
+  Each line is one picture on screen, never under {low} or over {high} words.
+- Line 1, at most {RULES['hook_words_max']} words, is the strangest true thing about the topic, told as a plain fact about
+  something the viewer owns, uses or did today.
+- Then tell what happened or how it works in order, so each line makes the viewer want the next one. Do not
+  announce anything ("here is", "by the end", "the question is"); just tell it.
+- Every line has something you could film: a thing, a place, a person doing something.
+- The last line is one more true detail about the thing in line 1, so the video can start over. No moral, no
+  summary, no "subscribe".
+- Never say I or we, and do not invent a scene that happened to you.
+- State only what you are sure of. Leave out a number or a name rather than guess it.
+- Write numbers as words. No emoji, hashtags, dashes, colons or stage directions.
+
+{VOICE[brief["language"]]}"""]
     if errors:
         parts.append("YOUR PREVIOUS ANSWER WAS REJECTED:\n" + json.dumps(previous, ensure_ascii=False)[:4000]
-                     + "\nERRORS:\n" + "\n".join(f"- {e}" for e in errors) + "\nReturn the corrected full JSON.")
+                     + "\nERRORS:\n" + "\n".join(f"- {e}" for e in errors) + "\nCopy every line that has no error word for word. "
+                     "Rewrite only the lines named above. If words are missing, add new lines between the old ones or finish "
+                     "a thought that stops short. Return the corrected full JSON.")
     return "\n\n".join(parts)
 
 
@@ -174,24 +211,37 @@ def script_problems(answer, brief):
         errors.append(f"the hook has {len(lines[0].split())} words, at most {RULES['hook_words_max']}")
     total, target = sum(len(l.split()) for l in lines), target_words(brief)
     if abs(total - target) > target * RULES["script_words_tolerance"]:
-        errors.append(f"{total} words in total, about {target} are needed for {brief['length_s']} seconds")
+        errors.append(f"{total} words in total, about {target} are needed for {brief['length_s']} seconds: "
+                      + (f"add {target - total} words, with more of what happens and how" if total < target else f"cut {total - target}"))
+    errors += [f"line {i + 1}: {why}" if i is not None else why for i, why in spoken.problems(lines, brief["language"])]
     return errors
 
 
-def write_script(episode, brief, ask, repairs=3):
-    answer, errors = None, None
+def write_script(episode, brief, ask, repairs=5):
+    best = answer = errors = None       # answer is what the next try repairs, best what is kept if none passes
     for _ in range(repairs + 1):
         try:
-            answer = PS.extract_json(ask(script_prompt(brief, errors, answer)))
+            new = PS.extract_json(ask(script_prompt(brief, errors, answer)))
         except ValueError as exc:
-            errors = [f"the answer is not JSON ({exc})"]
+            if answer is None:
+                errors = [f"the answer is not JSON ({exc})"]
+                best = best or (None, errors)
             continue
-        errors = script_problems(answer, brief)
-        if not errors:
+        if brief["language"] == "en" and isinstance(new, dict) and isinstance(new.get("lines"), list):
+            new["lines"] = [speak_english(line) if isinstance(line, str) else line for line in new["lines"]]
+        found = script_problems(new, brief)
+        if best is None or best[0] is None or len(found) < len(best[1]):
+            best = (new, found)
+        if not found:
             break
+        if new == answer:
+            answer = errors = None      # it returned the same text again, so start over
+        elif answer is None or len(found) <= len(errors):
+            answer, errors = new, found
+    answer, errors = best
     if errors:
         write_json(episode / "script" / "rejected.json", {"errors": errors, "answer": answer})
-        raise Stop("the LLM gave no usable script (script/rejected.json has its last answer):\n  "
+        raise Stop("the LLM gave no usable script (script/rejected.json has its best answer):\n  "
                    + "\n  ".join(errors[:8]) + f"\nWrite {script_path(episode, brief['language'])} by hand, "
                    "one line per picture, and run again")
     path = script_path(episode, brief["language"])
