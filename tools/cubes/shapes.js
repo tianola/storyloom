@@ -794,3 +794,251 @@ export function coil(step) {
     step,
   );
 }
+
+/** A village house, 1.9 tall. part 40 = its windows. */
+export function house(step) {
+  return voxels(
+    (x, y, z) => {
+      const roof = 1.05 + 0.75 * (1 - Math.abs(x) / 0.86);
+      if (Math.abs(x - 0.42) < 0.1 && Math.abs(z + 0.2) < 0.1 && y > 1 && y < 1.92) return { c: GREY };
+      if (Math.abs(x) < 0.86 && y > 1 && y < roof && y > roof - 0.13 && Math.abs(z) < 0.72) return { c: [0.5, 0.2, 0.09] };
+      if (Math.abs(x) > 0.72 || Math.abs(z) > 0.6 || y < 0 || y > roof - 0.1) return;
+      if (z > 0.5) {
+        if (Math.abs(x) < 0.14 && y < 0.72) return { c: [0.3, 0.19, 0.12] };
+        const u = Math.abs(Math.abs(x) - 0.45),
+          v = Math.abs(y - 0.62);
+        if (u < 0.13 && v < 0.17) return u < 0.02 || v < 0.02 ? { c: WHITE } : { c: ORANGE, g: HOT, part: 40 };
+        if (Math.hypot(x, y - 1.28) < 0.12) return { c: ORANGE, g: HOT, part: 40 };
+      }
+      return { c: y < 0.12 ? GREY : [0.74, 0.7, 0.63] };
+    },
+    [-0.88, 0, -0.74, 0.88, 1.94, 0.74],
+    step,
+  );
+}
+
+/** A fir tree, 2.4 tall. */
+export function tree(step) {
+  return voxels(
+    (x, y, z) => {
+      const d = Math.hypot(x, z);
+      if (y < 0.4) return d < 0.09 && { c: [0.3, 0.2, 0.13] };
+      const k = (y - 0.35) % 0.62,
+        r = 0.66 * (1 - (y - k) / 2.75) * (1 - k * 0.85);
+      return y < 2.4 && d < r + 0.04 * Math.sin(Math.atan2(z, x) * 7 + y * 9) && { c: k < 0.12 ? [0.1, 0.2, 0.15] : [0.17, 0.32, 0.23] };
+    },
+    [-0.72, 0, -0.72, 0.72, 2.42, 0.72],
+    step,
+  );
+}
+
+/** Loose cubes for `fly` to throw: a scene gives them the part and the place they leave from. */
+export function loose(n, step, part, look) {
+  return Array.from({ length: n }, (_, i) => ({ x: ((i % 10) - 5) * 0.012, y: (Math.floor(i / 10) % 10) * 0.012, z: Math.floor(i / 100) * 0.012, s: step * (0.7 + ((i * 37) % 10) / 12), ao: 1, c: WHITE, g: OFF, part, ...look }));
+}
+const chance = (x, y, z, q) => {
+  const v = Math.sin(x * 9113.7 + y * 5077.3 + z * 7919.1 + q * 37.7) * 43758.5453;
+  return v - Math.floor(v);
+};
+/** Where a loose cube is at time t: thrown from [X, Y, Z] every `every` s with speed `v`, a little apart from the
+ *  others. Returns [dx, dy, dz, k], k = 0 before and after its flight. */
+export function fly(x, y, z, t, { from: [X, Y, Z], v, every = 0.9, life = 0.75, start = 0, spread = 1.2 }) {
+  const q = (n) => chance(x, y, z, n),
+    u = t - start - 0.16 * q(1),
+    age = u - Math.floor(u / every) * every;
+  if (u < 0 || age > life) return [X - x, Y - y, Z - z, 0];
+  const a = [v[0] + spread * (q(2) - 0.5), v[1] * (0.6 + 0.6 * q(3)), v[2] + spread * (q(4) - 0.5)];
+  return [X + a[0] * age - x, Math.max(0.03, Y + a[1] * age - 4.5 * age * age) - y, Z + a[2] * age - z, Math.min(1, age * 14, (life - age) * 8)];
+}
+
+/** Towers on a map that lies on the ground: `map` from `countries`, on the land of part `on`. part 41 = windows. */
+export function towers(map, on, step, { n = 26, seed = 4, tall = 0.62 } = {}) {
+  const r = rng(seed),
+    land = map.filter((q) => q.part === on && q.z > 0.02 && q.z < 0.09),
+    at = [];
+  for (let i = 0; i < 4000 && at.length < n; i++) {
+    const q = land[Math.floor(r() * land.length)];
+    if (at.every(([x, y]) => Math.hypot(x - q.x, y - q.y) > 0.2)) at.push([q.x, q.y, 0.2 + tall * r() * r(), 0.055 + 0.03 * r()]);
+  }
+  return at.flatMap(([X, Y, h, w]) =>
+    voxels(
+      (x, y, z) => {
+        if (Math.abs(x) > w || Math.abs(z) > w || y < 0 || y > h) return;
+        const lit = y > step && y < h - step && Math.floor(y / step) % 2 === 1;
+        return lit ? { c: [0.07, 0.06, 0.06], g: [2.1, 0.62, 0.08], part: 41 } : { c: [0.7, 0.68, 0.65] };
+      },
+      [-w, 0, -w, w, h, w],
+      step,
+    ).map((q) => ({ ...q, x: q.x + X, y: q.y + 0.09, z: q.z - Y })),
+  );
+}
+/** A standing map laid on the ground, north away from the viewer. */
+export const lay = (list) => list.map((q) => ({ ...q, y: q.z, z: -q.y }));
+
+/** Ten people with lit phones, two rows. Person i: body 100+i, arms 110+i, phone 120+i. */
+export function crowd(step) {
+  const coats = [[0.33, 0.42, 0.5], [0.62, 0.6, 0.57], [0.36, 0.3, 0.27], [0.24, 0.36, 0.33], [0.5, 0.34, 0.24]],
+    out = [];
+  for (let i = 0; i < 10; i++) {
+    const X = ((i % 5) - 2) * 0.62 + (i > 4 ? 0 : 0.16),
+      Z = i > 4 ? 0.55 : -0.35,
+      Y = i > 4 ? 0 : 0.55,
+      coat = coats[(i * 3) % 5];
+    const one = voxels(
+      (x, y, z) => {
+        if (y < 0.5) return Math.abs(Math.abs(x) - 0.08) < 0.06 && Math.abs(z) < 0.08 && { c: [0.2, 0.22, 0.27], part: 100 + i };
+        if (y < 0.98) return Math.abs(x) < 0.17 && Math.abs(z) < 0.1 && { c: coat, part: 100 + i };
+        const Yh = y - 1.17;
+        if ((x / 0.16) ** 4 + (Yh / 0.17) ** 4 + (z / 0.15) ** 4 > 1) return;
+        const eye = z > 0.1 && Math.abs(Yh) < 0.03 && Math.abs(Math.abs(x) - 0.065) < 0.026;
+        return { c: eye ? [0.02, 0.02, 0.02] : Yh > 0.06 || z < -0.06 ? [[0.12, 0.09, 0.08], [0.36, 0.22, 0.12], [0.5, 0.48, 0.45]][i % 3] : [0.88, 0.6, 0.45], part: 100 + i };
+      },
+      [-0.18, 0, -0.16, 0.18, 1.36, 0.16],
+      step,
+    );
+    const arms = voxels(
+      (x, y, z) => Math.abs(Math.abs(x) - 0.22) < 0.048 && Math.abs(z) < 0.05 && y > 0.52 && y < 0.96 && { c: y < 0.6 ? [0.88, 0.6, 0.45] : coat, part: 110 + i },
+      [-0.28, 0.5, -0.06, 0.28, 0.98, 0.06],
+      step,
+    );
+    const phone = voxels((x, y, z) => ({ c: [0.09, 0.1, 0.12], g: COLD, part: 120 + i }), [-0.11, 0.62, 0.28, 0.11, 0.94, 0.33], step);
+    const box0 = Y ? voxels((x, y, z) => ({ c: [0.2, 0.2, 0.22] }), [-0.31, 0, -0.3, 0.31, Y - 0.01, 0.3], step * 1.4) : [];
+    out.push(...move(join(one, arms, phone), X, Y, Z), ...move(box0, X, 0, Z));
+  }
+  return out;
+}
+/** The spot person i of `crowd` stands on. */
+export const spot = (i) => [((i % 5) - 2) * 0.62 + (i > 4 ? 0 : 0.16), i > 4 ? 0 : 0.55, i > 4 ? 0.55 : -0.35];
+
+/** A wall clock, 2.7 across. parts 50 hour hand, 51 minute hand, both turn round (0, 1.35). */
+export function clockFace(step) {
+  return voxels(
+    (x, y, z) => {
+      const Y = y - 1.35,
+        d = Math.hypot(x, Y);
+      if (d > 1.35) return;
+      if (d > 1.2) return z > -0.14 && z < 0.16 && { c: WHITE };
+      if (z > 0.1 && Math.abs(x) < 0.05 && Y > -0.12 && Y < 0.95) return z < 0.16 && { c: WHITE, part: 51 };
+      if (z > 0.03 && z < 0.09 && Math.abs(x) < 0.08 && Y > -0.1 && Y < 0.62) return { c: ORANGE, g: [0.5, 0.13, 0.01], part: 50 };
+      if (z > 0.03) return;
+      const a = ((Math.atan2(x, Y) / Math.PI) * 6 + 12) % 1,
+        tick = d > 0.98 && d < 1.13 && Math.min(a, 1 - a) * d < 0.09;
+      return z > -0.12 && z < (tick ? 0.03 : -0.03) && { c: tick ? ORANGE : [0.16, 0.17, 0.19] };
+    },
+    [-1.36, 0, -0.16, 1.36, 2.7, 0.18],
+    step,
+  );
+}
+
+/** Somebody in a hood behind a laptop. part 60/61 hands, 62 eyes and screen light. */
+export function hooded(step) {
+  return voxels(
+    (x, y, z) => {
+      if (y < 0.62) return y > 0.5 ? Math.abs(x) < 1.35 && Math.abs(z - 0.45) < 0.62 && { c: [0.36, 0.27, 0.2] } : Math.abs(Math.abs(x) - 1.2) < 0.08 && Math.abs(Math.abs(z - 0.45) - 0.5) < 0.08 && { c: GREY };
+      // the laptop, its back to the viewer
+      if (z > 0.62 && z < 0.7 + 0.12 * (y - 0.62)) {
+        if (Math.abs(x) < 0.52 && y < 1.2) return Math.hypot(x, y - 0.92) < 0.09 ? { c: ORANGE, g: HOT } : { c: [0.5, 0.51, 0.53] };
+      }
+      if (Math.abs(x) < 0.52 && y < 0.67 && z > 0.2 && z < 0.66) return { c: [0.2, 0.22, 0.24], g: [0.05, 0.14, 0.22], part: 62 };
+      if (y < 0.8 && Math.abs(Math.abs(x) - 0.24) < 0.1 && z > 0.12 && z < 0.4 && y > 0.68) return { c: [0.86, 0.6, 0.46], part: x < 0 ? 60 : 61 };
+      const cloth = [0.17, 0.19, 0.23];
+      if (y < 1.5) {
+        const w = 0.62 - 0.42 * Math.max(0, y - 1.1);
+        return (x / w) ** 2 + ((z + 0.15) / 0.32) ** 2 < 1 && { c: cloth, g: z > 0.05 && y > 0.9 ? [0.01, 0.04, 0.06] : OFF };
+      }
+      const Y = y - 1.85,
+        hood = (x / 0.45) ** 2 + (Y / 0.52) ** 2 + ((z + 0.12) / 0.44) ** 2,
+        hole = (x / 0.3) ** 2 + ((Y + 0.05) / 0.36) ** 2 < 1 && z > 0;
+      if (hood > 1) return;
+      if (!hole) return { c: [0.23, 0.26, 0.31] };
+      if (z > 0.12) return;
+      return Math.abs(Y - 0.02) < 0.05 && Math.abs(Math.abs(x) - 0.12) < 0.06 ? { c: ICE, g: COLD, part: 62 } : { c: [0.02, 0.025, 0.03] };
+    },
+    [-1.4, 0, -0.6, 1.4, 2.4, 1.1],
+    step,
+  );
+}
+
+/** A police car from the side, 3 long. parts 63 and 64 = the two halves of the light bar, 65 = headlights. */
+export function police(step) {
+  const m = textMask('POLICE'),
+    size = 0.25,
+    half = (m.width * size) / 2;
+  return voxels(
+    (x, y, z) => {
+      for (const X of [-0.92, 0.92]) {
+        const d = Math.hypot(x - X, y - 0.28);
+        if (d < 0.28 && Math.abs(z) > 0.42 && Math.abs(z) < 0.66) return { c: d < 0.13 ? WHITE : [0.05, 0.05, 0.06] };
+        if (d < 0.35 && y < 0.62 && Math.abs(z) > 0.4) return;
+      }
+      if (y < 0.18 || Math.abs(z) > 0.62) return;
+      if (y < 0.78) {
+        if (Math.abs(x) > 1.5) return;
+        if (Math.abs(x) > 1.42 && Math.abs(Math.abs(z) - 0.42) < 0.12 && y > 0.48 && y < 0.64) return { c: WHITE, g: x > 0 ? [1.4, 1.2, 0.8] : HOT, part: 65 };
+        if (z > 0.55 && m((x + half) / size, (y - 0.42) / size)) return { c: [0.04, 0.05, 0.07] };
+        return { c: y > 0.7 || y < 0.3 ? [0.12, 0.2, 0.32] : WHITE };
+      }
+      if (y > 1.32) return y < 1.46 && Math.abs(z) < 0.42 && Math.abs(x + 0.1) < 0.2 ? (x < -0.1 ? { c: ICE, g: COLD, part: 63 } : { c: ORANGE, g: HOT, part: 64 }) : undefined;
+      const a = -0.95 + (y - 0.78) * 0.55,
+        b = 0.72 - (y - 0.78) * 0.75;
+      if (x < a || x > b || Math.abs(z) > 0.56) return;
+      if (y > 1.24) return { c: WHITE };
+      return Math.abs(x + 0.12) < 0.05 || x < a + 0.08 || x > b - 0.08 ? { c: WHITE } : { c: [0.06, 0.08, 0.11] };
+    },
+    [-1.52, 0, -0.68, 1.52, 1.48, 0.68],
+    step,
+  );
+}
+
+/** A diesel engine, 1.9 long, for the track of `buried`: all of it part 66. */
+export function engine(step) {
+  return voxels(
+    (x, y, z) => {
+      if (Math.abs(z) > 0.24) return;
+      if (y < 0.14) return Math.abs(((x + 5) % 0.36) - 0.18) < 0.11 && { c: DARK, part: 66 };
+      const top = x > 0.45 ? 0.74 : 0.6;
+      if (Math.abs(x) > 0.95 || y > top) return;
+      if (x > 0.52 && x < 0.86 && y > 0.46 && y < 0.64 && z > 0.18) return { c: WHITE, g: [1.2, 0.9, 0.5], part: 66 };
+      if (x > 0.9 && y < 0.34 && Math.abs(z) < 0.08) return { c: WHITE, g: [1.6, 1.3, 0.8], part: 66 };
+      return { c: y > 0.3 && y < 0.38 ? WHITE : [0.62, 0.22, 0.05], part: 66 };
+    },
+    [-0.96, 0, -0.25, 0.96, 0.76, 0.25],
+    step,
+  );
+}
+
+/** Weighing scales, 2.7 tall. part 67 the beam, turns round (0, 2.45); 68 and 69 the pans that hang at x = -1.1, 1.1. */
+export function scales(step) {
+  return voxels(
+    (x, y, z) => {
+      if (y < 0.12) return Math.hypot(x, z) < 0.55 && { c: GREY };
+      if (Math.hypot(x, z) < 0.075 && y < 2.4) return { c: WHITE };
+      if (Math.abs(y - 2.45) < 0.07 && Math.abs(x) < 1.14 && Math.abs(z) < 0.07) return { c: ORANGE, g: [0.2, 0.05, 0.004], part: 67 };
+      if (Math.hypot(x, y - 2.62, z) < 0.14) return { c: ORANGE, g: [0.2, 0.05, 0.004] };
+      const X = Math.abs(x) - 1.1,
+        part = x < 0 ? 68 : 69,
+        d = Math.hypot(X, z);
+      if (y > 1.05 && y < 1.15 && d < 0.46) return { c: WHITE, part };
+      if (y >= 1.15 && y < 2.38) return Math.abs(Math.abs(X) - 0.42 * (1 - (y - 1.15) / 1.23)) < 0.03 && Math.abs(z) < 0.035 && { c: GREY, part };
+    },
+    [-1.58, 0, -0.56, 1.58, 2.78, 0.56],
+    step,
+  );
+}
+
+/** Three signs from a phone, each 0.5 across: heart, play, letter. parts 70, 71, 72, all drawn round the origin. */
+export function signs(step) {
+  const b = [-0.3, -0.3, -0.07, 0.3, 0.3, 0.07];
+  return join(
+    voxels((x, y, z) => (x / 0.25) ** 2 + ((y + 0.04) / 0.25 - 0.75 * Math.sqrt(Math.abs(x / 0.25))) ** 2 < 0.9 && { c: ORANGE, g: [0.5, 0.13, 0.01], part: 70 }, b, step),
+    voxels((x, y, z) => (Math.abs(x) < 0.27 && Math.abs(y) < 0.2 && (x > -0.09 && x < 0.11 - Math.abs(y) * 1.1 + 0.02 && Math.abs(y) < 0.12 ? { c: WHITE, g: [0.4, 0.4, 0.4], part: 71 } : { c: [0.62, 0.2, 0.04], part: 71 })), b, step),
+    voxels((x, y, z) => (Math.abs(x) < 0.27 && Math.abs(y) < 0.18 && (Math.abs(y - (Math.abs(x) * 0.75 - 0.04)) < 0.025 ? { c: [0.2, 0.3, 0.4], part: 72 } : { c: ICE, part: 72 })), b, step),
+  );
+}
+
+/** One big character without a slab behind it. */
+export function glyph(text, step, { size = 2.7, depth = 0.5, look = { c: ORANGE, g: [0.24, 0.06, 0.005] } } = {}) {
+  const m = textMask(text),
+    half = (m.width * size) / 2;
+  return voxels((x, y, z) => m((x + half) / size, y / size) && look, [-half, -0.1, -depth / 2, half, size * 1.08, depth / 2], step);
+}
