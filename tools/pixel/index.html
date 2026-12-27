@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>pixel</title>
+<style>
+  @font-face { font-family: Pixelify; src: url(/tools/pixel/fonts/pixelify-sans-latin-400-normal.woff2); }
+  body { margin: 0; background: #000; }
+  canvas { display: block; height: 100vh; }
+</style>
+<script type="module">
+  // ?reel=/reel&w=1080. The same page contract as tools/cubes: render.mjs asks for frames through window.reel.shot.
+  import { Buf, glyphs, W as w, H as h } from '/tools/pixel/pixel.js';
+  const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = Math.round((W * 16) / 9), folder = q.get('reel');
+  await document.fonts.load('20px Pixelify');
+  glyphs('Pixelify');
+  const [words, about] = await Promise.all(['/words.json', '/reel.json'].map((u) => fetch(folder + u).then((r) => r.json())));
+  const { build } = await import(folder + '/reel.js');
+  const reel = build(words, about.duration), b = new Buf();
+  const small = new OffscreenCanvas(w, h), s = small.getContext('2d'), im = s.createImageData(w, h);
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  document.body.append(cv);
+  const c = cv.getContext('2d'), k = W / w;
+  c.imageSmoothingEnabled = false;
+  window.reel = {
+    scenes: reel.scenes,
+    shot(t) {
+      reel.frame(b, t);
+      new Uint32Array(im.data.buffer).set(b.d);
+      s.putImageData(im, 0, 0);
+      c.drawImage(small, 0, 0, W, H);
+      c.fillStyle = 'rgba(20,8,50,.10)'; // the lines of an old screen
+      for (let y = 0; y < h; y++) c.fillRect(0, y * k + 0.75 * k, W, 0.25 * k);
+      return cv.toDataURL('image/jpeg', 0.95);
+    },
+  };
+</script>
