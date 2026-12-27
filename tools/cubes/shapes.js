@@ -1042,3 +1042,329 @@ export function glyph(text, step, { size = 2.7, depth = 0.5, look = { c: ORANGE,
     half = (m.width * size) / 2;
   return voxels((x, y, z) => m((x + half) / size, y / size) && look, [-half, -0.1, -depth / 2, half, size * 1.08, depth / 2], step);
 }
+
+const COATS = [[0.33, 0.42, 0.5], [0.72, 0.7, 0.66], [0.8, 0.27, 0.035], [0.24, 0.36, 0.33], [0.62, 0.4, 0.24], [0.5, 0.52, 0.55], [0.8, 0.27, 0.035], [0.2, 0.26, 0.36]],
+  SKINS = [[0.9, 0.62, 0.46], [0.62, 0.38, 0.25], [0.36, 0.21, 0.14], [0.8, 0.52, 0.36]];
+const HAIR = [[0.05, 0.04, 0.035], [0.05, 0.04, 0.035], [0.17, 0.09, 0.05], [0.33, 0.19, 0.08], [0.55, 0.53, 0.5]];
+/** One tiny person of twelve cubes, `h` tall, feet at (X, Y, Z). `up` is where the head points, `face` the way they
+ *  look (0 = +x, half pi = +z), `r` the random source. */
+export function mini(X, Y, Z, h, r, { part = 0, up = [0, 1, 0], arms = r() < 0.3, coat = COATS[Math.floor(r() * COATS.length)], light = 1, face = r() * 6.283 } = {}) {
+  const skin = SKINS[Math.floor(r() * SKINS.length)],
+    s = h / 5,
+    v = new Array(3);
+  // two directions across the body, at right angles to `up`
+  const n = Math.hypot(...up),
+    U = up.map((q) => q / n),
+    A = Math.abs(U[1]) > 0.7 ? [-Math.sin(face), 0, Math.cos(face)] : [U[1], -U[0], 0];
+  const d = A[0] * U[0] + A[1] * U[1] + A[2] * U[2];
+  for (let i = 0; i < 3; i++) v[i] = A[i] - d * U[i];
+  const m = Math.hypot(...v),
+    e = v.map((q) => q / m),
+    F = [U[1] * e[2] - U[2] * e[1], U[2] * e[0] - U[0] * e[2], U[0] * e[1] - U[1] * e[0]],
+    eye = [0.02, 0.02, 0.025],
+    legs = [0.13, 0.14, 0.18];
+  return [
+    [-0.5, 0.45, 0.95, legs],
+    [0.5, 0.45, 0.95, legs],
+    [-0.5, 1.3, 0.95, legs],
+    [0.5, 1.3, 0.95, legs],
+    [0, 2.2, 1.6, coat],
+    [0, 3.1, 1.6, coat],
+    [-1.15, arms ? 4.0 : 2.5, 0.75, arms ? skin : coat],
+    [1.15, arms ? 4.0 : 2.5, 0.75, arms ? skin : coat],
+    [0, 4.5, 1.5, skin],
+    [0, 4.85, 1.52, HAIR[Math.floor(r() * HAIR.length)], -0.4],
+    [-0.36, 4.5, 0.32, eye, 0.7],
+    [0.36, 4.5, 0.32, eye, 0.7],
+  ].map(([x, y, k, c, f = 0]) => ({
+    x: X + s * (x * e[0] + y * U[0] + f * F[0]),
+    y: Y + s * (x * e[1] + y * U[1] + f * F[1]),
+    z: Z + s * (x * e[2] + y * U[2] + f * F[2]),
+    s: k * s,
+    ao: light,
+    c,
+    g: c === skin ? [skin[0] * 0.08, skin[1] * 0.08, skin[2] * 0.08] : OFF,
+    part,
+  }));
+}
+
+/** A hill of tiny people, R wide on each side and H tall. parts 100 to 115 are groups that `jostle` moves. */
+export function peoplePile(n, { R = 1.7, H = 1.7, h = 0.36, seed = 8, core = 0.075 } = {}) {
+  const r = rng(seed),
+    out = voxels((x, y, z) => y > 0 && Math.hypot(x, z) < (R - 0.1) * (1 - y / (H - 0.06)) && { c: [0.1, 0.09, 0.09] }, [-R, 0, -R, R, H, R], core);
+  for (let i = 0; i < n; i++) {
+    const d = Math.sqrt((i + 0.5) / n),
+      a = i * 2.39996 + 0.5 * (r() - 0.5) * (1 - d * 0.7),
+      lump = 0.05 * Math.sin(a * 5 + d * 9),
+      lean = 0.3 * d,
+      tip = 0.3 * (r() - 0.5);
+    out.push(
+      ...mini(R * d * Math.cos(a), Math.max(0, H * (1 - d) * 0.98 - 0.06 + lump * (1 - d)), R * d * Math.sin(a), h * (0.85 + 0.35 * r()), r, {
+        part: 100 + Math.floor(r() * 16),
+        up: [lean * Math.cos(a) + tip, 1, lean * Math.sin(a) + 0.3 * (r() - 0.5)],
+        light: 0.8 + 0.25 * r(),
+        face: Math.atan2(0.5 + Math.sin(a), Math.cos(a)) + 0.7 * (r() - 0.5), // outwards, and a little to the viewer
+      }),
+    );
+  }
+  return out;
+}
+/** wave for `peoplePile`: the groups hop, `k` high. */
+export const jostle = (t, part, k = 0.035) => (part >= 100 && part < 116 ? k * Math.max(0, Math.sin(t * 6 + part * 2.4)) : 0);
+
+/** The Earth, `R` in radius round the origin: land and sea from Natural Earth. */
+export function globe(world, step, R = 1.25) {
+  const c = document.createElement('canvas'),
+    w = 1024,
+    h = 512;
+  c.width = w;
+  c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff';
+  for (const f of feature(world, world.objects.countries).features)
+    for (const p of f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) {
+      g.beginPath();
+      p[0].forEach(([lon, lat], i) => g[i ? 'lineTo' : 'moveTo'](((lon + 180) / 360) * w, ((90 - lat) / 180) * h));
+      g.fill();
+    }
+  const d = g.getImageData(0, 0, w, h).data;
+  return voxels(
+    (x, y, z) => {
+      const q = Math.hypot(x, y, z);
+      if (q > R || q < R - 2.5 * step) return;
+      const u = Math.min(w - 1, Math.floor((Math.atan2(x, z) / (2 * Math.PI) + 0.5) * w)),
+        v = Math.min(h - 1, Math.floor((Math.acos(y / q) / Math.PI) * h)),
+        land = d[(v * w + u) * 4 + 3] > 128;
+      return land ? { c: Math.abs(y / q) > 0.93 ? WHITE : [0.34, 0.45, 0.28] } : { c: [0.07, 0.2, 0.31], g: [0.0, 0.02, 0.04] };
+    },
+    [-R, -R, -R, R, R, R],
+    step,
+  );
+}
+
+/** The Burj Khalifa, H tall: three wings that end one after the other on the way up. part 95 = lit floors. */
+export function burj(step, H = 1.7) {
+  return voxels(
+    (x, y, z) => {
+      const k = y / H;
+      if (y < 0 || k > 1) return;
+      const d = Math.hypot(x, z),
+        a = Math.atan2(x, z);
+      if (k > 0.8) return d < Math.max(step * 0.75, 0.045 * (1 - k) * 5 * H * 0.5) && { c: WHITE, g: [0.25, 0.24, 0.22] };
+      for (let i = 0; i < 3; i++) {
+        const q = a - (i * 2 * Math.PI) / 3,
+          along = d * Math.cos(q),
+          off = Math.abs(d * Math.sin(q)),
+          reach = 0.2 * H * (1 - Math.floor((k + i * 0.045) * 7.4) / 7.4) * 0.95;
+        if ((along > 0 && along < reach && off < 0.05 * H) || d < 0.055 * H)
+          return Math.floor(y / step) % 3 === 1 ? { c: [0.3, 0.2, 0.12], g: [1.0, 0.33, 0.05], part: 95 } : { c: WHITE };
+      }
+    },
+    [-0.24 * H, 0, -0.24 * H, 0.24 * H, H, 0.24 * H],
+    step,
+  );
+}
+
+/** A block of flats with lit windows, its foot at (X, Z). part 41 = windows, as in `towers`. */
+export function block(X, Z, w, d, h, step, seed = 1) {
+  const r = rng(seed),
+    lit = Array.from({ length: 211 }, () => r() > 0.42),
+    shade = 0.26 + 0.34 * r();
+  return voxels(
+    (x, y, z) => {
+      if (Math.abs(x) > w / 2 || Math.abs(z) > d / 2 || y < 0 || y > h) return;
+      const i = Math.floor((x + w / 2) / step),
+        k = Math.floor((z + d / 2) / step),
+        j = Math.floor(y / step);
+      const face = z > d / 2 - step * 1.1 ? i : k + 7;
+      if (j % 2 === 1 && face % 2 === 1 && y < h - step && lit[(face * 13 + j * 29) % 211]) return { c: [0.1, 0.07, 0.05], g: [1.7, 0.6, 0.12], part: 41 };
+      return { c: [shade, shade * 1.02, shade * 1.06] };
+    },
+    [-w / 2, 0, -d / 2, w / 2, h, d / 2],
+    step,
+  ).map((q) => ({ ...q, x: q.x + X, z: q.z + Z }));
+}
+
+/** A tower crane, 2.6 tall. part 91 is the jib, it turns round (0, z = 0). */
+export function crane(step) {
+  return voxels(
+    (x, y, z) => {
+      if (Math.abs(x) < 0.07 && Math.abs(z) < 0.07 && y < 2.25) return { c: Math.floor(y / 0.12) % 2 ? ORANGE : [0.5, 0.17, 0.03] };
+      if (y > 2.25 && y < 2.36 && Math.abs(z) < 0.055 && x > -0.5 && x < 1.35) return { c: ORANGE, g: [0.2, 0.05, 0.004], part: 91 };
+      if (y > 2.02 && y < 2.36 && Math.abs(z) < 0.1 && x > -0.5 && x < -0.28) return { c: GREY, part: 91 };
+      if (y > 2.36 && y < 2.62 && Math.hypot(x, z) < 0.05) return { c: ORANGE, part: 91 };
+      if (Math.abs(x - 1.1) < 0.025 && Math.abs(z) < 0.025 && y > 1.5 && y < 2.25) return { c: GREY, part: 91 };
+      if (Math.abs(x - 1.1) < 0.13 && Math.abs(z) < 0.1 && y > 1.32 && y < 1.5) return { c: WHITE, part: 91 };
+    },
+    [-0.52, 0, -0.12, 1.36, 2.64, 0.12],
+    step,
+  );
+}
+
+/** A rocket, 1.3 tall, all of it part 92; its fire is part 93. */
+export function rocket(step) {
+  return voxels(
+    (x, y, z) => {
+      const d = Math.hypot(x, z);
+      if (y < 0.25) return d < 0.02 + 0.32 * y && { c: ORANGE, g: [2.6, 1.0, 0.15], part: 93 };
+      const r = y > 0.95 ? 0.15 * Math.sqrt(Math.max(0, 1 - (y - 0.95) / 0.35)) : 0.15;
+      if (d < r) return Math.hypot(x, y - 0.85) < 0.07 && z > 0 ? { c: ICE, g: COLD, part: 92 } : { c: y > 1.05 || Math.abs(y - 0.5) < 0.04 ? ORANGE : WHITE, part: 92 };
+      return y < 0.55 && d < 0.15 + 0.5 * (0.55 - y) && (Math.abs(x) < 0.03 || Math.abs(z) < 0.03) && { c: ORANGE, part: 92 };
+    },
+    [-0.32, 0, -0.32, 0.32, 1.3, 0.32],
+    step,
+  );
+}
+
+/** A cow that looks along +x, 1.55 long and 1.3 tall. parts 80 body, 81 head, 82 tail. */
+export function cow(step, seed = 0) {
+  const black = [0.055, 0.05, 0.05],
+    pink = [0.88, 0.5, 0.42],
+    patch = (x, y, z) => Math.sin(x * 5.1 + seed * 2 + z * 1.7) * Math.sin(y * 5.7 + x * 2.3 + seed) + 0.3 * Math.sin(z * 8 + seed * 3) > 0.22;
+  return voxels(
+    (x, y, z) => {
+      if (y < 0.5) {
+        const leg = Math.abs(Math.abs(x) - 0.42) < 0.075 && Math.abs(Math.abs(z) - 0.17) < 0.075;
+        if (leg) return { c: y < 0.09 ? black : WHITE, part: 80 };
+        return y > 0.38 && Math.hypot(x + 0.25, z) < 0.13 && { c: pink, part: 80 };
+      }
+      const X = x - 0.76,
+        Y = y - 1.06;
+      if (x > 0.52 && y > 0.78) {
+        if (Math.abs(X) < 0.2 && Math.abs(Y) < 0.2 && Math.abs(z) < 0.17) {
+          if (X > 0.1 && Y < -0.04) return { c: Math.abs(Math.abs(z) - 0.08) < 0.03 && X > 0.17 ? black : pink, part: 81 };
+          if (Math.abs(z) > 0.13 && Math.hypot(X - 0.05, Y - 0.06) < 0.045) return { c: black, part: 81 };
+          if (X > 0.16 && Math.abs(Math.abs(z) - 0.1) < 0.035 && Math.abs(Y - 0.07) < 0.04) return { c: black, part: 81 };
+          return { c: Math.abs(z) < 0.06 || X > 0.05 ? WHITE : black, part: 81 };
+        }
+        if (Math.abs(X + 0.1) < 0.05 && Math.abs(Math.abs(z) - 0.25) < 0.08 && Math.abs(Y - 0.08) < 0.045) return { c: black, part: 81 };
+        if (Math.abs(X + 0.06) < 0.035 && Math.abs(Math.abs(z) - 0.12) < 0.035 && Y > 0.19 && Y < 0.3) return { c: [0.8, 0.72, 0.55], part: 81 };
+        if (Math.abs(X + 0.12) < 0.07 && Y < -0.18 && Y > -0.3 && Math.abs(z) < 0.07) return { c: ORANGE, g: [0.4, 0.1, 0.01], part: 81 };
+      }
+      if (x < -0.6) return x > -0.68 && Math.abs(z) < 0.035 && y > 0.48 && y < 1.05 && { c: y < 0.62 ? black : WHITE, part: 82 };
+      return (Math.abs(x) / 0.62) ** 6 + (Math.abs(y - 0.8) / 0.32) ** 4 + (Math.abs(z) / 0.29) ** 4 < 1 && { c: patch(x, y, z) ? black : WHITE, part: 80 };
+    },
+    [-0.7, 0, -0.35, 1.0, 1.4, 0.35],
+    step,
+  );
+}
+
+/** A tipper truck that faces -x, 2.1 long. part 83 = the bed, it turns round (0.85, 0.46). */
+export function tipper(step) {
+  return voxels(
+    (x, y, z) => {
+      for (const X of [-0.78, 0.2, 0.62]) {
+        const d = Math.hypot(x - X, y - 0.2);
+        if (d < 0.2 && Math.abs(z) > 0.24 && Math.abs(z) < 0.42) return { c: d < 0.08 ? WHITE : [0.05, 0.05, 0.06] };
+      }
+      if (y > 0.28 && y < 0.42) return x > -1.05 && x < 0.9 && Math.abs(z) < 0.3 && { c: GREY };
+      if (x < -0.5) {
+        if (x < -1.1 + 0.25 * Math.max(0, y - 0.75) || y < 0.42 || y > 1.15 || Math.abs(z) > 0.38) return;
+        if (y > 0.74 && y < 1.05 && (x < -0.95 || (Math.abs(z) > 0.32 && x < -0.65))) return { c: [0.1, 0.16, 0.2], g: [0.02, 0.06, 0.09] };
+        return { c: x < -1.04 && y < 0.6 && Math.abs(Math.abs(z) - 0.25) < 0.07 ? WHITE : ORANGE, g: x < -1.04 && y < 0.6 ? [1.2, 1, 0.7] : OFF };
+      }
+      if (x < -0.42 || x > 0.92 || y < 0.46 || y > 0.95 || Math.abs(z) > 0.44) return;
+      if (x > -0.34 && Math.abs(z) < 0.36 && y > 0.54) return;
+      return { c: Math.floor((x + 5) / 0.22) % 2 ? [0.6, 0.6, 0.6] : WHITE, part: 83 };
+    },
+    [-1.15, 0, -0.46, 0.94, 1.2, 0.46],
+    step,
+  );
+}
+
+/** A palm, 2.1 tall. part 86 = its leaves. */
+export function palm(step) {
+  return voxels(
+    (x, y, z) => {
+      const bend = 0.16 * (y / 1.6) ** 2;
+      if (y < 1.62 && Math.hypot(x - bend, z) < 0.075 - 0.015 * y) return { c: Math.floor(y / 0.12) % 2 ? [0.42, 0.29, 0.18] : [0.3, 0.2, 0.13] };
+      const X = x - 0.16,
+        d = Math.hypot(X, z),
+        a = Math.atan2(z, X),
+        rib = Math.abs(((((a / (2 * Math.PI)) * 7) % 1) + 1.5) % 1 - 0.5) * d;
+      if (d < 0.75 && rib < 0.075 * (1.2 - d) && Math.abs(y - (1.66 + 0.5 * d - 1.15 * d * d)) < 0.045) return { c: d % 0.12 < 0.06 ? [0.2, 0.42, 0.2] : [0.14, 0.32, 0.16], part: 86 };
+      if (Math.hypot(X - 0.07, y - 1.55, z - 0.08) < 0.07) return { c: [0.3, 0.18, 0.1] };
+    },
+    [-0.62, 0, -0.78, 0.94, 1.9, 0.78],
+    step,
+  );
+}
+
+/** A beach umbrella, 1.35 tall. */
+export function umbrella(step) {
+  return voxels(
+    (x, y, z) => {
+      const d = Math.hypot(x, z);
+      if (y < 1.2 && d < 0.03) return { c: WHITE };
+      const a = Math.floor(((Math.atan2(z, x) + Math.PI) / (2 * Math.PI)) * 8);
+      return d < 0.68 && Math.abs(y - (1.3 - 0.62 * d * d)) < 0.04 && { c: a % 2 ? ORANGE : WHITE, g: a % 2 ? [0.08, 0.02, 0] : OFF };
+    },
+    [-0.7, 0, -0.7, 0.7, 1.36, 0.7],
+    step,
+  );
+}
+
+/** The cut end of one hair, r in radius, lying along z with the cut to the viewer: pith, colour grains, scales. */
+export function hair(step, r = 1, len = 2.2) {
+  return voxels(
+    (x, y, z) => {
+      const d = Math.hypot(x, y - r);
+      if (z > 0 || z < -len) return;
+      const ring = ((-z / 0.34) % 1) * 0.05;
+      if (d > r * 0.95 - ring) return;
+      if (z < -step * 1.2 && d < r * 0.8) return;
+      if (z > -step * 1.2) {
+        if (d < r * 0.16) return { c: [0.06, 0.035, 0.02] };
+        if (d > r * 0.84) return { c: [0.62, 0.4, 0.22], g: [0.06, 0.03, 0.01] };
+        const grain = Math.sin(x * 31 + y * 17) * Math.sin(y * 29 - x * 13);
+        return { c: [0.36 + 0.05 * grain, 0.2 + 0.03 * grain, 0.11 + 0.02 * grain] };
+      }
+      return { c: (-z / 0.34) % 1 > 0.85 ? [0.2, 0.11, 0.06] : [0.42, 0.25, 0.14] };
+    },
+    [-r, 0, -len, r, 2 * r, 0.02],
+    step,
+  );
+}
+
+/** A winners' podium with its three numbers, 2.7 wide and 0.95 tall. */
+export function podium(step) {
+  const n = ['2', '1', '3'].map((q) => textMask(q));
+  return voxels(
+    (x, y, z) => {
+      const i = Math.floor((x + 1.35) / 0.9),
+        h = [0.62, 0.95, 0.42][i];
+      if (!h || y > h || Math.abs(z) > 0.42) return;
+      const u = x + 0.9 - i * 0.9,
+        size = 0.27,
+        m = n[i];
+      if (z > 0.34 && m((u + (m.width * size) / 2) / size, (y - h / 2 + size / 2) / size)) return { c: ORANGE, g: HOT };
+      return z < 0.36 && { c: y > h - 0.06 ? WHITE : [0.36, 0.36, 0.38] };
+    },
+    [-1.35, 0, -0.42, 1.35, 0.96, 0.42],
+    step,
+  );
+}
+
+/** The person of `person` pressed into a cube, `a` on each side, still with a face. part 97 = the eyes. */
+export function cubed(step, a = 1.9) {
+  const h = a / 2;
+  return voxels(
+    (x, y, z) => {
+      const k = y / a,
+        u = x / a,
+        front = z > h - step * 1.6;
+      if (k > 0.86) return { c: [0.24, 0.44, 0.56] };
+      if (k > 0.8) return { c: [0.9, 0.9, 0.88] };
+      if (k > 0.45) {
+        if (front && Math.abs(k - 0.67) < 0.055 && Math.abs(Math.abs(u) - 0.2) < 0.045) return { c: [0.02, 0.02, 0.025], part: 97 };
+        if (front && Math.abs(k - 0.535 + 0.6 * u * u) < 0.017 && Math.abs(u) < 0.16) return { c: [0.45, 0.16, 0.12] }; // not happy about it
+        if (front && Math.abs(k - 0.59) < 0.03 && Math.abs(Math.abs(u) - 0.33) < 0.05) return { c: [0.95, 0.42, 0.3] };
+        return { c: [0.9, 0.6, 0.44], g: [0.035, 0.018, 0.01] };
+      }
+      if (k > 0.2) return { c: Math.abs(k - 0.32) < 0.03 ? [0.95, 0.93, 0.88] : ORANGE };
+      return k > 0.06 ? { c: [0.2, 0.26, 0.36] } : { c: [0.62, 0.62, 0.62] };
+    },
+    [-h, 0, -h, h, a, h],
+    step,
+  );
+}
