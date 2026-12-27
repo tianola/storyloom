@@ -1,0 +1,21 @@
+{
+  "name": "storyloom-styles",
+  "private": true,
+  "type": "module",
+  "description": "One look per channel; see docs/CHANNEL-STYLES.md",
+  "dependencies": {
+    "@fontsource/bangers": "6.0.0",
+    "@fontsource/baloo-2": "6.0.0",
+    "@fontsource/big-shoulders-stencil-display": "6.0.0",
+    "@fontsource/caveat-brush": "6.0.0",
+    "@fontsource/ibm-plex-sans-condensed": "6.0.0",
+    "@fontsource/limelight": "6.0.0",
+    "@fontsource/overpass": "6.0.0",
+    "@fontsource/pixelify-sans": "6.0.0",
+    "@fontsource/righteous": "6.0.0",
+    "@fontsource/special-elite": "6.0.0",
+    "@fontsource/anton": "6.0.0",
+    "@fontsource/vollkorn": "6.0.0",
+    "three": "0.170.0"
+  }
+}
