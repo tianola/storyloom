@@ -51,7 +51,7 @@ let broken;
 const failed = new Promise((_, reject) => page.on('pageerror', (error) => reject((broken = error))));
 failed.catch(() => {});
 page.on('console', (message) => message.type() === 'error' && console.error(message.text().slice(0, 1500)));
-await page.goto(`http://127.0.0.1:${server.address().port}/tools/cubes/index.html?w=${width}&reel=/reel`);
+await page.goto(`http://127.0.0.1:${server.address().port}/${about.page || 'tools/cubes/index.html'}?w=${width}&reel=/reel`);
 await Promise.race([page.waitForFunction('window.reel', null, { timeout: 180000 }), failed]);
 // a scene's sound goes in the middle of its change (reel.json, cues)
 if (arg('at'))
