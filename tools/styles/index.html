@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>channel looks</title>
+<style>
+  body { margin: 0; background: #000; }
+  canvas { display: block; height: 100vh; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<script type="module">
+  // ?look=<slug>&w=1080. shot.mjs asks for one frame at a time through window.look.shot.
+  const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = Math.round((W * 16) / 9);
+  const { fonts, build } = await import(`/looks/${q.get('look')}.js`);
+  await Promise.all(fonts.map(async ([name, file, weight]) => document.fonts.add(await new FontFace(name, `url(/node_modules/@fontsource/${file})`, { weight: String(weight || 400) }).load())));
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  document.body.append(cv);
+  const c = cv.getContext('2d'), draw = await build(W, H);
+  window.look = {
+    // every look draws in 1080x1920 units
+    shot(t) { c.setTransform(W / 1080, 0, 0, W / 1080, 0, 0); c.save(); draw(c, t); c.restore(); return cv.toDataURL('image/jpeg', 0.95); },
+  };
+</script>
