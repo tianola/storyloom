@@ -10,7 +10,7 @@
   { "imports": { "three": "/tools/styles/node_modules/three/build/three.module.js", "three/addons/": "/tools/styles/node_modules/three/examples/jsm/" } }
 </script>
 <script type="module">
-  // Opened by tools/cubes/render.mjs for a reel whose reel.json says "page": "tools/styles/clay/index.html".
+  // Opened by tools/cubes/render.mjs for a reel whose reel.json says "page": "/tools/styles/clay/index.html".
   const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = Math.round((W * 16) / 9), folder = q.get('reel');
   await document.fonts.load('800 20px Baloo');
   const [words, about] = await Promise.all(['/words.json', '/reel.json'].map((u) => fetch(folder + u).then((r) => r.json())));

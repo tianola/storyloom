@@ -181,7 +181,7 @@ def main(argv=None):
     if found:
         raise SystemExit("\n".join(found))
     reel = json.loads((folder / "reel.json").read_text(encoding="utf-8"))
-    draft = DRAFT | reel.get("draft", {})
+    draft = {**DRAFT, **reel.get("draft", {})}
     width, fps = (draft["width"], draft["fps"]) if args.draft else (1080, reel["fps"])
     build = folder / "renders" / f"{width}-{fps}"
     if args.fresh and build.exists():

@@ -43,7 +43,7 @@ node shot.mjs --out /tmp/looks --looks space-oddity --w 540     # ένα, μικ
 
 Στο What Happens υπάρχει και κίνηση: `tools/styles/clay/` (υλικό, ζύμωμα από σκηνή σε σκηνή, λεζάντες στο
 `clay.js`, χαρακτήρες στο `cast.js`), με πρώτο βίντεο το `work/reel-laser-moon`. Το `reel.json` του λέει
-`"page": "tools/styles/clay/index.html"` και βγαίνει με το ίδιο `tools/make_reel.py`, αφού γίνει `npm install`
+`"page": "/tools/styles/clay/index.html"` και βγαίνει με το ίδιο `tools/make_reel.py`, αφού γίνει `npm install`
 και στο `tools/styles`. Το σετ κινείται με 12 πόζες το δευτερόλεπτο, οι λεζάντες με 24.
 
 Στα υπόλοιπα κανάλια τα δείγματα είναι ένα καρέ το καθένα. Οι μεταμορφώσεις του πίνακα δεν έχουν γραφτεί ακόμη, και το
