@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>embroidery</title>
+<style>
+  @font-face { font-family: Overpass; font-weight: 900; src: url(/tools/styles/node_modules/@fontsource/overpass/files/overpass-latin-900-normal.woff2); }
+  body { margin: 0; background: #c3c8d1; }
+  canvas { display: block; height: 100vh; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "/tools/styles/node_modules/three/build/three.module.js" } }
+</script>
+<script type="module">
+  // Opened by tools/cubes/render.mjs for a reel whose reel.json says "page": "/tools/styles/thread/index.html".
+  const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = Math.round((W * 16) / 9), folder = q.get('reel');
+  await document.fonts.load('900 20px Overpass');
+  const [words, about] = await Promise.all(['/words.json', '/reel.json'].map((u) => fetch(folder + u).then((r) => r.json())));
+  const { build } = await import(folder + '/reel.js');
+  const film = build(W, H, words, about.duration);
+  document.body.append(film.canvas);
+  window.reel = { scenes: film.scenes, shot(t) { film.frame(t); return film.canvas.toDataURL('image/jpeg', 0.95); } };
+</script>
