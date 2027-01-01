@@ -10,7 +10,9 @@ const blink = (t, ...at) => Math.max(0, ...at.map((a) => 1 - Math.abs(t - a) / 0
 export function build(W, H, words, T) {
   const at = clock(words);
 
-  // 1 and 19: it comes straight at you. t runs through 0 when the video starts again.
+  const grass = (c, t) => {for (let i = 0; i < 30; i++) sweep(c, [[i * 38 - 10, 1420], [i * 38 + 6 * Math.sin(t * 2 + i), 1330 - 30 * noise(i, 1)], [i * 38 + 22 + 12 * Math.sin(t * 2 + i), 1236 - 60 * noise(i, 4)]], 13, FAINT); };
+
+  // 1 and 20: it comes straight at you. t runs through 0 when the video starts again.
   const opening = (again) => () => (c, t) => {
     if (again) t -= T;
     const near = ramp(t, 0.3, at(1, 'head')), k = mix(0.86, 1.16, near) + 0.02 * Math.min(0, t), tag = again ? 0 : pop(t, at(1, 'three') - 0.05) * 1;
@@ -123,7 +125,7 @@ export function build(W, H, words, T) {
     ground(c, t, { flow: 20 });
     flyer(c, 540, mix(470, 560, u), k, { lift: 0.5 + 0.28 * Math.sin(t * 4.5), feet: u, look: [0, 1] });
     const f = c.createLinearGradient(0, 700, 0, 1180); f.addColorStop(0, `rgba(7,21,17,${0.6 - 0.5 * u})`); f.addColorStop(1, 'rgba(7,21,17,0)'); c.fillStyle = f; c.fillRect(0, 0, 1080, 1180);
-    for (let i = 0; i < 30; i++) sweep(c, [[i * 38 - 10, 1420], [i * 38 + 6 * Math.sin(t * 2 + i), 1330 - 30 * noise(i, 1)], [i * 38 + 22 + 12 * Math.sin(t * 2 + i), 1236 - 60 * noise(i, 4)]], 13, FAINT);
+    grass(c, t);
     mouse(c, 540, 1160, 1.02, { t, ears: [0.16 * Math.sin(t * 5), -0.16 * Math.sin(t * 4 + 1)], look: [Math.sin(t * 2), 0] });
   };
 
@@ -143,6 +145,7 @@ export function build(W, H, words, T) {
     const g = at(5, 'catch') + 0.1, off = ramp(t, at(5, 'total') - 0.12, at(5, 'total') + 0.1), u = ramp(t, g - 0.5, g), up = ramp(t, g + 0.25, g + 0.9), y = mix(-900, 330, u) - 190 * up;
     ground(c, t, { flow: 90 * u });
     look(c, [540 + 12 * noise(t * 20, 2) * (1 - ramp(t, g, g + 0.3)) * u, 960, 1]);
+    grass(c, t);
     const shut = ramp(t, g - 0.16, g + 0.06);
     strike(c, 540, y + 330 + 70 * u, 1.22, shut, 'back');
     mouse(c, 540, 1090 - 190 * up, 0.94, { t, nib: 0, fear: u, ears: [0.5 * u, -0.5 * u], look: [0, -1] });
