@@ -1,6 +1,6 @@
 // Frames of a reel, drawn in headless Chromium. tools/make_reel.py runs this; by hand:
 //   node tools/cubes/render.mjs --reel work/reel-paper-mill --out DIR [--w 1080] [--fps 60] [--from 0] [--to 27.4] [--every 1] [--at 0,2.4] [--gl d3d11]
-// A frame depends only on its time, so several runs can share one folder. Frames that exist are skipped.
+// "page" in reel.json names another drawing page than the cubes. A frame depends only on its time, so several runs can share one folder. Frames that exist are skipped.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -20,7 +20,7 @@ const out = arg('out'),
   width = +arg('w', 1080),
   fps = +arg('fps', about.fps),
   modules = arg('modules', path.join(here, 'node_modules'));
-const TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf' };
+const TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 
 const server = http.createServer((request, response) => {
   const url = decodeURIComponent(request.url.split('?')[0]);
@@ -51,7 +51,7 @@ let broken;
 const failed = new Promise((_, reject) => page.on('pageerror', (error) => reject((broken = error))));
 failed.catch(() => {});
 page.on('console', (message) => message.type() === 'error' && console.error(message.text().slice(0, 1500)));
-await page.goto(`http://127.0.0.1:${server.address().port}/tools/cubes/index.html?w=${width}&reel=/reel`);
+await page.goto(`http://127.0.0.1:${server.address().port}${about.page || '/tools/cubes/index.html'}?w=${width}&reel=/reel`);
 await Promise.race([page.waitForFunction('window.reel', null, { timeout: 180000 }), failed]);
 // a scene's sound goes in the middle of its change (reel.json, cues)
 if (arg('at'))
