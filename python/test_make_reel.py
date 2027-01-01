@@ -35,7 +35,7 @@ def change(folder, name, edit):
     (folder / name).write_text(json.dumps(data), encoding="utf-8")
 
 
-@pytest.mark.parametrize("name", ["reel-paper-mill", "reel-lava-lamps"])
+@pytest.mark.parametrize("name", ["reel-paper-mill", "reel-lava-lamps", "reel-spy-cat"])
 def test_our_reels_are_complete_and_sound_spoken(name, tmp_path):
     reel = tmp_path / name
     shutil.copytree(ROOT / "work" / name, reel, ignore=shutil.ignore_patterns("vo", "renders", "*.mp4"))
