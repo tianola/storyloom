@@ -152,8 +152,9 @@ export function build(W, H, words, T) {
     strike(c, 540, y + 330 + 70 * u, 1.22, shut, 'front');
     if (off > 0) {
       c.fillStyle = `rgba(3,8,6,${0.985 * off})`; c.fillRect(-100, -100, 1300, 2150);
-      for (const s of [-1, 1]) { const b = 1 - blink(t, at(5, 'darkness') + 0.35); disc(c, 540 + s * 130, 640, 64, CUT, 62 * b * off + 1); disc(c, 540 + s * 130, 640, 54, DEEP, 53 * b * off + 1); disc(c, 540 + s * 130 - 18, 618, 13 * off, '#fff', 13 * b * off); }
-      for (const s of [-1, 1]) { disc(c, 540 + s * 36, 1000, 15 * off, CUT); disc(c, 540 + s * 36, 1003, 9 * off, DEEP); }
+      const on = ramp(off, 0.7, 1);
+      for (const s of [-1, 1]) { const b = 1 - blink(t, at(5, 'darkness') + 0.35); disc(c, 540 + s * 130, 640, 64, CUT, 63 * b * on); disc(c, 540 + s * 130, 640, 54, DEEP, 54 * b * on); disc(c, 540 + s * 130 - 18, 618, 13 * on, '#fff', 13 * b * on); }
+      for (const s of [-1, 1]) { disc(c, 540 + s * 36, 1000, 15 * on, CUT); disc(c, 540 + s * 36, 1003, 9 * on, DEEP); }
     }
   };
 
